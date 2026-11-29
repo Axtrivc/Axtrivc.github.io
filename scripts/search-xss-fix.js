@@ -1,0 +1,141 @@
+/**
+ * Butterfly 本地搜索 XSS 构建期修复。
+ *
+ * node_modules 会在 CI 的 npm ci 中重建，因此不能直接把修复写进依赖目录。
+ * 这里在 after_generate 对固定版本的 local-search.js 路由内容做锚点替换：
+ * 标题/摘要/统计均改为 DOM + textContent，不再把索引内容拼进 innerHTML。
+ * 主题升级导致锚点漂移时直接让构建失败，避免静默发布未修复版本。
+ */
+
+function replaceOnce(source, before, after, label) {
+  const first = source.indexOf(before);
+  if (first < 0 || source.indexOf(before, first + before.length) >= 0) {
+    throw new Error(`[search-xss-fix] ${label}: expected exactly one anchor`);
+  }
+  return source.slice(0, first) + after + source.slice(first + before.length);
+}
+
+function replaceBetween(source, start, end, replacement, label) {
+  const first = source.indexOf(start);
+  if (first < 0 || source.indexOf(start, first + start.length) >= 0) {
+    throw new Error(`[search-xss-fix] ${label}: expected exactly one start anchor`);
+  }
+  const last = source.indexOf(end, first + start.length);
+  if (last < 0) throw new Error(`[search-xss-fix] ${label}: end anchor not found`);
+  return source.slice(0, first) + replacement + source.slice(last);
+}
+
+hexo.extend.filter.register('after_generate', function () {
+  const routePath = 'js/search/local-search.js';
+  const stream = hexo.route.get(routePath);
+  if (!stream) throw new Error('[search-xss-fix] local-search.js route not found');
+
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    stream.on('data', chunk => chunks.push(Buffer.from(chunk)));
+    stream.once('error', reject);
+    stream.once('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+  }).then(source => {
+
+  source = replaceBetween(
+    source,
+    '  // Highlight title and content\n  highlightKeyword (val, slice) {',
+    '\n  getResultItems (keywords) {',
+    `  // Append highlighted text without parsing any article data as HTML.
+  appendHighlightedText (parent, val, slice) {
+    let index = slice.start
+    for (const { position, length } of slice.hits) {
+      parent.appendChild(document.createTextNode(val.substring(index, position)))
+      const mark = document.createElement('mark')
+      mark.className = 'search-keyword'
+      mark.textContent = val.substr(position, length)
+      parent.appendChild(mark)
+      index = position + length
+    }
+    parent.appendChild(document.createTextNode(val.substring(index, slice.end)))
+  }
+`,
+    'highlight renderer'
+  );
+
+  source = replaceBetween(
+    source,
+    "      let resultItem = ''",
+    '      resultItems.push({\n        item: resultItem,',
+    `      url = new URL(url, location.origin)
+      if (!['http:', 'https:'].includes(url.protocol)) return
+      url.searchParams.append('highlight', keywords.join(' '))
+
+      const resultItem = document.createElement('li')
+      resultItem.className = 'local-search-hit-item'
+      const link = document.createElement('a')
+      link.href = url.href
+      const titleSpan = document.createElement('span')
+      titleSpan.className = 'search-result-title'
+      if (slicesOfTitle.length !== 0) {
+        this.appendHighlightedText(titleSpan, title, slicesOfTitle[0])
+      } else {
+        titleSpan.textContent = title
+      }
+      link.appendChild(titleSpan)
+
+      slicesOfContent.forEach(slice => {
+        const paragraph = document.createElement('p')
+        paragraph.className = 'search-result'
+        this.appendHighlightedText(paragraph, content, slice)
+        paragraph.appendChild(document.createTextNode('...'))
+        link.appendChild(paragraph)
+      })
+
+      resultItem.appendChild(link)
+`,
+    'result DOM construction'
+  );
+
+  source = replaceBetween(
+    source,
+    '    // Add numbering to items',
+    '\n\n    // Update stats',
+    `    // Add numbering and render through DOM nodes; article data stays text.
+    const list = document.createElement('ol')
+    list.className = 'search-result-list'
+    itemsToDisplay.forEach((result, index) => {
+      const itemNumber = enablePagination
+        ? currentPage * hitsPerPage + index + 1
+        : index + 1
+      result.item.setAttribute('value', String(itemNumber))
+      list.appendChild(result.item)
+    })
+    container.replaceChildren(list)`,
+    'safe result list'
+  );
+
+  source = replaceOnce(
+    source,
+    '    statsItem.innerHTML = `<hr><div class="search-result-stats">${stats}</div>`',
+    `    const statsDivider = document.createElement('hr')
+    const statsDiv = document.createElement('div')
+    statsDiv.className = 'search-result-stats'
+    statsDiv.textContent = stats
+    statsItem.replaceChildren(statsDivider, statsDiv)`,
+    'safe hit stats'
+  );
+
+  source = replaceOnce(
+    source,
+    '    statsItem.innerHTML = statsDiv.outerHTML',
+    "    statsItem.replaceChildren(statsDiv)",
+    'safe empty stats'
+  );
+
+  source = replaceOnce(
+    source,
+    "      elements.paginationList.innerHTML = ''",
+    "      elements.paginationList.textContent = ''",
+    'safe pagination reset'
+  );
+
+    hexo.route.set(routePath, Buffer.from(source, 'utf8'));
+    hexo.log.info('[search-xss-fix] local-search.js 已切换为 DOM/textContent 安全渲染');
+  });
+});
