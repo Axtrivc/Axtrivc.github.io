@@ -142,21 +142,95 @@ hexo.extend.filter.register('after_generate', function () {
     'remove unused pagination query flow'
   );
 
-  source = replaceOnce(
+  source = replaceBetween(
     source,
-    '  const renderPagination = (page, nbPages, query) => {',
-    '  const renderPagination = (page, nbPages) => {',
-    'remove unused pagination query parameter'
+    '  // Render pagination\n  const renderPagination',
+    '\n\n  // Clear search results and stats',
+    `  // Render pagination with DOM nodes; result counts never become HTML.
+  const renderPagination = (page, nbPages) => {
+    const list = elements.paginationList
+    if (nbPages <= 1) {
+      elements.pagination.style.display = 'none'
+      list.textContent = ''
+      return
+    }
+
+    elements.pagination.style.display = 'block'
+    list.textContent = ''
+    const isFirstPage = page === 0
+    const isLastPage = page === nbPages - 1
+
+    const appendNav = (type, disabled, targetPage, iconClass, label) => {
+      const item = document.createElement('li')
+      item.className = 'ais-Pagination-item ais-Pagination-item--' + type
+      if (disabled) item.classList.add('ais-Pagination-item--disabled')
+      const control = document.createElement(disabled ? 'span' : 'a')
+      control.className = 'ais-Pagination-link'
+      if (disabled) control.classList.add('ais-Pagination-link--disabled')
+      control.setAttribute('aria-label', label)
+      if (!disabled) {
+        control.href = '#'
+        control.dataset.page = String(targetPage)
+      }
+      const icon = document.createElement('i')
+      icon.className = iconClass
+      control.appendChild(icon)
+      item.appendChild(control)
+      list.appendChild(item)
+    }
+    const appendEllipsis = () => {
+      const item = document.createElement('li')
+      item.className = 'ais-Pagination-item ais-Pagination-item--ellipsis'
+      const text = document.createElement('span')
+      text.className = 'ais-Pagination-link'
+      text.textContent = '...'
+      item.appendChild(text)
+      list.appendChild(item)
+    }
+    const appendPage = pageIndex => {
+      const selected = pageIndex === page
+      const item = document.createElement('li')
+      item.className = 'ais-Pagination-item ais-Pagination-item--page'
+      if (selected) item.classList.add('ais-Pagination-item--selected')
+      const control = document.createElement(selected ? 'span' : 'a')
+      control.className = 'ais-Pagination-link'
+      control.setAttribute('aria-label', 'Page ' + String(pageIndex + 1))
+      control.textContent = String(pageIndex + 1)
+      if (!selected) {
+        control.href = '#'
+        control.dataset.page = String(pageIndex)
+      }
+      item.appendChild(control)
+      list.appendChild(item)
+    }
+
+    appendNav('previousPage', isFirstPage, page - 1, 'fas fa-angle-left', 'Previous Page')
+
+    const isMobile = window.innerWidth < 768
+    const maxVisiblePages = isMobile ? 3 : 5
+    let startPage = Math.max(0, page - Math.floor(maxVisiblePages / 2))
+    const endPage = Math.min(nbPages - 1, startPage + maxVisiblePages - 1)
+    if (endPage - startPage + 1 < maxVisiblePages) {
+      startPage = Math.max(0, endPage - maxVisiblePages + 1)
+    }
+
+    if (nbPages > maxVisiblePages && startPage > 0) {
+      appendPage(0)
+      if (startPage > 1) appendEllipsis()
+    }
+    for (let i = startPage; i <= endPage; i++) appendPage(i)
+    if (nbPages > maxVisiblePages && endPage < nbPages - 1) {
+      if (endPage < nbPages - 2) appendEllipsis()
+      appendPage(nbPages - 1)
+    }
+
+    appendNav('nextPage', isLastPage, page + 1, 'fas fa-angle-right', 'Next Page')
+  }`,
+    'safe pagination DOM'
   );
 
-  source = replaceOnce(
-    source,
-    "      elements.paginationList.innerHTML = ''",
-    "      elements.paginationList.textContent = ''",
-    'safe pagination reset'
-  );
+  hexo.route.set(routePath, Buffer.from(source, 'utf8'));
 
-    hexo.route.set(routePath, Buffer.from(source, 'utf8'));
     hexo.log.info('[search-xss-fix] local-search.js 已切换为 DOM/textContent 安全渲染');
   });
 });
