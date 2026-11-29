@@ -219,6 +219,8 @@ body.hero-page-active #page-header.full_page #nav {
 body.hero-page-active #nav a,
 body.hero-page-active #nav .site-name,
 body.hero-page-active #nav a.site-page,
+body.hero-page-active #nav span.site-page,
+body.hero-page-active #nav #toggle-menu,
 body.hero-page-active #nav .menus a,
 body.hero-page-active #nav .menus_item a {
   color: rgba(255, 255, 255, 0.92) !important;
@@ -226,6 +228,7 @@ body.hero-page-active #nav .menus_item a {
   transition: color 0.2s ease;
 }
 body.hero-page-active #nav a:hover,
+body.hero-page-active #nav span.site-page:hover,
 body.hero-page-active #nav .menus a:hover {
   color: var(--theme-accent-current, #07C160) !important;
   text-shadow: 0 0 14px color-mix(in srgb, var(--theme-accent-current, #07C160) 60%, transparent);
@@ -314,8 +317,11 @@ body.hero-released #page-header.full_page #nav {
 }
 body.hero-released #nav a,
 body.hero-released #nav .site-name,
-body.hero-released #nav a.site-page {
-  color: var(--theme-text-current, #1a1a1a) !important;
+body.hero-released #nav a.site-page,
+body.hero-released #nav span.site-page,
+body.hero-released #nav #toggle-menu {
+  color: var(--theme-nav-text-current, var(--theme-text-current, #1a1a1a)) !important;
+  text-shadow: none !important;
 }
 
 /* 卡片融底 */
@@ -404,7 +410,8 @@ body.hero-page-active #nav {
 }
 body.hero-page-active #nav a,
 body.hero-page-active #nav .site-name,
-body.hero-page-active #nav a.site-page {
+body.hero-page-active #nav a.site-page,
+body.hero-page-active #nav span.site-page {
   transition: color .25s ease, text-shadow .25s ease;
 }
 body.hero-page-active #rightside,
@@ -473,6 +480,8 @@ body.hero-leaving .hero-scroll-hint {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-scroll-hint { display: none; }
+  .hero-typed-wrap { transition: none; }
+  .hero-typed-cursor { animation: none; }
 }
 `;
 
@@ -507,6 +516,7 @@ body.hero-leaving .hero-scroll-hint {
   var body = document.body;
   var vh = window.innerHeight;
   var released = false;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // typed 副标题（分阶段 setTimeout: 打字 150ms/字, 停留 1s, 删除 70ms/字）
   // 文案池 90 条不重复, 每次访问洗牌随机播放, 一轮播完前不重复
@@ -601,7 +611,10 @@ body.hero-leaving .hero-scroll-hint {
     '永远相信美好的事情即将发生'
   ];
   var el = document.getElementById('hero-typed-text');
-  if (el) {
+  if (el && reduceMotion) {
+    el.textContent = lines[0];
+  }
+  if (el && !reduceMotion) {
     // Fisher-Yates 洗牌: 每轮顺序随机且不重复
     for (var i = lines.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));

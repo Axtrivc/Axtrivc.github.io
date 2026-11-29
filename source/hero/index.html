@@ -49,6 +49,15 @@ layout: false
       z-index: 0;
     }
 
+    .hero-placeholder::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(205, 235, 230, 0.20) 1px, transparent 1.4px);
+      background-size: 7px 7px;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
     /* WebGL ASCII-river shader 主视觉 */
     .hero-ascii {
       position: absolute; inset: 0;
@@ -78,6 +87,20 @@ layout: false
     .hero-still {
       -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--hero-tail)), transparent 100%);
               mask-image: linear-gradient(180deg, #000 calc(100% - var(--hero-tail)), transparent 100%);
+    }
+
+    /* 静态模式保留完整日出峡谷，同时缩短开屏，让首屏下缘露出文章。
+       较短的 tail 同步作用于 still 羽化、文字与 typed 副标题，不产生第二条接缝。 */
+    body.hero-static {
+      --hero-tail: clamp(72px, 10dvh, 120px);
+    }
+    body.hero-static .hero-shell,
+    body.hero-static .hero {
+      height: 82dvh;
+    }
+    body.hero-static .hero {
+      background: linear-gradient(180deg,
+        #0E2F7E 0%, #142C5D 68%, var(--page-bg, #ffffff) 100%);
     }
 
     /* 顶部暗角：让文字浮在天空上方更易读 */
@@ -282,7 +305,7 @@ layout: false
     bindSlider('fpsCapSlider', 'fpsCapLabel');
 
     // ── 静态打字机回退 ──
-    // 只在 river-hero.js 没接管文字渲染时才运行（GPU 不可用 / tier<3 / 静态
+    // 只在 river-hero.js 没接管文字渲染时才运行（GPU 不可用 / tier<2 / 静态
     // 兜底场景）。river-hero.js 启动后会立刻把 window.__riverLive 设为 true，
     // 这里轮询检测到就跳过执行，避免和 rAF 驱动的文字写入打架造成抖字/错乱。
     (function(){
@@ -293,11 +316,16 @@ layout: false
       var subline  = "流光溢彩 · 如梦如幻";
       var started = false;
       function startFallback() {
-        if (started) return;
+        if (started || window.__riverStaticTextReady) return;
         started = true;
         // Mark static-fallback so the CSS knows to hide empty text containers
         // until the typewriter fills them (the live path never adds this class).
         document.body.classList.add('hero-static');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          head.textContent = headline;
+          sub.textContent = subline;
+          return;
+        }
         var i = 0;
         function type() {
           // 所有权交接：弱机冷缓存下 live 判定可能晚于 800ms 超时——此时

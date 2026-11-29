@@ -302,12 +302,32 @@ def esc(s):
 def now_bj():
     return datetime.now(BJ)
 
-def bj_date_str(offset=0):
-    d = now_bj() + timedelta(days=offset)
-    return d.strftime('%Y-%m-%d')
+def resolve_report_date(edition, now=None):
+    """返回统一的北京刊期日期。
 
-def bj_date_cn():
-    d = now_bj()
+    Actions 整点排队可能把晚报拖到次日凌晨；00:00–05:59 的晚报仍归属
+    前一北京日，避免在早报之前生成"次日晚报"。now 仅供确定性测试注入。
+    """
+    current = now or now_bj()
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=BJ)
+    else:
+        current = current.astimezone(BJ)
+    target = current.date()
+    if edition == 'evening' and current.hour < 6:
+        target -= timedelta(days=1)
+    return target
+
+def bj_date_str(offset=0, target_date=None):
+    base = target_date if target_date is not None else now_bj().date()
+    if isinstance(base, datetime):
+        base = base.date()
+    return (base + timedelta(days=offset)).strftime('%Y-%m-%d')
+
+def bj_date_cn(target_date=None):
+    d = target_date if target_date is not None else now_bj().date()
+    if isinstance(d, datetime):
+        d = d.date()
     # Python weekday(): 周一=0 ... 周日=6
     weekdays = ['一', '二', '三', '四', '五', '六', '日']
     return f"{d.year}年{d.month}月{d.day}日 星期{weekdays[d.weekday()]}"
@@ -440,9 +460,21 @@ def get_daily_matches(date_str=None):
     return safe(data, 'data', 'events', default=[]) or []
 
 # ==================== 数据采集: ESPN 直采 (球队赛程 + 沙特联/中超) ====================
+def validate_espn_api_url(url):
+    """仅允许 ESPN 公共 API 的 HTTP(S) 地址，拒绝凭据与非 API 主机。"""
+    import urllib.parse
+    parsed = urllib.parse.urlparse(url)
+    host = (parsed.hostname or '').lower().rstrip('.')
+    if parsed.scheme not in ('http', 'https') or host != 'site.api.espn.com':
+        raise ValueError('拒绝非 ESPN API 请求地址')
+    if parsed.username or parsed.password:
+        raise ValueError('ESPN API URL 不得内嵌凭据')
+
+
 def _espn_get(url):
-    """ESPN site API GET -> dict (失败返回 None); 必须带浏览器 UA"""
+    """ESPN site API GET -> dict (失败返回 None); 必须带浏览器 UA。"""
     import urllib.request
+    validate_espn_api_url(url)
     try:
         req = urllib.request.Request(url, headers={'User-Agent': ESPN_UA})
         with urllib.request.urlopen(req, timeout=20) as r:
@@ -735,8 +767,9 @@ def news_meta_html(item):
     return f'<div class="fm-meta">{"".join(bits)}</div>'
 
 # ==================== 渲染: 比赛 ====================
-def fm_match_row(m):
+def fm_match_row(m, report_date=None):
     """FotMob 比赛行: 主队名+队徽 | 中央比分/时间 | 队徽+客队名"""
+    reference_date = bj_date_str(target_date=report_date)
     comps = m.get('competitors', [])
     if len(comps) < 2:
         return ''
@@ -762,7 +795,7 @@ def fm_match_row(m):
         hs_d = hs if hs is not None else '-'
         as_d = as_ if as_ is not None else '-'
         center = f'<a href="{link}" class="fm-score">{hs_d} - {as_d}</a>'
-        if match_bj_date(m) != bj_date_str():
+        if match_bj_date(m) != reference_date:
             sub = f'<span class="fm-mdate">{esc(match_bj_date(m)[5:].replace("-", "/"))}</span>'
     elif is_live(m):
         if hs is None or as_ is None:
@@ -773,7 +806,7 @@ def fm_match_row(m):
     else:
         center = f'<span class="fm-time">{bj_time_str(m.get("start_time"))}</span>'
         d = match_bj_date(m)
-        if d and d != bj_date_str():
+        if d and d != reference_date:
             dt = parse_dt(m.get('start_time'))
             sub = f'<span class="fm-mdate">{dt.month}/{dt.day}</span>' if dt else ''
     return (f'<div class="fm-m">'
@@ -781,9 +814,9 @@ def fm_match_row(m):
             f'<div class="fm-c">{center}{sub}</div>'
             f'<div class="fm-t r"><span class="nm">{an}</span>{a_logo}</div></div>')
 
-def fm_match_block(events, limit=14):
+def fm_match_block(events, limit=14, report_date=None):
     """按赛事分组的比赛列表 HTML — 按中文名合并别名组 (如 uefa.champions/champions-league),
-    组序固定为 COMP_ORDER 白名单优先级"""
+    组序固定为 COMP_ORDER 白名单优先级; report_date 统一跨午夜补跑的刊期。"""
     groups = {}
     for e in events[:limit]:
         comp = e.get('competition') or {}
@@ -807,7 +840,7 @@ def fm_match_block(events, limit=14):
                 f'onerror="this.remove()">') if g['lid'] else ''
         out.append(f'<div class="fm-league">{logo}<span>{esc(key)}</span>'
                    f'<span class="fm-lgline"></span></div>')
-        out.extend(fm_match_row(e) for e in g['evs'])
+        out.extend(fm_match_row(e, report_date=report_date) for e in g['evs'])
     return ''.join(out)
 
 def fm_section(title, inner, count=0):
@@ -905,12 +938,12 @@ def fm_team_card(tid, info, events):
             f'<div class="cta"><span>球队详情 · 实时数据</span><span class="arr">›</span></div></a>')
 
 # ==================== 渲染: Hero / 页脚 ====================
-def fm_hero(edition_cn, chips):
+def fm_hero(edition_cn, chips, report_date=None):
     chips_html = ''.join(f'<span class="fm-chip">{c}</span>' for c in chips if c)
     return (f'<div class="fm-card fm-hero">'
             f'<div class="fm-kicker"><span class="fm-pulse"></span><span>足球日报 · {edition_cn}</span></div>'
             f'<h1>⚽ 足球{edition_cn}</h1>'
-            f'<div class="fm-date">{bj_date_cn()} · 抓取于 {now_bj().strftime("%H:%M")} (GMT+8)</div>'
+            f'<div class="fm-date">{bj_date_cn(report_date)} · 抓取于 {now_bj().strftime("%H:%M")} (GMT+8)</div>'
             f'<div class="fm-chips">{chips_html}</div></div>')
 
 def fm_footer():
@@ -1009,15 +1042,18 @@ def make_subtitle(news_items, max_len=90):
         s = cut.rstrip() + '…'
     # front matter 用双引号包裹, 这里去掉会破坏 YAML 的字符
     return s.replace('\\', '/').replace('"', "'")
-def generate_report(edition):
-    """edition: 'morning' | 'evening' — 同一 FotMob 模版, 比赛板块侧重不同"""
-    today_cn = bj_date_cn()
-    today_str = bj_date_str()
+def generate_report(edition, target_date=None):
+    """edition: 'morning' | 'evening' — 同一 FotMob 模版, 比赛板块侧重不同。
+    target_date 由 main 统一解析, 保证跨午夜补跑时所有日期字段同源。"""
+    target_date = target_date or resolve_report_date(edition)
+    today_cn = bj_date_cn(target_date)
+    today_str = bj_date_str(target_date=target_date)
     edition_cn = '早报' if edition == 'morning' else '晚报'
 
     # ---- 1. 比赛数据 ----
     print('📅 拉取赛程 (昨日/今日/明日)...')
-    yday_str, tmrw_str = bj_date_str(-1), bj_date_str(1)
+    yday_str = bj_date_str(-1, target_date)
+    tmrw_str = bj_date_str(1, target_date)
     raw, seen_ids = [], set()
     for ds in (yday_str, today_str, tmrw_str):
         for e in get_daily_matches(ds):
@@ -1100,7 +1136,7 @@ def generate_report(edition):
         if days > 0:
             chips.append(f'🗓️ 距{FOLLOWED_TEAMS[tid0]["name"]}下一场 {days} 天')
     # 转会窗 chip 按季节显示 (夏窗 6-8 月, 冬窗 1 月), 非窗口期不展示
-    _month = now_bj().month
+    _month = target_date.month
     if _month in (6, 7, 8):
         chips.append('🪟 夏季转会窗进行中')
     elif _month == 1:
@@ -1125,25 +1161,25 @@ categories:
 <style>{FM_CSS}</style>
 <div class="fm-container">""")
 
-    html_parts.append(fm_hero(edition_cn, chips))
+    html_parts.append(fm_hero(edition_cn, chips, report_date=target_date))
 
     # 比赛板块 (fm_match_block 默认截断 14 行, 角标场次数同步截断)
     if edition == 'morning':
         if recent_closed:
-            html_parts.append(fm_section('昨夜今晨', fm_match_block(recent_closed), min(len(recent_closed), 14)))
+            html_parts.append(fm_section('昨夜今晨', fm_match_block(recent_closed, report_date=target_date), min(len(recent_closed), 14)))
         if today_live or today_up:
             evs = today_live + today_up
-            html_parts.append(fm_section('今日比赛', fm_match_block(evs), min(len(evs), 14)))
+            html_parts.append(fm_section('今日比赛', fm_match_block(evs, report_date=target_date), min(len(evs), 14)))
         # 今日无未赛时预告明晨赛事 (美洲赛事集中在北京时间清晨)
         if not (today_live or today_up) and tmrw_up:
-            html_parts.append(fm_section('明晨预告', fm_match_block(tmrw_up[:10]), len(tmrw_up[:10])))
+            html_parts.append(fm_section('明晨预告', fm_match_block(tmrw_up[:10], report_date=target_date), len(tmrw_up[:10])))
     else:
         if today_closed or today_live:
             evs = today_live + today_closed
-            html_parts.append(fm_section('今日战报', fm_match_block(evs), min(len(evs), 14)))
+            html_parts.append(fm_section('今日战报', fm_match_block(evs, report_date=target_date), min(len(evs), 14)))
         upcoming = today_up + tmrw_up
         if upcoming:
-            html_parts.append(fm_section('待赛', fm_match_block(upcoming), min(len(upcoming), 14)))
+            html_parts.append(fm_section('待赛', fm_match_block(upcoming, report_date=target_date), min(len(upcoming), 14)))
     if not (recent_closed or today_closed or today_live or today_up or tmrw_up):
         html_parts.append('<div class="fm-card"><div class="fm-empty">🏖️ 休赛期 — 今日无主流赛事, 足坛动态详见下方新闻。</div></div>')
 
@@ -1292,6 +1328,22 @@ def update_archive_index():
     print(f'✅ 归档页已更新({len(posts)} 篇日报): {archive_path}')
 
 # ==================== Main ====================
+def export_report_date(target_date):
+    """把统一刊期交给 workflow，commit message 不再另取 UTC 日期。"""
+    date_str = target_date.strftime('%Y-%m-%d')
+    output = os.environ.get('GITHUB_OUTPUT')
+    if output:
+        runner_temp = Path(os.environ.get('RUNNER_TEMP', tempfile.gettempdir())).resolve()
+        output_path = Path(output).resolve()
+        try:
+            output_path.relative_to(runner_temp)
+        except ValueError:
+            raise ValueError('GITHUB_OUTPUT 必须位于 RUNNER_TEMP 内')
+        with output_path.open('a', encoding='utf-8', newline='') as f:
+            f.write(f'report_date={date_str}\n')
+    return date_str
+
+
 def main():
     # Windows 本地 GBK 控制台无法输出 emoji/中文, 强制 UTF-8
     for stream in (sys.stdout, sys.stderr):
@@ -1314,14 +1366,23 @@ def main():
         parser.error('需要指定 edition (morning/evening), 或使用 --archive-only')
 
     edition = args.edition
-    today_str = bj_date_str()
+    target_date = resolve_report_date(edition)
+    today_str = export_report_date(target_date)
+    filename = f'football-{edition}-{today_str}.md'
+    filepath = POSTS_DIR / filename
 
     print(f'=== ⚽ 足球日报 v6 · FotMob 版 · {edition} ===')
-    print(f'北京时间: {bj_date_cn()}')
+    print(f'实际北京时间: {bj_date_cn()} {now_bj().strftime("%H:%M")}')
+    print(f'目标刊期(北京): {bj_date_cn(target_date)}')
     print(f'输出目录: {POSTS_DIR}')
     print()
 
-    md = generate_report(edition)
+    if not args.preview and filepath.exists():
+        print(f'⏭️ {filename} 已存在，跳过重复生成与覆盖。')
+        update_archive_index()
+        return
+
+    md = generate_report(edition, target_date=target_date)
 
     if args.preview:
         filename = f'football-{edition}-preview-{today_str}.md'
@@ -1330,8 +1391,6 @@ def main():
         print(f'\n✅ Preview 写到: {out}')
     else:
         POSTS_DIR.mkdir(parents=True, exist_ok=True)
-        filename = f'football-{edition}-{today_str}.md'
-        filepath = POSTS_DIR / filename
         atomic_write_text(filepath, md)
         print(f'\n✅ {filename} 生成完成')
 

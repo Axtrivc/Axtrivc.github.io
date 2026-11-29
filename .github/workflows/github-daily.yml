@@ -2,8 +2,8 @@ name: GitHub Daily Digest
 
 on:
   schedule:
-    # UTC 16:00 = 北京 00:00,总结刚过去的一天(预留 Actions 排队延迟,实际产出可能稍晚)
-    - cron: '0 16 * * *'
+    # UTC 16:13 = 北京 00:13，避开整点排队，总结刚过去的一天
+    - cron: '13 16 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -51,11 +51,13 @@ jobs:
         run: npm ci
 
       - name: Generate GitHub daily digest
+        id: report
         env:
           POSTS_DIR: ${{ github.workspace }}/source/_posts
           GITHUB_USER: Axtrivc
-          # 默认 GITHUB_TOKEN 只能搜公开仓库;要纳入私有仓库提交,请配 PAT secret GH_ACTIVITY_TOKEN(repo scope)
-          GH_TOKEN: ${{ secrets.GH_ACTIVITY_TOKEN || secrets.GITHUB_TOKEN }}
+          # 分开传入以便脚本优先选择 PAT 并在日志中只打印 Token 变量名
+          GH_ACTIVITY_TOKEN: ${{ secrets.GH_ACTIVITY_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python scripts-py/github_daily.py "${{ github.event.inputs.date }}"
 
@@ -69,7 +71,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes for github daily"
           else
-            git commit -m "📝 GitHub 日报自动更新 - $(date +%Y-%m-%d)"
+            git commit -m "📝 GitHub 日报自动更新 - ${{ steps.report.outputs.report_date }}"
             git pull --rebase https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} main
             # push 单次无重试: 竞态/瞬时网络失败会让当天日报静默丢失; 失败后再 pull --rebase 重试一次, 仍失败则让步骤显式报错
             if ! git push https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} HEAD:refs/heads/main; then

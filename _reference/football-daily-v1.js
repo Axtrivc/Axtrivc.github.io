@@ -22,9 +22,20 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
+function resolveWithin(baseDir, ...segments) {
+  const base = path.resolve(baseDir);
+  const target = path.resolve(base, ...segments);
+  if (target !== base && !target.startsWith(base + path.sep)) {
+    throw new Error(`Path escapes allowed directory: ${target}`);
+  }
+  return target;
+}
+
 // ==================== 配置 ====================
 const FOOTBALL_API_KEY = process.env.FOOTBALL_API_KEY || '';
-const POSTS_DIR = process.env.POSTS_DIR || path.join(__dirname, '..', 'source', '_posts');
+const SOURCE_DIR = path.resolve(__dirname, '..', 'source');
+// 兼容 CI 的绝对 POSTS_DIR，但无论绝对/相对路径都必须留在 source/ 内。
+const POSTS_DIR = resolveWithin(SOURCE_DIR, process.env.POSTS_DIR || '_posts');
 
 // 关注的联赛代码
 const COMPETITIONS = ['PL', 'PD', 'BL1', 'SA', 'FL1', 'CL'];
@@ -89,13 +100,33 @@ function todayBjTimestamp() {
   return Math.floor(bjStart.getTime() / 1000) - 8 * 3600;
 }
 
-function fetchJSON(url, options = {}) {
+const ALLOWED_FETCH_HOSTS = new Set(['api.football-data.org', 'www.dongqiudi.com']);
+
+function validateFetchUrl(url) {
+  const parsed = new URL(url);
+  const host = parsed.hostname.toLowerCase().replace(/\.$/, '');
+  if (!['http:', 'https:'].includes(parsed.protocol) || !ALLOWED_FETCH_HOSTS.has(host)) {
+    throw new Error(`Refused non-whitelisted request host: ${host || '<empty>'}`);
+  }
+  if (parsed.username || parsed.password) throw new Error('Request URL must not contain credentials');
+  return parsed;
+}
+
+function fetchJSON(url, options = {}, redirectCount = 0) {
   return new Promise((resolve, reject) => {
-    const mod = url.startsWith('https') ? https : http;
-    const req = mod.get(url, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', ...options.headers } }, (res) => {
-      // 懂球帝可能 301 重定向
+    let parsed;
+    try { parsed = validateFetchUrl(url); } catch (e) { reject(e); return; }
+    const mod = parsed.protocol === 'https:' ? https : http;
+    const req = mod.get(parsed.toString(), { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', ...options.headers } }, (res) => {
+      // 懂球帝可能 301 重定向；每一跳都重新校验白名单，跨主机时不转发 API Key。
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-        fetchJSON(res.headers.location, options).then(resolve).catch(reject);
+        res.resume();
+        if (redirectCount >= 3) { reject(new Error('Too many redirects')); return; }
+        let nextUrl;
+        try { nextUrl = new URL(res.headers.location, parsed); } catch (e) { reject(e); return; }
+        const nextOptions = { ...options, headers: { ...(options.headers || {}) } };
+        if (nextUrl.host !== parsed.host) delete nextOptions.headers['X-Auth-Token'];
+        fetchJSON(nextUrl.toString(), nextOptions, redirectCount + 1).then(resolve).catch(reject);
         return;
       }
       let data = '';
@@ -737,7 +768,10 @@ async function main() {
   const filename = `football-${edition}-${today}.md`;
   const { markdown, stats } = generateMarkdown(allMatches, teamData, allNews, edition);
 
-  // 写入文件
+  // 写入文件：刊名是固定白名单，禁止路径分隔符或任意扩展名进入文件系统。
+  if (!/^football-(morning|evening)-\d{4}-\d{2}-\d{2}\.md$/.test(filename)) {
+    throw new Error('Invalid football report filename');
+  }
   const filepath = path.join(POSTS_DIR, filename);
   fs.writeFileSync(filepath, markdown, 'utf-8');
   console.log(`\n✅ ${filename} 生成完成`);
@@ -745,18 +779,19 @@ async function main() {
   console.log(`   新闻: ${stats.news} 条`);
 
   // ======== 5. 更新归档页 ========
-  updateArchiveIndex(POSTS_DIR);
+  updateArchiveIndex();
 }
 
 // ==================== 更新归档页 ====================
-function updateArchiveIndex(postsDir) {
-  const archivePath = path.join(postsDir, '..', 'football', 'index.html');
+function updateArchiveIndex() {
+  const safePostsDir = POSTS_DIR;
+  const archivePath = resolveWithin(SOURCE_DIR, 'football', 'index.html');
   if (!fs.existsSync(path.dirname(archivePath))) {
     fs.mkdirSync(path.dirname(archivePath), { recursive: true });
   }
 
   // 扫描所有足球日报文件
-  const files = fs.readdirSync(postsDir).filter(f => f.startsWith('football-') && f.endsWith('.md'));
+  const files = fs.readdirSync(safePostsDir).filter(f => f.startsWith('football-') && f.endsWith('.md'));
   
   // 解析文件名 -> 日期和版本
   const posts = [];

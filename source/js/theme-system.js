@@ -190,6 +190,7 @@
     document.documentElement.style.setProperty('--theme-accent-current', t.accent);
     document.documentElement.style.setProperty('--theme-surface-current', t.card);
     document.documentElement.style.setProperty('--theme-nav-current', t.nav);
+    document.documentElement.style.setProperty('--theme-nav-text-current', t.navText || t.text);
     document.documentElement.style.setProperty('--theme-secondary-current', t.secondary);
     document.documentElement.style.setProperty('--theme-text-current', t.text);
     document.documentElement.style.setProperty('--theme-border-current', t.border);

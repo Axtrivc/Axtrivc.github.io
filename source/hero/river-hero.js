@@ -14,17 +14,40 @@
   let heroWarmupStill = false;
   if (!canvas || !hero) return;
 
+  const HERO_HEAD_LINE = "Axtrivc's Blog";
+  const HERO_SUB_LINE  = "";  // sub 由主区 butterfly typed.js 显示 (hitokoto + '抽刀断水')
+  const HERO_SUB_DELAY = 0;   // no sub
+  const HERO_SUB_RATE  = 30;  // unused
+  const HERO_TYPEIN_MS = 250 + HERO_HEAD_LINE.length * 36;  // no sub, no delay
+  const HERO_REVEAL_HOLD_MS = 350;
+  const HERO_TEXT_SLIDE_MS = 1100;
+  const HERO_REVEAL_MS = 1500;
+  const HERO_TEXT_DELAY_MS = 200;   // start typing shortly after the shader fade-in begins (not after it finishes)
+  const HERO_STATIC_TEXT_DELAY_MS = 650;
+  const HERO_MOBILE_FADE_DELAY_MS = 900;
+  const HERO_MOBILE_REVEAL_START_MS = 1400;
+  const HERO_MOBILE_REVEAL_MS = 2500;
+  const HERO_TEXT_SLIDE_MIN_W = 768;
+  const heroParams = new URLSearchParams(window.location.search);
+  const HERO_FORCE_LIVE = heroParams.has("riverLive");
+  const HERO_FORCE_STATIC = heroParams.has("riverStatic");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Reduced motion / explicit static mode must not even create a GL context or
+  // compile shaders. The pre-rendered still is the complete experience here.
+  if (reduce || HERO_FORCE_STATIC) {
+    window.__riverLive = false;
+    revealStaticFallback();
+    return;
+  }
+
   const gl =
     canvas.getContext("webgl", { antialias: false, alpha: false }) ||
     canvas.getContext("experimental-webgl");
   if (!gl) {
-    console.warn("[river] WebGL unavailable — CSS placeholder fallback shown");
-    // No shader → no boot; reveal the header/chrome so the page is usable
-    [document.getElementById("nav"),
-     document.querySelector(".scroll-cue"),
-     document.querySelector(".tod-debug")].forEach((el) => {
-      if (el) { el.style.opacity = "1"; el.style.pointerEvents = ""; }
-    });
+    console.warn("[river] WebGL unavailable — pre-rendered static hero shown");
+    window.__riverLive = false;
+    revealStaticFallback();
     return;
   }
   // Screen-space derivatives (fwidth) for stable, constant-width contour lines.
@@ -40,27 +63,9 @@
   // before it even started compiling shaders.
   const DETECT_GPU_URL = "/hero/vendor/detect-gpu.js";
   const DETECT_GPU_BENCHMARKS_URL = "/hero/vendor/benchmarks";
-  const DETECT_GPU_MIN_TIER = 3;   // 0..3; only top-tier GPUs run the live hero.
-  const HERO_HEAD_LINE = "Axtrivc's Blog";
-  const HERO_SUB_LINE  = "";  // sub 由主区 butterfly typed.js 显示 (hitokoto + '抽刀断水')
-  const HERO_SUB_DELAY = 0;   // no sub
-  const HERO_SUB_RATE  = 30;  // unused
-  const HERO_TYPEIN_MS = 250 + HERO_HEAD_LINE.length * 36;  // no sub, no delay
-  const HERO_REVEAL_HOLD_MS = 350;
-  const HERO_TEXT_SLIDE_MS = 1100;
-  const HERO_REVEAL_MS = 1500;
-  const HERO_TEXT_DELAY_MS = 200;   // start typing shortly after the shader fade-in begins (not after it finishes)
-  const HERO_STATIC_TEXT_DELAY_MS = 650;
-  const HERO_MOBILE_FADE_DELAY_MS = 900;
-  // Phones/narrow (live hero): the text types in first over the bare sky, holds
-  // briefly, then fades out — and the valley reveal is held back until after that
-  // fade so it has time to load and condenses in behind the departing text.
-  const HERO_MOBILE_REVEAL_START_MS = 1400;
-  const HERO_MOBILE_REVEAL_MS = 2500;
-  const HERO_TEXT_SLIDE_MIN_W = 768;
-  const heroParams = new URLSearchParams(window.location.search);
-  const HERO_FORCE_LIVE = heroParams.has("riverLive");
-  const HERO_FORCE_STATIC = heroParams.has("riverStatic");
+  // Tier 2 devices run a dedicated 30fps / half-resolution pipeline. Tier 0/1,
+  // software renderers and explicit resource vetoes remain on the static still.
+  const DETECT_GPU_MIN_TIER = 2;
 
   function setHeroTextOffsetCss(axis, v) {
     const unit = axis === "x" ? "vw" : "vh";
@@ -85,6 +90,16 @@
     const textHorizonToggle = document.getElementById("textHorizonToggle");
     heroTextFallback.classList.toggle("hero-text--horizon", !textHorizonToggle || textHorizonToggle.checked);
     const targetX = heroTextSliderValue("textOffsetXSlider", -0.25);
+    if (reduce) {
+      setHeroTextOffsetCss("x", staticHeroTextSlides() ? targetX : 0);
+      setHeroTextOffsetCss("y", heroTextSliderValue("textOffsetYSlider", 0.02));
+      heroHeadlineFallback.textContent = HERO_HEAD_LINE;
+      heroHeadlineFallback.classList.remove("typing");
+      heroSublineFallback.textContent = HERO_SUB_LINE;
+      heroSublineFallback.classList.remove("cursor");
+      heroTextFallback.style.opacity = "1";
+      return;
+    }
     setHeroTextOffsetCss("x", 0);
     setHeroTextOffsetCss("y", heroTextSliderValue("textOffsetYSlider", 0.02));
 
@@ -136,8 +151,18 @@
   }
 
   function revealStaticFallback() {
+    window.__riverLive = false;
+    window.__riverStaticTextReady = true;
+    document.body.classList.add("hero-static");
     canvas.style.display = "none";
-    if (heroStill) heroStill.classList.add("is-shown");
+    if (heroStill) {
+      heroStill.classList.add("is-shown");
+      heroStill.addEventListener("error", function () {
+        // A missing/broken still must reveal the textured CSS placeholder, not a
+        // blank solid-colour hero. The empty-alt broken image itself is invisible.
+        heroStill.classList.remove("is-shown");
+      }, { once: true });
+    }
     animateStaticHeroText();
     document.body.classList.remove("booting");
     [document.getElementById("nav"),
@@ -217,12 +242,12 @@
 
   let gpuTier = null;
   let liveAllowed = false;
+  let lowSpecMode = window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 768;
   try {
     if (HERO_FORCE_LIVE) {
       liveAllowed = true;
+      lowSpecMode = lowSpecMode || Boolean(perfVetoReason());
       console.info("[river] forced live hero");
-    } else if (HERO_FORCE_STATIC) {
-      console.info("[river] forced static fallback");
     } else {
       const veto = perfVetoReason();
       if (veto) {
@@ -242,7 +267,10 @@
         // the first load only).
         const fetchFailed = gpuTier && gpuTier.type === "BENCHMARK_FETCH_FAILED";
         liveAllowed = !postDetectVeto && (fetchFailed ? true : gpuTierGoodEnough(gpuTier));
+        const detectedTier = Number(gpuTier && gpuTier.tier);
+        if (Number.isFinite(detectedTier) && detectedTier <= 2) lowSpecMode = true;
         const msg = gpuTierMessage(gpuTier, liveAllowed)
+          + (lowSpecMode && liveAllowed ? " · LOW-SPEC 30fps/0.5x" : "")
           + (postDetectVeto ? " veto:" + postDetectVeto : "")
           + (fetchFailed ? " (DB fetch failed → veto-gated)" : "");
         console.info(msg);
@@ -263,9 +291,6 @@
   window.__riverLive = true;             // live mode is taking over headline/subline text
   // 预热兜底上岗: 后台编译期间用日出静态图盖住黑 canvas, 首帧淡起后再撤。
   if (heroStill) { heroStill.classList.add("is-shown"); heroWarmupStill = true; }
-
-  // ── Tunables ──────────────────────────────────────────────────
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ── Shaders (GLSL ES 1.00) ────────────────────────────────────
   const VS = `
@@ -1695,15 +1720,17 @@
   // `webglcontextrestored` rebuildGLResources() re-runs this same init path.
   let vs = compile(gl.VERTEX_SHADER, VS);
   let fs = compile(gl.FRAGMENT_SHADER, FS);
-  let fsSkyCloud = compile(gl.FRAGMENT_SHADER, SKY_CLOUD_FS);
-  let fsSkyAur = compile(gl.FRAGMENT_SHADER, SKY_AUR_FS);
+  // Low-spec mode skips compiling the two heavyweight offscreen sky programs;
+  // their uniforms are disabled below, so they can never be sampled as live layers.
+  let fsSkyCloud = lowSpecMode ? null : compile(gl.FRAGMENT_SHADER, SKY_CLOUD_FS);
+  let fsSkyAur = lowSpecMode ? null : compile(gl.FRAGMENT_SHADER, SKY_AUR_FS);
   let prog = linkProg(vs, fs);
-  let skyCloudProg = linkProg(vs, fsSkyCloud);
-  let skyAurProg = linkProg(vs, fsSkyAur);
+  let skyCloudProg = lowSpecMode ? null : linkProg(vs, fsSkyCloud);
+  let skyAurProg = lowSpecMode ? null : linkProg(vs, fsSkyAur);
 
   let parCompile = gl.getExtension("KHR_parallel_shader_compile");
   if (parCompile) {
-    const progs = [prog, skyCloudProg, skyAurProg];
+    const progs = [prog, skyCloudProg, skyAurProg].filter(Boolean);
     const t0 = performance.now();
     while (performance.now() - t0 < 60000) {
       let done = true;
@@ -1714,8 +1741,11 @@
       await new Promise((r) => setTimeout(r, 8));
     }
   }
-  if (!checkShader(vs, "vs") || !checkShader(fs, "main")) return;
-  if (!checkProg(prog, "main")) return;
+  if (!checkShader(vs, "vs") || !checkShader(fs, "main") || !checkProg(prog, "main")) {
+    window.__riverLive = false;
+    revealStaticFallback();
+    return;
+  }
   gl.useProgram(prog);
 
   // Fullscreen geometry (two triangles)
@@ -1844,8 +1874,8 @@
     return { prog: p2, u };
   }
   let skyProgs = {
-    cloud: finishSkyProg(skyCloudProg, "cloud"),
-    aur:   finishSkyProg(skyAurProg, "aurora"),
+    cloud: skyCloudProg ? finishSkyProg(skyCloudProg, "cloud") : null,
+    aur:   skyAurProg ? finishSkyProg(skyAurProg, "aurora") : null,
   };
   let skyTargets = {
     cloud: { unit: 4, tex: gl.createTexture(), fbo: gl.createFramebuffer(), w: 0, h: 0, fresh: false },
@@ -1939,10 +1969,10 @@
     gl.uniform1f(U.flowSpd, KNOBS.flowSpd);
     gl.uniform1f(U.foam,    KNOBS.foam);
     gl.uniform1f(U.canyonDepth, 0.50);                  // default canyon wall depth
-    gl.uniform1f(U.canyonShadow, 1.0);                  // full canyon shadowing by default
-    gl.uniform1f(U.canyonMaxSteps, 112.0);              // canyon march budget by default
-    gl.uniform1f(U.canyonStepScale, 1.18);               // slightly larger step (≈1.18x), fewer iters
-    gl.uniform1f(U.refineSteps, 14.0);                  // full hit-refine iterations (current behaviour)
+    gl.uniform1f(U.canyonShadow, lowSpecMode ? 0.0 : 1.0);
+    gl.uniform1f(U.canyonMaxSteps, lowSpecMode ? 80.0 : 112.0);
+    gl.uniform1f(U.canyonStepScale, lowSpecMode ? 1.35 : 1.18);
+    gl.uniform1f(U.refineSteps, lowSpecMode ? 8.0 : 14.0);
     gl.uniform1f(U.refineMode, 0.0);                    // bisection by default (current behaviour)
     gl.uniform1f(U.hoist, 1.0);                         // PERF: cache frame-constant canyon values once (was recompute-per-step)
     gl.uniform1f(U.sun, 0.64);                           // sun brightness — set by SUN slider
@@ -1964,8 +1994,8 @@
     setSkyKnob("aurFilamentHeight", 2.00);              // filament height cap — FIL H slider
     setSkyKnob("aurFilamentIntensity", 2.25);           // filament brightness — FIL INT slider
     setSkyKnob("aurFilamentTrack", 2.0);                // curve-lite
-    setU1f("cloudOn", U.cloudOn, 1.0);                   // cloud raymarch toggle — CLOUD switch
-    setU1f("aurOn", U.aurOn, 1.0);                       // aurora enabled by default (disabled on mobile)
+    setU1f("cloudOn", U.cloudOn, lowSpecMode ? 0.0 : 1.0);
+    setU1f("aurOn", U.aurOn, lowSpecMode ? 0.0 : 1.0);
     gl.uniform1f(U.cloudDot, 226.0);                      // cloud dot density — CLD DOT slider
     gl.uniform1f(U.waterDot, 186.0);                      // water dot density — WATER DOT slider
   }
@@ -2315,12 +2345,17 @@
   // peg the GPU on the very first frame and have to recover. Combine with the
   // existing adaptive governor — the ladder still climbs if there's headroom.
   // v13: 恢复 river.ai 原版值（hijack 已砍, shader 是唯一 pipeline）
-  const AA = { taps: 4, feather: 0.0, signed: false, renderScale: 0.66 };
+  const AA = {
+    taps: lowSpecMode ? 0 : 4,
+    feather: 0.0,
+    signed: false,
+    renderScale: lowSpecMode ? 0.50 : 0.66
+  };
   const AA_LADDER = [0, 4, 8, 9];
-  let aaGovernor = true;
+  let aaGovernor = !lowSpecMode;
   let aaLevel = Math.max(0, AA_LADDER.indexOf(AA.taps));
   let liveScale = AA.renderScale;
-  let frameCap = 40;   // river.ai 原版默认值
+  let frameCap = lowSpecMode ? 30 : 40;
   let frameMin = 1000 / frameCap;
 
   let dpr = 1;
@@ -2419,17 +2454,17 @@
     // the loss — they are plain strings in this closure).
     vs = compile(gl.VERTEX_SHADER, VS);
     fs = compile(gl.FRAGMENT_SHADER, FS);
-    fsSkyCloud = compile(gl.FRAGMENT_SHADER, SKY_CLOUD_FS);
-    fsSkyAur = compile(gl.FRAGMENT_SHADER, SKY_AUR_FS);
+    fsSkyCloud = lowSpecMode ? null : compile(gl.FRAGMENT_SHADER, SKY_CLOUD_FS);
+    fsSkyAur = lowSpecMode ? null : compile(gl.FRAGMENT_SHADER, SKY_AUR_FS);
     prog = linkProg(vs, fs);
-    skyCloudProg = linkProg(vs, fsSkyCloud);
-    skyAurProg = linkProg(vs, fsSkyAur);
+    skyCloudProg = lowSpecMode ? null : linkProg(vs, fsSkyCloud);
+    skyAurProg = lowSpecMode ? null : linkProg(vs, fsSkyAur);
 
     // Re-query the parallel-compile extension (handle object is also lost) and
     // wait for all three programs exactly as on the cold start.
     parCompile = gl.getExtension("KHR_parallel_shader_compile");
     if (parCompile) {
-      const progs = [prog, skyCloudProg, skyAurProg];
+      const progs = [prog, skyCloudProg, skyAurProg].filter(Boolean);
       const t0 = performance.now();
       while (performance.now() - t0 < 60000) {
         let done = true;
@@ -2467,8 +2502,8 @@
     // Sky programs (re-finish) + half-res FBO targets (recreate textures/FBOs,
     // re-bind, re-param). finishSkyProg re-collects the sky uniform locations.
     skyProgs = {
-      cloud: finishSkyProg(skyCloudProg, "cloud"),
-      aur:   finishSkyProg(skyAurProg, "aurora"),
+      cloud: skyCloudProg ? finishSkyProg(skyCloudProg, "cloud") : null,
+      aur:   skyAurProg ? finishSkyProg(skyAurProg, "aurora") : null,
     };
     skyTargets = {
       cloud: { unit: 4, tex: gl.createTexture(), fbo: gl.createFramebuffer(), w: 0, h: 0, fresh: false },
@@ -2695,6 +2730,24 @@
     sl.addEventListener("input", apply);
     apply();
   }
+  if (lowSpecMode) {
+    // Keep the preview controls in sync so their initial `input` wiring cannot
+    // silently restore the expensive desktop defaults.
+    const lowSpecControls = {
+      renderScaleSlider: "50", canyonStepsSlider: "80",
+      canyonStepScaleSlider: "135", refineSlider: "8", fpsCapSlider: "30",
+    };
+    for (const id in lowSpecControls) {
+      const el = document.getElementById(id);
+      if (el) el.value = lowSpecControls[id];
+    }
+    const initialAaMode = document.getElementById("aaModeSelect");
+    if (initialAaMode) initialAaMode.value = "0";
+    const initialCloudToggle = document.getElementById("cloudToggle");
+    if (initialCloudToggle) initialCloudToggle.checked = false;
+    const initialShadowToggle = document.getElementById("canyonShadowToggle");
+    if (initialShadowToggle) initialShadowToggle.checked = false;
+  }
   const fix2 = (v) => v.toFixed(2);
   const fix3 = (v) => v.toFixed(3);
   wireKnob("waterDotSlider", "waterDotLabel", 1, (v) => String(Math.round(v)),
@@ -2864,12 +2917,12 @@
     if (cloudToggle) cloudToggle.checked = false;
     setU1f("cloudOn", U.cloudOn, 0.0);
     setU1f("aurOn", U.aurOn, 0.0);
-    // Open lighter on touch GPUs — start AA at ×4; the governor climbs back
-    // to ×8/×9 if the device proves it has the headroom.
-    AA.taps = 4;
-    aaLevel = AA_LADDER.indexOf(4);
+    // Touch devices already use the low-spec pipeline; do not re-enable SSAA
+    // here and undo its initial 0-tap / 30fps budget.
+    AA.taps = lowSpecMode ? 0 : 4;
+    aaLevel = AA_LADDER.indexOf(AA.taps);
     gl.uniform1f(U.aaN, AA.taps);
-    if (aaModeSelect) aaModeSelect.value = "4";
+    if (aaModeSelect) aaModeSelect.value = String(AA.taps);
   }
   wireKnob("cloudDotSlider", "cloudDotLabel", 1, (v) => String(Math.round(v)),
            (v) => gl.uniform1f(U.cloudDot, v));

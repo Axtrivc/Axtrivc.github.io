@@ -150,6 +150,13 @@ aside:
   button: true
   mobile: true
   position: right
+  card_author:
+    enable: true
+    button:
+      enable: true
+      icon: fab fa-github
+      text: Follow Me
+      link: https://github.com/Axtrivc
   # 标签云(5.x 由 aside.card_tags 控制,旧顶层 tagcloud: 键无效)
   card_tags:
     enable: true

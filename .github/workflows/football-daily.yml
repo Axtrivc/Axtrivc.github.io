@@ -2,10 +2,10 @@ name: Football Daily Update v2
 
 on:
   schedule:
-    # 早报：UTC 22:00（北京 06:00，预留 2h GitHub Actions 延迟 → 实际 ~08:00 产出）
-    - cron: '0 22 * * *'
-    # 晚报：UTC 10:00（北京 18:00，预留 2h 延迟 → 实际 ~20:00 产出）
-    - cron: '0 10 * * *'
+    # 早报：UTC 22:23（北京 06:23，避开整点高峰；排队延迟仍由脚本按北京刊期处理）
+    - cron: '23 22 * * *'
+    # 晚报：UTC 10:17（北京 18:17，避开整点高峰；凌晨补跑归属前一日）
+    - cron: '17 10 * * *'
   workflow_dispatch:
     inputs:
       edition:
@@ -34,9 +34,9 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
-    # 定时早报只在 UTC 22:00（北京 06:00）触发；手动触发根据选择
+    # 定时早报只在 UTC 22:23（北京 06:23）触发；手动触发根据选择
     if: |
-      (github.event.schedule == '0 22 * * *') ||
+      (github.event.schedule == '23 22 * * *') ||
       (github.event_name == 'workflow_dispatch' && github.event.inputs.edition == 'morning') ||
       (github.event_name == 'workflow_dispatch' && github.event.inputs.edition == '')
 
@@ -68,6 +68,7 @@ jobs:
         run: npm ci
 
       - name: Generate morning football report (v2)
+        id: report
         env:
           POSTS_DIR: ${{ github.workspace }}/source/_posts
           EDITION: morning
@@ -87,7 +88,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes for morning edition"
           else
-            git commit -m "⚽ 足球早报 v2 自动更新 - $(date +%Y-%m-%d)"
+            git commit -m "⚽ 足球早报 v2 自动更新 - ${{ steps.report.outputs.report_date }}"
             # rebase 防非快进: 若 main 在 checkout 后被推进(手动 push / 日报时窗重叠),
             # 裸 push 会被拒; push 失败则 pull --rebase 重试, 3 轮全败 exit 1 让当天日报缺失可感知
             push_ok=0
@@ -124,7 +125,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     if: |
-      (github.event.schedule == '0 10 * * *') ||
+      (github.event.schedule == '17 10 * * *') ||
       (github.event_name == 'workflow_dispatch' && github.event.inputs.edition == 'evening')
 
     steps:
@@ -155,6 +156,7 @@ jobs:
         run: npm ci
 
       - name: Generate evening football report (v2)
+        id: report
         env:
           POSTS_DIR: ${{ github.workspace }}/source/_posts
           EDITION: evening
@@ -174,7 +176,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes for evening edition"
           else
-            git commit -m "🌙 足球晚报 v2 自动更新 - $(date +%Y-%m-%d)"
+            git commit -m "🌙 足球晚报 v2 自动更新 - ${{ steps.report.outputs.report_date }}"
             # 同早报: push 失败则 pull --rebase 重试, 3 轮全败 exit 1 让当天日报缺失可感知
             push_ok=0
             for i in 1 2 3; do
