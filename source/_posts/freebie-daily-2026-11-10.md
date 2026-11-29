@@ -30,7 +30,7 @@ Kaggle Team Bot 发来 Account Ban：自动审查抓到笔记本「Chroma1-HD-Co
 
 ### Uppcoder 免费容器
 
-扫帖试：@gaoyy9 23:54 帖称“免费容器 4 核8G，还剩300 多个”。初步核实通过：官网定价页写明免费 Spark 档无时限、免绑卡。GitHub OAuth 失败：授权页按钮一直禁用（且按钮账号名 Eudoraja1 与页面账号 Axtrivc 不一致），点了 Cancel 未授权；改走 emailtick.com 临时邮箱注册成功，验证信约 6 分钟后到达，点链接验证通过，全程 $0、未绑卡、未手机验证、未走 Google 登录。 最新：NodeLoc 11-24 整理重申免费档（首个 Stack 免费、2G 内存/2G 硬盘、GitHub 注册免绑卡、常驻不休眠、支持 SSH 与外网二级域名），并明确条款严禁代理、VPN、隧道或挖矿（违规即封）——不能用来跑 xray 节点，只适合常规 Web/API/反代；
+@gaoyy9 23:54 帖称“免费容器 4 核8G，还剩300 多个”。初步核实通过：官网定价页写明免费 Spark 档无时限、免绑卡。GitHub OAuth 失败：授权页按钮一直禁用（且按钮账号名 与页面账号 Axtrivc 不一致），点了 Cancel 未授权；改走 emailtick.com 临时邮箱注册成功，验证信约 6 分钟后到达，点链接验证通过，全程 $0、未绑卡、未手机验证、未走 Google 登录。 最新：NodeLoc 11-24 整理重申免费档（首个 Stack 免费、2G 内存/2G 硬盘、GitHub 注册免绑卡、常驻不休眠、支持 SSH 与外网二级域名），并明确条款严禁代理、VPN、隧道或挖矿（违规即封）——不能用来跑 xray 节点，只适合常规 Web/API/反代；
 
 ✅ 已到手
 
@@ -44,7 +44,7 @@ Railway 官网 free-vm 页已核实：2 vCPU/2GB，约1.4 秒开机，无需注�
 
 ### free-hosting.org 免费虚拟主机
 
-@gaoyy9 帖。官网称终身免费、免绑卡。临时邮箱注册成功、邮箱验证通过，$0。主机账号 alextest20261110.yzz.me 仪表盘 ACTIVE（1/3）；限额 5GB 磁盘、无限流量、5 万点击/月、3 万 inodes、1 MySQL(500MB)、1 FTP、1 邮箱、1 SSL、PHP 8.2；服务器185.27.134.148，iFastNet 后端。帖子说的“虚拟机”实为共享 cPanel 主机。当时子域名 DNS 未传播、测试页打不开、cPanel 未进。 最新：主站突然恢复（HTTPS 200），第二账号实测成功：临时邮箱注册、邮箱激活链接、reCAPTCHA 一轮选车，$0、免绑卡、免手机；主机账号 testhost1111.yzz.me（yzzme_43410528，IP ）ACTIVE，cPanel 已进：Plan hostn、5GB 磁盘、不限流量…
+@gaoyy9 帖。官网称终身免费、免绑卡。临时邮箱注册成功、邮箱验证通过，$0。主机账号 仪表盘 ACTIVE（1/3）；限额 5GB 磁盘、无限流量、5 万点击/月、3 万 inodes、1 MySQL(500MB)、1 FTP、1 邮箱、1 SSL、PHP 8.2；服务器，iFastNet 后端。帖子说的“虚拟机”实为共享 cPanel 主机。当时子域名 DNS 未传播、测试页打不开、cPanel 未进。 最新：主站突然恢复（HTTPS 200），第二账号实测成功：临时邮箱注册、邮箱激活链接、reCAPTCHA 一轮选车，$0、免绑卡、免手机；主机账号（，）ACTIVE，cPanel 已进：Plan hostn、5GB 磁盘、不限流量、5 万点击/天、MySQL 不限、FTP 1/1，带 phpMyAdmi…
 
 ✅ 已到手
 
