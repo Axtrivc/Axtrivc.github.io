@@ -130,6 +130,13 @@ hexo.extend.filter.register('after_generate', function () {
 
   source = replaceOnce(
     source,
+    '    window.pjax && window.pjax.refresh(container)',
+    '    // Results contain only text and links; no PJAX reinitialization is needed.',
+    'remove unsafe cross-renderer refresh'
+  );
+
+  source = replaceOnce(
+    source,
     "      elements.paginationList.innerHTML = ''",
     "      elements.paginationList.textContent = ''",
     'safe pagination reset'
