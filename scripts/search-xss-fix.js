@@ -137,6 +137,20 @@ hexo.extend.filter.register('after_generate', function () {
 
   source = replaceOnce(
     source,
+    '      renderPagination(currentPage, nbPages, searchText)',
+    '      renderPagination(currentPage, nbPages)',
+    'remove unused pagination query flow'
+  );
+
+  source = replaceOnce(
+    source,
+    '  const renderPagination = (page, nbPages, query) => {',
+    '  const renderPagination = (page, nbPages) => {',
+    'remove unused pagination query parameter'
+  );
+
+  source = replaceOnce(
+    source,
     "      elements.paginationList.innerHTML = ''",
     "      elements.paginationList.textContent = ''",
     'safe pagination reset'
