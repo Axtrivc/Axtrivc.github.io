@@ -308,9 +308,9 @@
     void main(){ v_uv = a_pos * 0.5 + 0.5; gl_Position = vec4(a_pos, 0.0, 1.0); }
   `;
 
-  // ── Shared shader prelude ── uniforms + every helper up to (not including)
-  // renderValley. The main scene shader AND the offscreen sky pass (SKY_FS,
-  // below) are both built from this one string, so their math can never drift.
+  // ── Shared shader source ── uniforms + every helper up to renderValley.
+  // Keep the math single-sourced here; the section boundaries below assemble
+  // only each program's actual dependencies to avoid needless compiler work.
   const FS_COMMON = `#extension GL_OES_standard_derivatives : enable
     precision highp float;
     varying vec2 v_uv;
@@ -1005,9 +1005,28 @@
     }
   `;
 
-  // ── Main scene shader ── the shared prelude + renderValley + the halftone /
-  // text / post composite.
-  const FS = FS_COMMON + `
+  // Split the shared source into dependency-specific sections. The GLSL itself
+  // stays single-sourced, but each program now compiles only the helpers it
+  // actually calls instead of making the main canyon shader parse both skies.
+  const FS_CUT_AUR_CURVES = "    float auroraAntiLinearFold";
+  const FS_CUT_CLOUD = "    // ── Volumetric clouds";
+  const FS_CUT_CANYON = "    // ── In-valley meandering canyon";
+  const FS_CUT_AUR_FIELD = "    // ── Aurora curtain field";
+  const fsCutAurCurves = FS_COMMON.indexOf(FS_CUT_AUR_CURVES);
+  const fsCutCloud = FS_COMMON.indexOf(FS_CUT_CLOUD);
+  const fsCutCanyon = FS_COMMON.indexOf(FS_CUT_CANYON);
+  const fsCutAurField = FS_COMMON.indexOf(FS_CUT_AUR_FIELD);
+  if (!(fsCutAurCurves > 0 && fsCutCloud > fsCutAurCurves && fsCutCanyon > fsCutCloud && fsCutAurField > fsCutCanyon)) {
+    throw new Error("[river] invalid shader section boundaries");
+  }
+  const FS_BASE = FS_COMMON.slice(0, fsCutAurCurves);
+  const FS_AUR_CURVES = FS_COMMON.slice(fsCutAurCurves, fsCutCloud);
+  const FS_CLOUD = FS_COMMON.slice(fsCutCloud, fsCutCanyon);
+  const FS_CANYON = FS_COMMON.slice(fsCutCanyon, fsCutAurField);
+  const FS_AUR_FIELD = FS_COMMON.slice(fsCutAurField);
+
+  // ── Main scene shader ── base noise + canyon + renderValley + post composite.
+  const FS = FS_BASE + FS_CANYON + `
     // Offscreen half-res sky layers, rendered by SKY_FS into FBO textures
     // (cloud march on u_cloudTex, aurora curtains on u_aurTex). Sampling them
     // here replaces the per-pixel volumetric loops.
@@ -1638,7 +1657,7 @@
   // makes the register allocator size the (cheap) cloud pass for the (huge)
   // aurora branch, and the occupancy hit measurably slowed the whole frame
   // on Apple GPUs.
-  const SKY_CLOUD_FS = FS_COMMON + `
+  const SKY_CLOUD_FS = FS_BASE + FS_CLOUD + `
     // Cloud layer for one scene uv. The time-of-day subset below is copied
     // line-for-line from renderValley (sun arc / twilight orbit / sky-horizon
     // tint) so the offscreen march sees the exact same sun. Output is the raw
@@ -1678,7 +1697,7 @@
     }
   `;
 
-  const SKY_AUR_FS = FS_COMMON + `
+  const SKY_AUR_FS = FS_BASE + FS_AUR_CURVES + FS_AUR_FIELD + `
     void main(){
       vec2 uv = vec2(v_uv.x, 1.0 - v_uv.y);   // scene uv, y-down (matches main pass)
       gl_FragColor = vec4(auroraField(uv), 0.0, 0.0, 1.0);
@@ -1687,13 +1706,11 @@
 
   // ── Async parallel shader compile ─────────────────────────────
   // compileShader()/linkProgram() are SYNCHRONOUS on most drivers: translating
-  // + optimising this ~2.5k-line raymarcher (and the two sky passes sharing its
-  // prelude) blocked the main thread for many seconds on a cold shader cache —
-  // the whole page froze on load. With KHR_parallel_shader_compile the driver
-  // compiles on background threads, so we submit all three programs up front,
-  // overlap the wait with the terrain build (Web Worker), and only then read
-  // status/uniforms. Without the extension the status reads below block on
-  // first access, exactly as before — no regression on older browsers.
+  // + optimising the raymarcher blocked the main thread for many seconds on a
+  // cold shader cache. With KHR_parallel_shader_compile the driver compiles on
+  // background threads: the lean scene starts first while full quality and the
+  // unused sky layer finish in the background. Without the extension, status
+  // reads below block on first access and we retain the single full program.
   function compile(type, src) {
     const s = gl.createShader(type);
     gl.shaderSource(s, src);
@@ -1728,18 +1745,42 @@
   // rebuilt after a WebGL context loss (driver reset / GPU sleep-wake). On
   // `webglcontextrestored` rebuildGLResources() re-runs this same init path.
   let vs = compile(gl.VERTEX_SHADER, VS);
-  let fs = compile(gl.FRAGMENT_SHADER, FS);
+  const FAST_FS = FS.replace("    float hash(vec2 p){", `
+    #define u_aaN 0.0
+    #define u_aaSigned 1.0
+    #define u_refineMode 1.0
+    #define u_refineSteps 4.0
+    #define u_canyonMaxSteps 64.0
+    #define u_canyonShadow 0.0
+    #define u_hoist 1.0
+    float hash(vec2 p){`);
+  // Desktop GPUs with parallel compilation get a real animated first frame in
+  // ~2s instead of waiting for the full multi-AA shader's cold optimisation.
+  // The complete shader is linked alongside it and takes over when ready. On
+  // low-spec devices the lean program is final; without parallel compile we keep
+  // the original single full program rather than doubling synchronous work.
+  const progressiveCompile = !lowSpecMode && Boolean(gl.getExtension("KHR_parallel_shader_compile"));
+  let fs = compile(gl.FRAGMENT_SHADER, progressiveCompile || lowSpecMode ? FAST_FS : FS);
+  let fullFs = progressiveCompile ? compile(gl.FRAGMENT_SHADER, FS) : null;
   // Low-spec mode skips compiling the two heavyweight offscreen sky programs;
   // their uniforms are disabled below, so they can never be sampled as live layers.
   let fsSkyCloud = lowSpecMode ? null : compile(gl.FRAGMENT_SHADER, SKY_CLOUD_FS);
   let fsSkyAur = lowSpecMode ? null : compile(gl.FRAGMENT_SHADER, SKY_AUR_FS);
   let prog = linkProg(vs, fs);
+  let fullProg = progressiveCompile ? linkProg(vs, fullFs) : null;
   let skyCloudProg = lowSpecMode ? null : linkProg(vs, fsSkyCloud);
   let skyAurProg = lowSpecMode ? null : linkProg(vs, fsSkyAur);
 
+  // 所有需要的程序同时提交，但首帧只等待轻量主程序和当前主题的天空层：
+  // 浅色主题先等云层，深色主题先等极光。完整版主程序与另一层后台接入，
+  // 避免无关层的冷编译挡住整个开屏。
+  const initialThemeId = document.documentElement.getAttribute("data-theme") || "claude";
+  const deferredSkyName = lowSpecMode ? null
+    : (/^(linear|supabase|stripe)$/.test(initialThemeId) ? "aur" : "cloud");
+  const firstSkyProg = deferredSkyName === "cloud" ? skyAurProg : skyCloudProg;
   let parCompile = gl.getExtension("KHR_parallel_shader_compile");
-  if (parCompile) {
-    const progs = [prog, skyCloudProg, skyAurProg].filter(Boolean);
+  async function waitForPrograms(progs) {
+    if (!parCompile) return;
     const t0 = performance.now();
     while (performance.now() - t0 < 60000) {
       let done = true;
@@ -1750,6 +1791,10 @@
       await new Promise((r) => setTimeout(r, 8));
     }
   }
+  await Promise.all([
+    waitForPrograms([prog]),
+    waitForPrograms([firstSkyProg].filter(Boolean)),
+  ]);
   if (!checkShader(vs, "vs") || !checkShader(fs, "main") || !checkProg(prog, "main")) {
     window.__riverLive = false;
     revealStaticFallback();
@@ -1869,9 +1914,8 @@
     skyKnobs[name] = v;
     skyTargets.aur.fresh = false;
   }
-  // The sky programs were already compiled+linked up front (parallel with the
-  // main program — see "Async parallel shader compile"); here we only verify
-  // the link and collect uniforms once SKY_SYNC/skyKnobs exist.
+  // 当前需要的天空层先验证并收集 uniforms；另一层仍在后台编译，
+  // 等首帧启动后再调用同一函数接入，更新路径与异常降级保持一致。
   function finishSkyProg(p2, label) {
     if (!checkProg(p2, label)) return null;
     const u = {};
@@ -1883,8 +1927,8 @@
     return { prog: p2, u };
   }
   let skyProgs = {
-    cloud: skyCloudProg ? finishSkyProg(skyCloudProg, "cloud") : null,
-    aur:   skyAurProg ? finishSkyProg(skyAurProg, "aurora") : null,
+    cloud: skyCloudProg && deferredSkyName !== "cloud" ? finishSkyProg(skyCloudProg, "cloud") : null,
+    aur:   skyAurProg && deferredSkyName !== "aur" ? finishSkyProg(skyAurProg, "aurora") : null,
   };
   let skyTargets = {
     cloud: { unit: 4, tex: gl.createTexture(), fbo: gl.createFramebuffer(), w: 0, h: 0, fresh: false },
@@ -2421,7 +2465,6 @@
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
-
   size();
   // Keep the render scale stable across resize. Coalesce browser resize bursts
   // to one canvas realloc per animation frame so the shader does not visibly
@@ -2457,8 +2500,78 @@
   // 释放的 GPU 又吃回来。捕获失败(url=null)不置位——那条路上下文保持完好,
   // 靠真实 restore 后的重建重绘冻结帧,是恢复路径,必须保留。
   let heroStaticReleased = false;
+  let glResourceEpoch = 0;
+
+  // 首帧已经不再等待这层；完成后接入同一 skyProgs 更新路径。若期间发生
+  // WebGL context loss，旧程序直接丢弃，由重建流程统一恢复两个天空层。
+  if (deferredSkyName) {
+    const name = deferredSkyName;
+    const deferredProg = name === "cloud" ? skyCloudProg : skyAurProg;
+    const deferredShader = name === "cloud" ? fsSkyCloud : fsSkyAur;
+    const epoch = glResourceEpoch;
+    const finishDeferred = async function () {
+      await waitForPrograms([deferredProg]);
+      if (contextLost || heroStaticReleased || epoch !== glResourceEpoch) return;
+      if (!checkShader(deferredShader, name)) return;
+      skyProgs[name] = finishSkyProg(deferredProg, name === "cloud" ? "cloud" : "aurora");
+    };
+    if (parCompile) {
+      finishDeferred().catch(function (error) { console.error("[river] deferred sky compile", error); });
+    } else {
+      // 无并行编译扩展的老浏览器保留同步编译能力，但至少让首帧先呈现。
+      setTimeout(function () {
+        finishDeferred().catch(function (error) { console.error("[river] deferred sky compile", error); });
+      }, 1000);
+    }
+  }
+
+  // Full-quality handoff. Preserve the live uniform values instead of restarting
+  // the intro or snapping the time-of-day back to its initial state. The one-time
+  // getUniform copies happen only here (never in the frame loop).
+  if (fullProg) {
+    const epoch = glResourceEpoch;
+    const finishFullProg = async function () {
+      await waitForPrograms([fullProg]);
+      if (contextLost || heroStaticReleased || epoch !== glResourceEpoch) return;
+      if (!checkShader(fullFs, "main-full") || !checkProg(fullProg, "main-full")) {
+        return;
+      }
+      const previousProg = prog;
+      const previousU = U;
+      const nextU = collectMainUniforms(fullProg);
+      nextU.cloudTex = gl.getUniformLocation(fullProg, "u_cloudTex");
+      nextU.aurTex = gl.getUniformLocation(fullProg, "u_aurTex");
+      gl.useProgram(fullProg);
+      for (const name in nextU) {
+        const from = previousU[name], to = nextU[name];
+        if (from === null || to === null) continue;
+        const value = gl.getUniform(previousProg, from);
+        if (name === "res" || name === "par") gl.uniform2f(to, value[0], value[1]);
+        else if (name === "pageBg") gl.uniform3f(to, value[0], value[1], value[2]);
+        else if (name === "txt" || name === "noise" || name === "cloudTex" || name === "aurTex") gl.uniform1i(to, value);
+        else gl.uniform1f(to, value);
+      }
+      // These were deliberately compiled to constants in the lean first-frame
+      // program, so there is no old uniform value to copy. Restore the live
+      // full-quality controls without touching any of the animated state.
+      gl.uniform1f(nextU.aaN, AA.signed ? 0.0 : AA.taps);
+      gl.uniform1f(nextU.aaSigned, AA.signed ? 1.0 : 0.0);
+      gl.uniform1f(nextU.refineMode, 0.0);
+      gl.uniform1f(nextU.refineSteps, 14.0);
+      gl.uniform1f(nextU.canyonMaxSteps, 112.0);
+      gl.uniform1f(nextU.canyonShadow, 1.0);
+      gl.uniform1f(nextU.hoist, 1.0);
+      prog = fullProg;
+      U = nextU;
+      gl.deleteProgram(previousProg);
+    };
+    finishFullProg().catch(function (error) {
+      console.error("[river] full shader handoff", error);
+    });
+  }
 
   async function rebuildGLResources() {
+    glResourceEpoch++;
     // Recompile/relink all three programs (shader sources VS/FS/SKY_* survive
     // the loss — they are plain strings in this closure).
     vs = compile(gl.VERTEX_SHADER, VS);

@@ -20,11 +20,6 @@
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --radius-card: 12px;
   --radius-btn: 12px;
-  --footer-river-top: #F1EDE6;
-  --footer-river-mid: #E5DCD0;
-  --footer-river-bottom: #D2C2B2;
-  --footer-river-text: #4A443E;
-  --footer-river-hint: #4A443E;
 }
 :root[data-theme="notion"] {
   color-scheme: light;
@@ -46,11 +41,6 @@
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --radius-card: 8px;
   --radius-btn: 8px;
-  --footer-river-top: #F3F2EE;
-  --footer-river-mid: #DCE6EF;
-  --footer-river-bottom: #B9C9D8;
-  --footer-river-text: #41464D;
-  --footer-river-hint: #41464D;
 }
 :root[data-theme="vercel"] {
   color-scheme: light;
@@ -72,11 +62,6 @@
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --radius-card: 6px;
   --radius-btn: 6px;
-  --footer-river-top: #F4F4F5;
-  --footer-river-mid: #D4D4D8;
-  --footer-river-bottom: #A1A1AA;
-  --footer-river-text: #27272A;
-  --footer-river-hint: #27272A;
 }
 :root[data-theme="linear"] {
   color-scheme: dark;
@@ -98,11 +83,6 @@
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --radius-card: 10px;
   --radius-btn: 10px;
-  --footer-river-top: #13161C;
-  --footer-river-mid: #182337;
-  --footer-river-bottom: #1D3152;
-  --footer-river-text: #C1C9D8;
-  --footer-river-hint: #C1C9D8;
 }
 :root[data-theme="supabase"] {
   color-scheme: dark;
@@ -124,11 +104,6 @@
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --radius-card: 8px;
   --radius-btn: 8px;
-  --footer-river-top: #191919;
-  --footer-river-mid: #15382C;
-  --footer-river-bottom: #12533B;
-  --footer-river-text: #B8E8D2;
-  --footer-river-hint: #B8E8D2;
 }
 :root[data-theme="stripe"] {
   color-scheme: dark;
@@ -150,11 +125,6 @@
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --radius-card: 16px;
   --radius-btn: 999px;
-  --footer-river-top: #121B36;
-  --footer-river-mid: #1D2B52;
-  --footer-river-bottom: #252B63;
-  --footer-river-text: #C8CEFF;
-  --footer-river-hint: #C8CEFF;
 }
 
 :root {
@@ -190,7 +160,7 @@
 }
 
 html {
-  background: var(--footer-river-bottom);
+  background: var(--bg-canvas);
   color: var(--text-primary);
   accent-color: var(--accent-button);
 }
@@ -527,11 +497,11 @@ a[id="card-info-btn"] {
 .pagination-related .info-1 .info-item-1,
 .relatedPosts-list > a .info-1 .info-item-1 { color: var(--text-secondary) !important; }
 
-/* Footer remains one uninterrupted river-colored surface. */
+/* 标准页脚使用当前主题的页面底色，不再注入河流画布。 */
 #footer-wrap,
 #footer,
 footer {
-  background: transparent !important;
+  background: var(--bg-canvas) !important;
   color: var(--text-secondary) !important;
   border-top: none !important;
   box-shadow: none !important;
@@ -540,7 +510,6 @@ footer {
 #footer a { color: var(--text-secondary) !important; }
 #footer a:hover { color: var(--accent-text) !important; }
 #footer .framework-info { display: none !important; }
-.axtrivc-copyright { text-shadow: none !important; }
 
 /* Theme picker. */
 #theme-overlay[hidden],

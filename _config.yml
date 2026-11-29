@@ -33,7 +33,6 @@ skip_render:
   - espanol/**
   - football/**
   - admin/**
-  - river-test.html
 
 
 # Writing

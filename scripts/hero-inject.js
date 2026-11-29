@@ -20,8 +20,8 @@
 const fs = require('fs');
 const path = require('path');
 
-// 构建期取 git 短哈希做 river-hero.js 版本号 (与 footer-river-inject.js 同一做法,
-// cache-bust.js 同思路), git 不可用(如解压源码包构建)时降级为时间戳兜底
+// 构建期取 git 短哈希做 river-hero.js 版本号，确保修复后不会沿用旧缓存；
+// git 不可用(如解压源码包构建)时降级为时间戳兜底。
 const HERO_JS_VER = (function () {
   try {
     return require('child_process').execSync('git rev-parse --short HEAD',
