@@ -1,9 +1,17 @@
 # -*- coding: utf-8 -*-
 # One-shot surgical block deletion for river-hero.js (anchor-verified).
 import sys
+from pathlib import Path
 
-P = r"C:\Users\leecl\blog\source\hero\river-hero.js"
-raw = open(P, encoding="utf-8", newline="").read()
+BLOG_ROOT = Path(__file__).resolve().parent
+HERO_DIR = (BLOG_ROOT / "source" / "hero").resolve()
+P = (HERO_DIR / "river-hero.js").resolve()
+try:
+    P.relative_to(HERO_DIR)
+except ValueError:
+    sys.exit("target escapes source/hero — aborting")
+with P.open("r", encoding="utf-8", newline="") as f:
+    raw = f.read()
 if raw.count("\r\n") != raw.count("\n") or "\r" in raw.replace("\r\n", ""):
     sys.exit("file is not pure CRLF — aborting")
 s = raw.replace("\r\n", "\n")   # work in LF; restore CRLF on write
@@ -89,5 +97,6 @@ s = cut(s,
     "  const todStartMin = 510;",
     "J solver family")
 
-open(P, "w", encoding="utf-8", newline="").write(s.replace("\n", "\r\n"))
+with P.open("w", encoding="utf-8", newline="") as f:
+    f.write(s.replace("\n", "\r\n"))
 print("OK — wrote", len(s.splitlines()), "lines /", len(s.replace("\n", "\r\n").encode("utf-8")), "bytes")
