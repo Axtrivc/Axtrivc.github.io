@@ -1,197 +1,334 @@
 /* ============================================================
    Axtrivc's Blog — Music Bar (Spotify 嵌入播放器)
-   从 _config.butterfly.yml 的 inject 段抽离
-   主题适配：所有颜色走 var(--theme-*) 由 theme-system.js 注入
+   左下迷你栏 + /music/ 公共播放器骨架
+   主题色优先使用 design tokens，旧变量仅作兼容回退
    ============================================================ */
 
 #music-bar {
   position: fixed;
-  bottom: 0; left: 0; right: 0;
-  height: 56px;
-  background: var(--theme-nav-current, rgba(255, 255, 255, 0.94));
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-top: 1px solid var(--theme-border-current, rgba(0, 0, 0, 0.08));
-  color: var(--theme-text-current, #1a1a1a);
-  z-index: 9980;
+  left: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  right: auto;
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 40px));
+  height: 64px;
+  padding: 0 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 28px;
-  transition: background 0.45s ease, border-color 0.45s ease, color 0.45s ease;
-  box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.04);
+  gap: 10px;
+  color: var(--text-primary, var(--theme-text-current, #1a1a1a));
+  background: color-mix(in srgb, var(--bg-surface, var(--theme-card-current, #fff)) 94%, transparent);
+  border: 1px solid var(--border, var(--theme-border-current, rgba(0, 0, 0, 0.1)));
+  border-radius: 16px;
+  box-shadow: 0 10px 34px rgb(var(--shadow-color, 0 0 0) / 0.14);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 9980;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
 }
 
 #music-bar .bar-left {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex: 1;
   min-width: 0;
 }
 
 #music-bar .bar-cover {
-  width: 40px; height: 40px;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
   border-radius: 12px;
-  /* 渐变由 theme-system.js 动态设置 inline style，CSS 这里的 fallback 仅用于首屏 */
-  background: linear-gradient(135deg, var(--theme-accent-current, #07C160) 0%, var(--theme-secondary-current, #7A7A7A) 100%);
-  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg,
+    var(--accent-button, var(--theme-accent-current, #07c160)) 0%,
+    var(--accent-secondary, var(--theme-secondary-current, #7a7a7a)) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-contrast, var(--theme-accent-contrast, #fff));
   font-size: 20px;
-  flex-shrink: 0;
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--theme-accent-current, #07C160) 30%, transparent);
+  box-shadow: 0 3px 12px color-mix(in srgb, var(--accent-button, var(--theme-accent-current, #07c160)) 24%, transparent);
 }
 
-#music-bar .bar-info { display: block; }
+#music-bar .bar-info {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
 #music-bar .bar-title {
-  font-size: 13px; font-weight: 600;
-  color: var(--theme-heading, #1a1a1a);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  max-width: 220px;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text-primary, var(--theme-heading, #1a1a1a));
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 #music-bar .bar-sub {
+  overflow: hidden;
+  color: var(--text-secondary, var(--theme-secondary-current, #7a7a7a));
   font-size: 11px;
-  color: var(--theme-secondary-current, #7A7A7A);
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 #music-bar .bar-controls {
-  display: flex; align-items: center; gap: 12px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.bar-btn,
+#music-bar .bar-btn-toggle,
+#music-bar .bar-btn-close {
+  flex: 0 0 auto;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease, translate 0.2s ease;
 }
 
 .bar-btn {
-  width: 38px; height: 38px;
-  border-radius: 50%;
-  border: none;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: all 0.22s;
-  font-size: 16px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--accent-text, var(--theme-accent-current, #07c160));
   background: transparent;
-  color: var(--theme-accent-current, #07C160);
+  font-size: 16px;
 }
 .bar-btn:hover {
-  background: color-mix(in srgb, var(--theme-accent-current, #07C160) 12%, transparent);
-  transform: scale(1.05);
+  color: var(--accent-button, var(--theme-accent-current, #07c160));
+  background: color-mix(in srgb, var(--accent-button, var(--theme-accent-current, #07c160)) 12%, transparent);
+  translate: 0 -1px;
 }
 
 #music-bar .bar-btn-toggle {
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  background: var(--theme-accent-current, #07C160);
-  color: #fff;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--accent-contrast, var(--theme-accent-contrast, #fff));
+  background: var(--accent-button, var(--theme-accent-current, #07c160));
   font-size: 13px;
-  border: none;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: all 0.22s;
 }
 #music-bar .bar-btn-toggle:hover {
-  background: var(--theme-heading, #0A3D2A);
-  transform: scale(1.05);
+  background: color-mix(in srgb, var(--accent-button, var(--theme-accent-current, #07c160)) 88%, var(--text-primary, #17191c));
+  translate: 0 -1px;
 }
 
 /* 关闭整个音乐栏的按钮（用户在 bar 内主动隐藏 bar 用） */
 #music-bar .bar-btn-close {
-  width: 30px; height: 30px;
-  border-radius: 50%;
-  border: none;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: all 0.22s;
-  font-size: 14px;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: var(--text-secondary, var(--theme-secondary-current, #7a7a7a));
   background: transparent;
-  color: var(--theme-secondary-current, #7A7A7A);
+  font-size: 14px;
 }
 #music-bar .bar-btn-close:hover {
-  background: color-mix(in srgb, var(--theme-accent-current, #07C160) 10%, transparent);
-  color: var(--theme-accent-current, #07C160);
-  transform: scale(1.08);
+  color: var(--accent-text, var(--theme-accent-current, #07c160));
+  background: color-mix(in srgb, var(--accent-button, var(--theme-accent-current, #07c160)) 10%, transparent);
+}
+#music-bar .bar-btn-close::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
 }
 
-/* 当 music-bar 被用户关闭后，右下角的迷你 launcher（可恢复音乐栏） */
+/* 用户关闭音乐栏后，恢复入口仍留在左下角。 */
 #music-launcher {
   position: fixed;
-  bottom: 18px; right: 18px;
+  left: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  right: auto;
   z-index: 9979;
 }
 #music-launcher[hidden] { display: none; }
 #music-launcher #btn-launcher {
-  width: 48px; height: 48px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--accent-button, var(--theme-accent-current, #07c160)) 80%, transparent);
   border-radius: 50%;
-  border: none;
   cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--theme-accent-current, #07C160);
-  color: #fff;
-  box-shadow: 0 4px 18px color-mix(in srgb, var(--theme-accent-current, #07C160) 40%, transparent);
-  transition: transform 0.25s cubic-bezier(0.4,0,0.2,1), box-shadow 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-contrast, var(--theme-accent-contrast, #fff));
+  background: var(--accent-button, var(--theme-accent-current, #07c160));
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--accent-button, var(--theme-accent-current, #07c160)) 34%, transparent);
+  transition: box-shadow 0.2s ease, translate 0.2s ease;
 }
 #music-launcher #btn-launcher:hover {
-  transform: scale(1.1);
-  box-shadow: 0 6px 22px color-mix(in srgb, var(--theme-accent-current, #07C160) 55%, transparent);
+  translate: 0 -2px;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent-button, var(--theme-accent-current, #07c160)) 44%, transparent);
 }
 
 #music-panel {
   position: fixed;
-  bottom: 60px; right: 24px;
-  width: 360px;
-  border-radius: 16px;
+  left: 20px;
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 76px);
+  right: auto;
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - 40px));
   overflow: hidden;
-  box-shadow: 0 8px 48px rgba(0, 0, 0, 0.15);
+  color: var(--text-primary, var(--theme-text-current, #1a1a1a));
+  background: color-mix(in srgb, var(--bg-surface, var(--theme-card-current, #fff)) 97%, transparent);
+  border: 1px solid var(--border, var(--theme-border-current, rgba(0, 0, 0, 0.1)));
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgb(var(--shadow-color, 0 0 0) / 0.18);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   z-index: 9985;
   opacity: 0;
   pointer-events: none;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  background: var(--theme-card-current, rgba(255, 255, 255, 0.96));
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--theme-border-current, rgba(0, 0, 0, 0.08));
-  transform: translateY(16px) scale(0.95);
+  transform: translateY(12px) scale(0.98);
+  transform-origin: left bottom;
+  transition: opacity 0.24s ease, transform 0.24s ease, background-color 0.3s ease, border-color 0.3s ease;
 }
 #music-panel.show {
-  transform: translateY(0) scale(1);
   opacity: 1;
   pointer-events: auto;
+  transform: translateY(0) scale(1);
 }
 #music-panel .panel-header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 18px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 12px 16px 10px;
 }
 #music-panel .panel-header span {
-  font-size: 14px; font-weight: 600;
-  color: var(--theme-heading, #1a1a1a);
+  color: var(--text-primary, var(--theme-heading, #1a1a1a));
+  font-size: 14px;
+  font-weight: 650;
 }
 #music-panel .panel-header button {
-  background: none; border: none; cursor: pointer;
-  color: var(--theme-secondary-current, #7A7A7A);
-  font-size: 17px; padding: 4px;
-  transition: color 0.2s;
+  padding: 5px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-secondary, var(--theme-secondary-current, #7a7a7a));
+  background: transparent;
+  font-size: 17px;
+  line-height: 1;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 #music-panel .panel-header button:hover {
-  color: var(--theme-heading, #1a1a1a);
+  color: var(--text-primary, var(--theme-heading, #1a1a1a));
+  background: color-mix(in srgb, var(--accent-button, var(--theme-accent-current, #07c160)) 9%, transparent);
 }
 
-#player-embed-container { width: 100%; }
-#player-embed-container iframe {
+/* ─── 公共 Spotify 骨架：迷你栏与 /music/ 十个播放器共用 ─── */
+.spotify-embed {
+  --spotify-embed-height: 352px;
+  --spotify-embed-radius: 12px;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--spotify-embed-height);
+  overflow: hidden;
+  border-radius: var(--spotify-embed-radius);
+  background: var(--bg-subtle, var(--theme-body-current, #f3f2ee));
+  isolation: isolate;
+}
+#player-embed-container.spotify-embed {
+  --spotify-embed-radius: 0 0 15px 15px;
+}
+.spotify-embed > iframe {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   display: block;
   width: 100%;
-  border: none;
-  border-radius: 0 0 16px 16px;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.22s ease;
 }
+.spotify-embed.is-loaded > iframe,
+.spotify-embed > iframe.is-loaded {
+  opacity: 1;
+}
+.spotify-embed-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  background-color: var(--bg-surface, var(--theme-card-current, #fff));
+  background-image:
+    linear-gradient(var(--bg-subtle, var(--theme-body-current, #f3f2ee)) 0 0),
+    linear-gradient(var(--bg-subtle, var(--theme-body-current, #f3f2ee)) 0 0),
+    linear-gradient(var(--bg-subtle, var(--theme-body-current, #f3f2ee)) 0 0),
+    linear-gradient(var(--border, var(--theme-border-current, #ded7cc)) 0 0),
+    linear-gradient(var(--bg-subtle, var(--theme-body-current, #f3f2ee)) 0 0),
+    linear-gradient(var(--bg-subtle, var(--theme-body-current, #f3f2ee)) 0 0),
+    linear-gradient(var(--bg-subtle, var(--theme-body-current, #f3f2ee)) 0 0);
+  background-position:
+    24px 24px,
+    104px 32px,
+    104px 60px,
+    24px 112px,
+    24px 136px,
+    24px 204px,
+    24px 272px;
+  background-size:
+    64px 64px,
+    min(45%, 180px) 14px,
+    min(60%, 240px) 10px,
+    calc(100% - 48px) 1px,
+    calc(100% - 48px) 52px,
+    calc(100% - 48px) 52px,
+    calc(100% - 48px) 52px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.spotify-embed-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg,
+    transparent 22%,
+    color-mix(in srgb, var(--bg-surface, var(--theme-card-current, #fff)) 72%, transparent) 50%,
+    transparent 78%);
+  animation: spotify-skeleton-sweep 1.45s ease-in-out infinite;
+  transform: translateX(-100%);
+}
+.spotify-embed-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  color: var(--text-secondary, var(--theme-secondary-current, #7a7a7a));
+  background: var(--bg-surface, var(--theme-card-current, #fff));
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+.spotify-embed.is-timeout .spotify-embed-fallback { display: flex; }
+.spotify-embed.is-loaded .spotify-embed-skeleton,
+.spotify-embed.is-timeout .spotify-embed-skeleton { display: none; }
+.spotify-embed.is-timeout > iframe { opacity: 0; }
 
-/* body padding-bottom = music-bar 56px, 精确匹配让 footer 底部接触 music-bar 顶部 */
-body { padding-bottom: 56px !important; }
-
-/* ── 避让 #music-bar 的 fixed 56px 占位 ──
- * #rightside 默认 bottom:40px 会落在 music-bar 0-56px 范围内被遮挡
- * 提升到 70px 让其浮在 music-bar 上方
- */
-#rightside { bottom: 70px !important; }
-#rightside.rightside-show { transform: translate(-58px, 0) !important; }
-
-/* ── footer 避让已由 river inject 脚本处理 ──
- * river-stage 用 margin-bottom:-56px 溢出到底部紧贴 music-bar
- * 这里不再需要 padding-bottom, 由 inject 脚本控制 */
-#footer { padding-bottom: 0 !important; }
+@keyframes spotify-skeleton-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
 
 .vinyl-spin { animation: vinyl-rotate 4s linear infinite paused; }
 .vinyl-spin.playing { animation-play-state: running; }
@@ -200,20 +337,76 @@ body { padding-bottom: 56px !important; }
   to { transform: rotate(360deg); }
 }
 
-/* 手机端适配 */
+/* 375px 下为右侧工具保留 64px，音乐 UI 不越过左下区域。 */
 @media (max-width: 768px) {
-  #music-bar { height: 50px; padding: 0 16px; }
-  #music-bar .bar-cover { width: 34px; height: 34px; font-size: 17px; }
-  #music-bar .bar-title { max-width: 140px; font-size: 12px; }
-  .bar-btn { width: 32px; height: 32px; font-size: 14px; }
-  #music-bar .bar-btn-toggle { width: 30px; height: 30px; font-size: 11px; }
-  #music-bar .bar-btn-close { width: 26px; height: 26px; font-size: 12px; position: relative; margin-left: 6px; }
-  /* 触达热区：视觉维持 26px 小钮，::after 负 inset 把点击区扩到 40×40px（移动端 ≥40px 建议），拉开与展开钮间距防误触 */
-  #music-bar .bar-btn-close::after { content: ''; position: absolute; inset: -7px; }
-  #music-panel { right: 12px; bottom: 54px; width: calc(100vw - 24px); }
-  #music-launcher { bottom: 12px; right: 12px; }
-  #music-launcher #btn-launcher { width: 42px; height: 42px; }
-  body { padding-bottom: 50px !important; }
-  /* 手机端 footer 由 river inject 脚本控制 */
-  #rightside { bottom: 64px !important; }
+  #music-bar {
+    left: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: min(320px, calc(100vw - 76px));
+    height: 56px;
+    padding: 0 8px;
+    gap: 7px;
+    border-radius: 14px;
+  }
+  #music-bar .bar-left { gap: 8px; }
+  #music-bar .bar-cover {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    border-radius: 10px;
+    font-size: 17px;
+  }
+  #music-bar .bar-title { font-size: 12px; }
+  #music-bar .bar-sub { font-size: 10px; }
+  #music-bar .bar-controls { gap: 1px; }
+  .bar-btn { width: 30px; height: 30px; font-size: 14px; }
+  #music-bar .bar-btn-toggle { width: 32px; height: 32px; font-size: 11px; }
+  #music-bar .bar-btn-close { width: 28px; height: 28px; font-size: 12px; }
+  #music-panel {
+    left: 12px;
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 68px);
+    width: min(340px, calc(100vw - 76px));
+  }
+  #music-panel .panel-header { padding-right: 14px; padding-left: 14px; }
+  #music-launcher {
+    left: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  #music-launcher #btn-launcher { width: 44px; height: 44px; }
+  .spotify-embed-skeleton {
+    background-position: 18px 22px, 96px 30px, 96px 58px, 18px 108px, 18px 132px, 18px 200px, 18px 268px;
+    background-size:
+      60px 60px,
+      min(42%, 140px) 14px,
+      min(54%, 180px) 10px,
+      calc(100% - 36px) 1px,
+      calc(100% - 36px) 52px,
+      calc(100% - 36px) 52px,
+      calc(100% - 36px) 52px;
+  }
+}
+
+/* 减少动态模式只切换状态，不播放位移、旋转或 shimmer。 */
+@media (prefers-reduced-motion: reduce) {
+  #music-bar,
+  #music-panel,
+  #music-panel .panel-header button,
+  .bar-btn,
+  #music-bar .bar-btn-toggle,
+  #music-bar .bar-btn-close,
+  #music-launcher #btn-launcher,
+  .spotify-embed > iframe {
+    transition: none !important;
+  }
+  #music-panel,
+  #music-panel.show { transform: none; }
+  .bar-btn:hover,
+  #music-bar .bar-btn-toggle:hover,
+  #music-launcher #btn-launcher:hover { translate: none; }
+  .spotify-embed-skeleton::after,
+  .vinyl-spin,
+  .vinyl-spin.playing {
+    animation: none !important;
+  }
+  .spotify-embed-skeleton::after { display: none; }
 }

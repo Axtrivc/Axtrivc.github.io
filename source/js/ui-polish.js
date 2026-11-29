@@ -226,6 +226,38 @@
     });
   }
 
+  /* ── 首页静态日报 Tab：无数据请求，支持点击与方向键 ── */
+  function initHomeDigest() {
+    var digest = document.querySelector('.home-digest');
+    if (!digest || digest.dataset.tabsBound) return;
+    digest.dataset.tabsBound = '1';
+    var tabs = Array.prototype.slice.call(digest.querySelectorAll('[data-digest-tab]'));
+    function activate(tab, moveFocus) {
+      tabs.forEach(function (item) {
+        var selected = item === tab;
+        item.setAttribute('aria-selected', selected ? 'true' : 'false');
+        item.tabIndex = selected ? 0 : -1;
+        var panel = document.getElementById(item.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !selected;
+      });
+      if (moveFocus) tab.focus();
+    }
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () { activate(tab, false); });
+      tab.addEventListener('keydown', function (event) {
+        var next = -1;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        if (next >= 0) {
+          event.preventDefault();
+          activate(tabs[next], true);
+        }
+      });
+    });
+  }
+
   function init() {
     initProgress();
     protectDates();
@@ -235,6 +267,7 @@
     initTocPulse();
     initThemeGlide();
     initArticleImgFade();
+    initHomeDigest();
   }
 
   if (document.readyState === 'loading') {

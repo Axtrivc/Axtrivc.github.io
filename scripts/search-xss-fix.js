@@ -231,6 +231,29 @@ hexo.extend.filter.register('after_generate', function () {
     'safe pagination DOM'
   );
 
+  source = replaceOnce(
+    source,
+    `      // Sort results by relevance
+      resultItems.sort((left, right) => {
+        if (left.includedCount !== right.includedCount) {
+          return right.includedCount - left.includedCount
+        } else if (left.hitCount !== right.hitCount) {
+          return right.hitCount - left.hitCount
+        }
+        return right.id - left.id
+      })`,
+    `      // Default to reverse publication date; relevance only breaks date ties.
+      const publicationTime = result => {
+        const link = result.item.querySelector('a')
+        const match = link ? link.pathname.match(/\\/(\\d{4})\\/(\\d{2})\\/(\\d{2})\\//) : null
+        return match ? Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : 0
+      }
+      resultItems.sort((left, right) => {
+        return publicationTime(right) - publicationTime(left) || right.id - left.id
+      })`,
+    'reverse publication date order'
+  );
+
   hexo.route.set(routePath, Buffer.from(source, 'utf8'));
 
     hexo.log.info('[search-xss-fix] local-search.js 已切换为 DOM/textContent 安全渲染');

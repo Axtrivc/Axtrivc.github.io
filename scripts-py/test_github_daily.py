@@ -2,9 +2,12 @@
 # -*- coding: utf-8 -*-
 """GitHub 日报的离线单元测试（不访问 GitHub API）。"""
 
+import io
 import os
+import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from datetime import date, datetime
 from pathlib import Path
 from unittest import mock
@@ -62,11 +65,39 @@ class GithubDailyTests(unittest.TestCase):
         first = daily.normalize_commit(commit_item("1" * 40), target)
         duplicate = daily.normalize_commit(commit_item("1" * 40), target)
         non_default = daily.normalize_commit(commit_item("2" * 40), target)
+        stdout = io.StringIO()
         with mock.patch.object(daily, "search_commits", return_value=[first]), \
-             mock.patch.object(daily, "commits_from_active_branches", return_value=[duplicate, non_default]):
+             mock.patch.object(daily, "commits_from_active_branches", return_value=[duplicate, non_default]), \
+             redirect_stdout(stdout):
             commits = daily.collect_commits("Axtrivc", target, {})
         self.assertEqual(len(commits), 2)
         self.assertEqual({c["full_sha"] for c in commits}, {"1" * 40, "2" * 40})
+        output = stdout.getvalue()
+        self.assertIn("Search Commits 命中(过滤后): 1 条", output)
+        self.assertIn("最终去重命中: 2 条", output)
+
+    def test_main_logs_token_type_and_search_range_without_values(self):
+        cases = [
+            ({"GH_ACTIVITY_TOKEN": "placeholder-pat"}, "GH_ACTIVITY_TOKEN"),
+            ({"GITHUB_TOKEN": "placeholder-actions"}, "GITHUB_TOKEN"),
+            ({}, "无"),
+        ]
+        for env, source in cases:
+            with self.subTest(source=source):
+                stdout = io.StringIO()
+                with mock.patch.dict(os.environ, env, clear=True), \
+                     mock.patch.object(sys, "argv", ["github_daily.py", "2026-11-28"]), \
+                     mock.patch.object(daily, "collect_commits", return_value=[]), \
+                     redirect_stdout(stdout):
+                    daily.main()
+
+                output = stdout.getvalue()
+                self.assertIn(f"Token 来源: {source}", output)
+                self.assertIn("查询北京时间区间: 2026-11-28 00:00:00 → 2026-11-29 00:00:00", output)
+                self.assertIn("对应 UTC 区间: 2026-11-27 16:00:00Z → 2026-11-28 16:00:00Z", output)
+                self.assertIn("均为 0", output)
+                for token_value in env.values():
+                    self.assertNotIn(token_value, output)
 
     def test_api_url_validation_and_safe_actions_output(self):
         daily.validate_github_api_url("https://api.github.com/users/Axtrivc/events")

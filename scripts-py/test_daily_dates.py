@@ -19,8 +19,10 @@ import football_daily_v2 as football  # noqa: E402
 
 class FootballReportDateTests(unittest.TestCase):
     def test_evening_rolls_back_between_midnight_and_0559(self):
+        midnight = datetime(2026, 11, 29, 0, 0, tzinfo=football.BJ)
         early = datetime(2026, 11, 29, 1, 55, tzinfo=football.BJ)
         boundary = datetime(2026, 11, 29, 5, 59, tzinfo=football.BJ)
+        self.assertEqual(football.resolve_report_date("evening", midnight), date(2026, 11, 28))
         self.assertEqual(football.resolve_report_date("evening", early), date(2026, 11, 28))
         self.assertEqual(football.resolve_report_date("evening", boundary), date(2026, 11, 28))
 
@@ -43,6 +45,33 @@ class FootballReportDateTests(unittest.TestCase):
         self.assertIn("date: 2026-11-28 20:00:00", md)
         self.assertNotIn("date: 2026-11-29 20:00:00", md)
 
+    def test_preview_preserves_existing_post_and_uses_rollback_date(self):
+        actual = datetime(2026, 11, 29, 0, 0, tzinfo=football.BJ)
+        target = date(2026, 11, 28)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            posts = root / "posts"
+            backup = root / "backup"
+            posts.mkdir()
+            backup.mkdir()
+            existing = posts / "football-evening-2026-11-28.md"
+            existing.write_text("keep-existing-report", encoding="utf-8")
+            with mock.patch.object(football, "POSTS_DIR", posts), \
+                 mock.patch.object(football, "D", backup), \
+                 mock.patch.object(football, "now_bj", return_value=actual), \
+                 mock.patch.object(football, "generate_report", return_value="preview-body") as generate, \
+                 mock.patch.object(football, "update_archive_index") as update_archive, \
+                 mock.patch.dict(os.environ, {"GITHUB_OUTPUT": ""}), \
+                 mock.patch.object(sys, "argv", ["football_daily_v2.py", "evening", "--preview"]):
+                football.main()
+
+            preview = backup / "football-evening-preview-2026-11-28.md"
+            self.assertEqual(preview.read_text(encoding="utf-8"), "preview-body")
+            self.assertEqual(existing.read_text(encoding="utf-8"), "keep-existing-report")
+            self.assertFalse((backup / "football-evening-2026-11-28.md").exists())
+            generate.assert_called_once_with("evening", target_date=target)
+            update_archive.assert_not_called()
+
     def test_existing_report_is_not_overwritten(self):
         target = date(2026, 11, 28)
         with tempfile.TemporaryDirectory() as tmp:
@@ -60,6 +89,7 @@ class FootballReportDateTests(unittest.TestCase):
             finally:
                 football.POSTS_DIR = old_posts
             self.assertEqual(path.read_text(encoding="utf-8"), "keep-existing-report")
+
     def test_espn_api_url_validation(self):
         football.validate_espn_api_url("https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard")
         with self.assertRaises(ValueError):

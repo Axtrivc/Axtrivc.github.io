@@ -10,16 +10,19 @@ nav:
   fixed: false
 
 menu:
-  Home: / || fas fa-home
-  Archives: /archives/ || fas fa-archive
-  Tags: /tags/ || fas fa-tags
-  Categories: /categories/ || fas fa-folder-open
-  Español: /espanol/ || fas fa-language
-  Football: /football/ || fas fa-futbol
-  Music: /music/ || fas fa-music
-  Guestbook: /guestbook/ || fas fa-comment-dots
-  Tools: /tools/ || fas fa-tools
-  ToolHub: https://toolhub.axtrivc.com || fas fa-toolbox
+  首页: / || fas fa-home
+  归档 || fas fa-archive:
+    时间轴: /archives/ || fas fa-clock-rotate-left
+    标签: /tags/ || fas fa-tags
+    分类: /categories/ || fas fa-folder-open
+  西语: /espanol/ || fas fa-language
+  足球: /football/ || fas fa-futbol
+  工具 || fas fa-tools:
+    站内工具: /tools/ || fas fa-screwdriver-wrench
+    ToolHub: https://toolhub.axtrivc.com || fas fa-toolbox
+  更多 || fas fa-ellipsis:
+    音乐: /music/ || fas fa-music
+    留言板: /guestbook/ || fas fa-comment-dots
 
 # Code Blocks
 code_blocks:
@@ -152,25 +155,38 @@ aside:
   position: right
   card_author:
     enable: true
+    description: 记录西语、生活与球场。
     button:
       enable: true
       icon: fab fa-github
       text: Follow Me
       link: https://github.com/Axtrivc
+  card_announcement:
+    enable: true
+    icon: fas fa-bullhorn
+    content: 西语、代码与足球，记录每一次认真生活。
+  card_recent_post:
+    enable: true
+    limit: 4
+  card_archives:
+    enable: true
+    type: monthly
+    format: YYYY年MM月
+    limit: 3
   # 标签云(5.x 由 aside.card_tags 控制,旧顶层 tagcloud: 键无效)
   card_tags:
     enable: true
-    limit: 20
+    limit: 12
 
 # -------------------------------------------------------
 # Butterfly theme color scheme - warm literary style
 # -------------------------------------------------------
 theme_color:
   enable: true
-  main: '#8B6F47'
-  paginator: '#A0845C'
-  button_hover: '#C4A96A'
-  text_selection: '#E8D5B5'
+  main: '#B84A2E'
+  paginator: '#A43E24'
+  button_hover: '#17191C'
+  text_selection: '#E7C7BA'
 
 # -------------------------------------------------------
 # Search
@@ -206,7 +222,9 @@ lazyload:
 # -------------------------------------------------------
 inject:
   head:
-    - '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=LXGW+WenKai+Screen&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=LXGW+WenKai+Screen&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=LXGW+WenKai+Screen&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"></noscript>'
+    - |
+      <script>(function(){var r=document.documentElement,t='claude';try{var s=localStorage.getItem('axtrivc_theme_v2');var f=localStorage.getItem('axtrivc_theme_follow_system')==='1';if(f){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'linear':'claude';}else if(/^(claude|notion|vercel|linear|supabase|stripe)$/.test(s)){t=s;}}catch(e){}r.setAttribute('data-theme',t);r.setAttribute('data-theme-mode',/^(linear|supabase|stripe)$/.test(t)?'dark':'light');})();</script>
+    - '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Noto+Serif+SC:wght@400;700&family=LXGW+WenKai+Screen&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Noto+Serif+SC:wght@400;700&family=LXGW+WenKai+Screen&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Noto+Serif+SC:wght@400;700&family=LXGW+WenKai+Screen&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"></noscript>'
     - <link rel="stylesheet" href="/css/theme-system.css?v={{cache_bust}}">
     - <link rel="stylesheet" href="/css/publish-button.css?v={{cache_bust}}">
     - <link rel="stylesheet" href="/css/hide-rightside.css?v={{cache_bust}}">
@@ -243,7 +261,7 @@ inject:
       <div id="music-panel">
         <div class="panel-header">
           <span>🎧 Now Playing</span>
-          <button id="btn-close" title="关闭">✕</button>
+          <button id="btn-close" title="关闭" aria-label="关闭播放器"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
         <div id="player-embed-container"></div>
       </div>

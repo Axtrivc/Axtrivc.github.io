@@ -1,91 +1,64 @@
-/* ============================================================
-   Axtrivc's Blog — Standalone Theme Loader
-   用于 source/ 下独立 HTML 页面（music / football / espanol）
-   与 theme-system.js 共享主题定义，避免重复维护配色
-   ============================================================ */
+/* Standalone pages share the main site's data-theme contract. */
 (function () {
   'use strict';
 
   var STORAGE_KEY_THEME = 'axtrivc_theme_v2';
+  var STORAGE_KEY_SYSTEM = 'axtrivc_theme_follow_system';
+  var MODES = { claude: 'light', notion: 'light', vercel: 'light', linear: 'dark', supabase: 'dark', stripe: 'dark' };
+  var LEGACY = { 'wechat-classic': 'claude', 'lake-blue': 'notion', 'haze-blue': 'vercel', 'beige-lite': 'claude', 'lemon-indigo': 'stripe' };
+  var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
-  var THEME_STYLES = {
-    'wechat-classic': {
-      bg: '#FFFFFF', body: '#FFFFFF', card: '#FFFFFF',
-      text: '#191919', heading: '#0A3D2A', secondary: '#7A7A7A', accent: '#07C160',
-      border: '#EDEDED', navText: '#191919', navTextHover: '#07C160'
-    },
-    'lake-blue': {
-      bg: '#F4FBFF', body: '#F4FBFF', card: '#FFFFFF',
-      text: '#191919', heading: '#0C447C', secondary: '#5A9EC9', accent: '#10AEFF',
-      border: 'rgba(16,174,255,0.18)', navText: '#0C447C', navTextHover: '#10AEFF'
-    },
-    'haze-blue': {
-      bg: '#FAFBFC', body: '#FAFBFC', card: '#FFFFFF',
-      text: '#2D3748', heading: '#2D3748', secondary: '#718096', accent: '#4A5568',
-      border: '#EAECEF', navText: '#2D3748', navTextHover: '#4A5568'
-    },
-    'beige-lite': {
-      bg: '#FFFCF5', body: '#FFFCF5', card: '#FFFFFF',
-      text: '#3A2A1A', heading: '#3A2A1A', secondary: '#9A8866', accent: '#8B6F47',
-      border: '#EFE8DA', navText: '#3A2A1A', navTextHover: '#8B6F47'
-    },
-    'lemon-indigo': {
-      bg: '#FAFAFA', body: '#FAFAFA', card: '#FFFFFF',
-      text: '#1E3A8A', heading: '#1E3A8A', secondary: '#4A5568', accent: '#F5C518',
-      border: '#C7D2FE', navText: '#1E3A8A', navTextHover: '#B45309'
-    }
-  };
-
-  var DEFAULT_THEME = 'wechat-classic';
-
-  function applyTheme(themeId) {
-    var t = THEME_STYLES[themeId] || THEME_STYLES[DEFAULT_THEME];
-    var root = document.documentElement;
-    root.style.setProperty('--theme-bg', t.bg);
-    root.style.setProperty('--theme-body', t.body);
-    root.style.setProperty('--theme-card', t.card);
-    root.style.setProperty('--theme-text', t.text);
-    root.style.setProperty('--theme-heading', t.heading);
-    root.style.setProperty('--theme-secondary', t.secondary);
-    root.style.setProperty('--theme-accent', t.accent);
-    root.style.setProperty('--theme-border', t.border);
-    root.style.setProperty('--theme-nav-text', t.navText);
-    root.style.setProperty('--theme-nav-hover', t.navTextHover);
-    // 脚本在 <head> 同步加载, 此时 document.body 尚不存在 — 判空跳过,
-    // CSS 变量照设 (挂在 documentElement 上), body 相关赋值待 DOMContentLoaded 补齐
-    if (!document.body) return;
-    document.body.style.backgroundColor = t.body;
-    document.body.style.color = t.text;
-    document.body.setAttribute('data-theme', themeId);
+  function get(key) {
+    try { return localStorage.getItem(key); } catch (_) { return null; }
+  }
+  function set(key, value) {
+    try { localStorage.setItem(key, value); } catch (_) { /* Storage may be disabled. */ }
+  }
+  function normalize(id) {
+    id = LEGACY[id] || id;
+    return MODES[id] ? id : 'claude';
+  }
+  function followingSystem() { return get(STORAGE_KEY_SYSTEM) === '1'; }
+  function current() {
+    if (followingSystem()) return media && media.matches ? 'linear' : 'claude';
+    return normalize(get(STORAGE_KEY_THEME) || 'claude');
   }
 
-  function getCurrentTheme() {
-    try {
-      return localStorage.getItem(STORAGE_KEY_THEME) || DEFAULT_THEME;
-    } catch (e) {
-      return DEFAULT_THEME;
+  function apply(id, persist) {
+    id = normalize(id);
+    if (persist) {
+      set(STORAGE_KEY_THEME, id);
+      set(STORAGE_KEY_SYSTEM, '0');
     }
+    var mode = MODES[id];
+    document.documentElement.setAttribute('data-theme', id);
+    document.documentElement.setAttribute('data-theme-mode', mode);
+    document.documentElement.style.colorScheme = mode;
+    if (document.body) {
+      document.body.setAttribute('data-theme', id);
+      document.body.setAttribute('data-theme-custom', id);
+    }
+    var detail = { id: id, mode: mode, followSystem: followingSystem() };
+    window.dispatchEvent(new CustomEvent('themechange', { detail: detail }));
+    window.dispatchEvent(new CustomEvent('axtrivc:theme-change', { detail: detail }));
   }
 
-  // 立即应用 CSS 变量, 避免 FOUC (无闪烁); body 就绪后再补 body 相关赋值
-  applyTheme(getCurrentTheme());
+  apply(current());
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      applyTheme(getCurrentTheme());
-    });
+    document.addEventListener('DOMContentLoaded', function () { apply(current()); });
+  }
+  window.addEventListener('storage', function (event) {
+    if (event.key === STORAGE_KEY_THEME || event.key === STORAGE_KEY_SYSTEM) apply(current());
+  });
+  if (media) {
+    var onChange = function () { if (followingSystem()) apply(current()); };
+    if (media.addEventListener) media.addEventListener('change', onChange);
+    else if (media.addListener) media.addListener(onChange);
   }
 
-  // 多标签页同步：storage 事件在另一个标签页修改 localStorage 时触发
-  window.addEventListener('storage', function (e) {
-    if (e.key === STORAGE_KEY_THEME && e.newValue) {
-      applyTheme(e.newValue);
-    }
-  });
-
-  // 暴露 API 给页面脚本（例如主题切换调试）
   window.AxtrivcStandaloneTheme = {
-    apply: applyTheme,
-    current: getCurrentTheme,
-    themes: THEME_STYLES
+    apply: function (id) { apply(id, true); },
+    current: current,
+    themes: MODES
   };
 })();

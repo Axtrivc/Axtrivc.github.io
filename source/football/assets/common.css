@@ -4,10 +4,9 @@
    保留球队/联赛品牌色（barca-red 等装饰元素）
    ============================ */
 
-/* 主题 CSS 变量由 standalone-theme.js 设置：
+/* 六套主题变量由 /css/theme-system.css 提供，standalone-theme.js 切换 data-theme：
    --theme-bg / --theme-body / --theme-card / --theme-text
-   --theme-heading / --theme-secondary / --theme-accent
-   --theme-border / --theme-nav-text / --theme-nav-hover
+   --theme-heading / --theme-secondary / --theme-accent / --theme-border
    下面仅保留页面内固有的装饰色 */
 
 :root {
@@ -296,9 +295,10 @@ body {
 /* 关注球队横条 */
 .follow-bar {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 10px 22px 16px;
-  overflow-x: auto;
+  overflow-x: visible;
 }
 .follow-bar::-webkit-scrollbar { display: none; }
 .follow-chip {

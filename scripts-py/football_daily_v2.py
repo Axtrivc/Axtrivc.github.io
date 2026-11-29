@@ -86,7 +86,8 @@ except OSError:
 # 北京时间
 BJ = timezone(timedelta(hours=8))
 
-ESPN_TEAM_LOGO = 'https://a.espncdn.com/i/teamlogos/soccer/500'
+# 关注球队队徽已随站点本地托管，避免 CDN 失败或 lazyload 造成空白。
+ESPN_TEAM_LOGO = '/football/assets/logos'
 ESPN_LEAGUE_LOGO = 'https://a.espncdn.com/i/leaguelogos/soccer/500'
 
 # ==================== 关注球队 (ESPN team IDs, 2026-07 逐一实测) ====================
@@ -1286,6 +1287,7 @@ def update_archive_index():
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>足球日报 · 归档</title>
+  <link rel="stylesheet" href="/css/theme-system.css" />
   <link rel="stylesheet" href="/football/assets/common.css" />
   <script src="/js/standalone-theme.js"></script>
 </head>

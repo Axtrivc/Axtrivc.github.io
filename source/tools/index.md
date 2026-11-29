@@ -7,6 +7,8 @@ aside: false
 ---
 
 <style>
+/* 保留 front matter 的 SEO 标题与正文 hero，只隐藏 Butterfly 的重复页标题。 */
+#page > .page-title { display: none; }
 .tools-page { max-width: 800px; margin: 0 auto; padding: 20px; }
 .tools-hero { text-align: center; padding: 30px 0 24px; }
 .tools-hero h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; color: var(--theme-heading, #1a1a1a); margin-bottom: 6px; }
@@ -81,12 +83,15 @@ aside: false
 
 .btn-primary {
   padding: 10px 28px;
-  background: var(--theme-accent-current, #07C160);
-  color: #fff; border: none; border-radius: 8px;
+  background: var(--accent-button, #B84A2E);
+  color: var(--accent-contrast, #fff); border: none; border-radius: 8px;
   font-size: 14px; font-weight: 700; cursor: pointer;
   transition: background 0.2s;
 }
-.btn-primary:hover { background: var(--theme-heading, #0A3D2A); }
+.btn-primary:hover {
+  background: var(--accent-secondary, #8C5B3D);
+  color: var(--accent-contrast, #fff);
+}
 .btn-secondary {
   padding: 10px 28px;
   background: color-mix(in srgb, var(--theme-accent-current, #07C160) 10%, var(--theme-card-current, #fff));
@@ -217,12 +222,12 @@ aside: false
     <p>一些实用的小工具，纯前端运行，数据不离开浏览器</p>
   </div>
 
-  <!-- ToolHub 完整版入口：指向子域名 toolhub.axtrivc.com(120+ 英文工具),传递主域权重 -->
+  <!-- ToolHub 完整版入口：指向子域名 toolhub.axtrivc.com(351+ 英文工具),传递主域权重 -->
   <a href="https://toolhub.axtrivc.com" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:30px">
-    <div style="background:linear-gradient(135deg,#07C160 0%,#0A8B47 100%);border-radius:14px;padding:22px 24px;color:#fff;display:flex;align-items:center;gap:16px;box-shadow:0 4px 18px rgba(7,193,96,0.25);transition:transform 0.25s">
+    <div style="background:linear-gradient(135deg,var(--accent-button) 0%,var(--accent-secondary) 100%);border-radius:14px;padding:22px 24px;color:var(--accent-contrast);display:flex;align-items:center;gap:16px;box-shadow:0 4px 18px color-mix(in srgb,var(--accent-button) 25%,transparent);transition:transform 0.25s">
       <div style="font-size:36px">🚀</div>
-      <div style="flex:1">
-        <div style="font-size:17px;font-weight:800;margin-bottom:3px">ToolHub — 120+ Free Online Tools</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:17px;font-weight:800;margin-bottom:3px">ToolHub — 351+ Free Online Tools</div>
         <div style="font-size:13px;opacity:0.92">Calculators, converters, developer & text tools. Free, no signup, runs in your browser.</div>
       </div>
       <div style="font-size:20px">→</div>

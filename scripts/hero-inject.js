@@ -98,7 +98,7 @@ hexo.extend.filter.register('after_render:html', function (data) {
   const sectionMatch = heroSrc.match(/<section class="hero"[\s\S]*?<\/section>/);
   if (!sectionMatch) return data;
   const heroSection = stripTodDebugPanel(sectionMatch[0])
-    .replace('src="hero-static.jpg"', 'src="/hero/hero-static.jpg"');
+    .replace('src="hero-static.webp"', 'src="/hero/hero-static.webp"');
 
   const styleMatch = heroSrc.match(/<style>([\s\S]*?)<\/style>/);
   let heroCss = styleMatch ? styleMatch[1] : '';
@@ -192,7 +192,7 @@ body.hero-page-active #web_bg {
   background-color: #0E2F7E !important;
 }
 body.hero-released #web_bg {
-  background-color: #FFFFFF !important;
+  background-color: var(--page-bg, #FAF8F5) !important;
 }
 
 /* ── nav：hero 阶段透明 + 白字 ── */
@@ -324,21 +324,7 @@ body.hero-released #nav #toggle-menu {
   text-shadow: none !important;
 }
 
-/* 卡片融底 */
-body.hero-page-active #article-container,
-body.hero-page-active .recent-post-item,
-body.hero-page-active .card-widget,
-body.hero-page-active .card-recent-post,
-body.hero-page-active #recent-posts > .recent-post-item {
-  border-color: transparent !important;
-  box-shadow: none !important;
-}
-body.hero-page-active .recent-post-item {
-  background: transparent !important;
-}
-body.hero-page-active .card-widget {
-  background: transparent !important;
-}
+/* 主列表外壳透明；卡片与侧栏保留当前主题的表面、边框和阴影。 */
 body.hero-page-active #recent-posts {
   background: transparent !important;
 }
@@ -521,7 +507,7 @@ body.hero-leaving .hero-scroll-hint {
   // typed 副标题（分阶段 setTimeout: 打字 150ms/字, 停留 1s, 删除 70ms/字）
   // 文案池 90 条不重复, 每次访问洗牌随机播放, 一轮播完前不重复
   var lines = [
-    '水满则溢,月盈则亏',
+    '水满则溢，月盈则亏',
     '行到水穷处,坐看云起时',
     '欲穷千里目,更上一层楼',
     '人生若只如初见,何事秋风悲画扇',
@@ -609,7 +595,7 @@ body.hero-leaving .hero-scroll-hint {
     '山高路远,看世界,也找自己',
     '风物长宜放眼量',
     '永远相信美好的事情即将发生'
-  ];
+  ].map(function (line) { return line.replace(/,/g, '，'); });
   var el = document.getElementById('hero-typed-text');
   if (el && reduceMotion) {
     el.textContent = lines[0];
@@ -769,3 +755,16 @@ body.hero-leaving .hero-scroll-hint {
   hexo.log.info('[hero-inject] ✅ v13 单 pipeline + 原生滚动: ' + canonical);
   return content;
 });
+
+// Butterfly 的 lazyload 会在较晚的 after_render 阶段把 Hero 静帧也改成
+// 1x1 占位图。静帧同时承担弱设备兜底和 GPU 预热，必须在最终 HTML 中保持
+// 真实 eager 资源；这里只还原这一张图，不影响文章与侧栏的延迟加载。
+hexo.extend.filter.register('after_render:html', function (data) {
+  if (!data || typeof data !== 'string' || data.indexOf('id="heroStill"') === -1) return data;
+  return data.replace(/<img\b(?=[^>]*\bid=["']heroStill["'])[^>]*>/, function (image) {
+    return image
+      .replace(/\sdata-lazy-src=(["']).*?\1/, '')
+      .replace(/\ssrc=(["']).*?\1/, ' src="/hero/hero-static.webp"')
+      .replace(/\sloading=(["']).*?\1/, ' loading="eager"');
+  });
+}, 100);

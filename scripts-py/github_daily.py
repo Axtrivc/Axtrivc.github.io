@@ -70,7 +70,7 @@ def github_auth_headers():
         if token:
             headers["Authorization"] = f"Bearer {token}"
             return headers, name
-    return headers, "未配置（仅公开数据）"
+    return headers, "无（仅公开数据）"
 
 
 def validate_github_api_url(url: str):

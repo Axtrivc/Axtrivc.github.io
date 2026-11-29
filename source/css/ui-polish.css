@@ -301,10 +301,12 @@ body:not(.hero-page-active) #page-header #nav #toggle-menu {
 /* ── E. 目录卡右上角阅读进度:大号灰斜体 → 小徽标 ───────────── */
 #aside-content #card-toc .toc-percentage {
   float: right;
-  margin-top: -4px;
+  display: inline-block;
+  margin-top: 2px;
   font-size: 12px;
   font-style: normal;
   font-weight: 600;
+  line-height: 1.4;
   color: var(--theme-secondary-current, #7A7A7A);
   background: transparent;
 }

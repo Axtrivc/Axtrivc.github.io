@@ -9,6 +9,15 @@
   const hero = document.getElementById("hero");
   const fpsMeter = document.getElementById("fpsMeter");
   const heroStill = document.getElementById("heroStill");
+  const HERO_STILL_URL = "/hero/hero-static.webp";
+  // Butterfly's site-wide lazyload rewrites every image to a 1x1 GIF. The hero
+  // still is the actual fallback, not deferred content: restore its eager URL
+  // before any GPU/static early return so weak devices always get the sunrise.
+  if (heroStill) {
+    heroStill.src = HERO_STILL_URL;
+    heroStill.loading = "eager";
+    heroStill.removeAttribute("data-lazy-src");
+  }
   // live 预热兜底: shader 在后台编译期间 canvas 还是不透明的黑布——先把日出
   // 静态图盖在上面, 等 live 场景淡起过半再交叉淡出(见 loop 内 heroWarmupStill)。
   let heroWarmupStill = false;
@@ -1842,7 +1851,7 @@
   // null location there, and uniform1f on null is a silent no-op — so one list
   // serves both layer programs.
   const SKY_SYNC = [
-    "res", "time", "tod", "viewHorizon", "noiseOn",
+    "res", "time", "tod", "aurHue", "viewHorizon", "noiseOn",
     "twilight", "twRadius", "twEllipse", "twEllipseX", "twSunZone",
     "aurSpeed", "aurOriginY",
   ];
@@ -2138,12 +2147,12 @@
   });
 
   let sceneHDev = 0;              // 场景区(100dvh)设备高; canvas 高 = sceneHDev + 尾部溶解区(v9)
-  let pageBg = [1.0, 1.0, 1.0];   // 尾部溶解目标色 = --page-bg(themechange 同步)
+  let pageBg = [1.0, 1.0, 1.0];   // 尾部溶解目标色 = --bg-canvas(themechange 同步)
 
   // 读取 --page-bg → u_pageBg。hex 与 rgb() 都接; 解析失败保持上一色(初始白)。
   function readPageBg() {
     let v = '';
-    try { v = (getComputedStyle(document.documentElement).getPropertyValue('--page-bg') || '').trim(); } catch (e) {}
+    try { v = (getComputedStyle(document.documentElement).getPropertyValue('--bg-canvas') || '').trim(); } catch (e) {}
     const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(v);
     if (m) {
       let hx = m[1];
@@ -2682,6 +2691,51 @@
   let todSpeed = 1.0;
   function nowMin() { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  // Theme-linked lighting. Auto means "follow the active design system";
+  // visitors can explicitly hold golden hour or the aurora night with the
+  // unobtrusive capsule in source/hero/index.html.
+  let heroThemeId = document.documentElement.getAttribute('data-theme') || 'claude';
+  let heroLightingMode = 'auto';
+  function themeIsDark() {
+    return heroThemeId === 'linear' || heroThemeId === 'supabase' || heroThemeId === 'stripe';
+  }
+  function themeAuroraHue() {
+    if (heroThemeId === 'supabase') return 0.0;       // locked emerald
+    if (heroThemeId === 'linear' || heroThemeId === 'stripe') return 1.0; // indigo/violet
+    return 0.0;
+  }
+  function themeTimeTarget() { return themeIsDark() ? 0 : 405; } // midnight / 06:45
+  function updateLightingUI() {
+    document.querySelectorAll('[data-hero-time]').forEach(function (button) {
+      const active = button.getAttribute('data-hero-time') === heroLightingMode;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+  function setLightingMode(mode) {
+    if (mode !== 'auto' && mode !== 'golden' && mode !== 'night') return;
+    heroLightingMode = mode;
+    todAuto = mode === 'auto';
+    updateLightingUI();
+  }
+  function onHeroThemeChange(event) {
+    heroThemeId = (event && event.detail && event.detail.id)
+      || document.documentElement.getAttribute('data-theme') || 'claude';
+    readPageBg();
+    updateLightingUI();
+  }
+  window.addEventListener('themechange', onHeroThemeChange);
+  window.addEventListener('axtrivc:theme-change', onHeroThemeChange);
+  document.querySelectorAll('[data-hero-time]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      setLightingMode(button.getAttribute('data-hero-time'));
+    });
+  });
+  updateLightingUI();
+  new MutationObserver(function () { onHeroThemeChange(); }).observe(document.documentElement, {
+    attributes: true, attributeFilter: ['data-theme']
+  });
   // Always-flattering day/night cycle: time advances through a FULL day
   // — sunrise, daytime, sunset, night all happen — but a monotonic warp
   // lingers on the dawn & dusk golden hours and moves quickest across
@@ -2690,14 +2744,20 @@
   const TOD_CYCLE_MS = 90000;              // one full (warped) day ~90s
   const HERO_LIVE_STOP_MS = TOD_CYCLE_MS;  // stop after the full scene cycle, not just the intro
   const TOD_DWELL    = 0.60;               // dawn/dusk dwell strength (0..<1)
-  const todStartMin = 510;                 // 08:30
+  const todStartMin = themeTimeTarget();
+  let todCurrentMin = todStartMin;
+  let todTransitionTS = -1;
   let todBaseMin = todStartMin;            // linear, unwarped minute at todStartTS
   let todStartTS = -1;                     // set from the rAF clock on 1st frame
   let todLinearMin = todStartMin;
   let todLastTS = -1;
   if (todSlider) {
     todSlider.value = String(todStartMin);
-    todSlider.addEventListener("input", () => { todAuto = false; });
+    todSlider.addEventListener("input", () => {
+      todAuto = false;
+      heroLightingMode = 'manual';
+      updateLightingUI();
+    });
   }
   if (timeSpeedSlider) {
     const applyTimeSpeed = () => {
@@ -2956,7 +3016,7 @@
   // so it stays constant for the whole night and can never flip mid-aurora.
   // 0 = green, 1 = violet. It simply ALTERNATES every night; the first colour
   // shown on this page load is picked at random.
-  let auroraHue = 0.0;
+  let auroraHue = themeAuroraHue();
   const auroraStart = Math.random() < 0.5 ? 0 : 1;   // random first colour at load
   function nightHue(nightIndex) {
     const parity = (((nightIndex % 2) + 2) % 2);      // 0,1,0,1 … (handles negatives)
@@ -2974,36 +3034,48 @@
 
   function todFrac(ts) {
     let m;
-    if (todAuto) {
-      if (todStartTS < 0) todStartTS = ts;
-      const adv = (ts - todStartTS) * (1440 / TOD_CYCLE_MS) * todSpeed;
-      const linearMin = todBaseMin + adv;
-      todLinearMin = linearMin;
-      todLastTS = ts;
-      // night index advances at sunset (1080) so the latched colour spans the
-      // entire dark window (sunset → midnight → sunrise) without changing.
-      auroraHue = nightHue(Math.floor((linearMin - 1080) / 1440));
-      auroraSpeed = nightSpeed(Math.floor((linearMin - 1080) / 1440));
-      // Linear phase 0..1 → a monotonic warp that dwells on dawn (06:00)
-      // and dusk (18:00) and rushes midnight & noon, so the whole cycle
-      // still plays out but the flattering golden hours dominate.
-      const pl = (((linearMin % 1440) + 1440) % 1440) / 1440;
-      let pw = pl + (TOD_DWELL / (4.0 * Math.PI)) * Math.sin(4.0 * Math.PI * pl);
-      pw = ((pw % 1) + 1) % 1;
-      m = pw * 1440;
-      if (todSlider) todSlider.value = String(Math.floor(m));
-    } else {
+    if (heroLightingMode === 'manual') {
+      // The full preview shell still supports direct minute-by-minute scrubbing.
       m = todSlider ? (parseInt(todSlider.value, 10) || 0) : todStartMin;
+      todCurrentMin = m;
       auroraHue = nightHue(Math.floor((m - 1080) / 1440));
       auroraSpeed = nightSpeed(Math.floor((m - 1080) / 1440));
+    } else {
+      const target = heroLightingMode === 'golden' ? 405
+        : heroLightingMode === 'night' ? 0 : themeTimeTarget();
+      if (todTransitionTS < 0) {
+        todTransitionTS = ts;
+        todCurrentMin = target;
+        auroraHue = themeAuroraHue();
+      }
+      const dt = Math.max(0, Math.min(100, ts - todTransitionTS));
+      todTransitionTS = ts;
+      // Time-based easing is stable across 30/40/60fps and during a dropped frame.
+      const ease = 1 - Math.exp(-dt / 420);
+      todCurrentMin += (target - todCurrentMin) * ease;
+      if (Math.abs(target - todCurrentMin) < 0.01) todCurrentMin = target;
+      auroraHue += (themeAuroraHue() - auroraHue) * ease;
+      auroraSpeed = 1.38;
+      m = todCurrentMin;
+      if (todSlider) todSlider.value = String(Math.floor(m));
     }
     if (todLabel) {
       const mm = Math.floor(m);
-      todLabel.textContent =
-        pad2((mm / 60) | 0) + ":" + pad2(mm % 60) + (todAuto ? " · auto" : "");
+      const suffix = heroLightingMode === 'auto' ? ' · theme'
+        : heroLightingMode === 'manual' ? '' : ' · ' + heroLightingMode;
+      todLabel.textContent = pad2((mm / 60) | 0) + ":" + pad2(mm % 60) + suffix;
     }
     return m / 1440.0;
   }
+  window.riverHeroState = function () {
+    return {
+      theme: heroThemeId,
+      lightingMode: heroLightingMode,
+      tod: uMirror.tod,
+      auroraHue: uMirror.aurHue,
+      pageBg: pageBg.slice()
+    };
+  };
 
   if (reduce) {
     // Reduced motion: skip the boot, headline shown statically
@@ -3012,7 +3084,7 @@
     setChrome(false);                       // reveal header (inline starts hidden)
     gl.uniform1f(U.boot, 0.0);
     setU1f("tod", U.tod, todFrac(0));       // static (reduced motion)
-    gl.uniform1f(U.aurHue, auroraHue);
+    setU1f("aurHue", U.aurHue, auroraHue);
     setU1f("aurSpeed", U.aurSpeed, auroraSpeed);
     paintText(performance.now());
     uploadText();
@@ -3336,7 +3408,7 @@
       }
 
       setU1f("tod", U.tod, todFrac(now));    // rAF clock (advances here) — 天空昼夜同步
-      gl.uniform1f(U.aurHue, auroraHue);
+      setU1f("aurHue", U.aurHue, auroraHue);
       setU1f("aurSpeed", U.aurSpeed, auroraSpeed);  // 镜像: 极光漂移速度同步到天空 pass
 
       // Pointer parallax: exponential follow + influence ramp. 幅度上限

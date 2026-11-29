@@ -7,6 +7,8 @@ aside: false
 ---
 
 <style>
+/* 保留 front matter 的 SEO 标题与正文 hero，只隐藏 Butterfly 的重复页标题。 */
+#page > .page-title { display: none; }
 .board-page { max-width: 700px; margin: 0 auto; padding: 20px; }
 .board-hero { text-align: center; padding: 30px 0 20px; }
 .board-hero h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; color: var(--theme-heading, #1a1a1a); margin-bottom: 6px; }
@@ -57,12 +59,15 @@ aside: false
 }
 .btn-submit {
   display: block; width: 100%; padding: 12px;
-  background: var(--theme-accent-current, #07C160);
-  color: #fff; border: none; border-radius: 10px;
+  background: var(--accent-button, #B84A2E);
+  color: var(--accent-contrast, #fff); border: none; border-radius: 10px;
   font-size: 14px; font-weight: 700; cursor: pointer;
   transition: background 0.2s; margin-top: 6px;
 }
-.btn-submit:hover { background: var(--theme-heading, #0A3D2A); }
+.btn-submit:hover {
+  background: var(--accent-secondary, #8C5B3D);
+  color: var(--accent-contrast, #fff);
+}
 
 /* Messages */
 .msg-list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
@@ -117,7 +122,7 @@ aside: false
 }
 .msg-reply-form { display: flex; gap: 8px; margin-top: 8px; }
 .msg-reply-form input {
-  flex: 1; padding: 8px 12px;
+  flex: 1; min-width: 0; padding: 8px 12px;
   border: 1.5px solid var(--theme-border-current, #EDEDED);
   border-radius: 6px; font-size: 12px; outline: none;
   background: var(--theme-body-current, #faf8f4);
@@ -126,9 +131,14 @@ aside: false
 .msg-reply-form input:focus { border-color: var(--theme-accent-current, #07C160); }
 .msg-reply-form button {
   padding: 8px 16px;
-  background: var(--theme-accent-current, #07C160);
-  color: #fff; border: none; border-radius: 6px;
+  background: var(--accent-button, #B84A2E);
+  color: var(--accent-contrast, #fff); border: none; border-radius: 6px;
   font-size: 12px; cursor: pointer; white-space: nowrap;
+  transition: background 0.2s;
+}
+.msg-reply-form button:hover {
+  background: var(--accent-secondary, #8C5B3D);
+  color: var(--accent-contrast, #fff);
 }
 
 .msg-actions { padding-left: 46px; margin-top: 8px; }
