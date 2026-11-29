@@ -137,8 +137,8 @@ hexo.extend.filter.register('after_generate', function () {
 
   source = replaceOnce(
     source,
-    '      renderPagination(currentPage, nbPages, searchText)',
-    '      renderPagination(currentPage, nbPages)',
+    '    if (enablePagination) {\n      const nbPages = Math.ceil(currentResultItems.length / hitsPerPage)\n      renderPagination(currentPage, nbPages, searchText)\n    }',
+    '    if (enablePagination) renderPagination()',
     'remove unused pagination query flow'
   );
 
@@ -147,7 +147,9 @@ hexo.extend.filter.register('after_generate', function () {
     '  // Render pagination\n  const renderPagination',
     '\n\n  // Clear search results and stats',
     `  // Render pagination with DOM nodes; result counts never become HTML.
-  const renderPagination = (page, nbPages) => {
+  const renderPagination = () => {
+    const page = currentPage
+    const nbPages = Math.ceil(currentResultItems.length / hitsPerPage)
     const list = elements.paginationList
     if (nbPages <= 1) {
       elements.pagination.style.display = 'none'
