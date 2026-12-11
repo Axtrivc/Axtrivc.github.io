@@ -1,15 +1,9 @@
 (async function () {
-  // Always open at the top with the hero filling the screen. Browsers otherwise
-  // restore the previous scroll position on reload, landing partway down where
-  // the cream section below the hero shows through as a white band.
-  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  window.scrollTo(0, 0);
-
   const canvas = document.getElementById("asciiRiver");
   const hero = document.getElementById("hero");
   const fpsMeter = document.getElementById("fpsMeter");
   const heroStill = document.getElementById("heroStill");
-  const HERO_STILL_URL = "/hero/hero-static.webp";
+  const HERO_STILL_URL = heroStill?.getAttribute("src") || "/hero/hero-static.webp";
   // Butterfly's site-wide lazyload rewrites every image to a 1x1 GIF. The hero
   // still is the actual fallback, not deferred content: restore its eager URL
   // before any GPU/static early return so weak devices always get the sunrise.
@@ -22,6 +16,7 @@
   // 静态图盖在上面, 等 live 场景淡起过半再交叉淡出(见 loop 内 heroWarmupStill)。
   let heroWarmupStill = false;
   if (!canvas || !hero) return;
+  const cardMode = hero.hasAttribute("data-hero-card");
 
   const HERO_HEAD_LINE = "Axtrivc's Blog";
   const HERO_SUB_LINE  = "";  // sub 由主区 butterfly typed.js 显示 (hitokoto + '抽刀断水')
@@ -172,6 +167,7 @@
         heroStill.classList.remove("is-shown");
       }, { once: true });
     }
+    if (cardMode) return;
     animateStaticHeroText();
     document.body.classList.remove("booting");
     [document.getElementById("nav"),
@@ -1636,7 +1632,7 @@
       col += (hash(uv * u_res + u_time) - 0.5) * u_grain;
       // 尾部溶解: 场景 → --page-bg, smoothstep 两端导数为 0(无结节),
       // 溶解放在 vignette/grain 之后, 底部 = 纯 pageBg, 与 main 底色零色差。
-      float tailT = smoothstep(1.0, sceneK, uvS.y);
+      float tailT = sceneK > 1.0 ? smoothstep(1.0, sceneK, uvS.y) : 0.0;
       col = mix(col, u_pageBg, tailT);
       gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
     }
@@ -2223,6 +2219,7 @@
   function paintText(now) {
     const W = txCanvas.width, H = txCanvas.height;
     txCtx.clearRect(0, 0, W, H);
+    if (cardMode) return;
     txCtx.textBaseline = "alphabetic";
     txCtx.fillStyle = "#fff";
     const mx = Math.round(W * 0.085);
@@ -2332,6 +2329,7 @@
     document.querySelector(".tod-debug"),
   ];
   function setChrome(hidden) {
+    if (cardMode) return;
     chromeEls.forEach((el) => {
       if (!el) return;
       if (hidden) {
@@ -2413,18 +2411,11 @@
 
   let dpr = 1;
   function size() {
-    // hero is width:100% / height:100vh; guard the 0-width pre-layout case.
-    // Use window.innerWidth/Height (NOT hero.clientWidth/Height) so a min-height
-    // declaration on the container doesn't make the canvas taller than the
-    // visible viewport (causing a black letterbox strip when 100vh < min-height).
-    let w = window.innerWidth || 1280;
-    let hv = window.innerHeight || 720;
-    if (!(w > 2)) w = 1280;
-    if (!(hv > 2)) hv = 720;
-    // v9: canvas 向下延伸 tail CSS px —— 过渡并入动画本体(尾部在 shader 内溶解
-    // 到 --page-bg), 不再有独立渐变带。与 CSS 侧 clamp(240px, 32dvh, 420px) 一致。
-    const tail = Math.max(240, Math.min(420, Math.round(hv * 0.32)));
-    let h = hv + tail;
+    const rect = hero.getBoundingClientRect();
+    const w = Math.max(2, rect.width);
+    const hv = Math.max(2, rect.height);
+    const tail = cardMode ? 0 : Math.max(240, Math.min(420, Math.round(hv * 0.32)));
+    const h = hv + tail;
     readPageBg();
     // Base dpr capped at 1.0 (matches river.ai original — 2.25x fewer pixels
     // than 1.5 cap, the single biggest win for iGPU. CSS handles the visual
@@ -2440,7 +2431,7 @@
     const over = Math.max(cw, ch) / maxDim;
     if (over > 1.0) { cw = Math.round(cw / over); ch = Math.round(ch / over); }
     dpr = cw / Math.max(1, w);   // effective dpr (after the cap) for cell sizing
-    sceneHDev = Math.max(2, Math.round(hv * dpr));   // 场景区设备高(v9)
+    sceneHDev = cardMode ? ch : Math.max(2, Math.round(hv * dpr));   // 场景区设备高(v9)
     canvas.width = cw;
     canvas.height = ch;
     canvas.style.width = w + "px";
@@ -2766,33 +2757,11 @@
     if (!heroRevealDone || !heroTextLive) return;   // only matters after the intro slide
     if (heroTextSlides()) {
       setHeroTextOffset("x", heroTextTargetX);       // rest at the slid offset
-      heroScrollFade();                              // honour the current scroll position
     } else {
       heroTextLive.style.opacity = "0";              // too narrow / touch → stay hidden
     }
   }
   window.addEventListener("resize", refreshHeroTextForViewport, { passive: true });
-
-  // Fade the headline + subtitle out as the page scrolls so they never collide
-  // with the fixed nav logo. Reversible; only after the intro slide, slide layout
-  // only (the narrow/touch path keeps the centred text hidden anyway).
-  function heroScrollFade() {
-    if (!heroRevealDone || !heroTextLive || !heroTextSlides()) return;
-    // v13.1: body.hero-leaving 时 .hero-text 的 0.5s 渐隐交给 CSS — inline
-    // opacity 会压过 body.hero-leaving .hero-text{opacity:0},inline
-    // transition:"none" 又压掉 .hero-text{transition:opacity .5s ease},所以
-    // 只跳过写入不够,必须清掉 inline 让位,否则残留 inline 永久压住 CSS 规则。
-    // 回顶(≤60)离开 leaving 态后,后续 scroll 事件重新写入 inline,恢复逐帧跟踪。
-    if (document.body.classList.contains("hero-leaving")) {
-      heroTextLive.style.transition = "";
-      heroTextLive.style.opacity = "";
-      return;
-    }
-    heroTextLive.style.transition = "none";          // track scroll crisply (the intro fade-in is done)
-    const sf = Math.max(0, Math.min(1, 1 - window.scrollY / (window.innerHeight * 0.4)));
-    heroTextLive.style.opacity = String(sf);
-  }
-  window.addEventListener("scroll", heroScrollFade, { passive: true });
 
   // Time-of-day: defaults to the user's local clock; the debug slider
   // overrides it once dragged ("· live" tag drops off the label).
@@ -2808,14 +2777,14 @@
   // Theme-linked lighting. Auto means "follow the active design system";
   // visitors can explicitly hold golden hour or the aurora night with the
   // unobtrusive capsule in source/hero/index.html.
-  let heroThemeId = document.documentElement.getAttribute('data-theme') || 'claude';
+  let heroThemeId = document.documentElement.getAttribute('data-theme') || 'light';
   let heroLightingMode = 'auto';
   function themeIsDark() {
-    return heroThemeId === 'linear' || heroThemeId === 'supabase' || heroThemeId === 'stripe';
+    return heroThemeId === 'dark' || heroThemeId === 'linear' || heroThemeId === 'supabase' || heroThemeId === 'stripe';
   }
   function themeAuroraHue() {
     if (heroThemeId === 'supabase') return 0.0;       // locked emerald
-    if (heroThemeId === 'linear' || heroThemeId === 'stripe') return 1.0; // indigo/violet
+    if (heroThemeId === 'dark' || heroThemeId === 'linear' || heroThemeId === 'stripe') return 1.0; // indigo/violet
     return 0.0;
   }
   function themeTimeTarget() { return themeIsDark() ? 0 : 405; } // midnight / 06:45
@@ -3224,17 +3193,17 @@
     const ptrEnabled = !reduce && !window.matchMedia("(pointer: coarse)").matches;
     const ptr = { x: 0, y: 0, tx: 0, ty: 0, amt: 0, tAmt: 0, init: false };
     if (ptrEnabled) {
-      window.addEventListener("pointermove", function (e) {
+      hero.addEventListener("pointermove", function (e) {
         if (e.pointerType && e.pointerType !== "mouse") return;
-        const r = canvas.getBoundingClientRect();
+        const r = hero.getBoundingClientRect();
         if (r.bottom < 0 || r.top > window.innerHeight) { ptr.tAmt = 0; return; }
         ptr.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
-        ptr.ty = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight) * 2 - 1));
+        ptr.ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
         if (!ptr.init) { ptr.x = ptr.tx; ptr.y = ptr.ty; ptr.init = true; }
         ptr.tAmt = 1;
       }, { passive: true });
       const ptrOff = function () { ptr.tAmt = 0; };
-      document.addEventListener("pointerleave", ptrOff);
+      hero.addEventListener("pointerleave", ptrOff);
       window.addEventListener("blur", ptrOff);
     }
 
@@ -3289,6 +3258,7 @@
             heroStaticReleased = true;  // 冻结+释放完成: 之后真实 restore 不再重建
           }
         };
+        heroStill.parentElement?.querySelectorAll("source").forEach(source => source.remove());
         heroStill.src = url;
       }
       // If the capture failed we simply stop looping; the last drawn frame
@@ -3529,7 +3499,7 @@
       // (scrollY > 0.5vh)自动淡出,回顶恢复。context-restore 后 applyDefault
       // Uniforms 重置为居中,这里每帧重写,天然自愈。
       if (ptrEnabled) {
-        const ptrGate = ptr.tAmt && window.scrollY < window.innerHeight * 0.5 ? 1 : 0;
+        const ptrGate = ptr.tAmt ? 1 : 0;
         ptr.x += (ptr.tx - ptr.x) * 0.06;
         ptr.y += (ptr.ty - ptr.y) * 0.06;
         ptr.amt += (ptrGate - ptr.amt) * 0.05;
@@ -3577,7 +3547,7 @@
     }
 
     function startLoop() {
-      if (!heroCanRenderLive || looping || heroFrozen || heroCycleStopped) return;
+      if (!heroCanRenderLive || !heroVisible || looping || heroFrozen || heroCycleStopped) return;
       if (contextLost) return;   // wait for webglcontextrestored → rebuild → startLoop
       looping = true;
       loop(performance.now());   // first frame now; it self-schedules via rAF
@@ -3587,8 +3557,13 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (ents) {
         heroVisible = ents[0].isIntersecting;
-        if (heroVisible && heroCanRenderLive) startLoop();
-      }, { rootMargin: "200px 0px 200px 0px", threshold: 0 }).observe(hero);
+        if (heroVisible) startLoop();
+        else {
+          cancelAnimationFrame(loopRaf);
+          looping = false;
+          cam.lastNow = null;
+        }
+      }, { threshold: 0 }).observe(hero);
     }
 
     // 离开页面时立即停机，彻底释放 GPU 与主线程，杜绝切页掉帧、死锁与资源竞争

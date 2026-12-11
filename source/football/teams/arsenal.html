@@ -1,27 +1,13 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>阿森纳 · 足球日报</title>
-  <script src="/js/standalone-theme.js"></script>
-  <script src="/js/team-dynamic.js"></script>
-  <script src="/js/team-page.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="/football/assets/fonts.css" />
-  <link rel="stylesheet" href="/css/theme-system.css" />
-  <link rel="stylesheet" href="/football/assets/common.css" />
-</head>
-<body>
+---
+title: "阿森纳"
+layout: standalone
+magazineStandalone: true
+---
 
-  <div class="top-nav">
-    <a href="/football/">← 返回日报</a>
-    <span class="nav-sep">|</span>
-    <span class="nav-current">🔴 阿森纳</span>
-  </div>
-
-  <div class="team-hero" style="background: linear-gradient(180deg, #EF010718 0%, transparent 100%);">
+<script src="/js/team-dynamic.js"></script>
+<script src="/js/team-page.js"></script>
+<link rel="stylesheet" href="/football/assets/common.css" />
+<div class="team-hero">
     <div class="team-logo"><img src="/football/assets/logos/359.png" alt="阿森纳" loading="eager" onerror="this.parentNode.className='team-emoji'; this.parentNode.innerHTML='⚽';" /></div>
     <div class="team-text">
       <h1 class="team-name">阿森纳</h1>
@@ -113,6 +99,3 @@
     });
   });
   </script>
-
-</body>
-</html>

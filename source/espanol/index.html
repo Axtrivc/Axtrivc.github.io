@@ -1,21 +1,18 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>西班牙语学习中心 · Axtrivc's Blog</title>
-<meta name="description" content="西班牙语学习中心:A1 到 B2 分级课程、动词变位、虚拟式与过去时讲解,附随堂练习与学习进度追踪。">
-<link rel="stylesheet" href="/css/theme-system.css">
-<script src="/js/standalone-theme.js"></script>
+---
+title: "西班牙语学习中心"
+layout: standalone
+magazineStandalone: true
+---
+
 <style>
   /* ============================================================
      西班牙语学习中心 v2 - 单列流式布局
      字重对齐首页：body 600 / 标题 700-800 / label 500
      ============================================================ */
   :root {
-    --es-red: #c0392b;
-    --es-orange: #e07b39;
-    --es-soft: rgba(224,123,57,0.10);
+    --es-red: var(--accent-text);
+    --es-orange: var(--accent);
+    --es-soft: color-mix(in srgb, var(--accent) 10%, transparent);
     --green-ok: #16a34a;
     --red-wrong: #dc2626;
     --r-sm: 8px;
@@ -24,12 +21,11 @@
     --max-w: 760px;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body {
+  .espanol-standalone {
     background: var(--theme-body);
     color: var(--theme-text);
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Segoe UI", sans-serif;
+    font-family: var(--sans);
     font-size: 15px;
     font-weight: 500;
     line-height: 1.65;
@@ -674,25 +670,23 @@
       left: -5px;
     }
   }
+  .course-toolbar { display: flex; justify-content: flex-end; align-items: center; gap: 8px; max-width: 760px; margin: 16px auto 0; padding-inline: var(--gutter); color: var(--ink-2); }
+  .hero h1 { font-family: var(--serif); }
+  .level-row { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); overflow: visible; gap: 4px; }
+  .level-chip { min-width: 0; padding-inline: 4px; white-space: normal; }
+  .level-chip .chip-pct { margin-inline: 0; }
+  .tts-pill.active, .level-chip.active { color: var(--on-accent); }
 </style>
-</head>
-<body>
-
-<div class="top-nav">
-  <a href="/">首页</a>
-  <span class="nav-sep">|</span>
-  <span class="nav-current">🇪🇸 西班牙语学习中心</span>
-  <div class="nav-right">
+<div class="course-toolbar" aria-label="课程语速">
+    <span>语速</span>
     <button class="tts-pill" onclick="setSpeed(0.6,this)">慢</button>
     <button class="tts-pill active" onclick="setSpeed(0.9,this)">常</button>
     <button class="tts-pill" onclick="setSpeed(1.2,this)">快</button>
   </div>
-</div>
-
 <div class="container">
 
   <div class="hero">
-    <span class="hero-emoji"><svg role="img" aria-label="西班牙国旗" width="42" height="28" viewBox="0 0 42 28" focusable="false"><rect width="42" height="28" fill="#AA151B"/><rect y="7" width="42" height="14" fill="#F1BF00"/></svg></span>
+
     <h1>西班牙语学习中心</h1>
     <p class="hero-sub">从零基础到 C1 · 发音 · 语法 · 词汇 · 对话 · 习题</p>
     <div class="progress-line">
@@ -707,13 +701,13 @@
 
 </div>
 
-<div class="footer">© Axtrivc · 🇪🇸 西班牙语学习中心 · A1→C1 完整体系</div>
 
-<script src="data/courses-a1.js"></script>
-<script src="data/courses-a2.js"></script>
-<script src="data/courses-b1.js"></script>
-<script src="data/courses-b2.js"></script>
-<script src="data/courses-c1.js"></script>
+
+<script src="/espanol/data/courses-a1.js"></script>
+<script src="/espanol/data/courses-a2.js"></script>
+<script src="/espanol/data/courses-b1.js"></script>
+<script src="/espanol/data/courses-b2.js"></script>
+<script src="/espanol/data/courses-c1.js"></script>
 
 <script>
 // ════════════════════════════════════════════════════════════
@@ -1092,6 +1086,3 @@ function renderAll() {
 loadProgress();
 renderAll();
 </script>
-
-</body>
-</html>

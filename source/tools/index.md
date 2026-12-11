@@ -28,12 +28,12 @@ aside: false
 }
 .tool-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--theme-accent-current, #07C160) 18%, transparent);
-  border-color: var(--theme-accent-current, #07C160);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--theme-accent-current, var(--accent)) 18%, transparent);
+  border-color: var(--theme-accent-current, var(--accent));
 }
 .tool-card.active {
-  border-color: var(--theme-accent-current, #07C160);
-  box-shadow: 0 4px 16px color-mix(in srgb, var(--theme-accent-current, #07C160) 22%, transparent);
+  border-color: var(--theme-accent-current, var(--accent));
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--theme-accent-current, var(--accent)) 22%, transparent);
 }
 .tool-icon { font-size: 32px; margin-bottom: 10px; }
 .tool-name { font-weight: 700; color: var(--theme-heading, #1a1a1a); font-size: 15px; margin-bottom: 4px; }
@@ -76,7 +76,7 @@ aside: false
   box-sizing: border-box;
 }
 .input-group input:focus, .input-group select:focus {
-  border-color: var(--theme-accent-current, #07C160);
+  border-color: var(--theme-accent-current, var(--accent));
 }
 .form-row { display: flex; gap: 12px; margin-bottom: 16px; }
 .form-row .input-group { flex: 1; margin-bottom: 0; }
@@ -94,20 +94,20 @@ aside: false
 }
 .btn-secondary {
   padding: 10px 28px;
-  background: color-mix(in srgb, var(--theme-accent-current, #07C160) 10%, var(--theme-card-current, #fff));
+  background: color-mix(in srgb, var(--theme-accent-current, var(--accent)) 10%, var(--theme-card-current, #fff));
   color: var(--theme-text, #2D3748);
   border: 1px solid var(--theme-border-current, #EDEDED);
   border-radius: 8px; font-size: 14px; cursor: pointer;
   transition: background 0.2s;
 }
 .btn-secondary:hover {
-  background: color-mix(in srgb, var(--theme-accent-current, #07C160) 18%, var(--theme-card-current, #fff));
+  background: color-mix(in srgb, var(--theme-accent-current, var(--accent)) 18%, var(--theme-card-current, #fff));
 }
 
 .result-box {
   background: linear-gradient(135deg,
-    color-mix(in srgb, var(--theme-accent-current, #07C160) 6%, var(--theme-card-current, #fff)) 0%,
-    color-mix(in srgb, var(--theme-accent-current, #07C160) 10%, var(--theme-card-current, #fff)) 100%);
+    color-mix(in srgb, var(--theme-accent-current, var(--accent)) 6%, var(--theme-card-current, #fff)) 0%,
+    color-mix(in srgb, var(--theme-accent-current, var(--accent)) 10%, var(--theme-card-current, #fff)) 100%);
   border-radius: 12px; padding: 20px; margin-top: 20px;
 }
 .result-label {
@@ -116,14 +116,14 @@ aside: false
 }
 .result-value {
   font-size: 28px; font-weight: 800;
-  color: var(--theme-accent-current, #07C160);
+  color: var(--theme-accent-current, var(--accent));
 }
 .result-sub { font-size: 13px; color: var(--theme-secondary-current, #7A7A7A); margin-top: 6px; }
 
 /* GPA Specific */
 .gpa-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-bottom: 16px; }
 .gpa-table th {
-  background: color-mix(in srgb, var(--theme-accent-current, #07C160) 8%, var(--theme-card-current, #fff));
+  background: color-mix(in srgb, var(--theme-accent-current, var(--accent)) 8%, var(--theme-card-current, #fff));
   padding: 10px 12px; font-size: 12px; font-weight: 700;
   color: var(--theme-text, #2D3748); text-align: center;
 }
@@ -140,7 +140,7 @@ aside: false
   outline: none; background: var(--theme-card-current, #fff);
   color: var(--theme-text, #1a1a1a);
 }
-.gpa-table input:focus { border-color: var(--theme-accent-current, #07C160); }
+.gpa-table input:focus { border-color: var(--theme-accent-current, var(--accent)); }
 .gpa-table .btn-del {
   color: var(--theme-secondary-current, #a09080);
   cursor: pointer; font-size: 16px;
@@ -161,8 +161,8 @@ aside: false
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 .timer-circle.running {
-  border-color: var(--theme-accent-current, #07C160);
-  box-shadow: 0 0 30px color-mix(in srgb, var(--theme-accent-current, #07C160) 30%, transparent);
+  border-color: var(--theme-accent-current, var(--accent));
+  box-shadow: 0 0 30px color-mix(in srgb, var(--theme-accent-current, var(--accent)) 30%, transparent);
 }
 .timer-text {
   font-size: 42px; font-weight: 800;
@@ -175,12 +175,12 @@ aside: false
 /* Countdown Specific */
 .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; text-align: center; margin-bottom: 20px; }
 .countdown-item {
-  background: color-mix(in srgb, var(--theme-accent-current, #07C160) 8%, var(--theme-card-current, #fff));
+  background: color-mix(in srgb, var(--theme-accent-current, var(--accent)) 8%, var(--theme-card-current, #fff));
   border-radius: 12px; padding: 16px 8px;
 }
 .countdown-num {
   font-size: 36px; font-weight: 800;
-  color: var(--theme-accent-current, #07C160);
+  color: var(--theme-accent-current, var(--accent));
   font-variant-numeric: tabular-nums;
 }
 .countdown-unit { font-size: 12px; color: var(--theme-secondary-current, #7A7A7A); margin-top: 4px; }
@@ -196,7 +196,7 @@ aside: false
 .color-display { width: 100%; height: 80px; border-radius: 12px; margin-bottom: 16px; border: 2px solid var(--theme-border-current, #EDEDED); }
 .color-values { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .color-value {
-  background: color-mix(in srgb, var(--theme-accent-current, #07C160) 5%, var(--theme-card-current, #fff));
+  background: color-mix(in srgb, var(--theme-accent-current, var(--accent)) 5%, var(--theme-card-current, #fff));
   padding: 10px 14px; border-radius: 8px;
   font-family: 'Courier New', monospace; font-size: 13px;
   color: var(--theme-text, #2D3748);
@@ -204,7 +204,7 @@ aside: false
   cursor: pointer;
 }
 .color-value:hover {
-  background: color-mix(in srgb, var(--theme-accent-current, #07C160) 12%, var(--theme-card-current, #fff));
+  background: color-mix(in srgb, var(--theme-accent-current, var(--accent)) 12%, var(--theme-card-current, #fff));
 }
 .copy-hint { font-size: 10px; color: var(--theme-secondary-current, #c4b49a); }
 
@@ -334,7 +334,7 @@ aside: false
         <button class="btn-secondary" onclick="resetTimer()">重置</button>
       </div>
       <div style="margin-top:16px;font-size:13px;color:var(--theme-secondary-current, #7A7A7A)">
-        已完成 <strong id="pomodoroCount" style="color:var(--theme-accent-current, #07C160)">0</strong> 个番茄
+        已完成 <strong id="pomodoroCount" style="color:var(--theme-accent-current, var(--accent))">0</strong> 个番茄
       </div>
     </div>
   </div>
@@ -375,15 +375,15 @@ aside: false
   <!-- ========== Color Picker ========== -->
   <div class="tool-panel" id="panel-color">
     <div class="panel-title">🎨 颜色选择器</div>
-    <div class="color-display" id="colorDisplay" style="background:#07C160"></div>
+    <div class="color-display" id="colorDisplay" style="background:var(--accent)"></div>
     <div class="input-group">
-      <input type="color" id="colorPicker" value="#07C160" oninput="updateColor()" style="width:60px;height:40px;border:none;cursor:pointer;padding:0" />
+      <input type="color" id="colorPicker" value="var(--accent)" oninput="updateColor()" style="width:60px;height:40px;border:none;cursor:pointer;padding:0" />
     </div>
     <div class="color-values">
-      <div class="color-value" onclick="copyColor('hex', event)"><span id="colorHex">#07C160</span><span class="copy-hint">点击复制</span></div>
+      <div class="color-value" onclick="copyColor('hex', event)"><span id="colorHex">var(--accent)</span><span class="copy-hint">点击复制</span></div>
       <div class="color-value" onclick="copyColor('rgb', event)"><span id="colorRgb">rgb(7, 193, 96)</span><span class="copy-hint">点击复制</span></div>
       <div class="color-value" onclick="copyColor('hsl', event)"><span id="colorHsl">hsl(146, 93%, 39%)</span><span class="copy-hint">点击复制</span></div>
-      <div class="color-value" onclick="copyColor('css', event)"><span id="colorCss">color: #07C160</span><span class="copy-hint">点击复制</span></div>
+      <div class="color-value" onclick="copyColor('css', event)"><span id="colorCss">color: var(--accent)</span><span class="copy-hint">点击复制</span></div>
     </div>
   </div>
 

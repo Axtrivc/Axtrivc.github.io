@@ -1,0 +1,55 @@
+<% const home = magazine_home();
+const columns = [
+ { id:'01', short:'课程', name:'西语课程', meta:'A1 → C1 · 40 单元', title:'西班牙语，从零到 C1', href:'/espanol/', text:'40 个单元，发音、语法、对话和习题，进度存在本地。' },
+ { id:'02', short:'球场', name:'足球日报', meta:'早晚两份 · 关注 9 队', title:'每天两份足球简报', href:'/football/', text:'早报看赛程，晚报看战报，关注 9 支球队。' },
+ { id:'03', short:'工具', name:'ToolHub', meta:'351 个在线工具', title:'ToolHub', href:'/tools/', text:'351 个在线小工具，免登录，打开就用。' }
+]; %>
+<div class="home-stage">
+  <section class="home-hero" id="hero" data-hero-card aria-label="河谷暮色">
+    <canvas id="asciiRiver" aria-hidden="true"></canvas>
+    <picture>
+      <source media="(max-width: 767px)" srcset="/hero/intro-mobile.jpg">
+      <img id="heroStill" class="is-shown" src="/hero/intro-desktop.jpg" alt="日暮中的河谷与水面" fetchpriority="high">
+    </picture>
+    <div class="hero-caption">
+      <div class="hero-kicker mono"><span>AXTRIVC · </span>一个高中生的小角落</div>
+      <h1>热爱可抵<br><em>岁月</em></h1>
+      <p>记录西语、代码与球场。</p>
+    </div>
+    <div class="hero-meta mono">EL FÚTBOL ES VIDA.</div>
+  </section>
+  <div class="home-side">
+    <section class="recent-writing" aria-labelledby="recent-title">
+      <div class="section-rule"><h2 id="recent-title">最近写的</h2><a href="/articles/">全部<span>文章</span> →</a></div>
+      <ul class="recent-list">
+        <% home.recent.forEach(post => { %><li><time datetime="<%= post.iso %>"><%= post.date %></time><a href="<%= post.href %>"><%= post.title %></a><span class="category-pill"><%= post.category %></span></li><% }); %>
+      </ul>
+    </section>
+    <div class="column-cards">
+      <% columns.forEach(item => { %><a href="<%= item.href %>"><span class="mono"><%= item.id %></span><strong><%= item.name %></strong><small><%= item.meta %></small></a><% }); %>
+    </div>
+    <section class="today-card" data-today aria-label="今日简报">
+      <div class="today-head">
+        <div class="mono today-label" data-today-label>TODAY · <%= home.football.date %> <%= home.football.edition %></div>
+        <div role="tablist" aria-label="日报类型" class="today-tabs"><button id="today-football" type="button" role="tab" aria-controls="today-panel-football" aria-selected="true">足球</button><button id="today-github" type="button" role="tab" aria-controls="today-panel-github" aria-selected="false" tabindex="-1">GitHub</button></div>
+      </div>
+      <div id="today-panel-football" role="tabpanel" aria-labelledby="today-football" data-label="TODAY · <%= home.football.date %> <%= home.football.edition %>">
+        <h2 class="today-title"><%= home.football.title %></h2>
+        <% if (home.football.scores.length) { %>
+        <dl class="today-scores"><% home.football.scores.forEach(score => { %><div><dt><%= score.teams %></dt><dd><%= score.score %></dd></div><% }); %></dl>
+        <% } %>
+        <div class="today-foot"><span><%= home.football.counts %></span><a href="<%= home.football.href %>">看完整<%= home.football.edition || '日报' %> →</a></div>
+      </div>
+      <div id="today-panel-github" role="tabpanel" aria-labelledby="today-github" data-label="TODAY · <%= home.github.date %> GitHub" hidden>
+        <h2 class="today-title"><%= home.github.title %></h2>
+        <div class="today-foot"><a href="<%= home.github.href %>">看完整日报 →</a><a href="<%= home.github.archive %>">全部 GitHub 日报 →</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+<section class="home-columns" aria-label="专栏">
+  <% columns.forEach(item => { %><div class="home-column"><span class="mono"><%= item.id %> / <%= item.short %></span><h2><a href="<%= item.href %>"><%= item.title %></a></h2><p><%= item.text %></p>
+    <% if (item.id === '02') { %><div class="team-chips"><a href="/football/teams/barcelona.html">巴萨</a><a href="/football/teams/spain.html">西班牙</a><a href="/football/teams/mancity.html">曼城</a><a href="/football/teams/arsenal.html">阿森纳</a><a href="/football/" aria-label="其他五支关注球队">+5</a></div><% } %>
+  </div><% }); %>
+</section>
+<section class="home-archive" aria-labelledby="home-archive-title"><div class="section-rule"><h2 id="home-archive-title">原创归档</h2><a href="/articles/">全部文章 →</a></div><%- partial('years', { years: home.years }) %></section>

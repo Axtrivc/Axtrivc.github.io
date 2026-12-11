@@ -1,0 +1,20 @@
+<% const issue = magazine_football(page); %>
+<section class="page-frame football-archive">
+  <header class="section-rule"><h1>足球日报</h1><a href="/football.xml" class="mono">订阅日报</a></header>
+  <nav class="month-list" aria-label="日报月份">
+    <% issue.months.forEach(month => { %><a class="category-pill" href="<%= month.href %>" <% if(month.label === issue.label) { %>aria-current="page"<% } %>><%= month.label %></a><% }); %>
+  </nav>
+  <section class="archive-days" aria-label="本月日报">
+    <% issue.days.forEach(day => { %><div class="football-day">
+      <h2 class="mono"><%= day.label %></h2>
+      <% day.editions.forEach(edition => { %><a href="<%= edition.href %>"><span class="category-pill"><%= edition.name %></span><span><%= edition.title %></span></a><% }); %>
+    </div><% }); %>
+    <% if (!issue.days.length) { %><p>等待第一期日报。</p><% } %>
+  </section>
+  <section class="followed" aria-labelledby="followed-title">
+    <h2 id="followed-title">关注球队</h2>
+    <div class="team-chips">
+      <% issue.teams.forEach(team => { %><a href="/football/teams/<%= team[1] %>.html"><img alt="<%= team[2] %>" src="/football/assets/logos/<%= team[0] %>.png" width="22" height="22" loading="lazy"><%= team[2] %></a><% }); %>
+    </div>
+  </section>
+</section>

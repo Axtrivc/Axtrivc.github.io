@@ -1,0 +1,12 @@
+<% const library = magazine_library(page); %>
+<section class="page-frame article-list-page">
+  <h1><%= library.title %></h1>
+  <% if (!library.filtered) { %><div class="article-filters">
+    <label>归档 <select data-list-filter="year"><option value="">全部年份</option><% library.years.forEach(year => { %><option><%= year.label %></option><% }); %></select></label>
+    <label>分类 <select data-list-filter="category"><option value="">全部分类</option><% library.categories.forEach(name => { %><option><%= name %></option><% }); %></select></label>
+    <label>标签 <select data-list-filter="tag"><option value="">全部标签</option><% library.tags.forEach(name => { %><option><%= name %></option><% }); %></select></label>
+  </div><% } %>
+  <%- partial('years', { years: library.years }) %>
+  <p data-list-empty hidden>没有符合当前筛选的文章。</p>
+  <% if (page.prev_link || page.next_link) { %><nav class="article-pagination" aria-label="分页"><% if (page.prev_link) { %><a href="<%= url_for(page.prev_link) %>">← 上一页</a><% } %><% if (page.next_link) { %><a href="<%= url_for(page.next_link) %>">下一页 →</a><% } %></nav><% } %>
+</section>
