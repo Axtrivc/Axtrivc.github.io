@@ -10,9 +10,7 @@
        league: 'esp.1',         // 联赛 slug (赛程/积分榜/新闻共用)
        leagueName: '西甲',      // 展示用联赛中文名
        teamZh: '巴塞罗那',      // 本队中文名 (下一场标题用)
-       seasons: ['2026','2025'],// 赛程拉取的赛季 (按序合并去重)
-       standingsSeason: '2025', // 积分榜赛季; null/缺省 → 不加载积分榜
-       rosterSeason: '2025',    // 阵容数据赛季; null/缺省 → 不加载
+       scheduleLeagues: ['esp.1'], // 可选，其他参与赛事
        newsLeague: 'esp.1',     // 可选, 新闻接口联赛 (默认 = league)
        keywords: ['barcelona']  // 新闻关键词过滤
      })
@@ -32,18 +30,28 @@
     // textContent→innerHTML 不转引号, 但该结果会拼进 href="..." 等属性上下文, 需补转
     return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-  function fetchJSON(url) {
-    // AbortSignal.timeout 让挂起请求 8s 后 reject → 走 catch 渲染"加载失败",
-    // 否则 ESPN 慢/挂时骨架屏永不收场。旧浏览器无此 API 时回退裸 fetch。
-    var opts = {};
-    if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) {
-      opts.signal = AbortSignal.timeout(8000);
-    }
-    return fetch(url, opts).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    });
+  function currentSeason(league, now = new Date()) {
+    const parts = new Intl.DateTimeFormat('en', {
+      timeZone: 'Asia/Shanghai', year: 'numeric', month: 'numeric'
+    }).formatToParts(now);
+    const year = Number(parts.find(part => part.type === 'year').value);
+    const month = Number(parts.find(part => part.type === 'month').value);
+    return league === 'usa.1' || league === 'uefa.nations' || month >= 7 ? year : year - 1;
   }
+
+  function showStatus(loading, content, message) {
+    if (content) content.style.display = 'none';
+    if (loading) {
+      loading.style.display = '';
+      const status = document.createElement('div');
+      status.className = 'next-empty';
+      status.setAttribute('role', 'status');
+      status.textContent = message;
+      loading.replaceChildren(status);
+    }
+  }
+
+  const LOAD_FAILED = '加载失败，稍后自动重试';
 
   /* 赛事名中文化 (按 ESPN league.name 匹配) */
   var COMP_CN = [
@@ -134,31 +142,26 @@
   function venueOf(cfg, e) { return e.home.id === String(cfg.teamId) ? '主' : '客'; }
 
   /* ---------- 赛程: 下一场 + 最近5场 ---------- */
-  function loadMatches(cfg) {
-    var urls = (cfg.seasons || []).map(function (s) {
-      return ESPN_SITE + cfg.league + '/teams/' + cfg.teamId + '/schedule?season=' + s;
-    });
-    return Promise.all(urls.map(function (u) { return fetchJSON(u).catch(function () { return null; }); }))
-      .then(function (datas) {
-        // 区分"全部请求失败"与"真无赛程": 全失败时不能伪装成休赛期
-        var allFailed = urls.length > 0 && datas.every(function (d) { return !d; });
-        var seen = {}, evs = [];
-        datas.forEach(function (d) {
-          ((d && d.events) || []).forEach(function (e) {
-            var n = normEvent(e);
-            if (n.id && !seen[n.id] && n.home && n.away) { seen[n.id] = 1; evs.push(n); }
-          });
-        });
-        renderNext(cfg, evs, allFailed);
-        renderRecent(cfg, evs);
-      })
-      .catch(function (err) {
-        console.warn('赛程加载失败:', err);
-        var el = $('nextLoading');
-        if (el) el.innerHTML = '<div class="next-empty">加载失败, 稍后自动重试</div>';
-        var rl = $('recentLoading');
-        if (rl) rl.innerHTML = '<div class="next-empty">加载失败, 稍后自动重试</div>';
+  function loadMatches(cfg, season) {
+    const urls = (cfg.scheduleLeagues || [cfg.league]).flatMap(league =>
+      [season, season - 1].map(year =>
+        ESPN_SITE + league + '/teams/' + cfg.teamId + '/schedule?season=' + year));
+    return Promise.allSettled(urls.map(url => TeamDynamic.fetchJSONRetry(url, 2))).then(results => {
+      const schedules = results.flatMap(result =>
+        Array.isArray(result.value?.events) ? [result.value.events] : []);
+      const events = new Map();
+      schedules.flat().forEach(event => {
+        const match = normEvent(event);
+        if (match.id && !events.has(match.id) && match.home && match.away) events.set(match.id, match);
       });
+      const allFailed = schedules.length === 0;
+      renderNext(cfg, [...events.values()], allFailed);
+      renderRecent(cfg, [...events.values()], allFailed);
+    }).catch(error => {
+      console.warn('赛程加载失败:', error);
+      showStatus($('nextLoading'), $('nextContent'), LOAD_FAILED);
+      showStatus($('recentLoading'), $('recentContent'), LOAD_FAILED);
+    });
   }
 
   function renderNext(cfg, evs, loadFailed) {
@@ -178,7 +181,7 @@
       var lAs = live.away.score == null ? '-' : live.away.score;
       if (box) box.innerHTML =
         '<div class="next-match">' +
-          '<img class="nx-logo" src="' + TEAM_LOGO + esc(lOpp.id) + '.png" alt="" loading="eager" onerror="this.remove()">' +
+          '<img class="nx-logo" src="' + TEAM_LOGO + esc(lOpp.id) + '.png" alt="' + esc(lOpp.name) + '" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">' +
           '<div class="nx-info">' +
             '<div class="nx-title">' + esc(lTitle) + '</div>' +
             '<div class="nx-meta">' + esc(compCn(live.leagueName, cfg.leagueName)) + ' · ' + lVenue + '场</div>' +
@@ -195,9 +198,7 @@
     }).sort(function (a, b) { return new Date(a.date) - new Date(b.date); })[0];
 
     if (!next) {
-      if (loading) loading.innerHTML = loadFailed
-        ? '<div class="next-empty">加载失败, 稍后自动重试</div>'
-        : '<div class="next-empty">🏖️ 休赛期 · 赛程待定</div>';
+      showStatus(loading, box, loadFailed ? LOAD_FAILED : '休赛期 · 赛程待定');
       return;
     }
     var opp = oppOf(cfg, next);
@@ -207,7 +208,7 @@
       : opp.name + ' vs ' + cfg.teamZh;
     if (box) box.innerHTML =
       '<div class="next-match">' +
-        '<img class="nx-logo" src="' + TEAM_LOGO + esc(opp.id) + '.png" alt="" loading="eager" onerror="this.remove()">' +
+        '<img class="nx-logo" src="' + TEAM_LOGO + esc(opp.id) + '.png" alt="' + esc(opp.name) + '" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">' +
         '<div class="nx-info">' +
           '<div class="nx-title">' + esc(title) + '</div>' +
           '<div class="nx-meta">' + esc(compCn(next.leagueName, cfg.leagueName)) + ' · ' + venue + '场</div>' +
@@ -218,14 +219,14 @@
     if (box) box.style.display = '';
   }
 
-  function renderRecent(cfg, evs) {
+  function renderRecent(cfg, evs, loadFailed) {
     var loading = $('recentLoading'), box = $('recentContent');
     var finished = evs.filter(function (e) { return e.completed; })
       .sort(function (a, b) { return new Date(b.date) - new Date(a.date); })
       .slice(0, 5);
 
     if (!finished.length) {
-      if (loading) loading.innerHTML = '<div class="next-empty">暂无已完赛场次</div>';
+      showStatus(loading, box, loadFailed ? LOAD_FAILED : '暂无已完赛场次');
       return;
     }
     var html = finished.map(function (e) {
@@ -258,9 +259,9 @@
   }
 
   /* ---------- 积分榜 + 数据总览 ---------- */
-  function loadStandings(cfg) {
-    if (!cfg.standingsSeason) return Promise.resolve();
-    return fetchJSON(ESPN_WEB + cfg.league + '/standings?season=' + cfg.standingsSeason)
+  function loadStandings(cfg, season) {
+    if (cfg.standings === false) return Promise.resolve();
+    return TeamDynamic.fetchJSONRetry(ESPN_WEB + cfg.league + '/standings?season=' + season, 2)
       .then(function (d) {
         var children = d.children || [];
         if (!children.length) throw new Error('空积分榜');
@@ -286,14 +287,12 @@
             stats: stats
           };
         });
-        renderStandings(cfg, rows);
+        renderStandings(cfg, rows, season);
       })
       .catch(function (err) {
         console.warn('积分榜加载失败:', err);
-        var sl = $('standingsLoading');
-        if (sl) sl.innerHTML = '<div class="next-empty">积分榜暂时不可用</div>';
-        var tl = $('statsLoading');
-        if (tl) tl.innerHTML = '<div class="next-empty">数据暂时不可用</div>';
+        showStatus($('standingsLoading'), $('standingsContent'), LOAD_FAILED);
+        showStatus($('statsLoading'), $('statsContent'), LOAD_FAILED);
       });
   }
 
@@ -304,7 +303,7 @@
     return n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th';
   }
 
-  function renderStandings(cfg, rows) {
+  function renderStandings(cfg, rows, season) {
     var mine = null;
     rows.forEach(function (r) { if (r.id === String(cfg.teamId)) mine = r; });
 
@@ -330,8 +329,7 @@
       statsBox.style.display = '';
     } else if (!mine) {
       // 本队不在积分榜分组里 (赛季/联赛配置错位) 时也要收尾骨架屏, 否则永远卡在加载态
-      var slm = $('statsLoading');
-      if (slm) slm.innerHTML = '<div class="next-empty">数据暂时不可用</div>';
+      showStatus($('statsLoading'), statsBox, '数据暂时不可用');
     }
 
     /* 完整积分榜 */
@@ -341,14 +339,14 @@
         var hl = r.id === String(cfg.teamId);
         return '<tr class="' + (hl ? 'highlight' : '') + '">' +
           '<td class="rank">' + esc(r.stats.rank || '-') + '</td>' +
-          '<td><img src="' + esc(r.logo) + '" alt="" loading="lazy" onerror="this.remove()" ' +
+          '<td><img src="' + esc(r.logo) + '" alt="' + esc(r.name) + '" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()" ' +
                'style="width:16px;height:16px;object-fit:contain;vertical-align:-3px;margin-right:6px;">' +
                esc(r.name) + '</td>' +
           '<td>' + esc(r.stats.gamesPlayed || '0') + '</td>' +
-          '<td>' + esc(r.stats.wins || '0') + '</td>' +
-          '<td>' + esc(r.stats.ties || '0') + '</td>' +
-          '<td>' + esc(r.stats.losses || '0') + '</td>' +
-          '<td>' + esc(r.stats.pointsFor || '0') + ':' + esc(r.stats.pointsAgainst || '0') + '</td>' +
+
+
+
+
           '<td>' + esc(r.stats.pointDifferential || '0') + '</td>' +
           '<td class="pts">' + esc(r.stats.points || '0') + '</td>' +
         '</tr>';
@@ -358,49 +356,38 @@
       var sc = $('standingsContent');
       if (sc) sc.style.display = '';
       var sd = $('standingsDate');
-      if (sd) sd.textContent = '(截至 ' + new Date().toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' }) + ')';
+      if (sd) sd.textContent = '(' + season + ' 赛季 · 截至 ' + new Date().toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' }) + ')';
     }
   }
 
   /* ---------- 入口 ---------- */
   function init(cfg) {
-    cfg = cfg || {};
-    function refreshAll() {
-      loadMatches(cfg);
-      loadStandings(cfg);
-    }
-    refreshAll();
-
-    if (global.TeamDynamic) {
-      TeamDynamic.loadTeamNews({
+    let inFlight;
+    function refresh() {
+      if (inFlight) return;
+      const season = currentSeason(cfg.league);
+      const work = [loadMatches(cfg, season), loadStandings(cfg, season)];
+      work.push(TeamDynamic.loadTeamNews({
         league: cfg.newsLeague || cfg.league,
         keywords: cfg.keywords || [],
         limit: cfg.newsLimit || 5,
         containerId: 'newsContent',
         loadingId: 'newsLoading'
-      });
-      if (cfg.rosterSeason) {
-        TeamDynamic.loadTeamRoster({
-          league: cfg.rosterLeague || cfg.league,
-          teamId: cfg.teamId,
-          season: cfg.rosterSeason,
-          containerId: 'rosterContent',
-          loadingId: 'rosterLoading'
-        });
-      }
-      global.__autoRefreshCallbacks = [refreshAll, function () {
-        TeamDynamic.loadTeamNews({
-          league: cfg.newsLeague || cfg.league,
-          keywords: cfg.keywords || [],
-          limit: cfg.newsLimit || 5,
-          containerId: 'newsContent',
-          loadingId: 'newsLoading'
-        });
-      }];
-      TeamDynamic.setupAutoRefresh(300, global.__autoRefreshCallbacks, 'refreshCountdown');
+      }));
+      work.push(TeamDynamic.loadTeamRoster({
+        league: cfg.rosterLeague || cfg.league,
+        teamId: cfg.teamId,
+        season,
+        containerId: 'rosterContent',
+        loadingId: 'rosterLoading'
+      }));
+      inFlight = Promise.allSettled(work).finally(() => { inFlight = null; });
     }
+    refresh();
+    global.__autoRefreshCallbacks = [refresh];
+    TeamDynamic.setupAutoRefresh(300, global.__autoRefreshCallbacks, 'refreshCountdown');
   }
 
-  global.TeamPage = { init: init };
+  global.TeamPage = { init, currentSeason };
 
 })(window);

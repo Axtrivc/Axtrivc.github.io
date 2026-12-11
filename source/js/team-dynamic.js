@@ -22,17 +22,16 @@
     return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  // 带超时的 fetch: 8s 后 reject → 走 catch 渲染"加载失败", 否则 ESPN 慢/挂时骨架屏永不收场。
-  // 旧浏览器无 AbortSignal.timeout 时回退裸 fetch (旧行为)。
-  function fetchJSON(url) {
-    var opts = {};
-    if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) {
-      opts.signal = AbortSignal.timeout(8000);
+  async function fetchJSON(url) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch(url, { signal: controller.signal });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return await response.json();
+    } finally {
+      clearTimeout(timeout);
     }
-    return fetch(url, opts).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    });
   }
 
   // 瞬断立即重试: ESPN 在部分访客网络下间歇性 ECONNRESET(2026-10-10 实测: 同页
@@ -389,6 +388,7 @@
     loadTeamNews: loadTeamNews,
     loadTeamRoster: loadTeamRoster,
     setupAutoRefresh: setupAutoRefresh,
+    fetchJSONRetry: fetchJSONRetry,
     escapeHtml: escapeHtml,
     timeAgo: timeAgo
   };

@@ -589,7 +589,11 @@ body {
 }
 
 /* 积分榜 */
-.standings-wrap { overflow-x: auto; padding: 4px 16px 8px; }
+.standings-wrap { max-width: 100%; overflow-x: auto; padding: 4px 16px 8px; }
+@media (max-width: 480px) {
+  .standings-wrap { padding-inline: 8px; }
+  .standings-wrap .standings-table :is(th, td) { padding-inline: 5px; }
+}
 .standings-wrap .standings-table { min-width: 100%; }
 .standings-table { width: 100%; border-collapse: collapse; }
 .standings-table th {

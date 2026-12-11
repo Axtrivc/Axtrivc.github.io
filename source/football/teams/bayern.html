@@ -24,7 +24,7 @@
   <div class="team-hero" style="background: linear-gradient(180deg, #DC052D18 0%, transparent 100%);">
     <div class="team-logo"><img src="/football/assets/logos/132.png" alt="拜仁慕尼黑" loading="eager" onerror="this.parentNode.className='team-emoji'; this.parentNode.innerHTML='⚽';" /></div>
     <div class="team-text">
-      <div class="team-name">拜仁慕尼黑</div>
+      <h1 class="team-name">拜仁慕尼黑</h1>
       <div class="team-sub">FC Bayern München · 德甲 · 欧冠</div>
     </div>
   </div>
@@ -79,9 +79,9 @@
       <div class="skel-table-row loading-skeleton"></div>
       <div class="skel-table-row loading-skeleton"></div>
     </div>
-    <div class="standings-wrap" id="standingsContent" style="display:none;">
+    <div class="standings-wrap" id="standingsContent" tabindex="0" role="region" aria-label="积分榜" style="display:none;">
       <table class="standings-table">
-        <thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>球</th><th>净</th><th>分</th></tr></thead>
+        <thead><tr><th scope="col">排名</th><th scope="col">球队</th><th scope="col">场</th><th scope="col">净胜</th><th scope="col">分</th></tr></thead>
         <tbody id="standingsBody"></tbody>
       </table>
     </div>
@@ -109,7 +109,6 @@
   document.addEventListener('DOMContentLoaded', function() {
     TeamPage.init({
       teamId: '132', league: 'ger.1', leagueName: '德甲', teamZh: '拜仁慕尼黑',
-      seasons: ['2026', '2025'], standingsSeason: '2025', rosterSeason: '2025',
       keywords: ['bayern', 'kompany', 'kane', 'musiala', 'olise', 'allianz']
     });
   });

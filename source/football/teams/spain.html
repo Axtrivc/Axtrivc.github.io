@@ -24,7 +24,7 @@
   <div class="team-hero" style="background: linear-gradient(180deg, #c4000a18 0%, transparent 100%);">
     <div class="team-logo"><img src="/football/assets/logos/164.png" alt="西班牙国家队" loading="eager" onerror="this.parentNode.className='team-emoji'; this.parentNode.innerHTML='🇪🇸';" /></div>
     <div class="team-text">
-      <div class="team-name">西班牙国家队</div>
+      <h1 class="team-name">西班牙国家队</h1>
       <div class="team-sub">Selección Española · 2026 世界杯冠军</div>
     </div>
   </div>
@@ -92,8 +92,9 @@
   <script>
   document.addEventListener('DOMContentLoaded', function() {
     TeamPage.init({
-      teamId: '164', league: 'uefa.nations', leagueName: '欧国联', teamZh: '西班牙',
-      seasons: ['2026', '2024'], standingsSeason: null, rosterSeason: '2026', rosterLeague: 'fifa.world',
+       teamId: '164', league: 'uefa.nations', leagueName: '欧国联', teamZh: '西班牙',
+      scheduleLeagues: ['uefa.nations', 'fifa.world', 'fifa.friendly', 'uefa.euro'],
+      standings: false, rosterLeague: 'fifa.world',
       newsLeague: 'uefa.nations',
       keywords: ['spain', 'españa', 'yamal', 'lamine', 'pedri', 'rodri', 'olmo', 'williams', 'furia roja', 'de la fuente', 'delafuente']
     });
