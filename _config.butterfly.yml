@@ -226,7 +226,6 @@ inject:
       <script>(function(){var r=document.documentElement,t='claude';try{var s=localStorage.getItem('axtrivc_theme_v2');var f=localStorage.getItem('axtrivc_theme_follow_system')==='1';if(f){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'linear':'claude';}else if(/^(claude|notion|vercel|linear|supabase|stripe)$/.test(s)){t=s;}}catch(e){}r.setAttribute('data-theme',t);r.setAttribute('data-theme-mode',/^(linear|supabase|stripe)$/.test(t)?'dark':'light');})();</script>
     - '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Noto+Serif+SC:wght@400;700&family=LXGW+WenKai+Screen&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Noto+Serif+SC:wght@400;700&family=LXGW+WenKai+Screen&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Noto+Serif+SC:wght@400;700&family=LXGW+WenKai+Screen&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"></noscript>'
     - <link rel="stylesheet" href="/css/theme-system.css?v={{cache_bust}}">
-    - <link rel="stylesheet" href="/css/publish-button.css?v={{cache_bust}}">
     - <link rel="stylesheet" href="/css/hide-rightside.css?v={{cache_bust}}">
     - <link rel="stylesheet" href="/css/music-bar.css?v={{cache_bust}}">
     - <link rel="stylesheet" href="/css/football-typography.css?v={{cache_bust}}">
@@ -267,7 +266,6 @@ inject:
       </div>
     - <script src="/js/music-bar.js?v={{cache_bust}}"></script>
     - <script src="/js/theme-system.js?v={{cache_bust}}"></script>
-    - <script src="/js/publish-button.js?v={{cache_bust}}"></script>
     - <script src="/js/dynamic-avatar.js?v={{cache_bust}}"></script>
     - <script src="/js/ui-polish.js?v={{cache_bust}}"></script>
 

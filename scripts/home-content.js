@@ -48,11 +48,12 @@ function cleanSummary(post) {
 }
 
 function reportPanel(category, id, active) {
+  const archiveCategory = hexo.locals.get('categories').findOne({ name: category });
   const posts = hexo.locals.get('posts').toArray()
     .filter(post => categoriesOf(post).includes(category))
     .sort(byDateDesc)
     .slice(0, 3);
-  const archive = urlFor('categories/' + encodeURIComponent(category) + '/');
+  const archive = archiveCategory ? urlFor(archiveCategory.path) : null;
   const items = posts.map(post => {
     const title = String(post.title || '').replace(/\s+/g, ' ').trim();
     const date = post.date.format('YYYY-MM-DD');
@@ -69,7 +70,7 @@ function reportPanel(category, id, active) {
   }).join('');
   return `<div class="home-digest-panel" id="home-digest-${id}" role="tabpanel" aria-labelledby="home-digest-tab-${id}"${active ? '' : ' hidden'}>
     <ul class="home-digest-list">${items}</ul>
-    <a class="home-digest-all" href="${archive}">查看全部${escapeHTML(category)} <span aria-hidden="true">→</span></a>
+    ${archive ? `<a class="home-digest-all" href="${escapeHTML(archive)}">查看全部${escapeHTML(category)} <span aria-hidden="true">→</span></a>` : ''}
   </div>`;
 }
 

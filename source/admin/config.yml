@@ -1,17 +1,18 @@
 # Decap CMS 配置 - Axtrivc's Blog
 # 文档: https://decapcms.org/docs/configuration-options/
 
-# 后端: GitHub（提交到 master 分支，触发 GitHub Actions 自动部署）
+# 后端：GitHub（提交到 main 分支，触发 GitHub Actions 自动部署）
 backend:
   name: github
   repo: Axtrivc/Axtrivc.github.io
-  branch: master
+  branch: main
   base_url: https://axtrivc-oauth.leeyg0512.workers.dev   # ← Cloudflare Worker 实际域名
   auth_endpoint: /api/auth
 
-# 发布时自动提交到 master，会触发 GitHub Actions 构建 → main 部署
+# 发布时自动提交到 main，由 GitHub Actions 构建并部署
 # 关闭 editorial_workflow，直接 Save 即发布，流程更简单
-site_url: https://axtrivc.github.io
+site_url: https://axtrivc.com
+display_url: https://axtrivc.com
 
 # 在内容列表中展示的字段
 media_folder: "source/img"
