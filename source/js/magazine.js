@@ -1,13 +1,29 @@
 (() => {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (document.querySelector('[data-hero-card]') && !reducedMotion.matches) {
+  const canvas = document.getElementById('asciiRiver');
+  if (canvas && !reducedMotion.matches) {
     const loadHero = () => {
-      if (!reducedMotion.matches) import('/hero/river-hero.js').catch(console.error);
+      if (reducedMotion.matches) return;
+      // Reuse this context in the scene. Software-only browsers can keep the
+      // preloaded still without downloading or compiling the live shaders.
+      const forceLive = new URLSearchParams(location.search).has('riverLive');
+      const gl = canvas.getContext('webgl', {
+        antialias: false, alpha: false, failIfMajorPerformanceCaveat: !forceLive
+      });
+      if (!gl) {
+        canvas.hidden = true;
+        window.__riverLive = false;
+        return;
+      }
+      import('/hero/river-hero.js').catch(console.error);
     };
-    if ('requestIdleCallback' in window) requestIdleCallback(loadHero, { timeout: 700 });
-    else setTimeout(loadHero, 120);
+    const queueHero = () => {
+      if ('requestIdleCallback' in window) requestIdleCallback(loadHero, { timeout: 1600 });
+      else requestAnimationFrame(loadHero);
+    };
+    if (document.readyState === 'complete') queueHero();
+    else addEventListener('load', queueHero, { once: true });
   }
-
   const dialogTriggers = new WeakMap();
   document.querySelectorAll('dialog').forEach(dialog => {
     dialog.addEventListener('close', () => dialogTriggers.get(dialog)?.focus());
@@ -25,7 +41,13 @@
       const dialog = document.getElementById(button.dataset.openDialog);
       dialogTriggers.set(dialog, button);
       dialog.showModal();
-      dialog.dispatchEvent(new Event('dialog-open'));
+      if (dialog.id === 'site-search') {
+        import('/js/magazine-search.js').then(() => {
+          dialog.dispatchEvent(new Event('dialog-open'));
+        }).catch(() => {
+          document.getElementById('search-summary').textContent = '搜索暂时不可用，重新打开可重试。';
+        });
+      }
     });
   });
 

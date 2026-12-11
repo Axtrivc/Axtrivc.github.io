@@ -34,7 +34,7 @@ def chars(file):
 
 
 def subsets(cache):
-    featured = set(range(32, 255)) | {0x2192, 0x2022, 0x2212}
+    featured = set(range(32, 127)) | {0x2192, 0x2022, 0x2212}
     all_used = set(featured)
     posts = ROOT / "source" / "_posts"
     daily = ("football-", "github-daily-", "freebie-daily-")
