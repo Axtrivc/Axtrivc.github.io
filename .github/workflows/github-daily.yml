@@ -93,7 +93,10 @@ jobs:
         if: steps.publish.outputs.changed == 'true' || github.run_attempt > 1
         env:
           GISCUS_GUESTBOOK_ID: ${{ vars.GISCUS_GUESTBOOK_ID }}
-        run: npx hexo clean && npx hexo generate
+        run: |
+          python -m pip install -r scripts-py/requirements-fonts.txt
+          python scripts-py/subset_fonts.py
+          npx hexo clean && npx hexo generate
 
       - name: Upload Pages artifact
         if: steps.publish.outputs.changed == 'true' || github.run_attempt > 1

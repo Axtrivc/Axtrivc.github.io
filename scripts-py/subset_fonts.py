@@ -77,10 +77,21 @@ def subsets(cache):
             sub = subset.Subsetter(options=options)
             sub.populate(unicodes=available)
             sub.subset(font)
+            if prefix == "noto-dusk":
+                font = instantiateVariableFont(font, {"wght": (500, 600)}, inplace=True)
             filename = f"{prefix}-{n}.woff2"
             font.flavor = "woff2"
             font.save(OUT / filename)
-            ranges = ",".join(f"U+{value:X}" for value in sorted(available))
+            ranges = []
+            numbers = sorted(available)
+            start = previous = numbers[0]
+            for number in numbers[1:]:
+                if number != previous + 1:
+                    ranges.append(f"U+{start:X}" if start == previous else f"U+{start:X}-{previous:X}")
+                    start = number
+                previous = number
+            ranges.append(f"U+{start:X}" if start == previous else f"U+{start:X}-{previous:X}")
+            ranges = ",".join(ranges)
             blocks.append(f"""@font-face {{
   font-family: "{family}";
   src: url("./{filename}") format("woff2");

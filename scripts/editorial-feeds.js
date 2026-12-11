@@ -1,0 +1,69 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const { escapeHTML, url_for } = require('hexo-util');
+
+const automated = /(?:^|\/)(?:football-(?:morning|evening)|github-daily|freebie-daily)-\d{4}-\d{2}-\d{2}\.md$/;
+const football = /(?:^|\/)football-(?:morning|evening)-\d{4}-\d{2}-\d{2}\.md$/;
+const site = hexo.config.url;
+const xml = value => escapeHTML(String(value || ''));
+const date = time => time?.toISOString();
+const absolute = uri => new URL(url_for.call(hexo, uri).replace(/index\.html$/, ''), site).href;
+const dateOrder = (a, b) => b.date.valueOf() - a.date.valueOf();
+const clean = source => String(source || '').replace(/<(?:style|script)\b[^>]*>[\s\S]*?<\/(?:style|script)>/gi, '');
+
+hexo.extend.generator.register('sitemap', locals => {
+  const columns = ['', 'articles/', 'espanol/', 'football/', 'tools/', 'music/', 'guestbook/'];
+  const teams = fs.readdirSync(path.join(hexo.source_dir, 'football', 'teams'))
+    .filter(file => file.endsWith('.html')).map(file => 'football/teams/' + file);
+  const articles = locals.posts.toArray().filter(post => !automated.test(post.source || ''));
+  const entries = [
+    ...columns.concat(teams).map(uri => ({ url: absolute(uri) })),
+    ...articles.map(post => ({ url: absolute(post.path), modified: date(post.updated || post.date) }))
+  ];
+  return { path: 'sitemap.xml', data: '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    entries.map(item => '<url><loc>' + xml(item.url) + '</loc>' +
+      (item.modified ? '<lastmod>' + item.modified + '</lastmod>' : '') + '</url>').join('\n') +
+    '\n</urlset>\n' };
+});
+
+function feed(posts, self, title) {
+  const siteUrl = absolute('');
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">\n' +
+    '<id>' + xml(absolute(self)) + '</id><title>' + xml(title) + '</title>' +
+    '<author><name>' + xml(hexo.config.author) + '</name></author>' +
+    '<link rel="alternate" href="' + xml(siteUrl) + '"/>' +
+    '<link rel="self" href="' + xml(absolute(self)) + '"/>' +
+    '<updated>' + (posts.length ? date(posts[0].updated || posts[0].date) : '1970-01-01T00:00:00Z') + '</updated>\n' +
+    posts.map(post => {
+      const href = xml(absolute(post.path));
+      return '<entry><id>' + href + '</id><link href="' + href + '"/><title>' +
+        xml(post.title) + '</title><published>' + date(post.date) + '</published><updated>' +
+        date(post.updated || post.date) + '</updated><summary type="text">' +
+        xml(post.description || post.excerpt) + '</summary><content type="html">' +
+        xml(clean(post.content)) + '</content></entry>';
+    }).join('\n') + '\n</feed>\n';
+}
+
+hexo.extend.generator.register('atom', locals => {
+  const posts = locals.posts.toArray().sort(dateOrder);
+  const original = posts.filter(post => !automated.test(post.source || '')).slice(0, 20);
+  const matches = posts.filter(post => football.test(post.source || '')).slice(0, 20);
+  return [
+    { path: 'atom.xml', data: feed(original, 'atom.xml', hexo.config.title) },
+    { path: 'football.xml', data: feed(matches, 'football.xml', '足球日报') }
+  ];
+});
+
+hexo.extend.filter.register('after_render:html', html => {
+  return html.replace(/<img\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi, tag => {
+    let image = tag;
+    if (!/\balt\s*=/i.test(image)) image = image.replace(/^<img/i, '<img alt=""');
+    if (/\bfetchpriority\s*=\s*["']?high/i.test(image)) return image;
+    const lazy = /\bloading\s*=/i.test(image)
+      ? image.replace(/\bloading\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/i, 'loading="lazy"')
+      : image.replace(/^<img/i, '<img loading="lazy"');
+    return lazy;
+  });
+});
