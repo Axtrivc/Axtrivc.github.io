@@ -8,11 +8,11 @@ Hexo 7 + `themes/dusk`，部署到 GitHub Pages，域名 https://axtrivc.com。
 - `main` 是生产源码，日报读取并推送 `main`。`redesign` 的视觉改动待截图确认后再合并。旧 `master` 历史保留。
 - GitHub Pages 工作流共用 `pages` 并发组和 `queue: max`，避免多个等待任务互相替换。构建 `npx hexo clean && npx hexo generate`，`public/`、`db.json`、`node_modules/` 不提交。
 - 修改用字后先运行 `python -m pip install -r scripts-py/requirements-fonts.txt` 与 `python scripts-py/subset_fonts.py`。三种 WOFF2 字体从本地同源加载。标题宋体、正文系统黑体、数字等宽，Instrument Serif 专用字标。
-- `node serve.js` 预览 public/，`scripts-py/_shot_public.py` 截 1536×864 和 390×844。运行 `python scripts-py/audit_public.py --strict` 检查站内链接、图片和 H1。
+- `node serve.js` 预览 public/，`scripts-py/_shot_public.py` 截 1536×864 和 390×844。运行 `python scripts-py/audit_public.py --strict` 检查站内链接、图片、H1 和脚本以外的 HTML emoji，音乐按钮的 ♪ 除外。
 
 ## 页面与主题
 
-- Hexo 自动加载 `scripts/` 下的 JS。`scripts/home-content.js` 生成首页、文章库、逐月足球归档。首页只列原创，今日卡从日报 front matter 构建。日常文章由 `themes/dusk/layout/post.ejs` 处理。
+- Hexo 自动加载 `scripts/` 下的 JS。`scripts/home-content.js` 生成首页、文章库、逐月足球归档。首页只列原创，今日卡从日报 front matter 构建。日常文章由 `themes/dusk/layout/post.ejs` 处理。过往内容的装饰字符在渲染和生成目录前清理，名单与课件前端只输出文字和等宽编号。
 - `tokens.css` 为浅色、夜色色值来源，原始 `--ink-3` 与 `--accent` 用于设计色面，小字用满足 AA 的衍生前景色。默认跟随系统，兼容旧主题存储并派发 `themechange`。入场动效只用 `translate` 和 `opacity`。
 - SEO 路由由 `scripts/editorial-feeds.js` 统一生成。日报页面 noindex，独立足球 Feed 为 `football.xml`，原创 Feed 为 `atom.xml`。CMS 仅从 `/admin/` 访问。
 - Giscus 留言板使用仓库的 Guestbook 分类与 specific 映射，固定 term 为 `guestbook`。仓库 Actions 变量 `GISCUS_GUESTBOOK_ID` 存放该分类的 ID。文章使用 General 分类的 pathname 映射。
@@ -27,10 +27,10 @@ Hexo 7 + `themes/dusk`，部署到 GitHub Pages，域名 https://axtrivc.com。
 
 ## 日报与球队
 
-- **v1 仅保留在 `_reference/football-daily-v1.js`**，移回 `scripts/` 会在构建时覆盖 v2。v2 为 `scripts-py/football_daily_v2.py`，支持 `--date`、`--archive-only` 与 `--preview`。归档入口由生成器维护，Hexo 读各期 front matter 按月生成页面。
+- **v1 仅保留在 `_reference/football-daily-v1.js`**，移回 `scripts/` 会在构建时覆盖 v2。v2 为 `scripts-py/football_daily_v2.py`，支持 `--date`、`--archive-only` 与 `--preview`。归档入口由生成器维护，Hexo 读各期 front matter 按月生成页面。归档用当日早报比较晚报头条，遇到重复展示晚报中的下一条独立标题；未翻译的英文标题显示「英」。
 - `tools/cf-dispatch-worker/` 含 Worker 与部署步骤，GitHub schedule 作兜底。Worker 使用计划触发时间确定北京刊期。生成器遇同日期同一期已存在就跳过，晚报优先选择与早报不同的头条。GitHub 日报汇总北京时间前一日，可用 `GH_ACTIVITY_TOKEN` 纳入其有权读取的私有仓库。
 - 足球赛程沿用 sports_skills、ESPN 与联赛白名单，关注队的杯赛始终保留。未赛判定同时检查状态和未来开球时间。赛程按北京时间分桶，沙特联、中超和关注球队赛程作覆盖补充。
 - 关注队本地徽标和详情页保持现有 9 个 slug。其余队徽用 ESPN CDN 与 no-referrer。**保留 `.fm-container img{margin:0}`**。新版不使用 Butterfly lazyload 重写，发布页图片用浏览器原生 lazy，hero still 优先加载。
 - 新闻可用 Actions secret `DEEPL_API_KEY` 批量翻译，失败以「英」标注原题。新日报的 Sky/BBC 图下载为同源 WebP 缩略图。无图时显示占位。
-- 球队页用北京日期计算赛季，欧洲联赛 7 月 1 日起算，MLS 和国家队采用自然年。8 秒超时，2.5 秒后重试一次，5 分钟自动刷新。可选 TODO：每 6 小时预取 9 队的赛程与榜单到同源 JSON，以改善直连 ESPN 的稳定性。
+- 球队页用北京日期计算赛季，欧洲联赛 7 月 1 日起算，MLS 和国家队采用自然年。九个球队页共用 team.ejs；展示赛季与 ESPN 请求由同一次 currentSeason() 结果计算。8 秒超时，2.5 秒后重试一次，5 分钟自动刷新。可选 TODO：每 6 小时预取 9 队的赛程与榜单到同源 JSON，以改善直连 ESPN 的稳定性。
 - `python scripts-py/freebie_daily.py --input <JSON 文件>` 生成限制 15 条的四列表格，`--clean-history` 批量清理隐私内容，`--check` 验证后续文章。旧文公开版本的清理不改写 Git 提交历史。

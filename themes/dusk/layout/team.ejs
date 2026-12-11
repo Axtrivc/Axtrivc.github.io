@@ -1,0 +1,80 @@
+<% const team = page.team;
+   const hasStandings = team.standings !== false; %>
+<header class="team-hero">
+  <img class="team-logo" src="/football/assets/logos/<%= team.teamId %>.png" alt="<%= page.title %>" width="64" height="64" loading="lazy">
+  <div>
+    <h1 class="team-name"><%= page.title %></h1>
+    <p class="team-sub mono"><%= team.subtitle %></p>
+  </div>
+</header>
+<% if (hasStandings) { %>
+<section class="team-card" aria-labelledby="stats-title">
+  <div class="team-card-header">
+    <h2 id="stats-title">数据总览</h2>
+    <span class="team-season" data-team-season></span>
+  </div>
+  <div id="statsLoading" class="team-loading" role="status">正在加载积分数据…</div>
+  <div id="statsContent" style="display:none"></div>
+</section>
+<% } %>
+<section class="team-card" aria-labelledby="next-title">
+  <div class="team-card-header"><h2 id="next-title">下一场比赛</h2></div>
+  <div id="nextLoading" class="team-loading" role="status">正在加载赛程…</div>
+  <div id="nextContent" style="display:none"></div>
+</section>
+<section class="team-card" aria-labelledby="recent-title">
+  <div class="team-card-header">
+    <h2 id="recent-title">最近 5 场比赛</h2>
+    <span class="last-update" id="recentDate"></span>
+  </div>
+  <div id="recentLoading" class="team-loading" role="status">正在加载战报…</div>
+  <div id="recentContent" style="display:none"></div>
+</section>
+<section class="team-card" aria-labelledby="news-title">
+  <div class="team-card-header">
+    <h2 id="news-title">最新资讯</h2>
+    <div class="team-card-meta">
+      <span id="newsLastUpdate"></span>
+      <span id="refreshCountdown" class="team-countdown" aria-label="距离下次刷新">5:00</span>
+    </div>
+  </div>
+  <div id="newsLoading" class="team-loading" role="status">正在加载资讯…</div>
+  <div id="newsContent" class="news-list" style="display:none"></div>
+</section>
+<% if (hasStandings) { %>
+<section class="team-card" aria-labelledby="standings-title">
+  <div class="team-card-header">
+    <h2 id="standings-title"><%= team.standingsTitle || team.leagueName + '积分榜' %><span class="team-season" data-team-season></span></h2>
+    <span class="last-update" id="standingsDate"></span>
+  </div>
+  <div id="standingsLoading" class="team-loading" role="status">正在加载积分榜…</div>
+  <div id="standingsContent" class="team-table-wrap" tabindex="0" role="region" aria-labelledby="standings-title" style="display:none">
+    <table class="standings-table">
+      <thead><tr><th scope="col">排名</th><th scope="col">球队</th><th scope="col">场</th><th scope="col">净胜</th><th scope="col">分</th></tr></thead>
+      <tbody id="standingsBody"></tbody>
+    </table>
+  </div>
+</section>
+<% } %>
+<section class="team-card" aria-labelledby="roster-title">
+  <div class="team-card-header">
+    <h2 id="roster-title">球员数据<span class="team-season" data-team-season></span></h2>
+    <span class="last-update" id="rosterLastUpdate"></span>
+  </div>
+  <div id="rosterLoading" class="team-loading" role="status">正在加载球员数据…</div>
+  <div id="rosterContent" style="display:none"></div>
+</section>
+<% if (team.honors) { %>
+<section class="team-card" aria-labelledby="honors-title">
+  <div class="team-card-header"><h2 id="honors-title"><%= team.honorsTitle %></h2></div>
+  <dl class="team-honors">
+    <% team.honors.forEach(([name, wins]) => { %><div><dt><%= name %></dt><dd><%= wins %></dd></div><% }); %>
+  </dl>
+</section>
+<% } %>
+<p class="team-source">数据来自 ESPN，每 5 分钟更新</p>
+<script src="/js/team-dynamic.js" defer></script>
+<script src="/js/team-page.js" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => TeamPage.init(<%- JSON.stringify(team).replace(/</g, '\\u003c') %>));
+</script>

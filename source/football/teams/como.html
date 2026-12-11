@@ -1,101 +1,12 @@
 ---
 title: "科莫"
-layout: standalone
+layout: team
 magazineStandalone: true
+team:
+  teamId: "2572"
+  league: "ita.1"
+  leagueName: "意甲"
+  teamZh: "科莫"
+  keywords: ["como 1907","como","fabregas","nico paz"]
+  subtitle: "Como 1907 · 意甲"
 ---
-
-<script src="/js/team-dynamic.js"></script>
-<script src="/js/team-page.js"></script>
-<link rel="stylesheet" href="/football/assets/common.css" />
-<div class="team-hero">
-    <div class="team-logo"><img src="/football/assets/logos/2572.png" alt="科莫" loading="eager" onerror="this.parentNode.className='team-emoji'; this.parentNode.innerHTML='⚽';" /></div>
-    <div class="team-text">
-      <h1 class="team-name">科莫</h1>
-      <div class="team-sub">Como 1907 · 意甲</div>
-    </div>
-  </div>
-
-  <!-- 数据总览（ESPN 实时） -->
-  <div class="card">
-    <div id="statsLoading">
-      <div class="skel-row loading-skeleton"></div>
-      <div class="skel-row loading-skeleton" style="margin-top:8px;"></div>
-    </div>
-    <div id="statsContent" style="display:none;"></div>
-  </div>
-
-  <!-- 下一场比赛（ESPN 实时） -->
-  <div class="card">
-    <div class="team-section-title">⏭️ 下一场比赛</div>
-    <div id="nextLoading"><div class="skel-row loading-skeleton" style="height:28px;"></div></div>
-    <div id="nextContent" style="display:none;"></div>
-  </div>
-
-  <!-- 最近5场比赛（ESPN 实时） -->
-  <div class="card">
-    <div class="team-section-title">📅 最近5场比赛<span class="last-update" id="recentDate"></span></div>
-    <div id="recentLoading">
-      <div class="skel-row loading-skeleton"></div>
-      <div class="skel-row loading-skeleton" style="height:24px;margin-top:8px;"></div>
-    </div>
-    <div id="recentContent" style="display:none;"></div>
-  </div>
-
-  <!-- 最新资讯（ESPN 新闻 + 关键词过滤，自动刷新） -->
-  <div class="card news-card">
-    <div class="news-section-title">
-      <span>📰 最新资讯</span>
-      <span class="news-section-meta">
-        <span class="news-refresh-pill">⏱ <span id="refreshCountdown">5:00</span></span>
-        <span id="newsLastUpdate">—</span>
-      </span>
-    </div>
-    <div id="newsLoading">
-      <div class="skel-row loading-skeleton"></div>
-      <div class="skel-row loading-skeleton" style="height:24px;margin-top:8px;"></div>
-    </div>
-    <div class="news-list" id="newsContent" style="display:none;"></div>
-  </div>
-
-  <!-- 积分榜（ESPN 实时） -->
-  <div class="card">
-    <div class="team-section-title">📊 意甲积分榜 (2025-26赛季)<span class="last-update" id="standingsDate"></span></div>
-    <div id="standingsLoading">
-      <div class="skel-table-row loading-skeleton"></div>
-      <div class="skel-table-row loading-skeleton"></div>
-      <div class="skel-table-row loading-skeleton"></div>
-    </div>
-    <div class="standings-wrap" id="standingsContent" tabindex="0" role="region" aria-label="积分榜" style="display:none;">
-      <table class="standings-table">
-        <thead><tr><th scope="col">排名</th><th scope="col">球队</th><th scope="col">场</th><th scope="col">净胜</th><th scope="col">分</th></tr></thead>
-        <tbody id="standingsBody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- 球员赛季数据（ESPN Roster API） -->
-  <div class="card roster-card">
-    <div class="news-section-title">
-      <span>👥 2025-26 赛季数据</span>
-      <span class="news-section-meta">
-        <span class="news-refresh-pill">📊 ESPN</span>
-        <span id="rosterLastUpdate">—</span>
-      </span>
-    </div>
-    <div id="rosterLoading">
-      <div class="skel-row loading-skeleton"></div>
-      <div class="skel-row loading-skeleton" style="height:24px;margin-top:8px;"></div>
-    </div>
-    <div id="rosterContent" style="display:none;padding-bottom:8px;"></div>
-  </div>
-
-  <div class="footer">数据来源：ESPN 实时接口 · 页面打开自动刷新 · 每 5 分钟更新</div>
-
-  <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    TeamPage.init({
-      teamId: '2572', league: 'ita.1', leagueName: '意甲', teamZh: '科莫',
-      keywords: ['como 1907', 'como', 'fabregas', 'nico paz']
-    });
-  });
-  </script>

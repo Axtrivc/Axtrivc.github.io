@@ -1,5 +1,5 @@
 const COURSES_B2 = { title:'B2 - 中高级', units:[
-{ id:'b2-1',name:'虚拟式进阶I',icon:'🌊',desc:'否定/怀疑/情感/虚拟式过去未完成时',done:false,
+{ id:'b2-1',name:'虚拟式进阶I',desc:'否定/怀疑/情感/虚拟式过去未完成时',done:false,
   learn:{grammar:{title:'虚拟式过去未完成时(Imperfecto del Subjuntivo)',rows:[
     ['动词','yo','tú','él','nosotros','ellos'],
     ['hablar','hablara','hablaras','hablara','habláramos','hablaran'],
@@ -20,7 +20,7 @@ const COURSES_B2 = { title:'B2 - 中高级', units:[
     {type:'fill',q:'"Ojalá lloviera"中lloviera是？',answer:'虚拟式过去未完成时',explain:'Ojalá+虚拟式过去未完成时=但愿(不可能)'},
   ]
 },
-{ id:'b2-2',name:'虚拟式进阶II',icon:'🎭',desc:'让步/时间/相对从句中的虚拟式',done:false,
+{ id:'b2-2',name:'虚拟式进阶II',desc:'让步/时间/相对从句中的虚拟式',done:false,
   learn:{grammar:{title:'虚拟式高级用法',rows:[
     ['结构','例句','意思'],
     ['aunque + subj.','Aunque no me lo digas, lo sé.','即使你不告诉我，我也知道。'],
@@ -44,7 +44,7 @@ const COURSES_B2 = { title:'B2 - 中高级', units:[
     {type:'choice',q:'"en caso de que"后面跟？',options:['直陈式','不定式','虚拟式','条件式'],answer:2,explain:'en caso de que+虚拟式=万一'},
   ]
 },
-{ id:'b2-3',name:'高级过去时对比',icon:'⚖️',desc:'四种过去时精确辨析',done:false,
+{ id:'b2-3',name:'高级过去时对比',desc:'四种过去时精确辨析',done:false,
   learn:{grammar:{title:'四种过去时对比',rows:[
     ['时态','用途','例句','时间词'],
     ['现在完成时','与现在有关的过去','He ido a España.','ya, nunca, alguna vez'],
@@ -66,7 +66,7 @@ const COURSES_B2 = { title:'B2 - 中高级', units:[
     {type:'choice',q:'"Todavía no he comido" 的意思是？',options:['我还没吃','我已经吃了','我正在吃','我不想吃'],answer:0,explain:'todavía no+现在完成时=还没...'},
   ]
 },
-{ id:'b2-4',name:'陈述观点与辩论',icon:'🗣️',desc:'opinar/creer/pensar+辩论技巧',done:false,
+{ id:'b2-4',name:'陈述观点与辩论',desc:'opinar/creer/pensar+辩论技巧',done:false,
   learn:{grammar:{title:'表达观点的句式',rows:[
     ['结构','例句','意思'],
     ['En mi opinión,...','En mi opinión, es mejor estudiar.','在我看来，最好学习。'],
@@ -90,7 +90,7 @@ const COURSES_B2 = { title:'B2 - 中高级', units:[
     {type:'choice',q:'"Tienes razón" 的意思是？',options:['你错了吗','你有道理','你认识路吗','你忙吗'],answer:1,explain:'tener razón=有道理/对的'},
   ]
 },
-{ id:'b2-5',name:'定语从句进阶',icon:'🔗',desc:'que/cual/quien/donde/cuyo高级用法',done:false,
+{ id:'b2-5',name:'定语从句进阶',desc:'que/cual/quien/donde/cuyo高级用法',done:false,
   learn:{grammar:{title:'关系代词对比',rows:[
     ['代词','用法','例句','意思'],
     ['que','通用','El libro que leí es bueno.','我读的那本书很好。'],
@@ -114,7 +114,7 @@ const COURSES_B2 = { title:'B2 - 中高级', units:[
     {type:'choice',q:'"el cual" 比 "que" 多了什么特点？',options:['不能指人','有性数变化','只能指物','更口语化'],answer:1,explain:'cual有性数变化(el cual/la cual/los cuales/las cuales)，更正式'},
   ]
 },
-{ id:'b2-6',name:'命令式与否定命令',icon:'⚠️',desc:'tú/usted/nosotros命令式',done:false,
+{ id:'b2-6',name:'命令式与否定命令',desc:'tú/usted/nosotros命令式',done:false,
   learn:{grammar:{title:'命令式变位(Imperativo)',rows:[
     ['动词','tú(你)','usted(您)','nosotros(我们)','vosotros(你们)'],
     ['hablar','habla','hable','hablemos','hablad'],
@@ -139,7 +139,7 @@ const COURSES_B2 = { title:'B2 - 中高级', units:[
     {type:'fill',q:'"你别吃"用西语？',answer:'No comas',explain:'No+虚拟式现在时: comer→comas'},
   ]
 },
-{ id:'b2-7',name:'高级词汇与成语',icon:'📖',desc:'常用习语/成语/高级表达',done:false,
+{ id:'b2-7',name:'高级词汇与成语',desc:'常用习语/成语/高级表达',done:false,
   learn:{grammar:{title:'常用成语与习语(Locuciones)',rows:[
     ['习语','意思','例句'],
     ['dar la vuelta','转弯/改变方向','Hay que dar la vuelta en la esquina.'],
@@ -166,7 +166,7 @@ const COURSES_B2 = { title:'B2 - 中高级', units:[
     {type:'fill',q:'"总而言之"用西语？',answer:'en resumidas cuentas',explain:'en resumidas cuentas=总而言之/简而言之'},
   ]
 },
-{ id:'b2-8',name:'写作与邮件',icon:'✉️',desc:'书信格式/正式邮件/连接词/段落结构',done:false,
+{ id:'b2-8',name:'写作与邮件',desc:'书信格式/正式邮件/连接词/段落结构',done:false,
   learn:{grammar:{title:'正式邮件/书信结构',rows:[
     ['部分','西语表达','中文'],
     ['称呼','Estimado/a Sr./Sra. + 姓','尊敬的...先生/女士'],

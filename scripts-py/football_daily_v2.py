@@ -1214,6 +1214,7 @@ excerpt: {yamlf(subtitle)}
 description: {yamlf(subtitle)}
 digest_title: {yamlf(digest_title)}
 digest_title_key: {yamlf(title_key)}
+digest_title_english: {yamlf(bool(hero_item and hero_item.get("english")))}
 digest_match_count: {n_matches}
 digest_news_count: {n_news}
 digest_scores: {yamlf(scores)}

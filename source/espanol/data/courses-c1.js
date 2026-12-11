@@ -1,5 +1,5 @@
 const COURSES_C1 = { title:'C1 - 高级', units:[
-{ id:'c1-1',name:'虚拟式完成时',icon:'🔮',desc:'虚拟式现在完成时与过去完成时',done:false,
+{ id:'c1-1',name:'虚拟式完成时',desc:'虚拟式现在完成时与过去完成时',done:false,
   learn:{grammar:{title:'虚拟式完成时变位',rows:[
     ['时态','hablar','comer','vivir'],
     ['现在完成时','haya hablado','haya comido','haya vivido'],
@@ -19,7 +19,7 @@ const COURSES_C1 = { title:'C1 - 高级', units:[
     {type:'choice',q:'"Dudo que haya llegado"中haya llegado为什么用虚拟式？',options:['因为dudar要求虚拟式','因为llegar是不规则动词','因为时态需要','因为haber只能虚拟式'],answer:0,explain:'dudar que后必须跟虚拟式，haya llegado=虚拟式现在完成时'},
   ]
 },
-{ id:'c1-2',name:'间接引语高级',icon:'💬',desc:'时态转换·引述动词·转述意图',done:false,
+{ id:'c1-2',name:'间接引语高级',desc:'时态转换·引述动词·转述意图',done:false,
   learn:{grammar:{title:'间接引语时态转换规则',rows:[
     ['直接引语时态','间接引语时态','例句'],
     ['现在时(Presente)','不定过去时(Pret.Indef.)','"Voy" → Dijo que fue/iba'],
@@ -42,7 +42,7 @@ const COURSES_C1 = { title:'C1 - 高级', units:[
     {type:'choice',q:'"Iré a la fiesta"转间接引语？',options:['Dijo que irá','Dijo que iba','Dijo que iría','Dijo que ha ido'],answer:2,explain:'将来时→条件式：iré→iría'},
   ]
 },
-{ id:'c1-3',name:'条件式复合句',icon:'🧩',desc:'Si从句三种类型·混合条件·省略结构',done:false,
+{ id:'c1-3',name:'条件式复合句',desc:'Si从句三种类型·混合条件·省略结构',done:false,
   learn:{grammar:{title:'三种Si条件句',rows:[
     ['类型','Si从句','主句','例句'],
     ['Type 0(事实)','Presente','Presente','Si llueve, me mojo.'],
@@ -65,7 +65,7 @@ const COURSES_C1 = { title:'C1 - 高级', units:[
     {type:'choice',q:'混合条件"如果当初学了，现在就会说"怎么表达？',options:['Si estudiara, hablo','Si hubiera estudiado, hablaría','Si estudié, hablaré','Si estudiara, hablaría'],answer:1,explain:'过去原因(hubiera+pp)+现在结果(condicional simple)'},
   ]
 },
-{ id:'c1-4',name:'高级被动与无人称',icon:'🔄',desc:'ser+pp·se被动·无人称se·使役结构',done:false,
+{ id:'c1-4',name:'高级被动与无人称',desc:'ser+pp·se被动·无人称se·使役结构',done:false,
   learn:{grammar:{title:'被动语态对比',rows:[
     ['结构','例句','意思'],
     ['ser + pp (por-agente)','El libro fue escrito por Cervantes.','这本书是塞万提斯写的。'],
@@ -89,7 +89,7 @@ const COURSES_C1 = { title:'C1 - 高级', units:[
     {type:'choice',q:'"está cerrado"和"fue cerrado"的区别？',options:['没区别','前者表状态，后者表动作','前者表动作，后者表状态','前者是现在时，后者是将来时'],answer:1,explain:'estar+pp=状态(关着)；ser+pp=被动动作(被关了)'},
   ]
 },
-{ id:'c1-5',name:'书面语体与连接词',icon:'✍️',desc:'正式写作·学术连接词·段落结构',done:false,
+{ id:'c1-5',name:'书面语体与连接词',desc:'正式写作·学术连接词·段落结构',done:false,
   learn:{grammar:{title:'学术/正式连接词',rows:[
     ['类型','连接词','例句'],
     ['添加','Además / Asimismo / Por añadidura','Además, debemos considerar...'],
@@ -115,7 +115,7 @@ const COURSES_C1 = { title:'C1 - 高级', units:[
     {type:'choice',q:'学术写作中应避免什么？',options:['使用虚拟式','使用太多y和pero','使用连接词','使用长句'],answer:1,explain:'写作应避免过度使用简单连接词y/pero，改用sin embargo/por lo tanto等'},
   ]
 },
-{ id:'c1-6',name:'高级语法综合',icon:'🎯',desc:'定语从句·副词从句·独立结构·同位语',done:false,
+{ id:'c1-6',name:'高级语法综合',desc:'定语从句·副词从句·独立结构·同位语',done:false,
   learn:{grammar:{title:'高级从句结构',rows:[
     ['结构','例句','说明'],
     ['关系从句(无先行词)','Quien trabaja mucho, progresa.','工作努力的人会进步。'],
@@ -140,7 +140,7 @@ const COURSES_C1 = { title:'C1 - 高级', units:[
     {type:'fill',q:'强调"正是他做的"用西语？',answer:'Fue él quien lo hizo',explain:'fue…quien=正是…(强调句型)'},
   ]
 },
-{ id:'c1-7',name:'西语文学入门',icon:'📚',desc:'经典片段赏析·文学词汇·修辞手法',done:false,
+{ id:'c1-7',name:'西语文学入门',desc:'经典片段赏析·文学词汇·修辞手法',done:false,
   learn:{grammar:{title:'文学修辞手法',rows:[
     ['手法','西语名','例句','意思'],
     ['隐喻','Metáfora','Sus ojos son dos luceros.','她的眼睛是两颗星星。'],
@@ -165,7 +165,7 @@ const COURSES_C1 = { title:'C1 - 高级', units:[
     {type:'choice',q:'《百年孤独》的作者是？',options:['博尔赫斯','聂鲁达','加西亚·马尔克斯','塞万提斯'],answer:2,explain:'García Márquez，魔幻现实主义大师'},
   ]
 },
-{ id:'c1-8',name:'C1综合挑战',icon:'🏆',desc:'高级语法·词汇·文化综合测试',done:false,
+{ id:'c1-8',name:'C1综合挑战',desc:'高级语法·词汇·文化综合测试',done:false,
   learn:{grammar:{title:'C1核心语法总览',rows:[
     ['主题','关键点','例句'],
     ['虚拟式完成时','haya/hubiera+pp','Ojalá hubiera sabido.'],

@@ -18,7 +18,8 @@ h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
 .site-top { position: sticky; top: 0; z-index: 5; background: var(--paper); }
 .site-nav { display: flex; align-items: center; height: var(--header-h); padding-inline: var(--gutter); gap: 28px; }
 .wordmark { margin-right: auto; font: 28px/1 var(--wordmark); letter-spacing: .01em; }
-.wordmark i { font-style: normal; color: var(--accent); }
+.wordmark-dot { color: var(--accent); }
+:root[data-theme-mode="dark"] .wordmark-dot { color: var(--dusk); font-size: 1.12em; }
 .nav-links, .site-actions { display: flex; align-items: center; gap: 30px; white-space: nowrap; }
 .nav-links a { font-size: 14.5px; opacity: .72; }
 .nav-links a:hover, .nav-links [aria-current] { opacity: 1; }
@@ -66,7 +67,8 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
 .hero-caption h1 { font-size: clamp(52px, 5.25vw, 80px); line-height: 1.08; letter-spacing: .02em; }
 .hero-caption em { font-style: normal; color: var(--dusk); }
 .hero-caption p { margin-top: 16px; font: 500 19px/1.65 var(--serif); }
-.hero-meta { position: absolute; z-index: 3; right: 28px; bottom: 40px; color: var(--on-night); opacity: .75; font-size: 12px; letter-spacing: .02em; }
+.hero-meta { position: absolute; z-index: 3; right: 28px; bottom: 40px; color: var(--on-night); opacity: .75; font-size: 12px; letter-spacing: .02em; text-align: right; line-height: 1.6; }
+.hero-meta time { color: var(--dusk); }
 .home-side { display: flex; flex-direction: column; gap: 22px; min-height: 0; min-width: 0; }
 .section-rule { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
 .section-rule h2 { font-size: 22px; }
@@ -217,7 +219,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
   .today-label { font-size: 10.5px; }
   .today-tabs button { font-size: 11px; padding: 3px 7px; }
   .today-title { font-size: 15.5px; margin-bottom: 10px; }
-  .today-scores { grid-template-columns: 1fr; gap: 0; font-size: 12.5px; padding-right: 30px; }
+  .today-scores { grid-template-columns: 1fr; gap: 0; font-size: 12.5px; }
   .today-scores div { padding: 7px 0; }
   .today-scores div:nth-child(n+3) { display: none; }
   .home-columns { grid-template-columns: 1fr; gap: 24px; padding-block: 40px; }
@@ -230,6 +232,10 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
   .prose { font-size: 16px; }
   .prose table { font-size: 14px; }
   .site-footer { margin-top: 32px; }
+  :is(.is-home, .is-post) .site-footer { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .mini-music { bottom: max(16px, env(safe-area-inset-bottom)); right: max(16px, env(safe-area-inset-right)); }
+  .music-button { width: 36px; height: 36px; }
+  .mini-music[data-hide-launcher] .music-button[aria-expanded="false"] { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
@@ -255,10 +261,9 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
 .football-day h2 { font-size:13px; font-weight:400; color:var(--quiet-text); }
 .football-day a { display:flex; align-items:baseline; gap:8px; overflow-wrap:anywhere; }
 .football-day a:hover { color:var(--accent-text); }
+.archive-language { display:inline-block; padding:0 4px; border:1px solid var(--rule); border-radius:4px; color:var(--accent-text); font-size:10px; }
 .followed { margin-top:32px; }
 .followed .team-chips a { display:inline-flex; align-items:center; gap:6px; }
-.football-standalone .team-hero { margin-top: 16px; }
-.football-standalone .card { margin-inline:var(--gutter); }
 .football-post #article-container .fm-container {
   --fm-bg: var(--paper); --fm-card: var(--card); --fm-text: var(--ink); --fm-sub: var(--ink-2);
   --fm-line: var(--rule); --fm-green: var(--accent-text); --fm-green-d: var(--accent-text); --fm-red: var(--accent-text);
@@ -276,7 +281,6 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
 @media(max-width:575px) {
   .football-day { grid-template-columns:50px minmax(0,1fr); gap:8px; }
   .football-day a { grid-column:2; }
-  .football-standalone .card { margin-inline:var(--gutter); }
 }
 
 .fm-news-picture { display: block; flex: none; }

@@ -16,7 +16,10 @@ const columns = [
       <h1>热爱可抵<br><em>岁月</em></h1>
       <p>记录西语、代码与球场。</p>
     </div>
-    <div class="hero-meta mono">EL FÚTBOL ES VIDA.</div>
+    <div class="hero-meta mono" aria-label="文章总数与年月">
+      <div>EL FÚTBOL ES VIDA.</div>
+      <div>N <%= home.count %> · <time datetime="<%= home.month.replace('.', '-') %>"><%= home.month %></time></div>
+    </div>
   </section>
   <div class="home-side">
     <section class="recent-writing" aria-labelledby="recent-title">

@@ -1,7 +1,7 @@
 const { stripHTML, unescapeHTML, url_for } = require('hexo-util');
 
 const reportPath = /(?:^|\/)(football-(?:morning|evening)|github-daily|freebie-daily)-\d{4}-\d{2}-\d{2}(?:\.md|\/|$)/;
-const icon = /[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D]/gu;
+const icon = /[\u2600-\u27bf\u{1f300}-\u{1faff}\p{Emoji_Presentation}][\uFE0E\uFE0F\u{E0020}-\u{E007F}]*\u200D?|[\uFE0E\uFE0F]?\u20E3/gu;
 const route = pathname => url_for.call(hexo, pathname);
 const names = post => post.categories?.toArray().map(entry => entry.name) || [];
 const tags = post => post.tags?.toArray().map(entry => entry.name) || [];
@@ -10,6 +10,23 @@ const byDate = (a, b) => b.date.valueOf() - a.date.valueOf();
 const currentPosts = () => hexo.locals.get('posts').toArray().sort(byDate);
 const text = html => unescapeHTML(stripHTML(String(html || ''))).replace(/\s+/g, ' ').trim();
 const title = raw => text(raw).replace(icon, '').trim();
+
+function editorialMarkup(markup) {
+  const places = { '🥇': '1', '🥈': '2', '🥉': '3' };
+  return markup.split(/(<script\b[^>]*>[\s\S]*?<\/script\s*>)/gi).map((part, index) => {
+    if (index % 2) return part;
+    return part
+      .replace(/(<span class="wc-scorer-rank">)([🥇🥈🥉])(<\/span>)/gu, (_, open, rank, close) => open + places[rank] + close)
+      .replace(icon, '');
+  }).join('');
+}
+
+function beijingMonth() {
+  const parts = new Intl.DateTimeFormat('en', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit'
+  }).formatToParts(new Date());
+  return parts.find(part => part.type === 'year').value + '.' + parts.find(part => part.type === 'month').value;
+}
 
 function series(post) {
   const slug = /(?:^|\/)espanol-([abc][1-2])-(\d+)-/.exec(post.source || post.path || '');
@@ -63,6 +80,7 @@ hexo.extend.generator.register('magazine-404', () => ({
   path: '404.html', layout: ['404'], data: { title: '这一页走丢了', path: '404.html' }
 }));
 hexo.extend.helper.register('magazine_title', title);
+hexo.extend.helper.register('magazine_body', editorialMarkup);
 
 hexo.extend.helper.register('magazine_home', () => {
   const posts = currentPosts();
@@ -72,6 +90,7 @@ hexo.extend.helper.register('magazine_home', () => {
   const archive = hexo.locals.get('categories').findOne({ name: 'GitHub 日报' });
   const archiveUrl = archive ? route(archive.path) : '/articles/';
   return {
+    count: posts.length, month: beijingMonth(),
     recent: original.slice(0, 4).map(summary), years: groupYears(original),
     football: homeReport(football),
     github: github ? {
@@ -107,8 +126,7 @@ hexo.extend.helper.register('magazine_article', page => {
   const position = neighbors.findIndex(post => post.path === page.path);
   const firstQuote = page.content?.match(/<blockquote>\s*<p>([\s\S]*?)<\/p>\s*<\/blockquote>/i);
   const description = title(page.description || (lesson ? firstQuote?.[1] : page.excerpt));
-  let content = (page.content || '')
-    .replace(/(<h[2-6]\b[^>]*>)([\s\S]*?)(<\/h[2-6]>)/gi, (_, a, heading, b) => a + heading.replace(icon, '') + b)
+  let content = editorialMarkup(page.content || '')
     .replace(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/gi, (_, attrs, body) => football
       ? '<div class="fm-issue-title">' + title(body) + '</div>' : '<h2' + attrs + '>' + body + '</h2>');
   if (lesson && firstQuote) content = content.replace(firstQuote[0], '');
@@ -116,7 +134,7 @@ hexo.extend.helper.register('magazine_article', page => {
   const iso = page.date.format('YYYY-MM-DD');
   return {
     title: lesson ? title(page.title).split(/[：:]/).at(-1) : title(page.title),
-    kicker: lesson ? '西语 · ' + lesson.level + ' · 第 ' + lesson.padded + ' 课' : names(page)[0] || '文章',
+    kicker: lesson ? '西语 · ' + lesson.level + ' · 第 ' + lesson.padded + ' 课' : title(names(page)[0] || '文章'),
     description, iso, date: page.date.format('YYYY.MM.DD'), series: lesson, daily, football, content,
     minutes: Math.max(1, Math.ceil(text(content.replace(/<style[\s\S]*?<\/style>/gi, '')).length / 380)),
     prev: position >= 0 && neighbors[position + 1] ? summary(neighbors[position + 1]) : null,
@@ -164,6 +182,48 @@ hexo.extend.generator.register('football-archive', locals =>
     data: { title: '足球日报', reportMonth: key }
   }))
 );
+
+const englishHeadline = value => /[a-z]{2}/i.test(value) && !/\p{Script=Han}/u.test(value);
+const headlineKey = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+const sameHeadline = (left, right) => left && right && (
+  (left.key && left.key === right.key) || headlineKey(left.title) === headlineKey(right.title)
+);
+
+function archiveHeadlines(post) {
+  const items = [];
+  const lead = title(post.digest_title);
+  if (lead) {
+    items.push({ title: lead, key: post.digest_title_key, english: post.digest_title_english ?? englishHeadline(lead) });
+  }
+  const marker = /<span class="fm-lang">\s*英\s*<\/span>/i;
+  const headlines = /<div class="fm-t[12]">([\s\S]*?)<\/div>|<p class="wc-news-title">([\s\S]*?)<\/p>/gi;
+  for (const [, fotmob, worldCup] of (post.content || '').matchAll(headlines)) {
+    const raw = fotmob || worldCup;
+    const value = title(raw.replace(marker, ''));
+    const headline = { title: value, english: marker.test(raw) || englishHeadline(value) };
+    if (value && !items.some(item => sameHeadline(item, headline))) items.push(headline);
+  }
+  if (!items.length) {
+    const value = title(homeReport(post).title);
+    items.push({ title: value, english: englishHeadline(value) });
+  }
+  return items;
+}
+
+function archiveEditions(posts) {
+  const issues = posts.map(post => {
+    const morning = kind(post).endsWith('morning');
+    return { name: morning ? '早报' : '晚报', href: route(post.path), morning, headlines: archiveHeadlines(post) };
+  });
+  const morningLead = issues.find(issue => issue.morning)?.headlines[0];
+  return issues.map(({ name, href, morning, headlines }) => {
+    const lead = headlines[0];
+    const headline = !morning && sameHeadline(lead, morningLead)
+      ? headlines.slice(1).find(candidate => !sameHeadline(candidate, morningLead)) || lead
+      : lead;
+    return { name, href, title: headline.title, english: headline.english };
+  });
+}
 hexo.extend.helper.register('magazine_football', page => {
   const months = reportMonths(currentPosts());
   const key = page.reportMonth || months.keys().next().value || '';
@@ -171,15 +231,12 @@ hexo.extend.helper.register('magazine_football', page => {
   for (const post of months.get(key) || []) {
     const date = post.date.format('MM.DD');
     if (!days.has(date)) days.set(date, []);
-    days.get(date).push({
-      name: kind(post).endsWith('morning') ? '早报' : '晚报',
-      title: homeReport(post).title, href: route(post.path)
-    });
+    days.get(date).push(post);
   }
   return {
     label: key.replace('/', '.'),
     months: Array.from(months.keys(), month => ({ label: month.replace('/', '.'), href: route('football/' + month + '/') })),
-    days: Array.from(days, ([label, editions]) => ({ label, editions })),
+    days: Array.from(days, ([label, posts]) => ({ label, editions: archiveEditions(posts) })),
     teams: followed
   };
 });

@@ -1,5 +1,5 @@
 const COURSES_A1 = { title:'A1 - 入门级', units:[
-{ id:'a1-1',name:'字母与发音',icon:'🔤',desc:'27字母·元音辅音·特殊音',done:false,
+{ id:'a1-1',name:'字母与发音',desc:'27字母·元音辅音·特殊音',done:false,
   learn:{phonetics:[
     {letter:'A a',ipa:'/a/',example:'agua 水'},{letter:'E e',ipa:'/e/',example:'elefante 大象'},
     {letter:'I i',ipa:'/i/',example:'isla 岛'},{letter:'O o',ipa:'/o/',example:'oso 熊'},
@@ -35,16 +35,16 @@ const COURSES_A1 = { title:'A1 - 入门级', units:[
     {type:'fill',q:'"再见"用西语怎么说？',answer:'adiós',explain:'adiós = 再见。'},
   ]
 },
-{ id:'a1-2',name:'问候与自我介绍',icon:'👋',desc:'姓名·国籍·年龄·职业',done:false,
+{ id:'a1-2',name:'问候与自我介绍',desc:'姓名·国籍·年龄·职业',done:false,
   learn:{dialogue:[
-    {avatar:'👦',es:'¡Hola! Me llamo Carlos. ¿Y tú?',zh:'你好！我叫卡洛斯。你呢？'},
-    {avatar:'👧',es:'Hola, me llamo Ana. ¿Cómo estás?',zh:'你好，我叫安娜。你好吗？'},
-    {avatar:'👦',es:'Muy bien, gracias. ¿De dónde eres?',zh:'很好，谢谢。你来自哪里？'},
-    {avatar:'👧',es:'Soy de China. ¿Y tú?',zh:'我来自中国。你呢？'},
-    {avatar:'👦',es:'Soy de España, de Madrid. Encantado.',zh:'我来自西班牙马德里。很高兴认识你。'},
-    {avatar:'👧',es:'Encantada. ¿Qué haces? ¿Eres estudiante?',zh:'很高兴认识你。你做什么？你是学生吗？'},
-    {avatar:'👦',es:'Sí, soy estudiante. ¿Y tú?',zh:'是的，我是学生。你呢？'},
-    {avatar:'👧',es:'Soy profesora. Tengo 28 años.',zh:'我是老师。我28岁。'},
+    {role:'甲',es:'¡Hola! Me llamo Carlos. ¿Y tú?',zh:'你好！我叫卡洛斯。你呢？'},
+    {role:'乙',es:'Hola, me llamo Ana. ¿Cómo estás?',zh:'你好，我叫安娜。你好吗？'},
+    {role:'甲',es:'Muy bien, gracias. ¿De dónde eres?',zh:'很好，谢谢。你来自哪里？'},
+    {role:'乙',es:'Soy de China. ¿Y tú?',zh:'我来自中国。你呢？'},
+    {role:'甲',es:'Soy de España, de Madrid. Encantado.',zh:'我来自西班牙马德里。很高兴认识你。'},
+    {role:'乙',es:'Encantada. ¿Qué haces? ¿Eres estudiante?',zh:'很高兴认识你。你做什么？你是学生吗？'},
+    {role:'甲',es:'Sí, soy estudiante. ¿Y tú?',zh:'是的，我是学生。你呢？'},
+    {role:'乙',es:'Soy profesora. Tengo 28 años.',zh:'我是老师。我28岁。'},
   ],
   grammar:{title:'动词 ser（是）现在时变位',rows:[
     ['人称','变位','例句'],
@@ -71,7 +71,7 @@ const COURSES_A1 = { title:'A1 - 入门级', units:[
     {type:'choice',q:'"Tengo 20 años" 的意思是？',options:['我有20个东西','我想要20岁','我20岁','我是20岁'],answer:2,explain:'tengo=我有，años=岁，我20岁。'},
   ]
 },
-{ id:'a1-3',name:'数字与时间',icon:'🔢',desc:'0-100·星期·月份·时刻',done:false,
+{ id:'a1-3',name:'数字与时间',desc:'0-100·星期·月份·时刻',done:false,
   learn:{grammar:{title:'时间表达法',rows:[
     ['表达式','例句','意思'],
     ['¿Qué hora es?','¿Qué hora es?','现在几点？'],
@@ -101,12 +101,12 @@ const COURSES_A1 = { title:'A1 - 入门级', units:[
     {type:'choice',q:'"Son las tres y cuarto" 是几点？',options:['3:04','3:15','3:25','3:30'],answer:1,explain:'y cuarto = 一刻(15分)'},
   ]
 },
-{ id:'a1-4',name:'家庭与描述',icon:'👨‍👩‍👧',desc:'家庭成员·形容词·ser描述',done:false,
+{ id:'a1-4',name:'家庭与描述',desc:'家庭成员·形容词·ser描述',done:false,
   learn:{dialogue:[
-    {avatar:'👦',es:'¿Tienes hermanos?',zh:'你有兄弟姐妹吗？'},
-    {avatar:'👧',es:'Sí, tengo un hermano mayor y una hermana menor.',zh:'有，我有一个哥哥和一个小妹妹。'},
-    {avatar:'👦',es:'¿Cómo es tu hermano?',zh:'你哥哥什么样？'},
-    {avatar:'👧',es:'Es alto, moreno y muy simpático.',zh:'他个子高，皮肤深色，很和蔼。'},
+    {role:'甲',es:'¿Tienes hermanos?',zh:'你有兄弟姐妹吗？'},
+    {role:'乙',es:'Sí, tengo un hermano mayor y una hermana menor.',zh:'有，我有一个哥哥和一个小妹妹。'},
+    {role:'甲',es:'¿Cómo es tu hermano?',zh:'你哥哥什么样？'},
+    {role:'乙',es:'Es alto, moreno y muy simpático.',zh:'他个子高，皮肤深色，很和蔼。'},
   ],
   grammar:{title:'形容词与 ser（描述人物）',rows:[
     ['形容词','阳性','阴性','意思'],
@@ -136,13 +136,13 @@ const COURSES_A1 = { title:'A1 - 入门级', units:[
     {type:'fill',q:'"好看的"男性形式用西语怎么说？',answer:'guapo',explain:'guapo(男) / guapa(女)'},
   ]
 },
-{ id:'a1-5',name:'食物与饮品',icon:'🍽️',desc:'点餐·食物词汇·gustar',done:false,
+{ id:'a1-5',name:'食物与饮品',desc:'点餐·食物词汇·gustar',done:false,
   learn:{dialogue:[
-    {avatar:'🧑',es:'Buenas tardes. ¿Qué van a tomar?',zh:'下午好。你们想喝/吃什么？'},
-    {avatar:'👩',es:'Para mí, una paella, por favor.',zh:'给我来一份海鲜饭。'},
-    {avatar:'🧑',es:'¿Algo más? ¿De beber?',zh:'还要别的吗？喝点什么？'},
-    {avatar:'👩',es:'Un vaso de agua, por favor.',zh:'一杯水，谢谢。'},
-    {avatar:'🧑',es:'Muy bien. Enseguida.',zh:'好的，马上来。'},
+    {role:'甲',es:'Buenas tardes. ¿Qué van a tomar?',zh:'下午好。你们想喝/吃什么？'},
+    {role:'乙',es:'Para mí, una paella, por favor.',zh:'给我来一份海鲜饭。'},
+    {role:'甲',es:'¿Algo más? ¿De beber?',zh:'还要别的吗？喝点什么？'},
+    {role:'乙',es:'Un vaso de agua, por favor.',zh:'一杯水，谢谢。'},
+    {role:'甲',es:'Muy bien. Enseguida.',zh:'好的，马上来。'},
   ],
   grammar:{title:'动词 gustar（喜欢）用法',rows:[
     ['人称','用法','例句'],
@@ -169,7 +169,7 @@ const COURSES_A1 = { title:'A1 - 入门级', units:[
     {type:'fill',q:'"Una cerveza, __ favor." 空格填什么？',answer:'por',explain:'por favor = 请'},
   ]
 },
-{ id:'a1-6',name:'规则动词现在时',icon:'☀️',desc:'-ar/-er/-ir动词变位',done:false,
+{ id:'a1-6',name:'规则动词现在时',desc:'-ar/-er/-ir动词变位',done:false,
   learn:{grammar:{title:'规则动词现在时变位',rows:[
     ['人称','hablar(说-ar)','comer(吃-er)','vivir(住-ir)'],
     ['yo','hablo','como','vivo'],
@@ -196,7 +196,7 @@ const COURSES_A1 = { title:'A1 - 入门级', units:[
     {type:'fill',q:'"我们学习"用西语？',answer:'estudiamos',explain:'estudiar是-ar动词，nosotros加-amos'},
   ]
 },
-{ id:'a1-7',name:'方位与地点',icon:'📍',desc:'estar en·问路·方向词·城市词汇',done:false,
+{ id:'a1-7',name:'方位与地点',desc:'estar en·问路·方向词·城市词汇',done:false,
   learn:{grammar:{title:'方位与地点表达',rows:[
     ['表达','例句','意思'],
     ['¿Dónde está...?','¿Dónde está el banco?','...在哪里？'],
@@ -222,7 +222,7 @@ const COURSES_A1 = { title:'A1 - 入门级', units:[
     {type:'fill',q:'"在...旁边"用西语？',answer:'al lado de',explain:'al lado de=在...旁边'},
   ]
 },
-{ id:'a1-8',name:'爱好与天气',icon:'⚽',desc:'me gusta + inf.·天气表达·运动词汇',done:false,
+{ id:'a1-8',name:'爱好与天气',desc:'me gusta + inf.·天气表达·运动词汇',done:false,
   learn:{grammar:{title:'天气表达法',rows:[
     ['结构','例句','意思'],
     ['Hace + 天气词','Hace frío. / Hace calor.','天冷/天热。'],

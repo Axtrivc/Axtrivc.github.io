@@ -10,7 +10,7 @@ categories:
   - 西班牙语学习
 ---
 
-> 🕰️ 进入 B1 级别，时态是核心挑战。本课学习最常用的过去时态：**不定过去时（Pretérito Indefinido）**，用于描述过去完成的、有明确时间点的动作。
+> 进入 B1 级别，时态是核心挑战。本课学习最常用的过去时态：**不定过去时（Pretérito Indefinido）**，用于描述过去完成的、有明确时间点的动作。
 
 ## 什么时候用不定过去时？
 
@@ -28,7 +28,7 @@ categories:
 
 ---
 
-## 📐 规则变位
+## 规则变位
 
 ### -ar 动词（hablar）
 
@@ -53,7 +53,7 @@ categories:
 
 ---
 
-## ⚠️ 常见不规则动词（必背！）
+## 常见不规则动词（必背！）
 
 | 动词 | yo | tú | él |
 |------|----|----|-----|
@@ -64,11 +64,11 @@ categories:
 | poder（能） | pude | pudiste | pudo |
 | decir（说） | dije | dijiste | dijo |
 
-> 💡 **注意：** `ir` 和 `ser` 的不定过去时**完全相同**（fui, fuiste...），靠上下文区分。
+> **注意：** `ir` 和 `ser` 的不定过去时**完全相同**（fui, fuiste...），靠上下文区分。
 
 ---
 
-## 💬 对话示例
+## 对话示例
 
 **A：** ¿Qué hiciste el fin de semana?（你周末干了什么？）
 **B：** Fui al cine con mis amigos y luego comimos pizza.
@@ -78,7 +78,7 @@ categories:
 
 ---
 
-## ✏️ 练习
+## 练习
 
 **用不定过去时填空：**
 
@@ -90,7 +90,7 @@ categories:
 
 ---
 
-## 📌 不定过去时 vs 现在完成时
+## 不定过去时 vs 现在完成时
 
 | 不定过去时 | 现在完成时 |
 |-----------|-----------|
@@ -98,4 +98,4 @@ categories:
 | Ayer **comí** pasta. | **He comido** pasta hoy. |
 | El año pasado **viajé**. | **He viajado** a España. |
 
-👉 [前往互动学习页面](/espanol/) — 做 B1 过去时测验
+[前往互动学习页面](/espanol/) — 做 B1 过去时测验

@@ -1,5 +1,5 @@
 const COURSES_B1 = { title:'B1 - 进阶级', units:[
-{ id:'b1-1',name:'虚拟式入门',icon:'💭',desc:'愿望情感建议·虚拟式现在时',done:false,
+{ id:'b1-1',name:'虚拟式入门',desc:'愿望情感建议·虚拟式现在时',done:false,
   learn:{grammar:{title:'虚拟式现在时规则变位',rows:[
     ['人称','hablar(说)','comer(吃)','vivir(住)'],
     ['yo','hable','coma','viva'],['tú','hables','comas','vivas'],
@@ -20,7 +20,7 @@ const COURSES_B1 = { title:'B1 - 进阶级', units:[
     {type:'choice',q:'"Ojalá"后面跟什么？',options:['直陈式','不定式','虚拟式','条件式'],answer:2,explain:'Ojalá+虚拟式'},
   ]
 },
-{ id:'b1-2',name:'条件式与条件句',icon:'🔮',desc:'条件式变位·si从句',done:false,
+{ id:'b1-2',name:'条件式与条件句',desc:'条件式变位·si从句',done:false,
   learn:{grammar:{title:'条件式变位',rows:[
     ['人称','hablar','意思'],['yo','hablaría','我会说'],['tú','hablarías','你会说'],
     ['él/ella','hablaría','他/她会说'],['nosotros','hablaríamos','我们会说'],['ellos','hablarían','他们会说'],
@@ -39,7 +39,7 @@ const COURSES_B1 = { title:'B1 - 进阶级', units:[
     {type:'choice',q:'"a menos que"后面跟？',options:['直陈式','不定式','虚拟式','条件式'],answer:2,explain:'a menos que+虚拟式'},
   ]
 },
-{ id:'b1-3',name:'虚拟式不规则',icon:'🌀',desc:'ser/estar/ir/saber/haber/dar',done:false,
+{ id:'b1-3',name:'虚拟式不规则',desc:'ser/estar/ir/saber/haber/dar',done:false,
   learn:{grammar:{title:'虚拟式不规则变位',rows:[
     ['动词','直陈式yo','虚拟式yo','意思'],['ser','soy','sea','是'],['estar','estoy','esté','在'],
     ['ir','voy','vaya','去'],['saber','sé','sepa','知道'],['dar','doy','dé','给'],['haber','he','haya','有'],
@@ -55,7 +55,7 @@ const COURSES_B1 = { title:'B1 - 进阶级', units:[
     {type:'fill',q:'"haber"的虚拟式yo是？',answer:'haya',explain:'haber→haya'},
   ]
 },
-{ id:'b1-4',name:'关系代词',icon:'🔗',desc:'que·quien·donde·cual·cuyo',done:false,
+{ id:'b1-4',name:'关系代词',desc:'que·quien·donde·cual·cuyo',done:false,
   learn:{grammar:{title:'关系代词',rows:[
     ['代词','用法','例句'],['que','人/物(最常用)','El libro que leí es bueno.'],
     ['quien','只有人','La chica de quien hablo es Ana.'],['donde','地点','La ciudad donde vivo es bonita.'],
@@ -74,7 +74,7 @@ const COURSES_B1 = { title:'B1 - 进阶级', units:[
     {type:'choice',q:'"quien"只能指代？',options:['物','人','地点','时间'],answer:1,explain:'quien只能指人'},
   ]
 },
-{ id:'b1-5',name:'现在完成时',icon:'✅',desc:'Pretérito Perfecto·经历·结果',done:false,
+{ id:'b1-5',name:'现在完成时',desc:'Pretérito Perfecto·经历·结果',done:false,
   learn:{grammar:{title:'现在完成时(haber + 过去分词)',rows:[
     ['人称','hablar','comer','vivir'],['yo','he hablado','he comido','he vivido'],
     ['tú','has hablado','has comido','has vivido'],['él/ella','ha hablado','ha comido','ha vivido'],
@@ -94,7 +94,7 @@ const COURSES_B1 = { title:'B1 - 进阶级', units:[
     {type:'fill',q:'"我学了三年西语"：Llevo tres años __ español.',answer:'estudiando',explain:'llevar+gerundio'},
   ]
 },
-{ id:'b1-6',name:'连接词与写作基础',icon:'📝',desc:'连词·转折因果递进',done:false,
+{ id:'b1-6',name:'连接词与写作基础',desc:'连词·转折因果递进',done:false,
   learn:{grammar:{title:'常用连接词',rows:[
     ['类型','连接词','例句'],['因果','porque','Llegué tarde porque había tráfico.'],
     ['转折','pero / sin embargo','Estudio mucho, pero no apruebo.'],['递进','además','Es caro; además, no es bonito.'],
@@ -113,7 +113,7 @@ const COURSES_B1 = { title:'B1 - 进阶级', units:[
     {type:'choice',q:'"además de"的意思？',options:['然而','由于','除了…还','因此'],answer:2,explain:'además de=除了…还'},
   ]
 },
-{ id:'b1-7',name:'过去完成时',icon:'⏪',desc:'Pluscuamperfecto·had done',done:false,
+{ id:'b1-7',name:'过去完成时',desc:'Pluscuamperfecto·had done',done:false,
   learn:{grammar:{title:'过去完成时(haber过去未完成时+过去分词)',rows:[
     ['人称','hablar','comer','vivir'],['yo','había hablado','había comido','había vivido'],
     ['tú','habías hablado','habías comido','habías vivido'],['él/ella','había hablado','había comido','había vivido'],
@@ -132,7 +132,7 @@ const COURSES_B1 = { title:'B1 - 进阶级', units:[
     {type:'fill',q:'"vivir"的ellos过去完成时是？',answer:'habían vivido',explain:'habían+vivido'},
   ]
 },
-{ id:'b1-8',name:'被动语态',icon:'🔄',desc:'ser+过去分词·por',done:false,
+{ id:'b1-8',name:'被动语态',desc:'ser+过去分词·por',done:false,
   learn:{grammar:{title:'被动语态(ser + 过去分词)',rows:[
     ['时态','例句','意思'],['现在时','El libro es escrito por él.','书是他写的。'],
     ['过去时','La casa fue construida en 1990.','房子建于1990年。'],['现在完成时','El proyecto ha sido terminado.','项目已经完成。'],

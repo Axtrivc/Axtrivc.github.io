@@ -174,6 +174,29 @@
 
   const playerButton = document.querySelector('[data-mini-player]');
   if (playerButton) {
+
+    const dock = playerButton.closest('.mini-music');
+    const today = document.querySelector('.today-card');
+    const mobile = matchMedia('(max-width: 767px)');
+    let scrollTimer;
+    const updateLauncher = () => {
+      const button = playerButton.getBoundingClientRect();
+      const card = today?.getBoundingClientRect();
+      const coversToday = card && button.left < card.right && button.right > card.left
+        && button.top < card.bottom && button.bottom > card.top;
+      dock.toggleAttribute('data-hide-launcher', mobile.matches && Boolean(coversToday));
+    };
+    addEventListener('scroll', () => {
+      if (!mobile.matches) return;
+      dock.setAttribute('data-hide-launcher', '');
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(updateLauncher, 180);
+    }, { passive: true });
+    addEventListener('resize', updateLauncher);
+    addEventListener('load', updateLauncher, { once: true });
+    document.fonts.ready.then(updateLauncher);
+    if (today) new ResizeObserver(updateLauncher).observe(today);
+    updateLauncher();
     const player = document.getElementById('mini-player');
     const panel = player.querySelector('[data-spotify-player]');
     const toggle = open => {

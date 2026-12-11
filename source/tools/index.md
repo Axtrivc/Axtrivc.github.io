@@ -35,7 +35,6 @@ aside: false
   border-color: var(--theme-accent-current, var(--accent));
   box-shadow: 0 4px 16px color-mix(in srgb, var(--theme-accent-current, var(--accent)) 22%, transparent);
 }
-.tool-icon { font-size: 32px; margin-bottom: 10px; }
 .tool-name { font-weight: 700; color: var(--theme-heading, #1a1a1a); font-size: 15px; margin-bottom: 4px; }
 .tool-desc { font-size: 12px; color: var(--theme-secondary-current, #7A7A7A); }
 
@@ -218,14 +217,13 @@ aside: false
 <div class="tools-page">
 
   <div class="tools-hero">
-    <h2>🧰 在线工具箱</h2>
+    <h2>在线工具箱</h2>
     <p>一些实用的小工具，纯前端运行，数据不离开浏览器</p>
   </div>
 
   <!-- ToolHub 完整版入口：指向子域名 toolhub.axtrivc.com(351+ 英文工具),传递主域权重 -->
   <a href="https://toolhub.axtrivc.com" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:30px">
     <div style="background:linear-gradient(135deg,var(--accent-button) 0%,var(--accent-secondary) 100%);border-radius:14px;padding:22px 24px;color:var(--accent-contrast);display:flex;align-items:center;gap:16px;box-shadow:0 4px 18px color-mix(in srgb,var(--accent-button) 25%,transparent);transition:transform 0.25s">
-      <div style="font-size:36px">🚀</div>
       <div style="flex:1;min-width:0">
         <div style="font-size:17px;font-weight:800;margin-bottom:3px">ToolHub — 351+ Free Online Tools</div>
         <div style="font-size:13px;opacity:0.92">Calculators, converters, developer & text tools. Free, no signup, runs in your browser.</div>
@@ -237,7 +235,6 @@ aside: false
   <!-- Tool Selector -->
   <div class="tool-grid">
     <div class="tool-card active" onclick="showTool('gpa', event)">
-      <div class="tool-icon">📊</div>
       <div class="tool-name">GPA 计算器</div>
       <div class="tool-desc">加权平均 / 4.0 制</div>
     </div>
@@ -252,17 +249,14 @@ aside: false
       <div class="tool-desc">25 分钟专注 · 5 分钟休息</div>
     </div>
     <div class="tool-card" onclick="showTool('convert', event)">
-      <div class="tool-icon">📐</div>
       <div class="tool-name">单位换算</div>
       <div class="tool-desc">长度 / 重量 / 温度</div>
     </div>
     <div class="tool-card" onclick="showTool('color', event)">
-      <div class="tool-icon">🎨</div>
       <div class="tool-name">颜色选择器</div>
       <div class="tool-desc">HEX / RGB / HSL</div>
     </div>
     <div class="tool-card" onclick="showTool('json', event)">
-      <div class="tool-icon">📋</div>
       <div class="tool-name">JSON 格式化</div>
       <div class="tool-desc">美化 / 压缩 / 校验</div>
     </div>
@@ -270,7 +264,7 @@ aside: false
 
   <!-- ========== GPA Calculator ========== -->
   <div class="tool-panel active" id="panel-gpa">
-    <div class="panel-title">📊 GPA 计算器</div>
+    <div class="panel-title">GPA 计算器</div>
     <table class="gpa-table">
       <thead><tr><th style="width:40%">科目</th><th style="width:25%">成绩</th><th style="width:25%">学分</th><th style="width:10%"></th></tr></thead>
       <tbody id="gpaBody"></tbody>
@@ -314,10 +308,10 @@ aside: false
       </div>
     </div>
     <div id="cdPresets" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
-      <button class="btn-secondary" onclick="setPreset('高考', '2027-06-07')">🎯 高考 2027</button>
-      <button class="btn-secondary" onclick="setPreset('暑假', '2026-07-01')">🏖️ 暑假</button>
-      <button class="btn-secondary" onclick="setPreset('元旦', '2027-01-01')">🎆 元旦</button>
-      <button class="btn-secondary" onclick="setPreset('春节', '2027-02-06')">🧧 春节</button>
+      <button class="btn-secondary" onclick="setPreset('高考', '2027-06-07')">高考 2027</button>
+      <button class="btn-secondary" onclick="setPreset('暑假', '2026-07-01')">暑假</button>
+      <button class="btn-secondary" onclick="setPreset('元旦', '2027-01-01')">元旦</button>
+      <button class="btn-secondary" onclick="setPreset('春节', '2027-02-06')">春节</button>
     </div>
   </div>
 
@@ -341,14 +335,14 @@ aside: false
 
   <!-- ========== Unit Converter ========== -->
   <div class="tool-panel" id="panel-convert">
-    <div class="panel-title">📐 单位换算</div>
+    <div class="panel-title">单位换算</div>
     <div class="input-group">
       <label>换算类型</label>
       <select id="convType" onchange="updateConvUnits()">
-        <option value="length">📏 长度</option>
-        <option value="weight">⚖️ 重量</option>
-        <option value="temp">🌡️ 温度</option>
-        <option value="area">📐 面积</option>
+        <option value="length">长度</option>
+        <option value="weight">重量</option>
+        <option value="temp">温度</option>
+        <option value="area">面积</option>
       </select>
     </div>
     <div style="display:flex;align-items:flex-end;gap:0;margin-bottom:20px">
@@ -374,7 +368,7 @@ aside: false
 
   <!-- ========== Color Picker ========== -->
   <div class="tool-panel" id="panel-color">
-    <div class="panel-title">🎨 颜色选择器</div>
+    <div class="panel-title">颜色选择器</div>
     <div class="color-display" id="colorDisplay" style="background:var(--accent)"></div>
     <div class="input-group">
       <input type="color" id="colorPicker" value="var(--accent)" oninput="updateColor()" style="width:60px;height:40px;border:none;cursor:pointer;padding:0" />
@@ -389,7 +383,7 @@ aside: false
 
   <!-- ========== JSON Formatter ========== -->
   <div class="tool-panel" id="panel-json">
-    <div class="panel-title">📋 JSON 格式化</div>
+    <div class="panel-title">JSON 格式化</div>
     <div class="input-group">
       <label>输入 JSON</label>
       <textarea id="jsonInput" style="width:100%;min-height:120px;padding:10px 14px;border:1.5px solid var(--theme-border-current, #EDEDED);border-radius:8px;font-size:13px;font-family:'Courier New',monospace;outline:none;background:var(--theme-body-current, #faf8f4);color:var(--theme-text, #1a1a1a);resize:vertical;box-sizing:border-box" placeholder='{"key": "value"}'></textarea>
@@ -472,7 +466,7 @@ function addGpaRow(name, grade, credit) {
   const tdDel = document.createElement('td');
   const btnDel = document.createElement('button');
   btnDel.className = 'btn-del';
-  btnDel.textContent = '✕';
+  btnDel.textContent = '×';
   btnDel.onclick = function() { tr.remove(); calcGPA(); };
   tdDel.appendChild(btnDel);
 
@@ -537,7 +531,7 @@ function startCountdown() {
       document.getElementById('cdHours').textContent = '0';
       document.getElementById('cdMins').textContent = '0';
       document.getElementById('cdSecs').textContent = '0';
-      document.getElementById('cdTitle').textContent = name + ' 已到！🎉';
+      document.getElementById('cdTitle').textContent = name + ' 已到！';
       clearInterval(cdInterval);
       return;
     }
@@ -555,7 +549,7 @@ let timerInterval = null, timerSeconds = 25 * 60, timerRunning = false, timerMod
 function updateTimerDisplay() {
   const m = Math.floor(timerSeconds / 60), s = timerSeconds % 60;
   document.getElementById('timerText').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-  document.getElementById('timerLabel').textContent = timerMode === 'focus' ? '专注时间' : '休息时间 ☕';
+  document.getElementById('timerLabel').textContent = timerMode === 'focus' ? '专注时间' : '休息时间';
   document.title = (timerRunning ? (m + ':' + s + ' · ') : '') + '在线工具箱';
 }
 function toggleTimer() {
@@ -586,7 +580,7 @@ function toggleTimer() {
         document.getElementById('timerStartBtn').textContent = '开始专注';
         document.getElementById('timerCircle').classList.remove('running');
         updateTimerDisplay();
-        alert(timerMode === 'focus' ? '休息结束，继续加油！💪' : '专注完成！休息一下吧 ☕');
+        alert(timerMode === 'focus' ? '休息结束，继续加油！' : '专注完成！休息一下吧');
       }
     }, 1000);
   }
@@ -697,7 +691,7 @@ function formatJson(pretty) {
     errEl.style.display = 'none';
     outEl.textContent = pretty ? JSON.stringify(obj, null, 2) : JSON.stringify(obj);
   } catch (e) {
-    errEl.textContent = '❌ JSON 格式错误：' + e.message;
+    errEl.textContent = 'JSON 格式错误：' + e.message;
     errEl.style.display = 'block';
     outEl.textContent = '无法解析';
   }

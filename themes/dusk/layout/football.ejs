@@ -7,7 +7,7 @@
   <section class="archive-days" aria-label="本月日报">
     <% issue.days.forEach(day => { %><div class="football-day">
       <h2 class="mono"><%= day.label %></h2>
-      <% day.editions.forEach(edition => { %><a href="<%= edition.href %>"><span class="category-pill"><%= edition.name %></span><span><%= edition.title %></span></a><% }); %>
+      <% day.editions.forEach(edition => { %><a href="<%= edition.href %>"><span class="category-pill"><%= edition.name %></span><span><span <% if (edition.english) { %>lang="en"<% } %>><%= edition.title %></span><% if (edition.english) { %> <span class="archive-language mono" aria-label="英文标题">英</span><% } %></span></a><% }); %>
     </div><% }); %>
     <% if (!issue.days.length) { %><p>等待第一期日报。</p><% } %>
   </section>

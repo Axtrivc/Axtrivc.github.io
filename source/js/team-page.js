@@ -30,13 +30,19 @@
     // textContent→innerHTML 不转引号, 但该结果会拼进 href="..." 等属性上下文, 需补转
     return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  const calendarYearLeagues = new Set(['usa.1', 'uefa.nations', 'uefa.euro', 'fifa.world', 'fifa.friendly']);
   function currentSeason(league, now = new Date()) {
     const parts = new Intl.DateTimeFormat('en', {
       timeZone: 'Asia/Shanghai', year: 'numeric', month: 'numeric'
     }).formatToParts(now);
     const year = Number(parts.find(part => part.type === 'year').value);
     const month = Number(parts.find(part => part.type === 'month').value);
-    return league === 'usa.1' || league === 'uefa.nations' || month >= 7 ? year : year - 1;
+    return calendarYearLeagues.has(league) || month >= 7 ? year : year - 1;
+  }
+
+  function showSeason(league, season) {
+    const label = calendarYearLeagues.has(league) ? String(season) : season + '-' + String(season + 1).slice(-2);
+    document.querySelectorAll('[data-team-season]').forEach(node => { node.textContent = label + ' 赛季'; });
   }
 
   function showStatus(loading, content, message) {
@@ -186,7 +192,7 @@
             '<div class="nx-title">' + esc(lTitle) + '</div>' +
             '<div class="nx-meta">' + esc(compCn(live.leagueName, cfg.leagueName)) + ' · ' + lVenue + '场</div>' +
           '</div>' +
-          '<div class="nx-when">🔴 直播中 ' + lHs + ' - ' + lAs + '</div>' +
+          '<div class="nx-when">进行中 ' + lHs + ' - ' + lAs + '</div>' +
         '</div>';
       if (loading) loading.style.display = 'none';
       if (box) box.style.display = '';
@@ -246,7 +252,7 @@
         '<span class="rm-venue">' + venue + '</span>' +
         '<span class="rm-vs">' + left + '</span>' +
         '<span class="rm-score">' + (venue === '主' ? ms + ' - ' + os : os + ' - ' + ms) + '</span>' +
-        '<span class="rm-vs" style="justify-content:flex-end;">' + right + '</span>' +
+        '<span class="rm-vs rm-away">' + right + '</span>' +
         '<span class="rm-comp">' + esc(compCn(e.leagueName, cfg.leagueName)) + '</span>' +
         '<span class="rm-result ' + cls + '">' + txt + '</span>' +
       '</div>';
@@ -255,7 +261,7 @@
     if (loading) loading.style.display = 'none';
     if (box) box.style.display = '';
     var rd = $('recentDate');
-    if (rd) rd.textContent = '(截至 ' + new Date().toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' }) + ')';
+    if (rd) rd.textContent = '截至 ' + new Date().toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' });
   }
 
   /* ---------- 积分榜 + 数据总览 ---------- */
@@ -287,7 +293,7 @@
             stats: stats
           };
         });
-        renderStandings(cfg, rows, season);
+        renderStandings(cfg, rows);
       })
       .catch(function (err) {
         console.warn('积分榜加载失败:', err);
@@ -297,33 +303,21 @@
   }
 
   function num(s) { var n = parseInt(s, 10); return isNaN(n) ? 0 : n; }
-  function suffix(n) {
-    var h = n % 100;
-    if (h >= 11 && h <= 13) return 'th';
-    return n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th';
-  }
 
-  function renderStandings(cfg, rows, season) {
+  function renderStandings(cfg, rows) {
     var mine = null;
     rows.forEach(function (r) { if (r.id === String(cfg.teamId)) mine = r; });
 
     /* 数据总览 */
     var statsBox = $('statsContent');
     if (mine && statsBox) {
-      var rk = num(mine.stats.rank);
-      // rank 缺失时 num() 得 0, 显示 '-' 而不是 "0th"
-      var rkText = rk > 0 ? rk + suffix(rk) : '-';
-      $('statsContent').innerHTML =
-        '<div class="team-stats">' +
-          '<div><div class="team-stat-num">' + rkText + '</div><div class="team-stat-label">联赛排名</div></div>' +
-          '<div><div class="team-stat-num">' + esc(mine.stats.points || '0') + '</div><div class="team-stat-label">积分</div></div>' +
-          '<div><div class="team-stat-num">' + esc(mine.stats.gamesPlayed || '0') + '</div><div class="team-stat-label">场次</div></div>' +
-        '</div>' +
-        '<div class="team-stats" style="border-bottom:none;padding-top:0;">' +
-          '<div><div class="team-stat-num">' + esc(mine.stats.wins || '0') + '</div><div class="team-stat-label">胜</div></div>' +
-          '<div><div class="team-stat-num">' + esc(mine.stats.ties || '0') + '</div><div class="team-stat-label">平</div></div>' +
-          '<div><div class="team-stat-num">' + esc(mine.stats.pointDifferential || '0') + '</div><div class="team-stat-label">净胜球</div></div>' +
-        '</div>';
+      const stats = [
+        ['联赛排名', num(mine.stats.rank) || '–'], ['积分', mine.stats.points], ['场次', mine.stats.gamesPlayed],
+        ['胜', mine.stats.wins], ['平', mine.stats.ties], ['净胜球', mine.stats.pointDifferential]
+      ];
+      statsBox.innerHTML = '<dl class="team-stats">' + stats.map(([label, value]) =>
+        '<div><dt>' + label + '</dt><dd>' + esc(value ?? '–') + '</dd></div>'
+      ).join('') + '</dl>';
       var sl = $('statsLoading');
       if (sl) sl.style.display = 'none';
       statsBox.style.display = '';
@@ -340,12 +334,9 @@
         return '<tr class="' + (hl ? 'highlight' : '') + '">' +
           '<td class="rank">' + esc(r.stats.rank || '-') + '</td>' +
           '<td><img src="' + esc(r.logo) + '" alt="' + esc(r.name) + '" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()" ' +
-               'style="width:16px;height:16px;object-fit:contain;vertical-align:-3px;margin-right:6px;">' +
+               'class="standings-logo">' +
                esc(r.name) + '</td>' +
           '<td>' + esc(r.stats.gamesPlayed || '0') + '</td>' +
-
-
-
 
           '<td>' + esc(r.stats.pointDifferential || '0') + '</td>' +
           '<td class="pts">' + esc(r.stats.points || '0') + '</td>' +
@@ -356,7 +347,7 @@
       var sc = $('standingsContent');
       if (sc) sc.style.display = '';
       var sd = $('standingsDate');
-      if (sd) sd.textContent = '(' + season + ' 赛季 · 截至 ' + new Date().toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' }) + ')';
+      if (sd) sd.textContent = '截至 ' + new Date().toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' });
     }
   }
 
@@ -366,6 +357,7 @@
     function refresh() {
       if (inFlight) return;
       const season = currentSeason(cfg.league);
+      showSeason(cfg.league, season);
       const work = [loadMatches(cfg, season), loadStandings(cfg, season)];
       work.push(TeamDynamic.loadTeamNews({
         league: cfg.newsLeague || cfg.league,

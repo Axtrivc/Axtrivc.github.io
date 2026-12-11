@@ -24,6 +24,8 @@
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/css/magazine.css">
+<% if (page.team) { %><link rel="stylesheet" href="/football/assets/common.css"><% } %>
+<% if (page.courseHub) { %><link rel="stylesheet" href="/espanol/course.css"><% } %>
 <script src="/js/magazine.js" defer></script>
 <% if (post || section === 'guestbook') { %><script src="/js/site-comments.js" defer></script><% } %>
 </head>
@@ -31,7 +33,7 @@
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="site-top">
   <div class="site-nav">
-    <a class="wordmark" href="/" aria-label="Axtrivc 首页">Axtrivc<i>.</i></a>
+    <a class="wordmark" href="/" aria-label="Axtrivc 首页">Axtrivc<span class="wordmark-dot">.</span></a>
     <nav class="nav-links" aria-label="主导航">
       <% navigation.forEach(link => { %><a href="<%= link.href %>" <% if(section === link.id) { %>aria-current="page"<% } %>><%= link.name %></a><% }); %>
     </nav>
@@ -60,7 +62,7 @@
   <ol id="search-results"></ol>
   <div id="search-pages" aria-label="搜索分页"></div>
 </dialog>
-<main id="main" tabindex="-1" class="<%= page.magazineStandalone ? 'standalone ' + section + '-standalone' : '' %>"><%- body %></main>
+<main id="main" tabindex="-1" class="<%= page.magazineStandalone ? 'standalone ' + section + '-standalone' : '' %>"><%- post ? body : magazine_body(body) %></main>
 <footer class="site-footer"><span>© 2026 Axtrivc</span> · <a href="/atom.xml">RSS</a> · <a href="https://github.com/Axtrivc">GitHub</a></footer>
 <% if (post || home) { %>
 <div class="mini-music<%= home ? ' mobile-only' : '' %>">

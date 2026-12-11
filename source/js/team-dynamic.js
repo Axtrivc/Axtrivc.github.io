@@ -138,7 +138,7 @@
         console.warn('新闻加载失败:', e.message);
         var el = document.getElementById(loadingId);
         if (el) {
-          el.innerHTML = '<div style="padding:16px;text-align:center;color:var(--theme-secondary, #888);font-size:12px;">📰 暂时无法加载新闻</div>';
+          el.innerHTML = '<div style="padding:16px;text-align:center;color:var(--theme-secondary, #888);font-size:12px;">暂时无法加载新闻</div>';
         }
       });
   }
@@ -149,7 +149,7 @@
     if (!container) return;
 
     if (!articles.length) {
-      if (loading) loading.innerHTML = '<div style="padding:16px;text-align:center;color:var(--theme-secondary, #888);font-size:12px;">📭 暂无相关新闻</div>';
+      if (loading) loading.innerHTML = '<div style="padding:16px;text-align:center;color:var(--theme-secondary, #888);font-size:12px;">暂无相关新闻</div>';
       return;
     }
 
@@ -163,7 +163,7 @@
 
       var imgHtml = img
         ? '<div class="news-thumb" style="background-image:url(\'' + escapeHtml(img) + '\');"></div>'
-        : '<div class="news-thumb news-thumb-placeholder">📰</div>';
+        : '<div class="news-thumb news-thumb-placeholder" aria-hidden="true"></div>';
 
       return '<a class="news-item" href="' + escapeHtml(link) + '" target="_blank" rel="noopener noreferrer">' +
         imgHtml +
@@ -319,7 +319,7 @@
         console.warn('球员数据加载失败:', e.message);
         var el = document.getElementById(loadingId);
         if (el) {
-          el.innerHTML = '<div style="padding:16px;text-align:center;color:var(--theme-secondary, #888);font-size:12px;">👥 暂时无法加载球员数据</div>';
+          el.innerHTML = '<div style="padding:16px;text-align:center;color:var(--theme-secondary, #888);font-size:12px;">暂时无法加载球员数据</div>';
         }
       });
   }
@@ -340,21 +340,21 @@
     });
 
     // 位置组中文名
-    var posLabels = { G: '🧤 守门员', D: '🛡️ 后卫', M: '⚽ 中场', F: '🎯 前锋' };
+    var posLabels = { G: '守门员', D: '后卫', M: '中场', F: '前锋' };
     var lastPos = '';
 
     var html = '';
     players.forEach(function (p) {
       if (p.position !== lastPos) {
-        if (lastPos) html += '</tbody></table>';
-        html += '<div class="roster-pos-title">' + (posLabels[p.position] || '其他') + '</div>';
-        html += '<table class="roster-table"><thead><tr>' +
+        if (lastPos) html += '</tbody></table></div>';
+        html += '<h3 class="roster-pos-title">' + (posLabels[p.position] || '其他') + '</h3>';
+        html += '<div class="team-table-wrap"><table class="roster-table"><thead><tr>' +
           '<th class="rt-jer">#</th>' +
           '<th class="rt-name">球员</th>' +
           '<th class="rt-stat" title="出场">场</th>' +
           '<th class="rt-stat" title="进球">球</th>' +
           '<th class="rt-stat" title="助攻">助</th>' +
-          '<th class="rt-card" title="黄牌/红牌">🟨/🟥</th>' +
+          '<th class="rt-card" title="黄牌/红牌">黄 / 红</th>' +
         '</tr></thead><tbody>';
         lastPos = p.position;
       }
@@ -365,7 +365,7 @@
         '<td class="rt-name">' +
           (p.flag ? '<img class="rt-flag" src="' + escapeHtml(p.flag) + '" alt="" loading="lazy" />' : '') +
           '<span class="rt-name-text">' + escapeHtml(p.name) + '</span>' +
-          (injured ? '<span class="rt-inj-badge">🩹</span>' : '') +
+          (injured ? '<span class="rt-inj-badge">伤停</span>' : '') +
         '</td>' +
         '<td class="rt-stat">' + escapeHtml(p.appearances) + '</td>' +
         '<td class="rt-stat rt-goal">' + escapeHtml(p.goals) + '</td>' +
@@ -373,7 +373,7 @@
         '<td class="rt-card"><span class="rt-yellow">' + escapeHtml(p.yellowCards) + '</span>/<span class="rt-red">' + escapeHtml(p.redCards) + '</span></td>' +
       '</tr>';
     });
-    if (lastPos) html += '</tbody></table>';
+    if (lastPos) html += '</tbody></table></div>';
 
     container.innerHTML = html;
     if (loading) loading.style.display = 'none';

@@ -1,131 +1,16 @@
 ---
 title: "迈阿密国际"
-layout: standalone
+layout: team
 magazineStandalone: true
+team:
+  teamId: "20232"
+  league: "usa.1"
+  leagueName: "美职联"
+  teamZh: "迈阿密国际"
+  keywords: ["miami","messi","suarez","busquets","alba","mascherano"]
+  subtitle: "美职联 · 东部联盟"
+  standingsTitle: "美职联东部积分榜"
+  honorsTitle: "球队荣誉"
+  honors:
+    - ["联赛杯冠军 (Leagues Cup)","× 1 (2023)"]
 ---
-
-<script src="/js/team-dynamic.js"></script>
-<script src="/js/team-page.js"></script>
-<link rel="stylesheet" href="/football/assets/common.css" />
-<style>
-    .loading-skeleton { background: linear-gradient(90deg, var(--theme-border, #f0ece3) 25%, var(--theme-card, #faf8f3) 50%, var(--theme-border, #f0ece3) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 6px; }
-    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-    .skel-row { height: 32px; margin: 0 20px 6px; }
-    .skel-table-row { height: 28px; margin: 0 16px 4px; }
-    .refresh-bar { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 20px; font-size: 11px; color: var(--text-faint); }
-    .refresh-bar .refresh-btn { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; font-size: 11px; color: var(--text-muted); cursor: pointer; transition: all 0.15s; }
-    .refresh-bar .refresh-btn:hover { background: var(--border-light); color: var(--text-secondary); }
-    .refresh-bar .refresh-btn:active { transform: scale(0.96); }
-    .last-update { font-size: 10px; color: var(--text-faint); }
-    .recent-match { display: flex; align-items: center; padding: 8px 16px; gap: 10px; border-bottom: 1px solid var(--border-light); font-size: 13px; }
-    .recent-match:last-child { border-bottom: none; }
-    .recent-match .rm-date { color: var(--text-faint); font-size: 11px; min-width: 40px; }
-    .recent-match .rm-venue { font-size: 10px; color: var(--text-faint); min-width: 20px; }
-    .recent-match .rm-vs { flex: 1; display: flex; align-items: center; gap: 6px; }
-    .recent-match .rm-vs .rm-opp { font-weight: 500; }
-    .recent-match .rm-score { font-weight: 700; font-size: 14px; min-width: 50px; text-align: center; }
-    .recent-match .rm-result { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; min-width: 30px; text-align: center; }
-    .rm-win { background: #dcfce7; color: #16a34a; }
-    .rm-draw { background: #fef3c7; color: #d97706; }
-    .rm-loss { background: #fee2e2; color: #ef4444; }
-  </style>
-<div class="team-hero">
-    <div class="team-logo"><img src="/football/assets/logos/20232.png" alt="迈阿密国际" loading="lazy" onerror="this.parentNode.className='team-emoji'; this.parentNode.innerHTML='🩷⚪';" /></div>
-    <div class="team-text">
-      <h1 class="team-name">迈阿密国际</h1>
-      <div class="team-sub">美职联 · 东部联盟</div>
-    </div>
-  </div>
-
-  <!-- 数据总览（API动态加载） -->
-  <div class="card" id="statsCard">
-    <div id="statsLoading">
-      <div class="skel-row"></div>
-      <div class="skel-row" style="margin-top:8px;"></div>
-    </div>
-    <div id="statsContent" style="display:none;"></div>
-  </div>
-
-  <!-- 📰 最新资讯（ESPN MLS News API，自动刷新） -->
-  <div class="card news-card">
-    <div class="news-section-title">
-      <span>📰 最新资讯</span>
-      <span class="news-section-meta">
-        <span class="news-refresh-pill">⏱ <span id="refreshCountdown">5:00</span></span>
-        <span id="newsLastUpdate">—</span>
-      </span>
-    </div>
-    <div id="newsLoading">
-      <div class="skel-row"></div>
-      <div class="skel-row" style="height:24px;margin-top:8px;"></div>
-      <div class="skel-row" style="height:24px;margin-top:4px;"></div>
-    </div>
-    <div class="news-list" id="newsContent" style="display:none;"></div>
-  </div>
-
-  <!-- 最近5场比赛（API动态加载） -->
-  <div class="card">
-    <div class="team-section-title">📅 最近5场比赛<span class="last-update" id="recentDate"></span></div>
-    <div id="recentLoading">
-      <div class="skel-row"></div>
-      <div class="skel-row" style="height:24px;margin-top:8px;"></div>
-    </div>
-    <div id="recentContent" style="display:none;"></div>
-  </div>
-
-  <!-- MLS东部联盟积分榜（API动态加载） -->
-  <div class="card">
-    <div class="team-section-title">📊 MLS 东部联盟积分榜<span class="last-update" id="standingsDate"></span></div>
-    <div id="standingsLoading">
-      <div class="skel-table-row"></div>
-      <div class="skel-table-row"></div>
-      <div class="skel-table-row"></div>
-      <div class="skel-table-row"></div>
-      <div class="skel-table-row"></div>
-    </div>
-    <div class="standings-wrap" id="standingsContent" tabindex="0" role="region" aria-label="积分榜" style="display:none;">
-      <table class="standings-table">
-        <thead>
-          <tr><th scope="col">排名</th><th scope="col">球队</th><th scope="col">场</th><th scope="col">净胜</th><th scope="col">分</th></tr>
-        </thead>
-        <tbody id="standingsBody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- 完整大名单 -->
-  <!-- 📊 球员本赛季数据（ESPN Roster API，动态加载） -->
-  <div class="card roster-card">
-    <div class="news-section-title">
-      <span>👥 本赛季数据</span>
-      <span class="news-section-meta">
-        <span class="news-refresh-pill">📊 ESPN</span>
-        <span id="rosterLastUpdate">—</span>
-      </span>
-    </div>
-    <div id="rosterLoading">
-      <div class="skel-row"></div>
-      <div class="skel-row" style="height:24px;margin-top:8px;"></div>
-      <div class="skel-row" style="height:24px;margin-top:4px;"></div>
-      <div class="skel-row" style="height:24px;margin-top:4px;"></div>
-    </div>
-    <div id="rosterContent" style="display:none;padding-bottom:8px;"></div>
-  </div>
-
-  <!-- 球队荣誉 -->
-  <div class="card">
-    <div class="team-section-title">🏆 球队荣誉</div>
-    <div class="trophy-row"><span class="trophy-icon">🏆</span><span class="trophy-name">联赛杯冠军 (Leagues Cup)</span><span class="trophy-count">× 1 (2023)</span></div>
-  </div>
-
-  <div class="refresh-bar">
-    <span>积分榜数据来源：ESPN</span>
-    <button class="refresh-btn" onclick="location.reload()">🔄 刷新</button>
-  </div>
-
-  <script>
-    TeamPage.init({
-      teamId: '20232', league: 'usa.1', leagueName: '美职联', teamZh: '迈阿密国际',
-      keywords: ['miami', 'messi', 'suarez', 'busquets', 'alba', 'mascherano']
-    });
-  </script>
