@@ -47,7 +47,7 @@ import argparse
 import subprocess
 import socket
 import tempfile
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 
 # feedparser 走 urllib, 默认无 socket 超时 — 慢/半开 RSS 源会挂死整个日报作业。
@@ -87,7 +87,8 @@ except OSError:
 BJ = timezone(timedelta(hours=8))
 
 # 关注球队队徽已随站点本地托管，避免 CDN 失败或 lazyload 造成空白。
-ESPN_TEAM_LOGO = '/football/assets/logos'
+LOCAL_TEAM_LOGOS = '/football/assets/logos'
+ESPN_TEAM_LOGOS = 'https://a.espncdn.com/i/teamlogos/soccer/500'
 ESPN_LEAGUE_LOGO = 'https://a.espncdn.com/i/leaguelogos/soccer/500'
 
 # ==================== 关注球队 (ESPN team IDs, 2026-07 逐一实测) ====================
@@ -318,6 +319,15 @@ def resolve_report_date(edition, now=None):
     if edition == 'evening' and current.hour < 6:
         target -= timedelta(days=1)
     return target
+
+def resolve_scheduled_date(edition, created_at):
+    """用 GitHub 运行创建时间回推到最近一次同刊期定时点。"""
+    created = created_at.astimezone(BJ)
+    hour, minute = (6, 23) if edition == 'morning' else (18, 17)
+    slot = created.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    if slot > created:
+        slot -= timedelta(days=1)
+    return slot.date()
 
 def bj_date_str(offset=0, target_date=None):
     base = target_date if target_date is not None else now_bj().date()
@@ -728,13 +738,21 @@ def dedup_news(items):
     return out
 
 # ==================== 渲染: 通用 ====================
+def team_logo(tid):
+    tid = str(tid or '')
+    if not re.fullmatch(r'[0-9]+', tid):
+        return f'{LOCAL_TEAM_LOGOS}/_fallback.png'
+    directory = LOCAL_TEAM_LOGOS if tid in FOLLOWED_TEAMS else ESPN_TEAM_LOGOS
+    return f'{directory}/{tid}.png'
+
+
 def logo_html(team_id, abbr='', size=26):
     """队徽: ESPN CDN 图, 加载失败时露出底下的缩写圆形占位徽章"""
     code = (abbr or '?').strip().upper()[:3] or '?'
     fb = f'<span class="fm-fp">{esc(code)}</span>'
     if team_id:
         return (f'<span class="fm-logo">{fb}'
-                f'<img src="{ESPN_TEAM_LOGO}/{team_id}.png" alt="{esc(abbr)}" '
+                f'<img src="{team_logo(team_id)}" referrerpolicy="no-referrer" alt="{esc(abbr)}" '
                 f'loading="eager" onerror="this.remove()"></span>')
     return f'<span class="fm-logo">{fb}</span>'
 
@@ -932,7 +950,7 @@ def fm_team_card(tid, info, events):
     form_row = f'<div class="fm-form">{form_html}</div>' if form_html else ''
     return (f'<a class="fm-team" href="/football/teams/{info["slug"]}.html" '
             f'style="background:linear-gradient(135deg,{info["color"]} 0%,{info["color2"]} 100%)">'
-            f'<div class="top"><img src="{ESPN_TEAM_LOGO}/{tid}.png" alt="{esc(info["name"])}" '
+            f'<div class="top"><img src="{team_logo(tid)}" referrerpolicy="no-referrer" alt="{esc(info["name"])}" '
             f'loading="eager" onerror="this.remove()">'
             f'<div class="nm">{esc(info["name"])}</div></div>{form_row}'
             f'<div class="nx">{next_html}</div>'
@@ -1277,7 +1295,7 @@ def update_archive_index():
         chips.append(
             f'      <a class="follow-chip" href="/football/teams/{info["slug"]}.html" '
             f'style="background:linear-gradient(135deg,{info["color"]},{info["color2"]});color:#fff;">'
-            f'<img class="chip-logo" src="{ESPN_TEAM_LOGO}/{tid}.png" alt="{esc(info["name"])}" '
+            f'<img class="chip-logo" src="{team_logo(tid)}" referrerpolicy="no-referrer" alt="{esc(info["name"])}" '
             f'loading="lazy" onerror="this.remove()">{esc(info["name"])}</a>')
     follow_chips = '\n'.join(chips)
 
@@ -1358,6 +1376,9 @@ def main():
     parser.add_argument('edition', nargs='?', choices=['morning', 'evening'], help='早报或晚报')
     parser.add_argument('--preview', action='store_true', help='只写到 D:/WorkBuddy-Outputs 备份')
     parser.add_argument('--archive-only', action='store_true', help='只重新生成 /football/ 归档页, 不拉取数据')
+    dates = parser.add_mutually_exclusive_group()
+    dates.add_argument('--date', type=date.fromisoformat, help='指定北京时间刊期')
+    dates.add_argument('--scheduled-at', type=datetime.fromisoformat, help='GitHub 定时运行创建时间')
     args = parser.parse_args()
 
     if args.archive_only:
@@ -1368,7 +1389,11 @@ def main():
         parser.error('需要指定 edition (morning/evening), 或使用 --archive-only')
 
     edition = args.edition
-    target_date = resolve_report_date(edition)
+    target_date = args.date or resolve_report_date(edition)
+    if args.scheduled_at is not None:
+        if args.scheduled_at.tzinfo is None:
+            parser.error('--scheduled-at 必须包含时区')
+        target_date = resolve_scheduled_date(edition, args.scheduled_at)
     today_str = export_report_date(target_date)
     filename = f'football-{edition}-{today_str}.md'
     filepath = POSTS_DIR / filename

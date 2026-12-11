@@ -381,6 +381,12 @@ def main():
     else:
         target = (datetime.now(BEIJING) - timedelta(days=1)).date()
 
+    out = os.path.join(POSTS_DIR, f"github-daily-{target.isoformat()}.md")
+    export_report_date(target)
+    if os.path.isfile(out):
+        print(f"{out} 已存在，跳过重复生成。")
+        return
+
     headers, token_source = github_auth_headers()
     start_utc, end_utc = beijing_day_bounds(target)
     print(f"Token 来源: {token_source}")
@@ -389,14 +395,12 @@ def main():
     print(f"对应 UTC 区间: {start_utc:%Y-%m-%d %H:%M:%SZ} → {end_utc:%Y-%m-%d %H:%M:%SZ}")
     print(f"汇总 {GITHUB_USER} 在 {target}(北京时间)的提交…")
     commits = collect_commits(GITHUB_USER, target, headers)
-    export_report_date(target)
 
     if not commits:
         print("Search 与近期 PushEvent 分支补充均为 0；当天没有可统计提交，跳过生成。")
         return
 
     md = render(target, commits)
-    out = os.path.join(POSTS_DIR, f"github-daily-{target.isoformat()}.md")
     atomic_write_text(out, md)
     print(f"已写入 {out}")
 

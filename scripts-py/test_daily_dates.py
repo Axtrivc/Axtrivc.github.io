@@ -32,6 +32,11 @@ class FootballReportDateTests(unittest.TestCase):
         self.assertEqual(football.resolve_report_date("evening", at_six), date(2026, 11, 29))
         self.assertEqual(football.resolve_report_date("morning", early), date(2026, 11, 29))
 
+    def test_scheduled_evening_delayed_past_morning_keeps_previous_edition(self):
+        created = datetime.fromisoformat("2026-12-11T03:36:00+00:00")
+        self.assertEqual(football.resolve_scheduled_date("evening", created), date(2026, 12, 10))
+        self.assertEqual(football.resolve_scheduled_date("morning", created), date(2026, 12, 11))
+
     def test_all_report_date_fields_use_the_same_target(self):
         target = date(2026, 11, 28)
         with mock.patch.object(football, "get_daily_matches", return_value=[]), \

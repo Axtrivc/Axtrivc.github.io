@@ -2,205 +2,94 @@ name: Football Daily Update v2
 
 on:
   schedule:
-    # 早报：UTC 22:23（北京 06:23，避开整点高峰；排队延迟仍由脚本按北京刊期处理）
-    - cron: '23 22 * * *'
-    # 晚报：UTC 10:17（北京 18:17，避开整点高峰；凌晨补跑归属前一日）
-    - cron: '17 10 * * *'
+    - cron: '23 22 * * *' # 北京 06:23，作为 Worker 的兜底
+    - cron: '17 10 * * *' # 北京 18:17，作为 Worker 的兜底
   workflow_dispatch:
     inputs:
       edition:
-        description: '早报(morning) 或 晚报(evening)'
-        required: false
-        default: 'morning'
+        description: 早报或晚报
         type: choice
+        default: morning
         options:
           - morning
           - evening
+      date:
+        description: '刊期（北京时间 YYYY-MM-DD，留空由生成器判断）'
+        type: string
+        required: false
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
 
 concurrency:
-  # 与 deploy.yml 同组: 早晚报部署与手动部署排队, 避免同时部署 Pages 产生竞态
   group: pages
-  cancel-in-progress: false
+  queue: max
 
 jobs:
-  morning:
+  report:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
-    # 定时早报只在 UTC 22:23（北京 06:23）触发；手动触发根据选择
-    if: |
-      (github.event.schedule == '23 22 * * *') ||
-      (github.event_name == 'workflow_dispatch' && github.event.inputs.edition == 'morning') ||
-      (github.event_name == 'workflow_dispatch' && github.event.inputs.edition == '')
-
+    env:
+      EDITION: ${{ inputs.edition || (github.event.schedule == '17 10 * * *' && 'evening' || 'morning') }}
+      REPORT_DATE: ${{ inputs.date }}
+      POSTS_DIR: ${{ github.workspace }}/source/_posts
     steps:
-      - name: Checkout source (main branch)
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: main
-
-      - name: Setup Python 3.12
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          cache: 'pip'
+          cache: pip
           cache-dependency-path: scripts-py/requirements.txt
-
-      - name: Install sports-skills (Football data, News, World Cup)
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r scripts-py/requirements.txt
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install Node dependencies
-        run: npm ci
-
-      - name: Generate morning football report (v2)
+      - name: 安装数据依赖
+        run: pip install -r scripts-py/requirements.txt
+      - name: 生成日报
         id: report
         env:
-          POSTS_DIR: ${{ github.workspace }}/source/_posts
-          EDITION: morning
+          GH_TOKEN: ${{ github.token }}
         run: |
-          echo "=== 拉取数据中... ==="
-          python -m sports_skills football get_competitions | head -5 || true
-          echo "=== 生成 v2 早报 ==="
-          python scripts-py/football_daily_v2.py morning
-
-      - name: Commit and push source
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add source/_posts/football-morning-*.md source/football/index.html || true
-          if git diff --cached --quiet; then
-            echo "No changes for morning edition"
-          else
-            git commit -m "⚽ 足球早报 v2 自动更新 - ${{ steps.report.outputs.report_date }}"
-            # rebase 防非快进: 若 main 在 checkout 后被推进(手动 push / 日报时窗重叠),
-            # 裸 push 会被拒; push 失败则 pull --rebase 重试, 3 轮全败 exit 1 让当天日报缺失可感知
-            push_ok=0
-            for i in 1 2 3; do
-              if git pull --rebase https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} main && git push https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} HEAD:refs/heads/main; then
-                push_ok=1
-                break
-              fi
-              echo "=== push 第 ${i} 轮失败, rebase 后重试 ==="
-              sleep 5
-            done
-            if [ "$push_ok" != "1" ]; then
-              echo "!!! push 3 轮均失败, 早报未入库, 请手动 workflow_dispatch 补跑"
-              exit 1
-            fi
+          args=("$EDITION")
+          if [ -n "$REPORT_DATE" ]; then
+            args+=(--date "$REPORT_DATE")
+          elif [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            created_at=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+            args+=(--scheduled-at "$created_at")
           fi
-
-      - name: Build Hexo
-        run: npx hexo clean && npx hexo generate
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: public
-
-      - name: Deploy to GitHub Pages
-        id: deploy
-        uses: actions/deploy-pages@v4
-
-  evening:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    if: |
-      (github.event.schedule == '17 10 * * *') ||
-      (github.event_name == 'workflow_dispatch' && github.event.inputs.edition == 'evening')
-
-    steps:
-      - name: Checkout source (main branch)
-        uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - name: Setup Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          cache: 'pip'
-          cache-dependency-path: scripts-py/requirements.txt
-
-      - name: Install sports-skills
+          python scripts-py/football_daily_v2.py "${args[@]}"
+      - name: 提交并推送日报
+        id: publish
+        env:
+          REPORT_DATE: ${{ steps.report.outputs.report_date }}
         run: |
-          python -m pip install --upgrade pip
-          pip install -r scripts-py/requirements.txt
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+          git add -- "source/_posts/football-$EDITION-$REPORT_DATE.md" source/football/index.html
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git config user.name 'github-actions[bot]'
+          git commit -m "chore(football): 发布 $REPORT_DATE $EDITION 日报"
+          bash scripts-ci/push-daily.sh
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.publish.outputs.changed == 'true' || github.run_attempt > 1
         with:
           node-version: '20'
-          cache: 'npm'
-
-      - name: Install Node dependencies
-        run: npm ci
-
-      - name: Generate evening football report (v2)
-        id: report
-        env:
-          POSTS_DIR: ${{ github.workspace }}/source/_posts
-          EDITION: evening
-        run: |
-          echo "=== 拉取数据中... ==="
-          python -m sports_skills football get_competitions | head -5 || true
-          echo "=== 生成 v2 晚报 ==="
-          python scripts-py/football_daily_v2.py evening
-
-      - name: Commit and push source
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add source/_posts/football-evening-*.md source/football/index.html || true
-          if git diff --cached --quiet; then
-            echo "No changes for evening edition"
-          else
-            git commit -m "🌙 足球晚报 v2 自动更新 - ${{ steps.report.outputs.report_date }}"
-            # 同早报: push 失败则 pull --rebase 重试, 3 轮全败 exit 1 让当天日报缺失可感知
-            push_ok=0
-            for i in 1 2 3; do
-              if git pull --rebase https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} main && git push https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} HEAD:refs/heads/main; then
-                push_ok=1
-                break
-              fi
-              echo "=== push 第 ${i} 轮失败, rebase 后重试 ==="
-              sleep 5
-            done
-            if [ "$push_ok" != "1" ]; then
-              echo "!!! push 3 轮均失败, 晚报未入库, 请手动 workflow_dispatch 补跑"
-              exit 1
-            fi
-          fi
-
-      - name: Build Hexo
-        run: npx hexo clean && npx hexo generate
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+          cache: npm
+      - name: 构建博客
+        if: steps.publish.outputs.changed == 'true' || github.run_attempt > 1
+        run: npm ci && npx hexo clean && npx hexo generate
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.publish.outputs.changed == 'true' || github.run_attempt > 1
         with:
           path: public
-
-      - name: Deploy to GitHub Pages
+      - uses: actions/deploy-pages@v4
+        if: steps.publish.outputs.changed == 'true' || github.run_attempt > 1
         id: deploy
-        uses: actions/deploy-pages@v4

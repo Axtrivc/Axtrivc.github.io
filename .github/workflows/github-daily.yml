@@ -12,6 +12,7 @@ on:
         default: ''
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -19,7 +20,7 @@ permissions:
 concurrency:
   # 与 deploy.yml / football-daily.yml 同组,避免同时部署 Pages 产生竞态
   group: pages
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   daily:
@@ -58,37 +59,47 @@ jobs:
           # 分开传入以便脚本优先选择 PAT 并在日志中只打印 Token 变量名
           GH_ACTIVITY_TOKEN: ${{ secrets.GH_ACTIVITY_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          REPORT_DATE: ${{ inputs.date }}
         run: |
-          python scripts-py/github_daily.py "${{ github.event.inputs.date }}"
+          target_date="$REPORT_DATE"
+          if [ -z "$target_date" ] && [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            created_at=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+            epoch=$(date -u -d "$created_at" +%s)
+            # 00:13 前的创建时间只能属于前一轮。扣除 13 分钟再取上一日。
+            target_date=$(TZ=Asia/Shanghai date -d "@$((epoch - 13 * 60 - 86400))" +%F)
+          fi
+          python scripts-py/github_daily.py "$target_date"
 
       - name: Commit and push source
+        id: publish
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_DATE: ${{ steps.report.outputs.report_date }}
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add source/_posts/github-daily-*.md || true
-          if git diff --cached --quiet; then
-            echo "No changes for github daily"
-          else
-            git commit -m "📝 GitHub 日报自动更新 - ${{ steps.report.outputs.report_date }}"
-            git pull --rebase https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} main
-            # push 单次无重试: 竞态/瞬时网络失败会让当天日报静默丢失; 失败后再 pull --rebase 重试一次, 仍失败则让步骤显式报错
-            if ! git push https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} HEAD:refs/heads/main; then
-              echo "::warning::push 失败, pull --rebase 后重试一次"
-              git pull --rebase https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} main
-              git push https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} HEAD:refs/heads/main
-            fi
+          if [ -n "$REPORT_DATE" ] && [ -f "source/_posts/github-daily-$REPORT_DATE.md" ]; then
+            git add -- "source/_posts/github-daily-$REPORT_DATE.md"
           fi
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "chore(github): 发布 $REPORT_DATE 日报"
+          bash scripts-ci/push-daily.sh
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
 
       - name: Build Hexo
+        if: steps.publish.outputs.changed == 'true' || github.run_attempt > 1
         run: npx hexo clean && npx hexo generate
 
       - name: Upload Pages artifact
+        if: steps.publish.outputs.changed == 'true' || github.run_attempt > 1
         uses: actions/upload-pages-artifact@v3
         with:
           path: public
 
       - name: Deploy to GitHub Pages
+        if: steps.publish.outputs.changed == 'true' || github.run_attempt > 1
         id: deploy
         uses: actions/deploy-pages@v4
