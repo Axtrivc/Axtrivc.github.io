@@ -22,7 +22,7 @@ Hexo 7 + `themes/dusk`，部署到 GitHub Pages，域名 https://axtrivc.com。
 - 首页卡片 `--hero-tail: 0`。`river-hero.js` 从容器 `getBoundingClientRect()` 取尺寸，卡片 `u_sceneH` 等于 canvas 设备像素高度。尾部溶解仅在确实有尾部时启用，保持 shader 的 `u_sceneH` 计算约定以及 vignette/grain 的顺序。调参参考页在 `dev/hero/index.html`。
 - 禁止恢复独立渐变桥接、`__heroFrameHook`、typed 层和旧 `u_mouse/u_mAmt` 河弯代码。当前卡片用 HTML 静态标题与 shader 的 `u_par` 相机视差。视差限定鼠标在卡片内，触屏关闭。视口外暂停循环，恢复可见时重启，并保留 bfcache 恢复路径。
 - `#heroStill` eager 且 `fetchpriority="high"`，在 shader/Worker 未就绪时覆盖 canvas，可靠帧后淡出。减少动态效果在创建 WebGL context 前直接返回静态图。截图核验实时动画要等 still 撤岗，软件 WebGL 首次编译可能耗时较长。
-- detect-gpu 与基准数据同源托管。高配并行提交 fast/full/cloud/aurora，首帧只等 fast 与当前天空，full 之后接管。低配跑 fast，无并行扩展保留单 full。uniform 只在程序就绪后读取，所有程序的 `a_pos` 绑定位置 0。
+- detect-gpu 与基准数据同源托管。高配并行提交 fast/full/cloud/aurora，首帧只等 fast 与当前天空，full 之后接管。低配跑 fast，无并行扩展保留单 full。uniform 只在程序就绪后读取，所有程序的 `a_pos` 绑定位置 0。GLSL 的构建分段用独立模板常量，注释移除和缩进优化后也能正确拼装。
 - 地形纹理由 Worker 与 shader 并行生成，失败回退同步纹理。IIFE 顶层 const 在首次执行前声明，特别是 Worker 使用的 `TERRAIN_WORKER_TIMEOUT_MS`，以及 `sizeText()` 之前的 `sceneHDev/pageBg/readPageBg`。Promise executor 内异常交给 `finish(null)` 进入同步退路。
 
 ## 日报与球队

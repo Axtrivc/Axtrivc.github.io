@@ -307,7 +307,7 @@
   // ── Shared shader source ── uniforms + every helper up to renderValley.
   // Keep the math single-sourced here; the section boundaries below assemble
   // only each program's actual dependencies to avoid needless compiler work.
-  const FS_COMMON = `#extension GL_OES_standard_derivatives : enable
+  const FS_BASE = `#extension GL_OES_standard_derivatives : enable
     precision highp float;
     varying vec2 v_uv;
     uniform vec2  u_res;
@@ -385,7 +385,9 @@
       return s;
     }
 
-    float auroraAntiLinearFold(float tb, float at){
+`;
+
+  const FS_AUR_CURVES = `    float auroraAntiLinearFold(float tb, float at){
       float t = clamp(tb, 0.0, 1.0);
       float keepNodes = smoothstep(0.010, 0.150, t) * (1.0 - smoothstep(0.78, 1.0, t));
       float p = t * 14.0 + at * 0.10;
@@ -541,7 +543,9 @@
       return sheet * stripe * heightGate * amp * shimmer * baseBias * u_aurFilamentIntensity;
     }
 
-    // ── Volumetric clouds (3D raymarch, ported from the aurora sandbox) ──
+`;
+
+  const FS_CLOUD = `    // ── Volumetric clouds (3D raymarch, ported from the aurora sandbox) ──
     // 3D value noise + fbm (overloaded for vec3).
     float hash(vec3 p){
       p = fract(p * vec3(127.31, 311.7, 74.7));
@@ -627,7 +631,9 @@
       }
       return clamp(sum, 0.0, 1.0);
     }
-    // ── In-valley meandering canyon (smooth, reference-style) ────────
+`;
+
+  const FS_CANYON = `    // ── In-valley meandering canyon (smooth, reference-style) ────────
     // A perspective camera flies along a winding valley: tall walls rise on
     // both sides and converge toward a warm glow at the vanishing point, with
     // a bright river threading the floor. Navy/aqua palette, aerial haze.
@@ -784,7 +790,9 @@
       return clamp(shadow, 0.0, 1.0);
     }
 
-    // ── Aurora curtain field ── the FULL plane/filament accumulation for one
+`;
+
+  const FS_AUR_FIELD = `    // ── Aurora curtain field ── the FULL plane/filament accumulation for one
     // scene uv (y-down), including the time-of-day window (aurZ), tonemap and
     // origin taper. Runs only in the offscreen sky pass (SKY_FS → u_aurTex, at
     // half res, ~30Hz); the main pass fetches the stored scalar and applies
@@ -1000,26 +1008,6 @@
         return aur;
     }
   `;
-
-  // Split the shared source into dependency-specific sections. The GLSL itself
-  // stays single-sourced, but each program now compiles only the helpers it
-  // actually calls instead of making the main canyon shader parse both skies.
-  const FS_CUT_AUR_CURVES = "    float auroraAntiLinearFold";
-  const FS_CUT_CLOUD = "    // ── Volumetric clouds";
-  const FS_CUT_CANYON = "    // ── In-valley meandering canyon";
-  const FS_CUT_AUR_FIELD = "    // ── Aurora curtain field";
-  const fsCutAurCurves = FS_COMMON.indexOf(FS_CUT_AUR_CURVES);
-  const fsCutCloud = FS_COMMON.indexOf(FS_CUT_CLOUD);
-  const fsCutCanyon = FS_COMMON.indexOf(FS_CUT_CANYON);
-  const fsCutAurField = FS_COMMON.indexOf(FS_CUT_AUR_FIELD);
-  if (!(fsCutAurCurves > 0 && fsCutCloud > fsCutAurCurves && fsCutCanyon > fsCutCloud && fsCutAurField > fsCutCanyon)) {
-    throw new Error("[river] invalid shader section boundaries");
-  }
-  const FS_BASE = FS_COMMON.slice(0, fsCutAurCurves);
-  const FS_AUR_CURVES = FS_COMMON.slice(fsCutAurCurves, fsCutCloud);
-  const FS_CLOUD = FS_COMMON.slice(fsCutCloud, fsCutCanyon);
-  const FS_CANYON = FS_COMMON.slice(fsCutCanyon, fsCutAurField);
-  const FS_AUR_FIELD = FS_COMMON.slice(fsCutAurField);
 
   // ── Main scene shader ── base noise + canyon + renderValley + post composite.
   const FS = FS_BASE + FS_CANYON + `
