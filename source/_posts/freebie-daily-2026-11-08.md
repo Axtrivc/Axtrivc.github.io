@@ -22,8 +22,6 @@ categories:
 
 ### FLUX.1-schnell（Kaggle 跑图）
 
-卡在 Hugging Face 令牌：gated 仓库匿名访问返回 401 最新：要先去 HF 接受条款、用只读令牌存成 Kaggle Secret HF_TOKEN 才能跑。notebook flux-collie-test 已存草稿。本人 2026-11-08 说先不搞了，不主动重试，等他开口。
-
 🔍 跟进中
 
 ## 云主机

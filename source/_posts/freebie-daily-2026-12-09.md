@@ -1,6 +1,7 @@
 ---
 title: 白嫖日报 · 2026年12月9日 星期三
 date: 2026-12-09 08:00:00
+description: Google × Kaggle 5 天 AI Agent 实战课（免费，含证书）。
 tags:
   - 白嫖日报
   - 免费试用
