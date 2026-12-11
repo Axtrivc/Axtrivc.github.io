@@ -28,6 +28,14 @@ categories:
 
 🔍 跟进中
 
+### Replicas 云电脑 $100 额度
+
+### Sandscale 免费沙盒
+
+### 长期免费德国云服务器
+
+### Cue agent 免费号送云电脑+IP
+
 ### LiveTerminal 12 个月免费试用
 
 搜索发现：LowEndTalk 当日帖（2026-11-27 18:53 CST 发布），黑五活动，12 个月免费 Lite。初步核实通过：4 vCPU（Ryzen 9 7950X3D 共享）/8GB DDR5/10GB NVMe、KVM、赫尔辛基 Hetzner、1Gbit/s 共享上行、流量不限、首 12 个月 $0、之后 $9.99/月。注意：帖子标题写 4GB、正文与官网写 8GB，内存数未完全核实；官网首页只写 $9.99/月起，未写免费试用条款。 最新：截止前最后一次复查：EmailTick 收件箱 正常打开、无验证码，两次点 Check emails 均为空，验证邮件仍没到。账号仍未验证、无免费机器；截止 12-01 15:59 CST，过期未批改 ended。
@@ -61,6 +69,20 @@ categories:
 新增：官方月度兑换码 WUWEN_DEC_TOKEN_TICKET 可兑4500 万 Tokens 限期包，注册后每日另自动到账3500 万；限期包12 月9 日11:51 清零。初步核实：官方码真实；注册门槛未核实（是否要手机号/实名未知），未实际尝试。$0。
 
 🔍 跟进中 · 到期：2026-12-09 · 来源：94ha.com 2026-11-27 免费额度清单
+
+### TokenRouter 免费模型
+
+### Queryra 黑五额外额度
+
+### Sage 14天免费试用
+
+### 千问办公 MiniMax M3.1 Flash 限时免费
+
+### Caffeine AI $50 额度
+
+### TRAE 中国版邀请积分
+
+### Gemini AI Pro 商业版14天试用
 
 ### ElevenLabs 免费版（每月 10k credits）
 

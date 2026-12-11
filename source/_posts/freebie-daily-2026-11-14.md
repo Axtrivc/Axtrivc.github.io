@@ -14,10 +14,32 @@ categories:
 
 ## 云主机
 
+### 星辰超级智能体免费云电脑
+
+🔍 跟进中
+
+### NiceCloud 美国三网精品 VPS（TG签到+优惠码，约$0.01/月）
+
 ## 试用额度
+
+### Deepgram 新号 $200 免费额度
 
 ### ZCode 周末卡 5 亿 GLM-5.3-Flash
 
 评估 嘀嘀嘀 AI 时由 allagent.wiki 当日免费额度汇总带出。智谱 ZCode 客户端内发卡：每天 19:00 发卡、当晚 23:00 生效、次日 09:00 清零；周末卡 5 亿 tokens、工作日卡 3 亿，对应 GLM-5.3-Flash（100 万上下文）。领取门槛低：登录 ZCode 客户端即可领，无需绑卡、无需买套餐；领完需在客户端设置里把模型通道切到免费通道（Start Plan/Global Building 入口）否则仍扣 Coding Plan 套餐额度。 最新：allagent.wiki 当日汇总确认本周末卡已发：11 月 20 日周五 19:00 发 WEEKEND BUILD 周末卡 5 亿 tokens，23:00 生效，11 月 23 日 09:00 清零；一张卡覆盖整个周末，工作日卡与周末卡不叠加。
 
 🔍 跟进中
+
+### OrcaRouter DeepSeek V4.1 Flash Free
+
+🔍 跟进中
+
+### Coarena 免费 Claude API（每天 $5）
+
+🔍 跟进中
+
+### Claude Code 免费 Token 抽奖第三期（10人×100亿）
+
+---
+
+*数据来源：个人白嫖追踪板记录。*

@@ -14,7 +14,15 @@ categories:
 
 ## 云主机
 
+### AgentScope QwenPaw 免费试用空间
+
+🔍 跟进中
+
 ## 免费域名
+
+### DNSHE 免费二级域名 + Cloud Mail 自建域名邮箱
+
+🔍 跟进中
 
 ## 试用额度
 
@@ -24,4 +32,32 @@ categories:
 
 🔍 跟进中
 
+### Muse Token 抽奖第五期（25人×100亿）
+
+### Gemini 网页版 + MCP 榨干（预告）
+
+🔍 跟进中
+
+### Gemini API 免费额度整理
+
+🔍 跟进中
+
 ## 其他
+
+### zmxoo.xyz 免费节点订阅
+
+免费公开节点订阅，无需注册、无需付费、无需绑卡 最新：网站标题 Global Access - 免费 Clash/小火箭节点订阅，页面显示服务正常、长期维护、公益免费订阅。订阅链接已取到：Clash https://tian.zmxoo.xyz/subapi，Shadowrocket https://tian.zmxoo.xyz/linkapi。
+
+### 阿里 open-code-review（AI 代码审查 CLI）
+
+### Heretic（免训练改造大模型）
+
+### TokenEconomizer（Claude Code/Codex 省 token 工具）
+
+### Cloudflare R2 免费额度
+
+### Every free uncensored AI model on the internet（103 款无审查模型聚合）
+
+---
+
+*数据来源：个人白嫖追踪板记录。*

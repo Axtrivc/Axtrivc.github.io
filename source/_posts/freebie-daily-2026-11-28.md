@@ -14,6 +14,10 @@ categories:
 
 ## 云主机
 
+### GitHub Codespaces 免费额度（每月 120 小时）
+
+🔍 跟进中 · 来源：taofai.com 长期免费档合集（引 GitHub 官方文档）
+
 ## 免费主机
 
 ### VPSWala 免费 VPS（Starter 长期免费）
@@ -47,6 +51,10 @@ categories:
 搜索发现（aifree.dev 黑五指南，2026-11-20 核查 Devin 官网）。初步核实通过：SWE-2 Flash 在 Devin Desktop 与 CLI 内免费使用至 2026-11-30；页面未提绑卡。仅纸面记录，未注册、未试用、未花钱。
 
 🔍 跟进中 · 到期：2026-11-30 · 来源：aifree.dev 黑五指南（引 Devin 官网）
+
+### PixVerse 黑五模型优惠（MiniMax H3 免费）
+
+### tinygrad 免费 Tokens（Qwen 3.8 / GLM 5.3 Flash）
 
 ### 微信小程序云开发成长计划二期（10 亿 Token + 10 万生图）
 

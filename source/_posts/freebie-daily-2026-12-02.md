@@ -132,6 +132,10 @@ $30 一次性额度（Launch 免费档） 最新：AI Credit Radar 对官网核�
 
 🔍 跟进中 · 来源：Medium fa-tools-daily 2026-12-01
 
+### Bright Data MCP 每月 5000 次免费请求
+
+浏览器 Env 2 实测：官方仓库 brightdata/brightdata-mcp（2764 星、MIT），README 明文免费档每月 5000 次、每月 1 号刷新、开始不用绑卡；31 个工具、60+ 热门站现成爬虫、网页搜索、浏览器自动化、地区定向；超了就停、不偷偷扣费。含 X 爬虫（帖子、指定账号帖子），对现在 X 被墙的有直接用处。 最新：emailtick 临时邮箱 注册，表单只问 Work email，未到绑卡、未到手机号步骤；卡在 Cloudflare Turnstile 人机验证：4 次尝试（首页与定价页两条路线）每次“正在验证…”后都“验证失败”重置，浏览器网络被 Turnstile 拒。
+
 ### Runable 免费档（每天 1,500 credits）
 
 免费档每天 1,500 credits，每月上限 15,000；做网站/应用、幻灯片、图片、文档、研究；视频生成仅 Pro/Max 最新：实际尝试注册失败，卡在登录方式：runable.com/pricing 实时核实 Free $0、“No subscriptions needed”、“1,500 credits daily”、“Free forever. No credit card required.”；

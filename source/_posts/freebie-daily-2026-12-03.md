@@ -46,6 +46,10 @@ categories:
 
 🔍 跟进中 · 来源：搜索（that.promo 免费 GPU 榜） · [官网](https://sandbox-as-a-service.com/)
 
+### nodaroo 免费 VPS（AMD 9950X 2C/4G/50G）
+
+🔍 跟进中 · 来源：NodeSeek 帖 2026-12-03 03:21 · [官网](https://free.nodaroo.com/)
+
 ## 免费主机
 
 ### VPS Cloud Hostings 免费静态托管
@@ -53,6 +57,8 @@ categories:
 Static 免费档：256MB/0.25 vCPU、每月 10GB 流量，免绑卡；静态站/单页应用 最新：搜索（quantumines.com 产品页，2026-12-01 核实）。仅纸面记录，未注册、未核实注册方式与免费档领取入口，未花钱。付费走预付钱包（卡或加密货币），免费档不用。等我决定是否要试。
 
 🔍 跟进中 · 来源：搜索 quantumines.com（2026-12-01） · [官网](https://vpscloudhostings.com)
+
+### 阿里云 8C32G 服务器免费领
 
 ## 免费域名
 
@@ -131,3 +137,11 @@ aifree.dev 当日核实：免费档每天 100 credits，免绑卡；免费档无
 🔍 跟进中 · 来源：perq.sh 免费额度榜（2026-12-02 核实） · [官网](https://tabstack.ai/)
 
 ## 其他
+
+### Levi 卧云 50 组大厂级 UI 设计 Skill（continuity-craft）
+
+### UI Taste：1,257 个真实 UI 案例的 Claude Code Skill
+
+---
+
+*数据来源：个人白嫖追踪板记录。*

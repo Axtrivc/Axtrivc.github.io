@@ -71,3 +71,17 @@ Free $0/月，每周滚动免费额度；DeepSeek V4.1 Flash、MiMo V2.6 Flash �
 搜索发现（freellmapihub 2026-11-27 读官网定价页/FAQ/条款）。初步核实：30 天免费试用，全部 Core 聊天模型、每天 1M tokens；官网首页与注册页均写 No credit card required；条款未提手机验证；意大利/EU 服务商（Seeweb），零数据保留；试用结束转 Pay-as-you-Go、无自动扣费。 这次浏览器核查（，我电脑 Chrome）：regolo.ai/signup 跳 Keycloak 注册页，Anubis 人机验证约 30 秒自行通过。 最新：注册仅邮箱一种方式，无 GitHub、无 Google；表单字段只有 Email*、Birth Date*（mm/dd/yyyy）、ALTCHA 人机验证，无密码字段。登录页同样无第三方登录。按规矩在表单前停下，未填邮箱/出生日期、未提交、未建号，$0。
 
 🔍 跟进中 · 来源：搜索（freellmapihub） · [官网](https://regolo.ai/signup)
+
+### Google AI Pro 福利汇总 18 项（各渠道试用）
+
+汇总帖（18 项，提醒领完记得取消自动续费）：① AI Pro 不限品牌试用至 2027-07-01；② Chromebook 用户免费一年 AI Pro 至 2027-03-31；③ 大学生认证免费一年 AI Pro/AI Plus 至 2026-12-31；④ 职业认证课程用户免费 3 个月至 2027-01-31；⑤ Lenny's Newsletter 付费用户免费一年至 2026-12-31；⑥ 华硕指定设备免费 3 个月至 2027-09-10； 最新：⑭ 三星 S26 FE/Z Flip8/Z Fold8 免费 6 个月至 2027-08-01；⑰ 小米 Redmi Note 15/POCO X8 免费 6 个月 100GB 至 2027-07-31；⑱ Redmi Note 17 免费 6 个月 200GB 至 2027-07-31。
+
+### Gemini Notebook（原 NotebookLM）API 免费开放
+
+### DIA 浏览器 14 天高级订阅（内置 Claude Opus 5.5）
+
+帖：类似 Chrome 的 DIA 浏览器，内置 Claude Opus 5.5 客户端（Windows/Mac），邮箱登录送 14 天高级订阅，官网 diabrowser.com。帖子未提绑卡/手机验证/实名。未实际尝试——需在本机安装 Dia 浏览器，等我决定。
+
+---
+
+*数据来源：个人白嫖追踪板记录。*

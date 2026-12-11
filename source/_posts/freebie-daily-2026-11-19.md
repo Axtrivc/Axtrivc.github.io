@@ -14,10 +14,42 @@ categories:
 
 ## 免费GPU
 
+### Gemma 4 12B Heretic 无过滤版模型（GGUF）
+
+### NVIDIA Nemotron 3.5 Bolt E4B 开源模型（GGUF）
+
 ## 云主机
+
+### 中国电信 TeleAgent 免费云电脑
+
+🔍 跟进中
+
+### 1free.eu VPS S 免费试用
+
+✅ 已到手
 
 ## 免费主机
 
+### GoogieHost 永久免费虚拟主机
+
 ## 试用额度
 
+### MinerU 文档转 Markdown 免费额度
+
+🔍 跟进中
+
+### Muse Token 抽奖第六期（30人×100亿）
+
+🔍 跟进中
+
 ## 其他
+
+### REA 逆向工程工具合集（20 个 GitHub 仓库）
+
+### Edge TTS 免费语音接口（edge-tts）
+
+### LM Studio 免费本地大模型工具
+
+---
+
+*数据来源：个人白嫖追踪板记录。*

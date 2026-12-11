@@ -42,6 +42,14 @@ categories:
 
 ## 免费主机
 
+### Unikraft Cloud 免费 Hobby 档
+
+🔍 跟进中
+
+### Altare 免费云服务器（Always Free）
+
+🔍 跟进中
+
 ## 试用额度
 
 ### Together AI Ternary Bonsai 27B 免费调用

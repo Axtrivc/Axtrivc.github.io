@@ -14,14 +14,60 @@ categories:
 
 ## 免费GPU
 
+### 魔搭 ModelScope 免费 GPU（Notebook）
+
+🔍 跟进中
+
 ## 云主机
+
+### LightVela 腾讯云电脑（首月免费）
+
+🔍 跟进中
 
 ## 试用额度
 
+### E2B 免费 Hobby $100 额度
+
+### Firecrawl 免费抓取 API
+
+### PLaMo 免费 API（日本大模型）
+
+### v0 免费档（$5 一次性额度）
+
+### Tavily 搜索 API（Researcher 免费档）
+
+### Free Claude Code（免费 Claude Code 工作流，NVIDIA NIM 免费 key）
+
+🔍 跟进中
+
 ## 其他
+
+### smolmaxxing 低配设备跑大模型（llama.cpp 补丁）
+
+### Open WebUI 自建聊天界面
 
 ### B站大会员免费领（BLG 夺冠）
 
 BLG 3-1 赢 Gen.G 夺 S16 冠军，B 站送所有人大会员。领取时间 2026-11-15 12:00 至 11-16 12:00，B 站 App 内搜“大会员”免费领，站内直接到账；凤凰网/IT 之家/新浪等多家新闻核实。需我自己的 B 站账号领，我没代领；无绑卡、无费用。 最新：领取窗口已于今天 12:00 截止；对话、追踪和记忆里均无我已领取的证据，未确认是否领取——若已领，此事即关闭。
 
 🔍 跟进中
+
+### Umami 免费开源网站统计
+
+MIT 开源网站统计工具；免费档 10 万事件/月，Pro 每月 20 美元。可作 ToolHub 站点统计候选，未部署，未注册。
+
+### LocalSend 免费开源局域网传文件
+
+Apache-2.0 开源局域网传文件工具，无注册、无费用，下载即用。
+
+### AnythingLLM 免费开源本地文档问答
+
+### 豆仓（录音豆本地转录开源工具）
+
+🔍 跟进中
+
+### all-platform-creator 全平台内容创作 Skill
+
+---
+
+*数据来源：个人白嫖追踪板记录。*

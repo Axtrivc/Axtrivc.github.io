@@ -98,12 +98,14 @@ def clean_history(markdown):
         if not private(section):
             kept.append(section)
             continue
-        # 小节命中账号、封禁或申诉时，保留同页其他条目，移除整节关联上下文。
-        if re.match(r"^#{3,6}\s", section):
+        heading = section.split("\n", 1)[0]
+        # 账号事件属于同一个故事时，整节删除以免保留关联细节；其他条目仅移除命中隐私的段落。
+        kaggle_incident = re.search(r"kaggle", section, re.I) and re.search(r"封号|封禁|禁封|申诉|account (?:ban|suspend|appeal)", section, re.I)
+        if private(heading) or kaggle_incident:
             continue
         cleaned = "\n\n".join(block for block in section.split("\n\n") if not private(block))
         if cleaned:
-            kept.append(cleaned)
+            kept.append(cleaned.rstrip() + "\n\n")
     cleaned = "".join(kept)
     return head + "\n---\n" + cleaned.rstrip() + "\n"
 

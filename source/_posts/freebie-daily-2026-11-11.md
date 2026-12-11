@@ -14,6 +14,28 @@ categories:
 
 ## 免费GPU
 
+### Qwen 家族无审查本地模型合集（Huihui/HauhauCS/DavidAU）
+
+🔍 跟进中
+
 ## 云主机
 
+### Grok Bot 云电脑试用
+
 ## 其他
+
+### ntfy 开源推送服务
+
+### OpenMediaVault 免费开源 NAS 系统
+
+### Obscura 开源 Rust 无头浏览器
+
+### Kavita 免费开源阅读服务器
+
+### Cobalt 免费开源下载工具
+
+### Kronos 免费开源 K 线基础模型
+
+---
+
+*数据来源：个人白嫖追踪板记录。*

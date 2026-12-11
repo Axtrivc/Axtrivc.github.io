@@ -28,6 +28,10 @@ categories:
 
 ## 云主机
 
+### box.simular.ai 云电脑
+
+✅ 已到手
+
 ## 免费主机
 
 ### natbox.io 免费试用名额
