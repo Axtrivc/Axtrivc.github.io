@@ -85,6 +85,8 @@ jobs:
           cache: npm
       - name: 构建博客
         if: steps.publish.outputs.changed == 'true' || github.run_attempt > 1
+        env:
+          GISCUS_GUESTBOOK_ID: ${{ vars.GISCUS_GUESTBOOK_ID }}
         run: npm ci && npx hexo clean && npx hexo generate
       - uses: actions/upload-pages-artifact@v3
         if: steps.publish.outputs.changed == 'true' || github.run_attempt > 1

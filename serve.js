@@ -14,13 +14,21 @@ const mime = {
   '.svg':  'image/svg+xml',
   '.ico':  'image/x-icon',
   '.json': 'application/json',
+  '.xml': 'application/xml; charset=utf-8',
   '.woff2':'font/woff2',
   '.woff': 'font/woff',
   '.ttf':  'font/ttf',
 };
 
 http.createServer((req, res) => {
-  let urlPath = req.url.split('?')[0];
+  let urlPath;
+  try {
+    urlPath = decodeURIComponent(req.url.split('?')[0]);
+  } catch {
+    res.writeHead(400);
+    res.end('Invalid path');
+    return;
+  }
   if (urlPath === '/') urlPath = '/index.html';
   // 支持目录访问自动找 index.html
   let filePath = path.normalize(path.join(root, urlPath));

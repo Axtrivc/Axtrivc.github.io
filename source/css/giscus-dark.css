@@ -1,0 +1,25 @@
+main {
+  color-scheme: dark;
+  --color-accent-fg: #e9b9a6;
+  --color-accent-emphasis: #e9b9a6;
+  --color-canvas-default: #0e1326;
+  --color-canvas-subtle: #151b33;
+  --color-fg-default: #e9e4da;
+  --color-fg-muted: #a6a39c;
+  --color-fg-subtle: #a6a39c;
+  --color-border-default: #262d48;
+  --color-border-muted: #262d48;
+  --color-neutral-muted: #262d48;
+  --color-btn-bg: #151b33;
+  --color-btn-hover-bg: #0e1326;
+  --color-btn-text: #e9e4da;
+  --color-btn-border: #262d48;
+  --color-btn-primary-bg: #e9b9a6;
+  --color-btn-primary-text: #0e1326;
+  --color-btn-primary-hover-bg: #e9b9a6;
+  --color-btn-primary-border: #e9b9a6;
+  --color-social-reaction-bg-hover: #151b33;
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+}
+
+.gsc-comment-box { border-radius: 14px; }

@@ -40,6 +40,8 @@ jobs:
         run: npm ci
 
       - name: Build Hexo
+        env:
+          GISCUS_GUESTBOOK_ID: ${{ vars.GISCUS_GUESTBOOK_ID }}
         run: npx hexo clean && npx hexo generate
 
       - name: Upload Pages artifact
