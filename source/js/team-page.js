@@ -251,7 +251,7 @@
         '<span class="rm-date">' + esc(fmtMD(e.date)) + '</span>' +
         '<span class="rm-venue">' + venue + '</span>' +
         '<span class="rm-vs">' + left + '</span>' +
-        '<span class="rm-score">' + (venue === '主' ? ms + ' - ' + os : os + ' - ' + ms) + '</span>' +
+        '<span class="rm-score">' + (venue === '主' ? ms + '–' + os : os + '–' + ms) + '</span>' +
         '<span class="rm-vs rm-away">' + right + '</span>' +
         '<span class="rm-comp">' + esc(compCn(e.leagueName, cfg.leagueName)) + '</span>' +
         '<span class="rm-result ' + cls + '">' + txt + '</span>' +

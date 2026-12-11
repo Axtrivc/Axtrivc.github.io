@@ -74,7 +74,7 @@ h2 .team-season { margin-inline-start: 8px; white-space: nowrap; }
 .rm-date, .rm-venue { color: var(--quiet-text); font-size: 11px; }
 .rm-vs { overflow-wrap: anywhere; }
 .rm-away, .rm-comp { text-align: right; }
-.rm-score { font: 400 13px/1.4 var(--mono); text-align: center; }
+.rm-score { font: 400 13px/1.4 var(--mono); text-align: center; white-space: nowrap; }
 .rm-result {
   border: 1px solid var(--rule);
   border-radius: var(--pill);
