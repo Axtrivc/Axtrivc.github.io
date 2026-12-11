@@ -1,5 +1,4 @@
 const { escapeHTML, stripHTML, unescapeHTML, url_for } = require('hexo-util');
-const fs = require('node:fs');
 const path = require('node:path');
 
 const MAX_BYTES = 400000;
@@ -43,14 +42,11 @@ hexo.extend.generator.register('xml', function (locals) {
     }
   }
 
-  const directory = path.join(this.source_dir, 'football', 'teams');
-  for (const name of fs.readdirSync(directory).filter(name => name.endsWith('.html'))) {
-    const html = fs.readFileSync(path.join(directory, name), 'utf8');
-    const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
-    if (!heading) continue;
-    const title = text(heading[1]);
+  for (const page of locals.pages.toArray()) {
+    if (!page.team) continue;
+    const title = text(page.title);
     const names = aliases.filter(group => group.some(alias => title.includes(alias))).flat();
-    entries.push(entry(title + ' · 球队', ['赛程、积分榜、新闻和阵容', ...names].join(' '), url('football/teams/' + name)));
+    entries.push(entry(title + ' · 球队', ['赛程、积分榜、新闻和阵容', ...names].join(' '), url(page.path)));
   }
 
   let size = Buffer.byteLength(WRAPPER.join('') + entries.join(''));

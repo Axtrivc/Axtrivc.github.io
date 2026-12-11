@@ -4,6 +4,14 @@ date: 2026-12-11 20:00:00
 excerpt: "Mitchell and Freedman frontrunners in Man Utd director of football search · Errors at the…"
 description: "Mitchell and Freedman frontrunners in Man Utd director of football search · Errors at the…"
 cover_color: '#F3F5F7'
+digest_title: 曼联足球总监人选：米切尔与弗里德曼领跑
+digest_match_count: 19
+digest_news_count: 18
+digest_scores:
+  - { teams: "安德莱赫特 – 霍芬海姆", score: "1–4" }
+  - { teams: "阿拉拉特 – 奈梅亨", score: "2–3" }
+  - { teams: "夏普尔贝尔谢巴 – 尤文", score: "1–5" }
+  - { teams: "迪里亚 – 费哈", score: "1–1" }
 tags:
   - 足球
   - 晚报

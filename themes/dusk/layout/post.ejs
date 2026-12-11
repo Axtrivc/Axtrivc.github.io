@@ -1,0 +1,21 @@
+<% const article = magazine_article(page);
+const directory = toc(article.content, { list_number: false, max_depth: 3 }); %>
+<div class="post-grid<%= article.football ? ' football-post' : '' %>">
+  <% if (directory && !article.football) { %><nav class="post-toc" aria-label="目录"><div class="mono">目录</div><%- directory %></nav><% } %>
+  <article class="post-copy">
+    <header class="post-head">
+      <div class="post-kicker mono"><%= article.kicker %></div>
+      <h1><%= article.title %></h1>
+      <% if (article.description) { %><p class="post-lede"><%= article.description %></p><% } %>
+      <div class="post-meta mono"><time datetime="<%= article.iso %>"><%= article.date %></time><span>阅读约 <%= article.minutes %> 分钟</span><% if (article.series) { %><span><%= article.series.level %> · <%= article.series.number %> / 8</span><% } %></div>
+      <% if (directory && !article.football) { %><details class="toc-compact"><summary>目录</summary><%- directory %></details><% } %>
+    </header>
+    <div class="prose" id="article-container" <% if(article.series) { %>data-spanish-lesson<% } %>><%- article.content %></div>
+    <% if(article.prev || article.next) { %><nav class="post-neighbors" aria-label="相邻文章">
+      <% if(article.prev) { %><a href="<%= article.prev.href %>"><small>← 上一篇</small><%= article.prev.title %></a><% } %>
+      <% if(article.next) { %><a href="<%= article.next.href %>"><small>下一篇 →</small><%= article.next.title %></a><% } %>
+    </nav><% } %>
+    <section class="post-comments" data-comments="General" data-category-id="DIC_kwDOR4BwAM4DNN1-" aria-label="文章评论"><h2>评论</h2><p data-comment-status><a href="https://github.com/Axtrivc/Axtrivc.github.io/discussions/categories/general">在 GitHub 查看讨论</a></p></section>
+  </article>
+  <% if(article.series) { %><aside class="lesson-tools"><p>点任意例词可以听发音。</p><button type="button" class="category-pill" data-speech-rate aria-label="切换发音语速">语速 · 常</button></aside><% } %>
+</div>

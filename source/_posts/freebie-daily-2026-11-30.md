@@ -72,29 +72,15 @@ Free $0/月，每周滚动免费额度；DeepSeek V4.1 Flash、MiMo V2.6 Flash �
 
 🔍 跟进中 · 来源：搜索（freellmapihub） · [官网](https://regolo.ai/signup)
 
-### 华硕 SN 码领 3 个月 Google AI Pro（有封号风险）
-
-帖：去电商平台评论区找华硕设备 SN 码，配合开源脚本领 3 个月 Gemini Pro 会员（脚本 github.com/orval66666-sou）。帖子明确提醒“Google 最近封号很猛，风险自行评估”。自动化变体（@jackluos3lpo，github.com/B-LIPSTICK/redemption-copilot）还需绑 Google 商店正常银行卡或 PayPal 过验资、激活后手动关自动续费。未实际尝试：涉及他人设备 SN + 主号封号风险，等我决定，别碰主号。
-
-🔍 跟进中 · 来源：@gaoyy9 · [官网](https://x.com/gaoyy9/status/2127210592733995219)
-
 ### Google AI Pro 福利汇总 18 项（各渠道试用）
 
 汇总帖（18 项，提醒领完记得取消自动续费）：① AI Pro 不限品牌试用至 2027-07-01；② Chromebook 用户免费一年 AI Pro 至 2027-03-31；③ 大学生认证免费一年 AI Pro/AI Plus 至 2026-12-31；④ 职业认证课程用户免费 3 个月至 2027-01-31；⑤ Lenny's Newsletter 付费用户免费一年至 2026-12-31；⑥ 华硕指定设备免费 3 个月至 2027-09-10； 最新：⑭ 三星 S26 FE/Z Flip8/Z Fold8 免费 6 个月至 2027-08-01；⑰ 小米 Redmi Note 15/POCO X8 免费 6 个月 100GB 至 2027-07-31；⑱ Redmi Note 17 免费 6 个月 200GB 至 2027-07-31。
 
-🔍 跟进中 · 来源：@0xVorlynix · [官网](https://x.com/0xVorlynix/status/2127236676892131342)
-
 ### Gemini Notebook（原 NotebookLM）API 免费开放
-
-帖：Google 把 NotebookLM 的 API 免费开放给所有人，现名 Gemini Notebook，官方 API 和官方 MCP 一起开放，以前只有企业能用，现在个人 Google 号就能接，调用不花钱。帖子未提绑卡/手机验证/实名。11-29 晚 @mingzi206 也发过同一消息。未实际尝试，用自己的 Google 号接就行。
-
-🔍 跟进中 · 来源：@jackluos3lpo / @mingzi206 · [官网](https://x.com/jackluos3lpo/status/2127071991417208904)
 
 ### DIA 浏览器 14 天高级订阅（内置 Claude Opus 5.5）
 
 帖：类似 Chrome 的 DIA 浏览器，内置 Claude Opus 5.5 客户端（Windows/Mac），邮箱登录送 14 天高级订阅，官网 diabrowser.com。帖子未提绑卡/手机验证/实名。未实际尝试——需在本机安装 Dia 浏览器，等我决定。
-
-🔍 跟进中 · 来源：@yedabinbinah · [官网](https://x.com/yedabinbinah/status/2127251019721814147)
 
 ---
 

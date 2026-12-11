@@ -34,8 +34,6 @@ categories:
 
 Starter 免费：每月 20,000 PT（约 $20 用量），每月 UTC 重置；可用模型 DeepSeek V4.1 Flash、GLM 5.3 Flash、Laguna S 2.1，Qwen 3.8 Max 免费至 11-20 最新：用 GitHub OAuth 登录创建，账号设置 → Usage 已确认 PLAN Starter、0 PT / 20,000 PT，每月重置。官网写明 No card needed，全程 $0，未绑卡、未手机验证。
 
-✅ 已到手 · 来源：@ShuaiMaLong 2026-11-09 日报 · [官网](https://www.perchai.app)
-
 ### OpenRouter stealth/crouton-alpha 免费模型
 
 用 GitHub OAuth 登录 OpenRouter，无密码、无手机验证、无绑卡。openrouter.ai/chat 选 Crouton Alpha 发测试，约 1 分钟内收到回复，本次调用 $0.00、18 tok。Credits 页余额 $0.00、无交易记录、无已存银行卡。注意：匿名厂商模型，提示词可能被保留（官方称不用于训练），可随时下架；响应较慢，适合扔给它做重复性子任务，别放敏感内容。免费档文档限额 20 请求/分钟、50/天（账号内页面未单独标出，未当面核实）。 最新：allagent.wiki 11/21 汇总称 Crouton Alpha Free 已于 11 月 9 日下线（第三方口径，未核官方原文）；与本条 11-09 当日在 OpenRouter 实测调用成功（$0.00）冲突，下线与否未在账号内复核——下次用 OpenRouter 时顺手确认 crou…
@@ -46,13 +44,7 @@ Starter 免费：每月 20,000 PT（约 $20 用量），每月 UTC 重置；可�
 
 开源自托管路由，汇总 34 家免费 LLM API、635 个免费端点；7.4B tokens/月是各家免费档加总，需自备各家 key 最新：初步核实通过：MIT 开源，自托管（Docker/桌面端），软件本身免费、无绑卡、无手机验证、无需账号；把各家免费档聚成一个 OpenAI 兼容 /v1 端口，带智能路由、自动切换、用量统计。
 
-🔍 跟进中 · 来源：@mingzi206 2026-11-09 帖 · [官网](https://github.com/tashfeenahmed/freellmapi)
-
 ### 福利 API Key（$20×50名额）
-
-$20 额度 API Key，共 50 个名额，CDK 页面领取 最新：动手查过，未领到：线索链是 @ShuaiMaLong 早报 → t.me/xanllu/203281（2026-11-08 23:16）→ linux.do 帖 3141893。
-
-🔍 跟进中 · 来源：@ShuaiMaLong 2026-11-09 日报 · [官网](https://linux.do/t/topic/3141893/1)
 
 ### LG K-EXAONE 2.5 免费 API
 
@@ -66,19 +58,13 @@ $20 额度 API Key，共 50 个名额，CDK 页面领取 最新：动手查过�
 
 前 500 名账号 Pro 免费 12 个月（正常价 $6/月）；免费版无限 artifacts，Pro 加密码保护链接、链接过期、协作者 最新：用 emailtick.com 临时邮箱注册（无 GitHub 登录入口，只有 Google/Claude/邮箱），确认邮件 09:05 收到，点链接进 Dashboard 后在定价页领了 Get Pro free，设置 → Billing 显示 PRO CURRENT、Pro · active，全…
 
-✅ 已到手 · 来源：@ShuaiMaLong 2026-11-09 日报 · [官网](https://havetml.com)
-
 ### Agent Use Cases
 
 免费 AI Agent 用例网站，无付费墙 最新：已验证：agentusecases.ai 首页可正常打开，每天扫描互联网真实 AI Agent 用例（含提示词），内容免费看、无付费墙、无需注册。邮件订阅可选（每天 5 个新案例，06:30 PT 发送，可随时退订），未订阅。全程 $0，未绑卡、未留手机号。
 
-✅ 已到手 · 来源：@laobaishare 2026-11-09 帖 · [官网](https://agentusecases.ai)
-
 ### Gemma 4 31B 无过滤版模型（GGUF）
 
 Gemma 4 31B 无过滤版 GGUF；Q2_K 12.0GB 起，Q4_K_M 18.8GB（推荐） 最新：初步核实通过：Hugging Face 仓库 mradermacher/gemma-4-31B-it-ARA-heretic-GGUF 已核实存在，Apache 2.0 协议，免费下载，无需注册、无绑卡、无手机验证。
-
-🔍 跟进中 · 来源：@mingzi206 2026-11-09 帖 · [官网](https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF)
 
 ---
 

@@ -1,0 +1,87 @@
+:root {
+  color-scheme: light;
+  --paper: #f5f0e7;
+  --paper-2: #ece5d8;
+  --card: #faf7f1;
+  --ink: #1a1c24;
+  --ink-2: #5b5d66;
+  --ink-3: #8c8a86;
+  --rule: #ddd5c6;
+  --accent: #b4513a;
+  --night: #0b1230;
+  --deep: #060a1c;
+  --dusk: #e9b9a6;
+  --sun: #f4dcc0;
+  --on-night: #f3ede4;
+  --night-rule: rgb(255 255 255 / 12%);
+  --quiet-text: color-mix(in srgb, var(--ink-3) 62%, var(--ink));
+  --accent-text: color-mix(in srgb, var(--accent) 82%, var(--ink));
+  --on-accent: #fff;
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Microsoft YaHei", monospace;
+  --wordmark: "Instrument Serif", Georgia, serif;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 14px;
+  --pill: 99px;
+  --unit: 8px;
+  --gutter: 40px;
+  --header-h: 64px;
+  --hero-tail: 0px;
+
+  /* 课程和球队页面共享相同色面。 */
+  --bg-canvas: var(--paper);
+  --page-bg: var(--paper);
+  --theme-body: var(--paper);
+  --theme-card: var(--card);
+  --theme-border: var(--rule);
+  --theme-accent: var(--accent-text);
+  --theme-secondary: var(--ink-2);
+  --theme-heading: var(--ink);
+  --theme-text: var(--ink);
+  --theme-body-current: var(--paper);
+  --theme-card-current: var(--card);
+  --theme-accent-current: var(--accent-text);
+  --theme-border-current: var(--rule);
+  --theme-secondary-current: var(--ink-2);
+  --accent-button: var(--accent);
+  --accent-contrast: var(--on-accent);
+  --code-bg: var(--paper-2);
+}
+
+:root[data-theme-mode="dark"] {
+  color-scheme: dark;
+  --paper: #0e1326;
+  --paper-2: #11172d;
+  --card: #151b33;
+  --ink: #e9e4da;
+  --ink-2: #a6a39c;
+  --ink-3: #a6a39c;
+  --rule: #262d48;
+  --accent: #e9b9a6;
+  --quiet-text: var(--ink-3);
+  --accent-text: var(--accent);
+  --on-accent: var(--deep);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme-mode]) {
+    color-scheme: dark;
+    --paper: #0e1326;
+    --paper-2: #11172d;
+    --card: #151b33;
+    --ink: #e9e4da;
+    --ink-2: #a6a39c;
+    --ink-3: #a6a39c;
+    --rule: #262d48;
+    --accent: #e9b9a6;
+    --quiet-text: var(--ink-3);
+    --accent-text: var(--accent);
+    --on-accent: var(--deep);
+  }
+}
+
+@media (max-width: 767px) {
+  :root { --gutter: 20px; --header-h: 56px; }
+}

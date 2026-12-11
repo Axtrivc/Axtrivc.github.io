@@ -1,5 +1,5 @@
 const COURSES_A2 = { title:'A2 - 基础级', units:[
-{ id:'a2-1',name:'不规则现在时动词',icon:'⚡',desc:'ser/ir/tener/estar/hacer/poner',done:false,
+{ id:'a2-1',name:'不规则现在时动词',desc:'ser/ir/tener/estar/hacer/poner',done:false,
   learn:{grammar:{title:'不规则动词现在时变位',rows:[
     ['动词','yo','tú','él','nosotros','ellos'],
     ['ser(是)','soy','eres','es','somos','son'],
@@ -27,7 +27,7 @@ const COURSES_A2 = { title:'A2 - 基础级', units:[
     {type:'choice',q:'"Estoy cansado" 的意思是？',options:['我很饿','我很累','我很忙','我很高兴'],answer:1,explain:'estar+cansado=感到累'},
   ]
 },
-{ id:'a2-2',name:'购物与比较级',icon:'🛍️',desc:'más/menos/tan...como/名词性数一致',done:false,
+{ id:'a2-2',name:'购物与比较级',desc:'más/menos/tan...como/名词性数一致',done:false,
   learn:{grammar:{title:'比较级结构',rows:[
     ['结构','例句','意思'],
     ['más + adj. + que','Madrid es más grande que Barcelona.','马德里比巴塞罗那大。'],
@@ -52,7 +52,7 @@ const COURSES_A2 = { title:'A2 - 基础级', units:[
     {type:'choice',q:'"tan inteligente como" 的意思是？',options:['比...更聪明','不如...聪明','和...一样聪明','非常聪明'],answer:2,explain:'tan+adj+como=和...一样'},
   ]
 },
-{ id:'a2-3',name:'不定过去时',icon:'⏮️',desc:'Pretérito Indefinido规则与不规则变位',done:false,
+{ id:'a2-3',name:'不定过去时',desc:'Pretérito Indefinido规则与不规则变位',done:false,
   learn:{grammar:{title:'不定过去时变位',rows:[
     ['动词','yo','tú','él','nosotros','ellos'],
     ['hablar(ar→-é)','hablé','hablaste','habló','hablamos','hablaron'],
@@ -78,7 +78,7 @@ const COURSES_A2 = { title:'A2 - 基础级', units:[
     {type:'fill',q:'"去年"用西语？',answer:'el año pasado',explain:'el año pasado=去年'},
   ]
 },
-{ id:'a2-4',name:'过去未完成时',icon:'🔄',desc:'Pretérito Imperfecto变位与用法',done:false,
+{ id:'a2-4',name:'过去未完成时',desc:'Pretérito Imperfecto变位与用法',done:false,
   learn:{grammar:{title:'过去未完成时变位',rows:[
     ['动词','yo','tú','él','nosotros','ellos'],
     ['hablar(ar→-aba)','hablaba','hablabas','hablaba','hablábamos','hablaban'],
@@ -102,7 +102,7 @@ const COURSES_A2 = { title:'A2 - 基础级', units:[
     {type:'choice',q:'以下哪个更适合用过去未完成时？',options:['昨天我去了学校','我以前每天走路去学校','上周我买了一本书','去年我去了西班牙'],answer:1,explain:'每天...=习惯/重复=过去未完成时'},
   ]
 },
-{ id:'a2-5',name:'直接/间接宾语代词',icon:'🏠',desc:'me/te/lo/la/le/les位置与用法',done:false,
+{ id:'a2-5',name:'直接/间接宾语代词',desc:'me/te/lo/la/le/les位置与用法',done:false,
   learn:{grammar:{title:'宾语代词表',rows:[
     ['人称','直接宾语','间接宾语','意思'],
     ['我','me','me','我'],
@@ -126,7 +126,7 @@ const COURSES_A2 = { title:'A2 - 基础级', units:[
     {type:'choice',q:'"¿Me puedes ayudar?" 中 me 放在哪里？',options:['动词后面','动词前面','句末','任意位置'],answer:1,explain:'代词放在变位动词前面'},
   ]
 },
-{ id:'a2-6',name:'将来时与计划',icon:'📅',desc:'Futuro Simple·ir a + inf.·querer + inf.',done:false,
+{ id:'a2-6',name:'将来时与计划',desc:'Futuro Simple·ir a + inf.·querer + inf.',done:false,
   learn:{grammar:{title:'将来时(Futuro Simple)规则变位',rows:[
     ['动词','yo','tú','él','nosotros','ellos'],
     ['hablar','hablaré','hablarás','hablará','hablaremos','hablarán'],
@@ -150,7 +150,7 @@ const COURSES_A2 = { title:'A2 - 基础级', units:[
     {type:'fill',q:'"下周"用西语？',answer:'la próxima semana',explain:'la próxima semana=下周'},
   ]
 },
-{ id:'a2-7',name:'健康与身体',icon:'🏥',desc:'身体部位·doler·tener dolor·医患对话',done:false,
+{ id:'a2-7',name:'健康与身体',desc:'身体部位·doler·tener dolor·医患对话',done:false,
   learn:{grammar:{title:'表达身体不适',rows:[
     ['结构','例句','意思'],
     ['Me duele(n) + 身体部位','Me duele la cabeza.','我头疼。'],
@@ -174,7 +174,7 @@ const COURSES_A2 = { title:'A2 - 基础级', units:[
     {type:'choice',q:'"我腿疼"应该用duelen还是duele？',options:['duele(pierna单数)','duelen(piernas复数)','都用','都不用'],answer:1,explain:'piernas是复数，所以用duelen'},
   ]
 },
-{ id:'a2-8',name:'旅行与交通',icon:'✈️',desc:'旅行词汇·问路·交通工具·机场对话',done:false,
+{ id:'a2-8',name:'旅行与交通',desc:'旅行词汇·问路·交通工具·机场对话',done:false,
   learn:{grammar:{title:'常用旅行表达',rows:[
     ['表达','例句','意思'],
     ['¿Dónde está...?','¿Dónde está la estación?','...在哪里？'],

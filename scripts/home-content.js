@@ -1,100 +1,242 @@
-/**
- * Keep the home page focused on original writing. Automated reports remain in
- * their category archives and are surfaced through a compact, static digest.
- */
-const pagination = require('hexo-pagination');
-const { escapeHTML, stripHTML } = require('hexo-util');
-const urlFor = require('hexo-util').url_for.bind(hexo);
+const { stripHTML, unescapeHTML, url_for } = require('hexo-util');
 
-const REPORT_CATEGORIES = ['足球日报', 'GitHub 日报'];
+const reportPath = /(?:^|\/)(football-(?:morning|evening)|github-daily|freebie-daily)-\d{4}-\d{2}-\d{2}(?:\.md|\/|$)/;
+const icon = /[\u2600-\u27bf\u{1f300}-\u{1faff}\p{Emoji_Presentation}][\uFE0E\uFE0F\u{E0020}-\u{E007F}]*\u200D?|[\uFE0E\uFE0F]?\u20E3/gu;
+const route = pathname => url_for.call(hexo, pathname);
+const names = post => post.categories?.toArray().map(entry => entry.name) || [];
+const tags = post => post.tags?.toArray().map(entry => entry.name) || [];
+const kind = post => reportPath.exec(post.source || post.path || '')?.[1] || '';
+const byDate = (a, b) => b.date.valueOf() - a.date.valueOf();
+const currentPosts = () => hexo.locals.get('posts').toArray().sort(byDate);
+const text = html => unescapeHTML(stripHTML(String(html || ''))).replace(/\s+/g, ' ').trim();
+const title = raw => text(raw).replace(icon, '').trim();
 
-function categoriesOf(post) {
-  if (!post.categories) return [];
-  return post.categories.toArray().map(category => category.name);
+function editorialMarkup(markup) {
+  const places = { '🥇': '1', '🥈': '2', '🥉': '3' };
+  return markup.split(/(<script\b[^>]*>[\s\S]*?<\/script\s*>)/gi).map((part, index) => {
+    if (index % 2) return part;
+    return part
+      .replace(/(<span class="wc-scorer-rank">)([🥇🥈🥉])(<\/span>)/gu, (_, open, rank, close) => open + places[rank] + close)
+      .replace(icon, '');
+  }).join('');
 }
 
-function isReport(post) {
-  const names = categoriesOf(post);
-  return REPORT_CATEGORIES.some(name => names.includes(name));
+function beijingMonth() {
+  const parts = new Intl.DateTimeFormat('en', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit'
+  }).formatToParts(new Date());
+  return parts.find(part => part.type === 'year').value + '.' + parts.find(part => part.type === 'month').value;
 }
 
-function byDateDesc(a, b) {
-  return (b.sticky || 0) - (a.sticky || 0) || b.date.valueOf() - a.date.valueOf();
+function series(post) {
+  const slug = /(?:^|\/)espanol-([abc][1-2])-(\d+)-/.exec(post.source || post.path || '');
+  if (!slug) return null;
+  return { level: slug[1].toUpperCase(), number: Number(slug[2]), padded: slug[2] };
 }
 
-hexo.extend.generator.register('index', function (locals) {
-  const config = this.config;
-  // Keep Hexo's Query wrapper: hexo-pagination slices it and Butterfly reads
-  // page.posts.data. Converting to a plain Array here breaks that contract.
-  const posts = locals.posts.filter(post => !isReport(post)).sort(byDateDesc);
-  const paginationDir = config.pagination_dir || 'page';
-  return pagination(config.index_generator.path || '', posts, {
-    perPage: config.index_generator.per_page,
-    layout: ['index', 'archive'],
-    format: paginationDir + '/%d/',
-    data: { __index: true }
-  });
+function summary(post) {
+  const item = series(post);
+  const date = post.date;
+  const short = item && title(post.title).split(/[：:]/).at(-1);
+  return {
+    title: item ? '西班牙语 ' + item.level + '｜' + short : title(post.title),
+    category: item ? '西语' : names(post)[0] || '文章',
+    tags: tags(post), href: route(post.path),
+    iso: date.format('YYYY-MM-DD'), date: date.format('MM.DD'), year: date.format('YYYY')
+  };
+}
+
+function groupYears(posts) {
+  const years = new Map();
+  for (const item of posts.map(summary)) {
+    if (!years.has(item.year)) years.set(item.year, []);
+    years.get(item.year).push(item);
+  }
+  return Array.from(years, ([label, items]) => ({ label, posts: items }));
+}
+
+function summaryText(post) {
+  return text(post.description || post.excerpt || '');
+}
+
+function homeReport(post) {
+  if (!post) return { date: '', title: '等待下一期日报', edition: '', counts: '', scores: [], href: '/football/' };
+  const issue = kind(post).endsWith('morning') ? '早报' : '晚报';
+  const scores = (post.digest_scores || []).slice(0, 4);
+  const counts = Number.isInteger(post.digest_match_count) && Number.isInteger(post.digest_news_count)
+    ? '今日 ' + post.digest_match_count + ' 场 · 新闻 ' + post.digest_news_count + ' 条'
+    : '';
+  const headline = text(post.digest_title) || summaryText(post).split(/[·•]/)[0].trim() || title(post.title);
+  return { date: post.date.format('MM.DD'), title: headline, edition: issue, counts, scores, href: route(post.path) };
+}
+
+hexo.extend.generator.register('index', () => ({
+  path: 'index.html', layout: ['index'], data: { magazineHome: true, title: '首页', path: '' }
+}));
+hexo.extend.generator.register('magazine-articles', () => ({
+  path: 'articles/index.html', layout: ['articles'], data: { title: '文章', path: 'articles/' }
+}));
+hexo.extend.generator.register('magazine-404', () => ({
+  path: '404.html', layout: ['404'], data: { title: '这一页走丢了', path: '404.html' }
+}));
+hexo.extend.helper.register('magazine_title', title);
+hexo.extend.helper.register('magazine_body', editorialMarkup);
+
+hexo.extend.helper.register('magazine_home', () => {
+  const posts = currentPosts();
+  const original = posts.filter(post => !kind(post));
+  const football = posts.find(post => kind(post).startsWith('football-'));
+  const github = posts.find(post => kind(post) === 'github-daily');
+  const archive = hexo.locals.get('categories').findOne({ name: 'GitHub 日报' });
+  const archiveUrl = archive ? route(archive.path) : '/articles/';
+  return {
+    count: posts.length, month: beijingMonth(),
+    recent: original.slice(0, 4).map(summary), years: groupYears(original),
+    football: homeReport(football),
+    github: github ? {
+      title: summaryText(github) || title(github.title), date: github.date.format('MM.DD'),
+      href: route(github.path), archive: archiveUrl
+    } : { title: '等待下一期日报', date: '', href: archiveUrl, archive: archiveUrl }
+  };
 });
 
-function cleanSummary(post) {
-  const source = post.description || post.excerpt || '';
-  return stripHTML(String(source)
-    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<script\b[\s\S]*?<\/script>/gi, ' '))
-    .replace(/\|/g, ' · ')
-    .replace(/([·•])\s*/g, '$1 ')
-    .replace(/\s+/g, ' ')
-    .trim();
+hexo.extend.helper.register('magazine_library', page => {
+  const filtered = !!(page.category || page.tag);
+  const items = filtered ? page.posts?.toArray() || [] : currentPosts().filter(post => !kind(post));
+  const years = groupYears(items);
+  const categories = new Set();
+  const allTags = new Set();
+  for (const { posts } of years) {
+    posts.forEach(post => { categories.add(post.category); post.tags.forEach(tag => allTags.add(tag)); });
+  }
+  return {
+    title: title(page.category || page.tag || page.title || '文章'),
+    filtered, years, categories: [...categories], tags: [...allTags]
+  };
+});
+
+hexo.extend.helper.register('magazine_article', page => {
+  const report = kind(page);
+  const football = report.startsWith('football-');
+  const daily = !!report;
+  const lesson = series(page);
+  const entries = currentPosts().filter(post => kind(post) === report);
+  const neighbors = lesson ? entries.filter(post => series(post)?.level === lesson.level)
+    .sort((a, b) => series(b).number - series(a).number) : entries;
+  const position = neighbors.findIndex(post => post.path === page.path);
+  const firstQuote = page.content?.match(/<blockquote>\s*<p>([\s\S]*?)<\/p>\s*<\/blockquote>/i);
+  const description = title(page.description || (lesson ? firstQuote?.[1] : page.excerpt));
+  let content = editorialMarkup(page.content || '')
+    .replace(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/gi, (_, attrs, body) => football
+      ? '<div class="fm-issue-title">' + title(body) + '</div>' : '<h2' + attrs + '>' + body + '</h2>');
+  if (lesson && firstQuote) content = content.replace(firstQuote[0], '');
+  if (!football) content = content.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, match => '<div class="table-scroll">' + match + '</div>');
+  const iso = page.date.format('YYYY-MM-DD');
+  return {
+    title: lesson ? title(page.title).split(/[：:]/).at(-1) : title(page.title),
+    kicker: lesson ? '西语 · ' + lesson.level + ' · 第 ' + lesson.padded + ' 课' : title(names(page)[0] || '文章'),
+    description, iso, date: page.date.format('YYYY.MM.DD'), series: lesson, daily, football, content,
+    minutes: Math.max(1, Math.ceil(text(content.replace(/<style[\s\S]*?<\/style>/gi, '')).length / 380)),
+    prev: position >= 0 && neighbors[position + 1] ? summary(neighbors[position + 1]) : null,
+    next: position > 0 ? summary(neighbors[position - 1]) : null
+  };
+});
+
+hexo.extend.helper.register('magazine_section', page => {
+  const source = page.source || page.path || '';
+  if (series(page) || source.startsWith('espanol/')) return 'espanol';
+  if (kind(page).startsWith('football-') || source.startsWith('football/')) return 'football';
+  return /^(tools|music|guestbook)\//.exec(source)?.[1] || 'articles';
+});
+
+hexo.extend.helper.register('magazine_meta', page => {
+  const canonical = new URL(route(page.magazineHome ? '' : page.path || '').replace(/index\.html$/, ''), hexo.config.url).href;
+  return {
+    canonical, title: title(page.title || hexo.config.title),
+    description: title(page.description || page.excerpt || hexo.config.description).slice(0, 180),
+    noindex: !!kind(page) || page.noindex === true
+  };
+});
+
+const followed = [
+  ['83', 'barcelona', '巴塞罗那'], ['164', 'spain', '西班牙'], ['382', 'mancity', '曼城'],
+  ['360', 'manutd', '曼联'], ['359', 'arsenal', '阿森纳'], ['132', 'bayern', '拜仁'],
+  ['160', 'psg', '巴黎'], ['2572', 'como', '科莫'], ['20232', 'miami', '迈阿密国际']
+];
+
+function reportMonths(posts) {
+  const months = new Map();
+  for (const post of posts) {
+    if (!kind(post).startsWith('football-')) continue;
+    const key = post.date.format('YYYY/MM');
+    if (!months.has(key)) months.set(key, []);
+    months.get(key).push(post);
+  }
+  return months;
 }
 
-function reportPanel(category, id, active) {
-  const archiveCategory = hexo.locals.get('categories').findOne({ name: category });
-  const posts = hexo.locals.get('posts').toArray()
-    .filter(post => categoriesOf(post).includes(category))
-    .sort(byDateDesc)
-    .slice(0, 3);
-  const archive = archiveCategory ? urlFor(archiveCategory.path) : null;
-  const items = posts.map(post => {
-    const title = String(post.title || '').replace(/\s+/g, ' ').trim();
-    const date = post.date.format('YYYY-MM-DD');
-    return `<li class="home-digest-item">
-      <a href="${urlFor(post.path)}">
-        <time datetime="${date}">${date}</time>
-        <div class="home-digest-copy">
-          <h3>${escapeHTML(title)}</h3>
-          <p>${escapeHTML(cleanSummary(post))}</p>
-        </div>
-        <span class="home-digest-arrow" aria-hidden="true">↗</span>
-      </a>
-    </li>`;
-  }).join('');
-  return `<div class="home-digest-panel" id="home-digest-${id}" role="tabpanel" aria-labelledby="home-digest-tab-${id}"${active ? '' : ' hidden'}>
-    <ul class="home-digest-list">${items}</ul>
-    ${archive ? `<a class="home-digest-all" href="${escapeHTML(archive)}">查看全部${escapeHTML(category)} <span aria-hidden="true">→</span></a>` : ''}
-  </div>`;
+hexo.extend.generator.register('football-archive', locals =>
+  Array.from(reportMonths(locals.posts.toArray().sort(byDate)).keys(), key => ({
+    path: 'football/' + key + '/index.html',
+    layout: 'football',
+    data: { title: '足球日报', reportMonth: key }
+  }))
+);
+
+const englishHeadline = value => /[a-z]{2}/i.test(value) && !/\p{Script=Han}/u.test(value);
+const headlineKey = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+const sameHeadline = (left, right) => left && right && (
+  (left.key && left.key === right.key) || headlineKey(left.title) === headlineKey(right.title)
+);
+
+function archiveHeadlines(post) {
+  const items = [];
+  const lead = title(post.digest_title);
+  if (lead) {
+    items.push({ title: lead, key: post.digest_title_key, english: post.digest_title_english ?? englishHeadline(lead) });
+  }
+  const marker = /<span class="fm-lang">\s*英\s*<\/span>/i;
+  const headlines = /<div class="fm-t[12]">([\s\S]*?)<\/div>|<p class="wc-news-title">([\s\S]*?)<\/p>/gi;
+  for (const [, fotmob, worldCup] of (post.content || '').matchAll(headlines)) {
+    const raw = fotmob || worldCup;
+    const value = title(raw.replace(marker, ''));
+    const headline = { title: value, english: marker.test(raw) || englishHeadline(value) };
+    if (value && !items.some(item => sameHeadline(item, headline))) items.push(headline);
+  }
+  if (!items.length) {
+    const value = title(homeReport(post).title);
+    items.push({ title: value, english: englishHeadline(value) });
+  }
+  return items;
 }
 
-hexo.extend.filter.register('after_render:html', function (data) {
-  if (!data || data.indexOf('id="recent-posts"') === -1) return data;
-  const canonical = data.match(/canonical["']?\s*href=["']([^"']+)["']/);
-  if (!canonical || !/(?:^|\/\/)(?:www\.)?(?:axtrivc\.github\.io|axtrivc\.com)\/(?:index\.html)?$/.test(canonical[1])) return data;
-  const anchor = '<div class="recent-post-items">';
-  if (!data.includes(anchor)) return data;
-
-  const heading = `<div class="home-originals-heading">
-    <div><span class="home-section-kicker">ORIGINAL WRITING</span><h2>原创文章</h2></div>
-    <a href="/archives/">全部归档 <span aria-hidden="true">→</span></a>
-  </div>`;
-  const digest = `<section class="home-digest" aria-labelledby="home-digest-title">
-    <div class="home-digest-header">
-      <div><span class="home-section-kicker">AUTOMATED BRIEF</span><h2 id="home-digest-title">每日简报</h2></div>
-      <div class="home-digest-tabs" role="tablist" aria-label="日报类型">
-        <button type="button" role="tab" id="home-digest-tab-football" aria-controls="home-digest-football" aria-selected="true" data-digest-tab="football">足球日报</button>
-        <button type="button" role="tab" id="home-digest-tab-github" aria-controls="home-digest-github" aria-selected="false" tabindex="-1" data-digest-tab="github">GitHub 日报</button>
-      </div>
-    </div>
-    ${reportPanel('足球日报', 'football', true)}
-    ${reportPanel('GitHub 日报', 'github', false)}
-  </section>`;
-  return data.replace(anchor, heading + digest + anchor);
+function archiveEditions(posts) {
+  const issues = posts.map(post => {
+    const morning = kind(post).endsWith('morning');
+    return { name: morning ? '早报' : '晚报', href: route(post.path), morning, headlines: archiveHeadlines(post) };
+  });
+  const morningLead = issues.find(issue => issue.morning)?.headlines[0];
+  return issues.map(({ name, href, morning, headlines }) => {
+    const lead = headlines[0];
+    const headline = !morning && sameHeadline(lead, morningLead)
+      ? headlines.slice(1).find(candidate => !sameHeadline(candidate, morningLead)) || lead
+      : lead;
+    return { name, href, title: headline.title, english: headline.english };
+  });
+}
+hexo.extend.helper.register('magazine_football', page => {
+  const months = reportMonths(currentPosts());
+  const key = page.reportMonth || months.keys().next().value || '';
+  const days = new Map();
+  for (const post of months.get(key) || []) {
+    const date = post.date.format('MM.DD');
+    if (!days.has(date)) days.set(date, []);
+    days.get(date).push(post);
+  }
+  return {
+    label: key.replace('/', '.'),
+    months: Array.from(months.keys(), month => ({ label: month.replace('/', '.'), href: route('football/' + month + '/') })),
+    days: Array.from(days, ([label, posts]) => ({ label, editions: archiveEditions(posts) })),
+    teams: followed
+  };
 });

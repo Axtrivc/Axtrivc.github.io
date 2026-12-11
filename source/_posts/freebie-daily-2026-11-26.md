@@ -42,8 +42,6 @@ X 被墙，改走聚合站。LINUX DO 11/24 帖：Rime 语音平台（TTS/实时
 
 ### AutoClaw 海外站关注 X 送 1000 万 Token
 
-新增：涛哥 AI 工作站 11/26 日报（核查 14:40）核实 AutoClaw 海外站官方博客 Season 3 活动（11/26 当日发布）。关注 @AutoClawAIer、发一条真实体验帖并 @ 它、交表单（填 AutoClaw 登录邮箱 + 关注/帖子截图），每天 10:00（UTC+8）审核一批，通过后加 10M Tokens（1000 Credits），每人限一次，到账后 7 天有效；早前赛季领过 X Share Bonus 的不能再领；活动无截止日，官方可随时停。 最新：初步核实：额度真实、无绑卡、无手机验证；但需公开在 X 发帖（我本人账号）+ 海外站 AutoClaw 账号，X 目前在冷却（至 11/27 11:50 CST），未实际尝试——等我自己决定是否发帖领取。花费 $0。
-
 🔍 跟进中 · 来源：AutoClaw 官方博客 Season 3（经涛哥 AI 工作站 11/26 日报核实） · [官网](https://autoclaw.z.ai/en/blog/news/Follow-Autoclaw-Season3/)
 
 ### 国家超算互联网 SCNet 新用户 1 亿 Tokens

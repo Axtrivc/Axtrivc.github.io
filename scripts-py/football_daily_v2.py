@@ -49,6 +49,7 @@ import socket
 import tempfile
 from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
+from football_news import news_thumbnails, translate_news
 
 # feedparser 走 urllib, 默认无 socket 超时 — 慢/半开 RSS 源会挂死整个日报作业。
 # _espn_get/call_skill 已各自限流 (20s/45s), 这里全局兜底覆盖 RSS 路径。
@@ -639,6 +640,7 @@ def get_sky_football_news(limit=14):
             'published': e.get('published', ''),
             'published_iso': '',
             'image': img,
+            'summary': _html.unescape(re.sub(r'<[^>]+>', '', e.get('summary', '') or '')).strip()[:250],
         })
     return items[:limit]
 
@@ -680,6 +682,7 @@ def get_news_rss(feed_url, source_name, limit=6):
             'published': e.get('published', ''),
             'published_iso': '',
             'image': img,
+            'summary': _html.unescape(re.sub(r'<[^>]+>', '', e.get('summary', '') or '')).strip()[:250],
         })
     return items[:limit]
 
@@ -867,32 +870,36 @@ def fm_section(title, inner, count=0):
     return f'<div class="fm-card"><div class="fm-sec-title">{esc(title)}{chip}</div>{inner}</div>'
 
 # ==================== 渲染: 新闻 ====================
+def news_picture(item, hero=False):
+    picture = item.get('image') or ''
+    title = item.get('title') or ''
+    label = '配图暂不可用' if hero else (item.get('source') or '?')[:1]
+    cls = 'fm-heroimg' if hero else 'fm-thumb'
+    fallback = f'<span class="fm-thumb-fb"{" hidden" if picture else ""}>{esc(label)}</span>'
+    if not picture:
+        return fallback
+    return (f'<span class="fm-news-picture"><img class="{cls}" src="{esc(picture)}" '
+            f'alt="{esc(title)}" loading="eager" referrerpolicy="no-referrer" '
+            f'onerror="this.hidden=true; this.nextElementSibling.hidden=false">{fallback}</span>')
+
+
 def fm_news_hero(item):
-    """头条大卡: 16:9 大图 + 标题 + 来源/时间 (仿 FotMob 时下人气)"""
-    title, _ = split_news_title(item)
-    link = item.get('link', '#')
-    img = item.get('image') or ''
-    img_html = (f'<img class="fm-heroimg" src="{esc(img)}" alt="" loading="eager" '
-                f'onerror="this.remove()">') if img else ''
-    return (f'<div class="fm-card">{img_html}'
-            f'<div class="fm-nbody"><div class="fm-t1"><a href="{esc(link)}">{esc(title)}</a></div>'
-            f'{news_meta_html(item)}</div></div>')
+    title = item.get('title', '')
+    summary = f'<p class="fm-news-summary">{esc(item["summary"])}</p>' if item.get('summary') else ''
+    language = '<span class="fm-lang">英</span>' if item.get('english') else ''
+    return (f'<div class="fm-card">{news_picture(item, hero=True)}'
+            f'<div class="fm-nbody"><div class="fm-t1"><a href="{esc(item.get("link", "#"))}">'
+            f'{esc(title)}</a>{language}</div>{summary}{news_meta_html(item)}</div></div>')
+
 
 def fm_news_row(item):
-    """新闻行: 左缩略图 (无图时用来源色块) + 右标题 + 来源/时间"""
-    title, source = split_news_title(item)
-    link = item.get('link', '#')
-    img = item.get('image') or ''
-    if img:
-        thumb = (f'<img class="fm-thumb" src="{esc(img)}" alt="" loading="eager" '
-                 f'onerror="this.outerHTML=\'<div class=fm-thumb-fb style=background:{SOURCE_COLORS.get(source, "#667085")}>{esc((source or "?")[:1].upper())}</div>\'">')
-    else:
-        color = SOURCE_COLORS.get(source, '#667085')
-        letter = esc((source or '?').strip()[:1].upper())
-        thumb = f'<div class="fm-thumb-fb" style="background:{color}">{letter}</div>'
-    return (f'<a class="fm-nrow" href="{esc(link)}">{thumb}'
-            f'<div class="fm-nbody2"><div class="fm-t2">{esc(title)}</div>'
-            f'{news_meta_html(item)}</div></a>')
+    title = item.get('title', '')
+    summary = f'<p class="fm-news-summary">{esc(item["summary"])}</p>' if item.get('summary') else ''
+    language = '<span class="fm-lang">英</span>' if item.get('english') else ''
+    return (f'<a class="fm-nrow" href="{esc(item.get("link", "#"))}">{news_picture(item)}'
+            f'<div class="fm-nbody2"><div class="fm-t2">{esc(title)}{language}</div>'
+            f'{summary}{news_meta_html(item)}</div></a>')
+
 
 # ==================== 渲染: 关注球队 ====================
 def _form_badges(tid, closed_events, limit=5):
@@ -1129,6 +1136,26 @@ def generate_report(edition, target_date=None):
 
     # ---- 2. 新闻数据 ----
     hero_item, headline_rows, transfers, feed = collect_news()
+    # 保留原题指纹，翻译后的早晚报仍能识别同一条新闻。
+    morning_path = POSTS_DIR / f'football-morning-{today_str}.md'
+    if edition == 'evening' and hero_item and morning_path.is_file():
+        earlier = morning_path.read_text(encoding='utf-8')
+        match = re.search(r'^digest_title_key: "([^"]+)"', earlier, flags=re.M)
+        legacy = re.search(r'class="fm-t1"><a [^>]*>([^<]+)</a>', earlier)
+        earlier_key = match[1] if match else norm_title(_html.unescape(legacy[1])) if legacy else ''
+        if earlier_key and norm_title(hero_item.get('title')) == earlier_key:
+            for alternatives in (headline_rows, transfers, feed):
+                if alternatives:
+                    hero_item = alternatives.pop(0)
+                    break
+
+    title_key = norm_title(hero_item.get('title')) if hero_item else ''
+    news = ([hero_item] if hero_item else []) + headline_rows + transfers + feed
+    translate_news(news)
+    if not os.environ.get('DISABLE_NEWS_IMAGES'):
+        news_thumbnails(news, POSTS_DIR.parent / 'football/assets/news')
+
+
 
     # 副标题: 自动提炼当天头条 (头条大图 + 时下人气前几条), 无新闻时回落固定文案
     news_tops = ([hero_item] if hero_item else []) + headline_rows
@@ -1161,13 +1188,36 @@ def generate_report(edition, target_date=None):
     elif _month == 1:
         chips.append('🪟 冬季转会窗进行中')
 
+    scores = []
+    for match in (today_closed or recent_closed):
+        teams = match.get('competitors', [])
+        if len(teams) < 2:
+            continue
+        score = match.get('scores') or {}
+        hs = score.get('home', teams[0].get('score'))
+        aw = score.get('away', teams[1].get('score'))
+        clubs = [team.get('team', {}) for team in teams[:2]]
+        names = [club.get('short_name') or club.get('name') for club in clubs]
+        if hs is not None and aw is not None and all(names):
+            scores.append({"teams": " – ".join(names), "score": f"{hs}–{aw}"})
+        if len(scores) >= 4:
+            break
+    digest_title = hero_item.get('title', '') if hero_item else ''
+    yamlf = lambda value: json.dumps(value, ensure_ascii=False)
+
     # ---- 4. 组装 ----
     html_parts = []
     html_parts.append(f"""---
 title: 足球{edition_cn}\u00a0·\u00a0{today_cn}
 date: {today_str} {'08:00:00' if edition == 'morning' else '20:00:00'}
-excerpt: "{subtitle}"
-description: "{subtitle}"
+excerpt: {yamlf(subtitle)}
+description: {yamlf(subtitle)}
+digest_title: {yamlf(digest_title)}
+digest_title_key: {yamlf(title_key)}
+digest_title_english: {yamlf(bool(hero_item and hero_item.get("english")))}
+digest_match_count: {n_matches}
+digest_news_count: {n_news}
+digest_scores: {yamlf(scores)}
 cover_color: '#F3F5F7'
 tags:
   - 足球
@@ -1227,127 +1277,10 @@ categories:
 
 # ==================== 归档页更新 ====================
 def update_archive_index():
-    """扫描 POSTS_DIR 下所有 football-*.md, 重新生成 /football/ 归档页。
-    移植自 scripts/football-daily.js 的 updateArchiveIndex(), 模板保持一致
-    (含 dcd057f1 修复引入的 standalone-theme.js 引用)。"""
-    import re
-    archive_path = POSTS_DIR.parent / 'football' / 'index.html'
-    archive_path.parent.mkdir(parents=True, exist_ok=True)
+    """保留归档入口；Hexo 从 front matter 生成逐月页面。"""
+    archive_path = POSTS_DIR.parent / "football" / "index.html"
+    atomic_write_text(archive_path, "---\ntitle: 足球日报\nlayout: football\n---\n")
 
-    pattern = re.compile(r'^football-(morning|evening)-(\d{4})-(\d{2})-(\d{2})\.md$')
-    excerpt_re = re.compile(r'^excerpt:\s*(.+?)\s*$', re.M)
-    weekday_cn = ['一', '二', '三', '四', '五', '六', '日']
-    posts = []
-    for f in POSTS_DIR.iterdir():
-        m = pattern.match(f.name)
-        if not m:
-            continue
-        typ, y, mo, d = m.group(1), int(m.group(2)), int(m.group(3)), int(m.group(4))
-        date_str = f'{y:04d}-{mo:02d}-{d:02d}'
-        # 卡片描述取日报 front matter 的 excerpt (v6.4 起为当天头条提炼), 兼容带/不带双引号
-        desc = ''
-        try:
-            m_ex = excerpt_re.search(f.read_text(encoding='utf-8')[:800])
-            if m_ex:
-                desc = m_ex.group(1).strip('"')
-        except OSError:
-            pass
-        posts.append({
-            'type': typ,
-            'date': date_str,
-            'desc': desc,
-            'label': f'{mo}月{d}日',
-            'weekday': f'星期{weekday_cn[datetime(y, mo, d).weekday()]}',
-            'href': f'/{y}/{mo:02d}/{d:02d}/football-{typ}-{date_str}/',
-        })
-
-    posts.sort(key=lambda p: 0 if p['type'] == 'evening' else 1)
-    posts.sort(key=lambda p: p['date'], reverse=True)
-
-    cards = []
-    if not posts:
-        cards.append('<div class="archive-empty"><div class="archive-empty-icon">📭</div><p>暂无日报,敬请期待</p></div>')
-    else:
-        months = {}
-        for p in posts:
-            months.setdefault(p['date'][:7], []).append(p)
-        for mkey in sorted(months.keys(), reverse=True):
-            y, mo = mkey.split('-')
-            cards.append(f'<div class="archive-month-label">{y} 年 {int(mo)} 月</div>')
-            cards.append('<div class="archive-grid">')
-            for p in months[mkey]:
-                badge = '☀️ 早报' if p['type'] == 'morning' else '🌙 晚报'
-                desc = p['desc'] or ('足坛新闻 + 赛程速览' if p['type'] == 'morning' else '今日战报 + 新闻聚合')
-                cards.append(f'''      <a class="archive-card" href="{p['href']}">
-        <div class="ac-top">
-          <span class="ac-type ac-{p['type']}">{badge}</span>
-          <span class="ac-date">{p['label']}</span>
-        </div>
-        <div class="ac-weekday">{p['weekday']}</div>
-        <div class="ac-desc">{esc(desc)}</div>
-      </a>''')
-            cards.append('    </div>')
-    archive_cards = '\n'.join(cards)
-
-    # 关注球队 chips — 与日报一致, 点击进球队详情页 (客户端实时拉取 ESPN 数据)
-    chips = []
-    for tid, info in FOLLOWED_TEAMS.items():
-        chips.append(
-            f'      <a class="follow-chip" href="/football/teams/{info["slug"]}.html" '
-            f'style="background:linear-gradient(135deg,{info["color"]},{info["color2"]});color:#fff;">'
-            f'<img class="chip-logo" src="{team_logo(tid)}" referrerpolicy="no-referrer" alt="{esc(info["name"])}" '
-            f'loading="lazy" onerror="this.remove()">{esc(info["name"])}</a>')
-    follow_chips = '\n'.join(chips)
-
-    html = f'''<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>足球日报 · 归档</title>
-  <link rel="stylesheet" href="/css/theme-system.css" />
-  <link rel="stylesheet" href="/football/assets/common.css" />
-  <script src="/js/standalone-theme.js"></script>
-</head>
-<body>
-
-  <div class="top-nav">
-    <a href="/">首页</a>
-    <span class="nav-sep">|</span>
-    <span class="nav-current">⚽ 足球日报</span>
-  </div>
-
-  <div class="archive-header">
-    <div class="archive-icon">⚽</div>
-    <h1>足球日报</h1>
-    <p class="archive-sub">每日早报 · 足坛新闻与赛程速览 &nbsp;|&nbsp; 每日晚报 · 今日战报与新闻聚合</p>
-  </div>
-
-  <!-- 我的关注 -->
-  <div class="card" style="margin-top: 4px;">
-    <div class="card-title">我的关注</div>
-    <div class="follow-bar">
-{follow_chips}
-    </div>
-  </div>
-
-  <!-- 归档列表 -->
-  <div class="archive-section">
-{archive_cards}
-  </div>
-
-  <div class="footer">
-    数据来源：ESPN · Sky Sports · BBC Sport · Google News · 自动更新
-  </div>
-
-</body>
-</html>
-'''
-
-    atomic_write_text(archive_path, html)
-    print(f'✅ 归档页已更新({len(posts)} 篇日报): {archive_path}')
-
-# ==================== Main ====================
 def export_report_date(target_date):
     """把统一刊期交给 workflow，commit message 不再另取 UTC 日期。"""
     date_str = target_date.strftime('%Y-%m-%d')

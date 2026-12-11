@@ -1,0 +1,14 @@
+<% years.forEach(year => { %>
+<section class="article-year" data-article-year>
+  <h2 class="mono"><%= year.label %></h2>
+  <ul class="recent-list">
+    <% year.posts.forEach(post => { %>
+    <li data-list-post data-category="<%= post.category %>" data-tags="<%= post.tags.join('|') %>">
+      <time datetime="<%= post.iso %>"><%= post.date %></time>
+      <a href="<%= post.href %>"><%= post.title %></a>
+      <span class="category-pill"><%= post.category %></span>
+    </li>
+    <% }); %>
+  </ul>
+</section>
+<% }); %>

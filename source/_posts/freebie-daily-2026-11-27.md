@@ -30,27 +30,11 @@ categories:
 
 ### Replicas 云电脑 $100 额度
 
-@gaoyy9 帖。新账号$100 额度，无过期时间；闲置不计费；免绑卡。仅纸面记录，未注册、未领取、未花钱。
-
-🔍 跟进中 · 来源：@gaoyy9 · [官网](https://replicas.dev)
-
 ### Sandscale 免费沙盒
-
-黑五 @gaoyy9 帖。每月100 小时 CPU，最多3 台，单台2 核8G；明确无需绑卡、无需身份验证；邮箱登录。截止时间未知。仅纸面记录，未注册、未领取、未花钱。
-
-🔍 跟进中 · 来源：@gaoyy9 · [官网](https://sandscale.dev/pricing)
 
 ### 长期免费德国云服务器
 
-@gaoyy9 帖。配置1 核4G 25G。绑卡、手机号、截止时间均未知，待核实。仅纸面记录，未注册、未领取、未花钱。
-
-🔍 跟进中 · 来源：@gaoyy9 · [官网](https://game.noblehost.cc)
-
 ### Cue agent 免费号送云电脑+IP
-
-@Aisiverto 帖。免费号送云电脑+IP：8 核16G 72GB，自带家宽 IP。卡点：当晚开始跳手机验证，按规则手机号验证就停，未实际尝试。注意：板上 id 114「Manus Cue 早期体验（邀请码 MEETCUE）」是同一产品、不同活动（那条是邀请码进），此条是免费号送云电脑的活动。未注册、未领取、未花钱。
-
-🔍 跟进中 · 来源：@Aisiverto
 
 ### LiveTerminal 12 个月免费试用
 
@@ -88,45 +72,17 @@ categories:
 
 ### TokenRouter 免费模型
 
-@gaoyy9 帖。deepseek-v4.1-flash-1017-free，帖子称无限制。信息薄，免费细节、限额、截止均待核实。仅纸面记录，未注册、未领取、未花钱。
-
-🔍 跟进中 · 来源：@gaoyy9 · [官网](https://tokenrouter.com)
-
 ### Queryra 黑五额外额度
-
-@netwillow 帖。黑五每月+1000 积分，6 个月共6000；明确不用绑卡。仅纸面记录，未注册、未领取、未花钱。
-
-🔍 跟进中 · 来源：@netwillow · [官网](https://queryra.com)
 
 ### Sage 14天免费试用
 
-@BackToFreedom_ 帖。新闻解读服务，14 天免费试用；明确无需绑卡；开放至12 月4 日。注意与板上 id 190「SageMaker Studio Lab 免费 GPU」（AWS）是不同产品。仅纸面记录，未注册、未领取、未花钱。
-
-🔍 跟进中 · 到期：2026-12-04 · 来源：@BackToFreedom_
-
 ### 千问办公 MiniMax M3.1 Flash 限时免费
-
-@dandinggamalan 帖。千问办公 MiniMax M3.1 Flash 限时免费7 天，仅文本推理；2026-11-26 11:00 至 2026-12-02 23:59。板上已有的 MiniMax 条目（H3 图片/视频、M2.1 token）均非此活动。仅纸面记录，未注册、未领取、未花钱。
-
-🔍 跟进中 · 到期：2026-12-02 · 来源：@dandinggamalan
 
 ### Caffeine AI $50 额度
 
-@HoneyBiu 帖。信息不全，仅回复中提及 $50 额度，领取方式、截止时间、绑卡要求均未核实，待补充。仅纸面记录，未注册、未领取、未花钱。
-
-🔍 跟进中 · 来源：@HoneyBiu
-
 ### TRAE 中国版邀请积分
 
-@dandinggamalan 帖。邀请双方各得500 积分；截止北京时间11 月30 日 00:00。注意：落地页显示2500 积分，与规则页口径不一致，待核实。仅纸面记录，未注册、未领取、未花钱。
-
-🔍 跟进中 · 到期：2026-11-30 · 来源：@dandinggamalan
-
 ### Gemini AI Pro 商业版14天试用
-
-@gaoyy9 帖。0 元14 天试用，之后3 个月五折；仅限没开过 Google Workspace 的账号。需 Google 登录，按铁律未动手，等我本人决定。板上已有的 Gemini 条目（Decisions API、Cloud $300、4 Carbon、4 Hydrogen、AI Pro 学生版）均非此活动。未注册、未领取、未花钱。
-
-🔍 跟进中 · 来源：@gaoyy9
 
 ### ElevenLabs 免费版（每月 10k credits）
 

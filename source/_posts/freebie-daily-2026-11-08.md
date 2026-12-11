@@ -22,15 +22,11 @@ categories:
 
 ### FLUX.1-schnell（Kaggle 跑图）
 
-卡在 Hugging Face 令牌：gated 仓库匿名访问返回 401 最新：要先去 HF 接受条款、用只读令牌存成 Kaggle Secret HF_TOKEN 才能跑。notebook flux-collie-test 已存草稿。本人 2026-11-08 说先不搞了，不主动重试，等他开口。
-
 🔍 跟进中
 
 ## 云主机
 
 ### box.simular.ai 云电脑
-
-领了两台：GitHub 号一台、Google 号一台（都叫 main），均验证 Running，配置和帖子说的 4vCPU/8G/40GB 对得上。两个身份领两台有被检测封号的风险，当时提醒过，本人坚持领的。 最新：免费档已改（官网 box.simular.ai 当日核实）：免费从每天 1,000 credits 改为一次性 5,000 credits（约 50 box 小时，90 天有效），按 100 credits/小时扣；付费 S $19/月、M $39/月。
 
 ✅ 已到手
 

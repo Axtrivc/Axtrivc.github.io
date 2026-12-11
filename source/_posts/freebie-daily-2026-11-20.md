@@ -44,13 +44,9 @@ categories:
 
 ### Unikraft Cloud 免费 Hobby 档
 
-初步核实通过：@gaoyy9 约 00:44 文章《在 Unikraft Cloud 上部署 Xray 节点（VLESS + WebSocket + TLS）》，注册链接 console.unikraft.com。第三方定价页核实 Hobby 档 $0/月永久免费、无卡：2 运行实例、2 vCPU、4GiB 内存、5 待机实例、8GiB 存储；节点含法兰克福、新加坡。注意：帖子正文未直接写“免费领取”，属部署教程；这次未实际尝试，排队等白天再试注册（临时邮箱优先，禁 Google 登录、禁绑卡/手机）。 最新：console.unikraft.com/auth/signin 只有 GitHub OAuth 和 Google OAuth 两个按钮，无邮箱/密码注册入口，/auth/signup 返回 404。临时邮箱本次未用上，未建账号、未设密码、$0。
-
 🔍 跟进中
 
 ### Altare 免费云服务器（Always Free）
-
-@gaoyy9 约 00:01 帖，6 GiB 内存 + 10 GiB 磁盘、支持 SSH，console.altare.gg。初步核实通过：官网与文档核实 Always Free 永久免费（6GB/150% CPU/10GB/最多 4 台服务器，全部标准地区），Plus $7.99/月可选、无需购买。 最新：jzbk.net 11-24 文章重推同一 offer，称前几天网站被挤爆无法开通、现在恢复正常；另称可用 Discord 账号直接快捷登录注册。Discord 绑定门槛未变，仍等我决定，状态不变。
 
 🔍 跟进中
 
