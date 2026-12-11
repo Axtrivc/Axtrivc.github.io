@@ -28,12 +28,6 @@ categories:
 
 ## 云主机
 
-### box.simular.ai 云电脑
-
-领了两台：GitHub 号一台、Google 号一台（都叫 main），均验证 Running，配置和帖子说的 4vCPU/8G/40GB 对得上。两个身份领两台有被检测封号的风险，当时提醒过，本人坚持领的。 最新：免费档已改（官网 box.simular.ai 当日核实）：免费从每天 1,000 credits 改为一次性 5,000 credits（约 50 box 小时，90 天有效），按 100 credits/小时扣；付费 S $19/月、M $39/月。
-
-✅ 已到手
-
 ## 免费主机
 
 ### natbox.io 免费试用名额

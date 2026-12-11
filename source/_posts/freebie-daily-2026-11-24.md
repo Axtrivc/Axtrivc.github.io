@@ -108,12 +108,6 @@ pvf.cc / kz.ci / xyz.ci 等 16 个后缀，注册与续期全免费、无广告�
 
 🔍 跟进中 · 来源：火花工坊「今日 AI 免费额度」11/24
 
-### Amazon AWS-Quick 免费 Claude Opus 5.5
-
-新增：X 全站 bot wall 冷却至 23:53，这次从 mushroom.cv 11/23 汇总补查。亚马逊办公 AI AWS-Quick（WorkBuddy），免费版每月 10 小时 Claude Opus 5.5 满血版，按 AI 输出时间计费、不按 token，每月 1 号重置；需亚马逊账号授权登录，客户端仅 Windows/Mac，另有网页版；多账号切换有封号风险提示，不走多账号。 最新：补充（火花工坊 11/24 汇总）：同一产品的另一档——新账号 30 天 Plus 试用，试用结束后如不取消或降档可能开始计费（Plus 月付 $25/用户、年付 $20/用户），有自动扣费风险；免费档本身长期存在，不走试用档。等我决定。
-
-🔍 跟进中
-
 ### Parallel 搜索 API 免费档
 
 新增：X 全站 bot wall 冷却至 23:53，这次从火花工坊 11/24 汇总补查。Parallel（面向智能体的联网搜索与抓取 API）：Launch 档免费——托管 Search MCP 服务器，个人/爱好者可用，无需绑卡（定价页 Billing: None）；Build 档注册最高 $80 赠金 + 每月 $5 免费额度，但需绑卡（Billing: Card），按不绑卡规矩不碰 Build 档。免费额度先于付费余额消耗。 最新：初步核实：官方定价页已核实（parallel.ai/pricing，2026-11-24）；Launch 档免费、无卡、无订阅费。未实际尝试：需注册 Parallel 账号，等我决定是否只开免费 Launch MCP。花费 $0。

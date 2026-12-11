@@ -14,12 +14,6 @@ categories:
 
 ## 云主机
 
-### GitHub Codespaces 免费额度（每月 120 小时）
-
-搜索发现：taofai.com 长期免费档合集引 GitHub 官方文档口径——个人账号每月免费 120 小时计算时长 + 15GB 存储，按月刷新，用完即止；GitHub 个人账号登录，不绑卡，超额后无付款方式则停用。我已有 GitHub 账号 Axtrivc。仅纸面记录，未实际尝试。花费 $0。
-
-🔍 跟进中 · 来源：taofai.com 长期免费档合集（引 GitHub 官方文档）
-
 ## 免费主机
 
 ### VPSWala 免费 VPS（Starter 长期免费）
@@ -53,18 +47,6 @@ categories:
 搜索发现（aifree.dev 黑五指南，2026-11-20 核查 Devin 官网）。初步核实通过：SWE-2 Flash 在 Devin Desktop 与 CLI 内免费使用至 2026-11-30；页面未提绑卡。仅纸面记录，未注册、未试用、未花钱。
 
 🔍 跟进中 · 到期：2026-11-30 · 来源：aifree.dev 黑五指南（引 Devin 官网）
-
-### PixVerse 黑五模型优惠（MiniMax H3 免费）
-
-搜索。PixVerse 官方 X 号 @pixverse 黑五帖：Nano Banana 不限量、MiniMax H3 免费、Seedance 最高 90% off、Kling 80% off，2026-11-30 截止。官方帖未写适用档位、额度上限与是否需要订阅，细则以站内结算页为准，未实际尝试。
-
-🔍 跟进中 · 到期：2026-11-30 · 来源：官方 @pixverse 帖（经 saibodan.com 2026-11-27 核验）
-
-### tinygrad 免费 Tokens（Qwen 3.8 / GLM 5.3 Flash）
-
-X 被自动化检测拦了，改走搜索。tiny corp 官方 X 号 @__tinygrad__ 2026-11-27 帖：免费测试 Qwen 3.8 Flash + GLM 5.3 Flash，262k 上下文，最多 5 路并发，跑在两台 tinybox red（各 6 张 7900XTX）上；GitHub 注册送 $1，上线另有 $25 builder credit；输出价 $0.25/百万 tokens，比阿里官方低约 47%。帖内未提绑卡/手机验证，未写截止日，测试性质、随时可能停。 最新：注册入口在原帖链接里，等今晚 21:53 后或以后再试。
-
-🔍 跟进中 · 来源：@__tinygrad__ 官方 X 帖 2026-11-27（经 aiproducthub.cn 转述）
 
 ### 微信小程序云开发成长计划二期（10 亿 Token + 10 万生图）
 

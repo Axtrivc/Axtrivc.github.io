@@ -46,12 +46,6 @@ categories:
 
 🔍 跟进中 · 来源：搜索（that.promo 免费 GPU 榜） · [官网](https://sandbox-as-a-service.com/)
 
-### nodaroo 免费 VPS（AMD 9950X 2C/4G/50G）
-
-我电脑 Chrome 实测：free.nodaroo.com 被 Cloudflare Turnstile 挡住，'Verify you are human' 共点 5 次（换环境前后），每次 'Verifying...' 约 15 秒后重置为全新挑战、Ray ID 更换，无错误提示、无拼图。注册页都没进去，VPS 没领到，$0。帖子称 AMD 9950X/2C/4G/50G、IPv6 免费、IPv4 需 2500 积分、数量有限，美国区 IPv6 据评论已没、阿姆斯特丹还有——均未核实。 最新：@fzc8848848 帖补充：实测洛杉矶节点 Ubuntu 24.04，ping 约 54ms，2 核 + 4G——洛杉矶节点有人跑通了，Turnstile 仍是门槛。
-
-🔍 跟进中 · 来源：NodeSeek 帖 2026-12-03 03:21 · [官网](https://free.nodaroo.com/)
-
 ## 免费主机
 
 ### VPS Cloud Hostings 免费静态托管
@@ -59,12 +53,6 @@ categories:
 Static 免费档：256MB/0.25 vCPU、每月 10GB 流量，免绑卡；静态站/单页应用 最新：搜索（quantumines.com 产品页，2026-12-01 核实）。仅纸面记录，未注册、未核实注册方式与免费档领取入口，未花钱。付费走预付钱包（卡或加密货币），免费档不用。等我决定是否要试。
 
 🔍 跟进中 · 来源：搜索 quantumines.com（2026-12-01） · [官网](https://vpscloudhostings.com)
-
-### 阿里云 8C32G 服务器免费领
-
-我电脑 Chrome 时间线 @yedabinbinah 约 2 小时前帖（无链接，刷新后找不到了）：阿里云 8C32G 服务器免费领，限领 1 台；杭州出口 IP，免验卡，单次运行 8 小时，无操作会自动关机。卡点：需阿里云实名认证——按规矩不主动去实名，等我自己决定。活动真实性、领取入口、8 小时后能否续领均未核实（只有帖子说法）。$0。
-
-🔍 跟进中 · 来源：@yedabinbinah
 
 ## 免费域名
 
@@ -143,19 +131,3 @@ aifree.dev 当日核实：免费档每天 100 credits，免绑卡；免费档无
 🔍 跟进中 · 来源：perq.sh 免费额度榜（2026-12-02 核实） · [官网](https://tabstack.ai/)
 
 ## 其他
-
-### Levi 卧云 50 组大厂级 UI 设计 Skill（continuity-craft）
-
-我电脑 Chrome 时间线 @Leviwoyun 帖：开源免费 Skill，50 组大厂级别 UI 设计（苹果液态玻璃、灵动岛、Linear 共享转场、博朗开关等），Claude Code、Cursor、Antigravity 都能装；在线实验室 https://woyun520.github.io/continuity-craft/，仓库 https://github.com/WoYun520/continuity-craft。 最新：与收藏里的 UI 设计 5.0（6 组光学交互，另一条帖子）不是同一帖、仓库不同，不重复。未实际尝试。$0。
-
-🔍 跟进中 · 来源：@Leviwoyun · [官网](https://x.com/Leviwoyun/status/2128374796488790418)
-
-### UI Taste：1,257 个真实 UI 案例的 Claude Code Skill
-
-我电脑 Chrome 时间线 @Yarad_ai 帖（波斯语）：免费 Claude Code Skill，用 1,257 个真实 UI 设计案例做专业页面；按当前页面找最多 3 个相关案例，提取真实字体/颜色/字号，完成后在 1440px 桌面和 390px 移动端双尺寸检查；含 28 个定价页、15 个仪表盘，多为落地页；MIT 开源，图片版权属原公司、不可复用；搜索需 Python 3、页面检查需 Playwright。GitHub：https://github.com/rob1-alt/ui-taste。 最新：未实际尝试。$0。
-
-🔍 跟进中 · 来源：@Yarad_ai · [官网](https://x.com/Yarad_ai/status/2128128540038082749)
-
----
-
-*数据来源：个人白嫖追踪板记录。*
