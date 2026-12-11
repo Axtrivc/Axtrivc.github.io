@@ -100,12 +100,11 @@ ignore:
 ## Themes: https://hexo.io/theme/
 theme: butterfly
 
-# Search index (hexo-generator-searchdb) — Butterfly 本地搜索的数据源
+# 搜索 XML 由 scripts/search-index.js 生成
 search:
   path: search.xml
   field: post
-  # 正文不入索引,search.xml 实测约 2.7MB→约 0.14MB(正文占 94.8%),移动端首开搜索免整包下载;代价:Butterfly 前端仅按标题匹配,正文关键词搜不到
-  content: false
+  content: true
   format: striptags
 
 # RSS / Atom (hexo-generator-feed)

@@ -166,12 +166,12 @@ hexo.extend.filter.register('after_generate', function () {
       const item = document.createElement('li')
       item.className = 'ais-Pagination-item ais-Pagination-item--' + type
       if (disabled) item.classList.add('ais-Pagination-item--disabled')
-      const control = document.createElement(disabled ? 'span' : 'a')
+      const control = document.createElement(disabled ? 'span' : 'button')
       control.className = 'ais-Pagination-link'
       if (disabled) control.classList.add('ais-Pagination-link--disabled')
       control.setAttribute('aria-label', label)
       if (!disabled) {
-        control.href = '#'
+        control.type = 'button'
         control.dataset.page = String(targetPage)
       }
       const icon = document.createElement('i')
@@ -194,12 +194,12 @@ hexo.extend.filter.register('after_generate', function () {
       const item = document.createElement('li')
       item.className = 'ais-Pagination-item ais-Pagination-item--page'
       if (selected) item.classList.add('ais-Pagination-item--selected')
-      const control = document.createElement(selected ? 'span' : 'a')
+      const control = document.createElement(selected ? 'span' : 'button')
       control.className = 'ais-Pagination-link'
       control.setAttribute('aria-label', 'Page ' + String(pageIndex + 1))
       control.textContent = String(pageIndex + 1)
       if (!selected) {
-        control.href = '#'
+        control.type = 'button'
         control.dataset.page = String(pageIndex)
       }
       item.appendChild(control)
@@ -231,6 +231,15 @@ hexo.extend.filter.register('after_generate', function () {
     'safe pagination DOM'
   );
 
+  source = replaceOnce(source, "e.target.closest('a[data-page]')", "e.target.closest('button[data-page]')", "pagination button delegation");
+  source = replaceOnce(source, "    isXml && (searchText = searchText.replace(/</g, '&lt;').replace(/>/g, '&gt;'))\n", "", "match decoded XML text");
+  source = replaceOnce(source, "    $loadDataItem.remove()", "    $loadDataItem.remove()\n    inputEventFunction()", "run queued searches");
+  source = replaceOnce(source, "    const keywords = searchText.split(/[-\\s]+/)", `    const synonyms = [
+      ['巴萨', '巴塞罗那'], ['曼城', '曼彻斯特城'], ['皇马', '皇家马德里'], ['西语', '西班牙语']
+    ]
+    const terms = searchText.split(/[-\\s]+/)
+    const keywords = [...new Set(terms.flatMap(term => synonyms.find(group => group.includes(term)) || [term]))]`, "search synonyms");
+
   source = replaceOnce(
     source,
     `      // Sort results by relevance
@@ -249,7 +258,8 @@ hexo.extend.filter.register('after_generate', function () {
         return match ? Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : 0
       }
       resultItems.sort((left, right) => {
-        return publicationTime(right) - publicationTime(left) || right.id - left.id
+        const isTeam = entry => entry.item.querySelector('a').pathname.startsWith('/football/teams/')
+        return Number(isTeam(right)) - Number(isTeam(left)) || publicationTime(right) - publicationTime(left) || right.id - left.id
       })`,
     'reverse publication date order'
   );
