@@ -1,14 +1,29 @@
 (() => {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const canvas = document.getElementById('asciiRiver');
-  if (canvas && !reducedMotion.matches) {
+  if (canvas) {
+    // Native picture selection handles first paint. A saved manual choice
+    // (including changes in another tab) takes precedence over the OS.
+    const nightSources = canvas.parentElement.querySelectorAll('source[data-night]');
+    const syncStill = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      nightSources.forEach(source => {
+        const media = dark ? source.dataset.night : 'not all';
+        if (source.media !== media) source.media = media;
+      });
+    };
+    syncStill();
+    window.addEventListener('themechange', syncStill);
+
+    const params = new URLSearchParams(location.search);
+    let requested = false;
     const loadHero = () => {
-      if (reducedMotion.matches) return;
-      // Reuse this context in the scene. Software-only browsers can keep the
-      // preloaded still without downloading or compiling the live shaders.
-      const forceLive = new URLSearchParams(location.search).has('riverLive');
+      if (requested || reducedMotion.matches || params.has('riverStatic')) return;
+      requested = true;
+      // Software-only browsers keep the preloaded still without downloading
+      // the shaders. The scene reuses this same WebGL context.
       const gl = canvas.getContext('webgl', {
-        antialias: false, alpha: false, failIfMajorPerformanceCaveat: !forceLive
+        antialias: false, alpha: false, failIfMajorPerformanceCaveat: !params.has('riverLive')
       });
       if (!gl) {
         canvas.hidden = true;
@@ -18,9 +33,11 @@
       import('/hero/river-hero.js').catch(console.error);
     };
     const queueHero = () => {
+      if (requested || reducedMotion.matches) return;
       if ('requestIdleCallback' in window) requestIdleCallback(loadHero, { timeout: 1600 });
       else requestAnimationFrame(loadHero);
     };
+    reducedMotion.addEventListener('change', queueHero);
     if (document.readyState === 'complete') queueHero();
     else addEventListener('load', queueHero, { once: true });
   }
