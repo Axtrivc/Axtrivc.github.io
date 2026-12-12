@@ -79,9 +79,15 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
 }
 .hero-caption { position: absolute; left: 44px; bottom: 40px; z-index: 3; color: var(--on-night); }
 .hero-kicker { margin-bottom: 14px; font-size: 12px; letter-spacing: .16em; color: var(--dusk); }
-.hero-caption h1 { font-size: clamp(52px, 5.25vw, 80px); line-height: 1.08; letter-spacing: .02em; }
+.hero-caption h1 { font-size: clamp(32px, 3.15vw, 48px); line-height: 1.28; letter-spacing: .025em; }
+.hero-caption h1 > * { display: block; height: 1.28em; white-space: nowrap; }
 .hero-caption em { font-style: normal; color: var(--dusk); }
-.hero-caption p { margin-top: 16px; font: 500 19px/1.65 var(--serif); }
+.hero-caption [data-playing] [data-caret]::after {
+  content: ""; display: inline-block; width: 2px; height: .9em; margin-left: .1em;
+  vertical-align: -.06em; background: var(--dusk);
+}
+.hero-caption [data-playing] [data-caret="hold"]::after { animation: hero-caret 1.1s ease-in-out infinite; }
+@keyframes hero-caret { 50% { opacity: .1; } }
 .hero-meta { position: absolute; z-index: 3; right: 28px; bottom: 40px; color: var(--on-night); opacity: .75; font-size: 12px; letter-spacing: .02em; text-align: right; line-height: 1.6; }
 .hero-meta time { color: var(--dusk); }
 .home-side { display: flex; flex-direction: column; gap: 22px; min-height: 0; min-width: 0; }
@@ -197,7 +203,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
   .lesson-tools button { margin: 0; }
 }
 @media (min-width: 768px) and (max-width: 1079px) {
-  .hero-caption { left: 28px; bottom: 48px; }
+  .hero-caption { left: 28px; bottom: 64px; }
   .hero-meta { bottom: 16px; }
   .recent-list li { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px; }
   .column-cards a { padding-inline: 8px; }
@@ -222,8 +228,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
       linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--deep) 72%, transparent));
   }
   .hero-caption { left: 22px; bottom: 22px; }
-  .hero-caption h1 { font-size: 44px; line-height: 1.12; }
-  .hero-caption p { font-size: 15px; margin-top: 8px; }
+  .hero-caption h1 { font-size: clamp(24px, 7.2vw, 32px); }
   .hero-kicker { font-size: 10.5px; margin-bottom: 8px; }
   .hero-kicker span, .hero-meta, .column-cards { display: none; }
   .home-side { gap: 0; }

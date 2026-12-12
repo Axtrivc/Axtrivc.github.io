@@ -292,7 +292,6 @@
       heroStill.classList.add("is-shown");
       heroWarmupStill = true;
     }
-    if (motionButton) motionButton.hidden = true;
   }
   coverCanvas();
 
@@ -3107,7 +3106,9 @@
       gl.uniform1f(U.aaN, AA.taps);
       if (aaModeSelect) aaModeSelect.value = String(AA.taps);
     }
-    let looping = false, heroCanRenderLive = false, paused = false;
+    let looping = false, heroCanRenderLive = false;
+    // The user may have paused while the shaders were compiling.
+    let paused = motionButton?.hasAttribute("data-paused");
     let loopRaf = 0;   // 挂起的 rAF id: pagehide 撤销, 防 bfcache 恢复后旧回调与 pageshow 新链双跑
 
     // Crossfade back to the responsive, theme-aware first frame. Do not
@@ -3380,7 +3381,6 @@
       if (heroWarmupStill && sceneStarted && bootCur < 0.4 && !gl.isContextLost()) {
         heroWarmupStill = false;
         heroStill.classList.remove("is-shown");
-        if (motionButton) motionButton.hidden = false;
       }
       sceneStarted = true;
       if (cam.clock * 1000 >= HERO_LIVE_STOP_MS) {
@@ -3411,18 +3411,10 @@
       gpuExt = gl.getExtension("EXT_disjoint_timer_query");
       gpuQuery = gpuExt ? gpuExt.createQueryEXT() : null;
       gpuPending = false;
-      paused = false;
-      renderMotionButton();
       startLoop();
     };
-    function renderMotionButton() {
-      if (!motionButton) return;
-      motionButton.toggleAttribute("data-paused", paused);
-      motionButton.setAttribute("aria-label", paused ? "继续动画" : "暂停动画");
-    }
-    motionButton?.addEventListener("click", () => {
-      paused = !paused;
-      renderMotionButton();
+    hero.addEventListener("heropausechange", () => {
+      paused = motionButton.hasAttribute("data-paused");
       if (paused) stopLoop();
       else startLoop();
     });
@@ -3442,7 +3434,6 @@
         stopLoop();
         coverCanvas();
       } else {
-        if (paused && motionButton) motionButton.hidden = false;
         onResize();
         startLoop();
       }

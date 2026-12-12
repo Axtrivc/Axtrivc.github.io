@@ -4,7 +4,8 @@
   if (canvas) {
     // Native picture selection handles first paint. A saved manual choice
     // (including changes in another tab) takes precedence over the OS.
-    const nightSources = canvas.parentElement.querySelectorAll('source[data-night]');
+    const hero = canvas.parentElement;
+    const nightSources = hero.querySelectorAll('source[data-night]');
     const syncStill = () => {
       const dark = document.documentElement.dataset.theme === 'dark';
       nightSources.forEach(source => {
@@ -14,6 +15,16 @@
     };
     syncStill();
     window.addEventListener('themechange', syncStill);
+
+    // One control for both layers, even when WebGL falls back to the still.
+    const button = hero.querySelector('.hero-motion');
+    button.hidden = reducedMotion.matches;
+    reducedMotion.addEventListener('change', event => { button.hidden = event.matches; });
+    button.addEventListener('click', () => {
+      const paused = button.toggleAttribute('data-paused');
+      button.setAttribute('aria-label', paused ? '继续动画' : '暂停动画');
+      hero.dispatchEvent(new Event('heropausechange'));
+    });
 
     const params = new URLSearchParams(location.search);
     let requested = false;

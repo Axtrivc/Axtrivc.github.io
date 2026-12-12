@@ -41,8 +41,12 @@ MONITOR = """
 def stopped(page):
     page.wait_for_timeout(300)
     frames = page.evaluate("stats.draws")
+    caption = page.locator("#hero h1")
+    assert caption.get_attribute("data-playing") is None
+    text = caption.inner_text()
     page.wait_for_timeout(450)
     assert page.evaluate("stats.draws") == frames
+    assert caption.inner_text() == text
     return frames
 
 
@@ -64,6 +68,10 @@ def check(browser, mobile):
     page.wait_for_timeout(350)
     assert page.evaluate("stats.contexts === 0 && heroStill.naturalWidth > 0")
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+    caption = page.locator("#hero h1")
+    assert caption.inner_text() == "热爱可抵\n岁月漫长"
+    assert caption.get_attribute("data-playing") is None
+    assert page.locator(".hero-motion").is_hidden()
     poster = page.evaluate("heroStill.currentSrc.split('/').pop()")
     assert poster == ("night-mobile.webp" if mobile else "intro-desktop.webp")
     print(f"{width}×{height}  reduced motion: 0 contexts, {poster}")
@@ -114,8 +122,16 @@ def check(browser, mobile):
     page.wait_for_function("asciiRiver.hidden && heroStill.naturalWidth > 0")
     expected = "intro-mobile.webp" if mobile else "night-desktop.webp"
     assert page.evaluate("heroStill.currentSrc").endswith(expected)
+    # The low-power background must not retire the typewriter or its controls.
+    assert button.is_visible()
+    page.wait_for_function("document.querySelector('#hero [data-caret=hold]')", timeout=8500)
+    complete = caption.inner_text()
+    page.wait_for_function("t => document.querySelector('#hero h1').innerText !== t", arg=complete, timeout=5000)
+    button.focus()
+    page.keyboard.press("Space")
+    stopped(page)
     assert not errors, errors
-    print(f"{width}×{height}  keyboard, visibility, theme, motion change and fallback passed")
+    print(f"{width}×{height}  keyboard, visibility, theme, reduced motion and typing after GPU release passed")
     page.close()
 
 

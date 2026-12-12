@@ -18,8 +18,10 @@ const columns = [
     </button>
     <div class="hero-caption">
       <div class="hero-kicker mono"><span>AXTRIVC · </span>一个高中生的小角落</div>
-      <h1>热爱可抵<br><em>岁月</em></h1>
-      <p>记录西语、代码与球场。</p>
+      <h1 aria-label="Axtrivc 的博客" data-phrases="<%= JSON.stringify(site.data.hero) %>">
+        <span aria-hidden="true">热爱可抵</span><em aria-hidden="true">岁月漫长</em>
+      </h1>
+      <script defer src="/hero/typewriter.js"></script>
     </div>
     <div class="hero-meta mono" aria-label="文章总数与年月">
       <div>EL FÚTBOL ES VIDA.</div>
