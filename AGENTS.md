@@ -20,10 +20,14 @@ Hexo 7 + `themes/dusk`，部署到 GitHub Pages，域名 https://axtrivc.com。
 ## 河谷 Hero
 
 - 首页卡片 `--hero-tail: 0`。`river-hero.js` 从容器 `getBoundingClientRect()` 取尺寸，卡片 `u_sceneH` 等于 canvas 设备像素高度。尾部溶解仅在确实有尾部时启用，保持 shader 的 `u_sceneH` 计算约定以及 vignette/grain 的顺序。调参参考页在 `dev/hero/index.html`。
-- 禁止恢复独立渐变桥接、`__heroFrameHook`、typed 层和旧 `u_mouse/u_mAmt` 河弯代码。当前卡片用 HTML 静态标题与 shader 的 `u_par` 相机视差。视差限定鼠标在卡片内，触屏关闭。视口外暂停循环，恢复可见时重启，并保留 bfcache 恢复路径。
-- `#heroStill` eager 且 `fetchpriority="high"`，在 shader/Worker 未就绪时覆盖 canvas，可靠帧后淡出。减少动态效果在创建 WebGL context 前直接返回静态图。截图核验实时动画要等 still 撤岗，软件 WebGL 首次编译可能耗时较长。
-- detect-gpu 与基准数据同源托管。高配并行提交 fast/full/cloud/aurora，首帧只等 fast 与当前天空，full 之后接管。低配跑 fast，无并行扩展保留单 full。uniform 只在程序就绪后读取，所有程序的 `a_pos` 绑定位置 0。GLSL 的构建分段用独立模板常量，注释移除和缩进优化后也能正确拼装。
-- 地形纹理由 Worker 与 shader 并行生成，失败回退同步纹理。IIFE 顶层 const 在首次执行前声明，特别是 Worker 使用的 `TERRAIN_WORKER_TIMEOUT_MS`，以及 `sizeText()` 之前的 `sceneHDev/pageBg/readPageBg`。Promise executor 内异常交给 `finish(null)` 进入同步退路。
+- 禁止恢复独立渐变桥接、`__heroFrameHook` 和旧 `u_mouse/u_mAmt` 河弯代码。保留 shader 的 `u_par` 相机视差，限定鼠标在卡片内，触屏关闭。视口外暂停循环，恢复可见时重启，并保留 bfcache 恢复路径。
+- 打字机只在首页现有 H1 的两个定高行内更新，读屏标题固定。不再叠加独立文案层或双斜线光标。文案放在 `source/_data/hero.yml`，以 `|` 分行，每行至多 7 个汉字。`opening` 随首屏字库加载，首句从中随机选取，`more` 和开场句一起每轮洗牌。改动后重新运行字体子集脚本。
+- `magazine.js` 的暂停按钮通过 `heropausechange` 同时控制 `typewriter.js` 和 WebGL。打字机不依赖 GPU，河谷回到静态封面后仍可无限轮播。移出视口、页面隐藏或手动暂停时停止计时和光标，减少动态效果时只显示完整静态句。
+- 日景保留夕阳、飞鸟和网点云，夜景显示月牙、星空和蓝紫极光。窄卡片用 `portraitShift()` 同步右移谷口与倒影，主射线、抗锯齿采样都从 `valleyRay()` 加入同一份视差。卡片的标题是 HTML，首帧必须是 `u_boot=0`、`u_reveal=1` 的完整场景，旧调参页开场不能用于卡片。
+- `#heroStill` eager 且 `fetchpriority="high"`。先用 picture 按系统主题和卡片宽度选择 WebP，`magazine.js` 同步手动主题。等场景连续绘制两帧再淡出。首次开启减少动态效果不能创建 WebGL，播放中切换该设置也要停绘并还原静态图。手动暂停、离开视口、切到后台不累计场景时间。播放满 90 秒或持续掉帧时回到当前主题的封面，待淡入结束再释放 GPU。
+- 改动光照、地形或默认构图后，先构建并启动 `node serve.js`，运行 `python scripts-py/_hero_stills.py` 从构建产物导出两种主题、两种尺寸的首帧，再重新构建。执行 `python scripts-py/_check_hero.py` 回归首帧、Worker、暂停、主题和减少动态效果。手工验收动画时可用 `/?riverLive` 强制实时模式，等 still 撤岗后再看。软件 WebGL 编译可能较慢。
+- detect-gpu 与基准数据同源托管。高配并行提交 fast/full/cloud/aurora，首帧只等 fast 与当前天空（亮色云、暗色极光），full 之后接管。低配跑 fast，无并行扩展保留单 full。uniform 只在程序就绪后读取，所有程序的 `a_pos` 绑定位置 0。GLSL 的构建分段用独立模板常量，注释移除和缩进优化后也能正确拼装。
+- 近景峡谷在 shader 内计算，远山三层高度由 Worker 与 shader 编译并行生成，失败用同一函数同步生成。恢复 WebGL 时复用高度纹理数据。IIFE 顶层 const 在首次执行前声明，特别是 Worker 使用的 `TERRAIN_WORKER_TIMEOUT_MS`，以及 `sizeText()` 之前的 `sceneHDev/pageBg/readPageBg`。Promise executor 内异常交给 `finish(null)` 进入同步退路。
 
 ## 日报与球队
 

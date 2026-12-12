@@ -8,13 +8,20 @@ const columns = [
   <section class="home-hero" id="hero" data-hero-card aria-label="河谷暮色">
     <canvas id="asciiRiver" aria-hidden="true"></canvas>
     <picture>
-      <source media="(max-width: 767px)" srcset="/hero/intro-mobile.jpg">
-      <img id="heroStill" class="is-shown" src="/hero/intro-desktop.jpg" alt="日暮中的河谷与水面" fetchpriority="high">
+      <source data-night="(max-width: 767px)" media="(prefers-color-scheme: dark) and (max-width: 767px)" srcset="/hero/night-mobile.webp">
+      <source data-night="all" media="(prefers-color-scheme: dark)" srcset="/hero/night-desktop.webp">
+      <source media="(max-width: 767px)" srcset="/hero/intro-mobile.webp">
+      <img id="heroStill" class="is-shown" src="/hero/intro-desktop.webp" alt="暮色中的山谷与河面倒影" fetchpriority="high" loading="eager">
     </picture>
+    <button class="hero-motion icon-button" type="button" aria-label="暂停动画" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="m7 5 11 7-11 7Z"/></svg>
+    </button>
     <div class="hero-caption">
       <div class="hero-kicker mono"><span>AXTRIVC · </span>一个高中生的小角落</div>
-      <h1>热爱可抵<br><em>岁月</em></h1>
-      <p>记录西语、代码与球场。</p>
+      <h1 aria-label="Axtrivc 的博客" data-phrases="<%= JSON.stringify(site.data.hero) %>">
+        <span aria-hidden="true">热爱可抵</span><em aria-hidden="true">岁月漫长</em>
+      </h1>
+      <script defer src="/hero/typewriter.js"></script>
     </div>
     <div class="hero-meta mono" aria-label="文章总数与年月">
       <div>EL FÚTBOL ES VIDA.</div>

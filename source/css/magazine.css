@@ -59,14 +59,35 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
 .home-stage { display: grid; grid-template-columns: 1.32fr minmax(0, 1fr); gap: 28px; padding: 4px var(--gutter) 0; height: calc(100dvh - var(--header-h) - 28px); min-height: 560px; }
 .home-hero { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--radius-lg); background: var(--night) url("/hero/hero-static-blur.webp") center 38% / cover; }
 .home-hero canvas, .home-hero img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-.home-hero img { z-index: 1; object-fit: cover; object-position: center 38%; opacity: 0; transition: opacity .6s ease; }
+.home-hero img { z-index: 1; object-fit: cover; object-position: center 38%; opacity: 0; transition: opacity .85s ease-in-out; }
 .home-hero img.is-shown { opacity: 1; }
-.home-hero::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--deep) 78%, transparent)); pointer-events: none; }
+.home-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    radial-gradient(ellipse 66% 56% at 10% 94%, color-mix(in srgb, var(--deep) 88%, transparent), transparent),
+    linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--deep) 16%, transparent) 67%, color-mix(in srgb, var(--deep) 80%, transparent));
+}
+.home-hero .hero-motion {
+  position: absolute; z-index: 3; top: 16px; right: 16px; color: var(--on-night);
+  background: color-mix(in srgb, var(--night) 62%, transparent);
+  border-color: color-mix(in srgb, var(--on-night) 45%, transparent); transition: opacity .25s;
+}
+.hero-motion svg { width: 15px; height: 15px; }
+.hero-motion:not([data-paused]) path + path, .hero-motion[data-paused] path:first-child { display: none; }
+@media (hover: hover) {
+  .home-hero:not(:hover) .hero-motion:not(:focus-visible):not([data-paused]) { opacity: 0; }
+}
 .hero-caption { position: absolute; left: 44px; bottom: 40px; z-index: 3; color: var(--on-night); }
 .hero-kicker { margin-bottom: 14px; font-size: 12px; letter-spacing: .16em; color: var(--dusk); }
-.hero-caption h1 { font-size: clamp(52px, 5.25vw, 80px); line-height: 1.08; letter-spacing: .02em; }
+.hero-caption h1 { font-size: clamp(32px, 3.15vw, 48px); line-height: 1.28; letter-spacing: .025em; }
+.hero-caption h1 > * { display: block; height: 1.28em; white-space: nowrap; }
 .hero-caption em { font-style: normal; color: var(--dusk); }
-.hero-caption p { margin-top: 16px; font: 500 19px/1.65 var(--serif); }
+.hero-caption [data-playing] [data-caret]::after {
+  content: ""; display: inline-block; width: 2px; height: .9em; margin-left: .1em;
+  vertical-align: -.06em; background: var(--dusk);
+}
+.hero-caption [data-playing] [data-caret="hold"]::after { animation: hero-caret 1.1s ease-in-out infinite; }
+@keyframes hero-caret { 50% { opacity: .1; } }
 .hero-meta { position: absolute; z-index: 3; right: 28px; bottom: 40px; color: var(--on-night); opacity: .75; font-size: 12px; letter-spacing: .02em; text-align: right; line-height: 1.6; }
 .hero-meta time { color: var(--dusk); }
 .home-side { display: flex; flex-direction: column; gap: 22px; min-height: 0; min-width: 0; }
@@ -182,7 +203,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
   .lesson-tools button { margin: 0; }
 }
 @media (min-width: 768px) and (max-width: 1079px) {
-  .hero-caption { left: 28px; bottom: 48px; }
+  .hero-caption { left: 28px; bottom: 64px; }
   .hero-meta { bottom: 16px; }
   .recent-list li { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px; }
   .column-cards a { padding-inline: 8px; }
@@ -200,9 +221,14 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
   .home-stage { display: block; height: auto; min-height: 0; padding: 0; }
   .home-hero { margin: 0 14px; height: 46dvh; border-radius: 20px; }
   .home-hero img { object-position: center 40%; }
+  .home-hero .hero-motion { top: 12px; right: 12px; }
+  .home-hero::after {
+    background:
+      radial-gradient(ellipse 75% 56% at 14% 89%, color-mix(in srgb, var(--deep) 94%, transparent), transparent),
+      linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--deep) 72%, transparent));
+  }
   .hero-caption { left: 22px; bottom: 22px; }
-  .hero-caption h1 { font-size: 44px; line-height: 1.12; }
-  .hero-caption p { font-size: 15px; margin-top: 8px; }
+  .hero-caption h1 { font-size: clamp(24px, 7.2vw, 32px); }
   .hero-kicker { font-size: 10.5px; margin-bottom: 8px; }
   .hero-kicker span, .hero-meta, .column-cards { display: none; }
   .home-side { gap: 0; }
@@ -239,7 +265,8 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
-  .home-hero canvas { display: none; }
+  .home-hero canvas, .home-hero .hero-motion { display: none; }
+  .home-hero img { opacity: 1; }
 }
 
 .music-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(164px,1fr)); gap:16px; }

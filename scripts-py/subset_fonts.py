@@ -39,26 +39,44 @@ def subsets(cache):
     posts = ROOT / "source" / "_posts"
     daily = ("football-", "github-daily-", "freebie-daily-")
     daily_posts = sorted((f for f in posts.glob("*.md") if f.name.startswith(daily)),
-                         key=lambda f: f.stem[-10:], reverse=True)
+                         key=lambda f: (f.stem[-10:], "-evening-" in f.stem), reverse=True)
     for file in posts.glob("*.md"):
         if file not in daily_posts:
             all_used |= chars(file)
             front = file.read_text(encoding="utf-8").split("\n---", 1)[0]
-            featured.update(map(ord, front))
+            # Only the post titles appear in the home archive.
+            for line in front.splitlines():
+                if line.startswith("title:"):
+                    featured.update(map(ord, line))
     for file in daily_posts[:5]:
         front = file.read_text(encoding="utf-8").split("\n---", 1)[0]
-        featured.update(map(ord, front))
+        all_used.update(map(ord, front))
+    # Only the two latest magazine headlines use the serif face on the home page.
+    for prefix in ("football-", "github-daily-"):
+        file = next((f for f in daily_posts if f.name.startswith(prefix)), None)
+        if file:
+            front = file.read_text(encoding="utf-8").split("\n---", 1)[0]
+            keys = ("digest_title:", "description:", "title:")
+            headline = next((s for key in keys for s in front.splitlines() if s.startswith(key)), "")
+            featured.update(map(ord, headline))
     for directory in ("themes/dusk/layout", "source/espanol", "source/football/teams",
                       "source/tools", "source/music", "source/guestbook"):
         for file in (ROOT / directory).rglob("*"):
             if file.suffix in (".html", ".ejs", ".js", ".md"):
                 selected = chars(file)
                 all_used |= selected
-                if file.name in {"layout.ejs", "index.ejs", "post.ejs"} and "layout" in file.parts:
+                if file == ROOT / "themes/dusk/layout/index.ejs":
                     featured |= selected
-    all_used |= featured
+    # Opening lines share the first paint font. The rest of the deck gets
+    # its own range so a new phrase won't pull in the article font.
+    phrases = (ROOT / "source/_data/hero.yml").read_text(encoding="utf-8")
+    opening, more = phrases.split("\nmore:", 1)
+    featured.update(map(ord, opening))
+    rotating = set(map(ord, more)) - featured
+    all_used |= featured | rotating
     groups = [
-        ("Noto Serif SC", "noto-dusk", "500 600", ensure("noto.ttf", cache), [featured, all_used - featured]),
+        ("Noto Serif SC", "noto-dusk", "500 600", ensure("noto.ttf", cache),
+         [featured, all_used - featured - rotating, rotating]),
         ("JetBrains Mono", "jetbrains-mono", "400", ensure("jetbrains.ttf", cache), [all_used]),
         ("Instrument Serif", "instrument-serif", "400", ensure("instrument.ttf", cache), [set(map(ord, "Axtrivc."))]),
     ]

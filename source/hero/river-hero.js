@@ -3,17 +3,10 @@
   const hero = document.getElementById("hero");
   const fpsMeter = document.getElementById("fpsMeter");
   const heroStill = document.getElementById("heroStill");
-  const HERO_STILL_URL = heroStill?.getAttribute("src") || "/hero/hero-static.webp";
-  // Butterfly's site-wide lazyload rewrites every image to a 1x1 GIF. The hero
-  // still is the actual fallback, not deferred content: restore its eager URL
-  // before any GPU/static early return so weak devices always get the sunrise.
-  if (heroStill) {
-    heroStill.src = HERO_STILL_URL;
-    heroStill.loading = "eager";
-    heroStill.removeAttribute("data-lazy-src");
-  }
-  // live 预热兜底: shader 在后台编译期间 canvas 还是不透明的黑布——先把日出
-  // 静态图盖在上面, 等 live 场景淡起过半再交叉淡出(见 loop 内 heroWarmupStill)。
+  const motionButton = hero?.querySelector(".hero-motion");
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // Keep the responsive picture in front of WebGL until a complete scene
+  // has survived the first frame. The magazine headline is always HTML.
   let heroWarmupStill = false;
   if (!canvas || !hero) return;
   const cardMode = hero.hasAttribute("data-hero-card");
@@ -35,7 +28,7 @@
   const heroParams = new URLSearchParams(window.location.search);
   const HERO_FORCE_LIVE = heroParams.has("riverLive");
   const HERO_FORCE_STATIC = heroParams.has("riverStatic");
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = motionPreference.matches;
 
   // Reduced motion / explicit static mode must not even create a GL context or
   // compile shaders. The pre-rendered still is the complete experience here.
@@ -67,7 +60,7 @@
   // before it even started compiling shaders.
   const DETECT_GPU_URL = "/hero/vendor/detect-gpu.js";
   const DETECT_GPU_BENCHMARKS_URL = "/hero/vendor/benchmarks";
-  // Tier 2 devices run a dedicated 30fps / half-resolution pipeline. Tier 0/1,
+  // Tier 2 devices run a dedicated 30fps / 165k pixel pipeline. Tier 0/1,
   // software renderers and explicit resource vetoes remain on the static still.
   const DETECT_GPU_MIN_TIER = 2;
 
@@ -275,7 +268,7 @@
         const detectedTier = Number(gpuTier && gpuTier.tier);
         if (Number.isFinite(detectedTier) && detectedTier <= 2) lowSpecMode = true;
         const msg = gpuTierMessage(gpuTier, liveAllowed)
-          + (lowSpecMode && liveAllowed ? " · LOW-SPEC 30fps/0.5x" : "")
+          + (lowSpecMode && liveAllowed ? " · LOW-SPEC 30fps/165k" : "")
           + (postDetectVeto ? " veto:" + postDetectVeto : "")
           + (fetchFailed ? " (DB fetch failed → veto-gated)" : "");
         console.info(msg);
@@ -293,9 +286,14 @@
     revealStaticFallback();
     return;
   }
-  window.__riverLive = true;             // live mode is taking over headline/subline text
-  // 预热兜底上岗: 后台编译期间用日出静态图盖住黑 canvas, 首帧淡起后再撤。
-  if (heroStill) { heroStill.classList.add("is-shown"); heroWarmupStill = true; }
+  window.__riverLive = true;
+  function coverCanvas() {
+    if (heroStill) {
+      heroStill.classList.add("is-shown");
+      heroWarmupStill = true;
+    }
+  }
+  coverCanvas();
 
   // ── Shaders (GLSL ES 1.00) ────────────────────────────────────
   const VS = `
@@ -338,6 +336,7 @@
     uniform float u_aaN;     // silhouette supersample taps: 0 off, 4, 8, or 9 (3x3)
     uniform float u_aaFeather; // silhouette edge feather width (world units)
     uniform float u_aaSigned;  // 1 = signed-distance coverage mode (overrides SSAA)
+    uniform sampler2D u_terrain; // three distant ridge profiles, one filtered lookup
     uniform sampler2D u_txt; // in-shader terminal text layer
     uniform sampler2D u_noise; // baked value-noise LUT (256x256, R = grid, G = z+1 fold)
     uniform float u_noiseOn;    // 1 = sample the baked LUT, 0 = procedural hash noise (A/B)
@@ -582,13 +581,6 @@
       s += a * vnoise(p);
       return s;
     }
-    // Cheap 2-octave fbm for the sun-shadow tap (halves that per-sample cost).
-    float fbmSh(vec3 p){
-      float s = vnoise(p) * 0.6;
-      p = cldRot * p * 2.03;
-      s += vnoise(p) * 0.3;
-      return s;
-    }
     // Density of the cloud slab. lod (1 near, 0 far) fades detail & softens the
     // coverage edge with distance so the layer recedes cleanly to the horizon.
     // Tuned constants baked from the sandbox: cover 0.45, scale 0.60.
@@ -601,32 +593,21 @@
       float w = mix(1.50, 0.31, lod);
       return smoothstep(0.45, 0.45 + w, n) * env;
     }
-    // Front-to-back volumetric march, IQ single-tap shadow. Baked preset:
-    // 40 steps, stepX 1.45, per-step dither (→ stippled, no banding lines).
-    vec4 marchClouds(vec3 ro, vec3 rd, vec3 sunDir3, vec3 skyTint){
-      vec3  drift = vec3(0.155 * 0.20, 0.0, 0.155) * u_time; // speed 0.155, angle 0.20
-      vec3  sunC = vec3(1.00, 0.92, 0.78), amb = vec3(0.55, 0.65, 0.78);
-      vec4  sum = vec4(0.0);
+    // The ink colour comes from the sky gradient. Only march for density.
+    float marchClouds(vec3 rd){
+      vec3 drift = vec3(0.055, 0.0, 0.038) * (u_time + 27.0);
+      float sum = 0.0;
       float jit = hash(vec3(gl_FragCoord.xy, 7.0));
       float t = 0.4;
       for (int i = 0; i < 40; i++){
-        if (sum.a > 0.99 || t > 60.0) break;
+        if (sum > 0.99 || t > 60.0) break;
         float dt = clamp(0.04 * t, 0.08, 0.9) * 1.45;        // stepX 1.45
-        vec3 p = ro + (t + (jit - 0.5) * dt) * rd;           // per-step dither → stipple, not lines
+        vec3 p = (t + (jit - 0.5) * dt) * rd;           // per-step dither → stipple, not lines
         if (p.y < 0.65){ if (rd.y <= 0.0) break; t += max(0.30, 0.08 * t) * 1.45; continue; }
         if (p.y > 1.95){ if (rd.y >= 0.0) break; t += max(0.30, 0.08 * t) * 1.45; continue; }
         float lod = 1.0 - smoothstep(4.0, 14.0, t);
         float d = cldVol(p, drift, lod);
-        if (d > 0.01){
-          float w  = (1.95 - p.y) / max(sunDir3.y, 0.20);
-          float ls = fbmSh((p + sunDir3 * w) * 0.60 + drift);
-          float lit = smoothstep(0.30, 0.60, ls);
-          vec3  col = amb * 0.45 + sunC * lit;
-          col = mix(col, skyTint, 1.0 - exp(-0.0011 * t * t));
-          float a = clamp(d * 1.20, 0.0, 1.0);
-          sum.rgb += col * a * (1.0 - sum.a);
-          sum.a   += a       * (1.0 - sum.a);
-        }
+        sum += min(1.0, 1.20 * d) * (1.0 - sum);
         t += dt;
       }
       return clamp(sum, 0.0, 1.0);
@@ -704,10 +685,15 @@
       if (feather <= 0.0001) return (mn < 0.0) ? 1.0 : 0.0;
       return 1.0 - smoothstep(-feather, feather, mn);
     }
+    // Shift the light path towards the right third on portrait cards so
+    // even a wide final glyph in the headline has a quiet patch of water.
+    float portraitShift(float asp) {
+      return 0.064 * (1.0 - smoothstep(0.90, 1.06, asp));
+    }
     // Build the valley view ray for a (possibly offset) screen uv.
     vec3 valleyRay(vec2 uvp, float asp, float fx){
-      float sx  = (uvp.x - 0.5) * 2.0 * fx * asp;
-      float sy  = (u_viewHorizon - uvp.y) * 2.0 * fx;  // uv is y-down
+      float sx  = (uvp.x - 0.5) * 2.0 * fx * asp + u_par.x - 0.082 - 2.0 * fx * portraitShift(asp);
+      float sy  = (u_viewHorizon - uvp.y) * 2.0 * fx + u_par.y;  // uv is y-down
       float cpi = cos(0.0), spi = sin(0.0);            // centered active horizon
       return normalize(vec3(sx, sy * cpi - spi, sy * spi + cpi));
     }
@@ -1010,12 +996,24 @@
   `;
 
   // ── Main scene shader ── base noise + canyon + renderValley + post composite.
-  const FS = FS_BASE + FS_CANYON + `
+  const FS_SCENE = FS_CANYON + `
     // Offscreen half-res sky layers, rendered by SKY_FS into FBO textures
     // (cloud march on u_cloudTex, aurora curtains on u_aurTex). Sampling them
     // here replaces the per-pixel volumetric loops.
     uniform sampler2D u_cloudTex;
     uniform sampler2D u_aurTex;
+    // Three distant swifts crossing the open sky. Each wing flexes around
+    // its root with short beats separated by a glide. Taper to a fine tip.
+    float swift(vec2 p, float span, float phase, float px){
+      float f = abs(p.x) / span;
+      float beat = sin(7.2 * u_time + phase) * smoothstep(-0.3, 0.6, cos(u_time * 1.4 + phase));
+      float arc = f * (0.80 - 0.62 * f + beat * 0.35);
+      float y = p.y + span * arc + p.x * (0.12 * sin(u_time + phase));
+      float width = span * (0.12 - 0.10 * f) + px * 0.14;
+      return (1.0 - smoothstep(width - px * 0.65, width + px * 0.65, abs(y)))
+           * (1.0 - smoothstep(0.68, 1.0, f));
+    }
+
     vec3 renderValley(vec2 uv){
       gCanyonMaxH = canyonMaxHCalc();   // PERF: cache per-frame constants once (read when u_hoist on)
       gLowCanyon  = lowCanyonCalc();
@@ -1024,19 +1022,12 @@
       gStepScale    = clamp(u_canyonStepScale, 1.0, 2.6);  // frame-constant step multiplier
       float asp = u_res.x / max(1.0, u_sceneH);   // v9: 场景纵横比按场景区高度(不含尾部)
       float fx  = tan(0.60);                           // field of view
-      float sx  = (uv.x - 0.5) * 2.0 * fx * asp;
-      float sy  = (u_viewHorizon - uv.y) * 2.0 * fx;   // uv is y-down
-      // v14 指针视差: 只摇 3D 峡谷相机的射线, 不动 uv 层(天空渐变/太阳/光晕
-      // 都是 uv 空间, 远墙 haze 也朝同像素 skyHaze 溶解)——近景峡谷/河面随
-      // 指针轻移, 远景天空锚定, 剪影衔接保持无缝; 尾部溶解(uvS)不受影响。
-      sx += u_par.x;
-      sy += u_par.y;
-      float cpi = cos(0.0), spi = sin(0.0);            // centered active horizon
-      vec3 dir  = normalize(vec3(sx, sy * cpi - spi, sy * spi + cpi));
+      // The AA and central rays share the same composition and parallax.
+      vec3 dir = valleyRay(uv, asp, fx);
 
-      float camZ = mod(u_time * u_scroll * 2.2, 69.813170); // wrap → stays small & seamless
+      float camZ = mod(14.0 + u_time * u_scroll * 2.2, 69.813170); // wrap → stays small & seamless
       float camX = vCenter(camZ);                      // follow the river
-      vec3  ro   = vec3(camX, 2.2, camZ);
+      vec3  ro   = vec3(camX, 2.55, camZ);
       // Yaw the view to track the valley ahead so the EXIT stays centred on
       // screen (the meander curves the walls instead of sliding the opening
       // off-frame).
@@ -1045,56 +1036,21 @@
       float cyw  = cos(yaw), syw = sin(yaw);
       dir = vec3(cyw * dir.x + syw * dir.z, dir.y, cyw * dir.z - syw * dir.x);
 
-      float gd   = length(vec2((uv.x - 0.5) * 1.9, (uv.y - 0.5) * 3.2));
-      float glow = max(0.0, 0.45 - gd);                // vanishing-point bloom
-
       // ── Time of day ── drives sky colour, sun, glow, stars and aurora.
       float aDay     = (u_tod * 24.0 - 6.0) / 12.0;    // 0 dawn .. 1 dusk
       float elev     = sin(aDay * 3.14159265);         // sun elevation (-1..1)
       float sunUp    = smoothstep(-0.10, 0.12, elev);
-      // golden hour, widened ~30min on each side (elev window stretched out by
-      // ~0.13 at both the early and late edges).
-      float twi      = smoothstep(-0.33, -0.08, elev) * (1.0 - smoothstep(-0.08, 0.23, elev));
-      float nightAmt = smoothstep(0.06, -0.45, elev);  // 0 day .. 1 night
+      float nightAmt = 1.0 - smoothstep(-0.88, 0.18, elev);
+      float sunset = u_twilight * (1.0 - smoothstep(0.04, 0.04 + u_twSunZone, u_twRadius * u_twEllipse * elev));
 
-      // Twilight day-amount: full while the sun is up, then ramps to night. The
-      // ramp is keyed to how far the sun DISK has set behind the horizon, not a
-      // fixed elevation — setFrac is the fraction of the disk below the line,
-      // derived from the orbit (radius × ellipse) vs the disk radius (0.052), so
-      // it stays correct as those sliders change. Dimming begins at ~75% set and
-      // darkens quickly to full night just past fully-set. Monotonic — no hump.
-      // Hero only: bracket the day a few min tighter — end twilight slightly
-      // earlier at dusk and begin it slightly later at dawn. Near the horizon the
-      // sun's elevation moves ≈ π rad / 12 h, so 0.025 of elevation ≈ 6 min;
-      // biasing elev down by that shifts BOTH edges of night outward symmetrically.
-      float elevNight = elev - 0.025;
-      float setFrac = 0.5 - elevNight * (u_twRadius * u_twEllipse) / 0.104;
-      float twDay = 1.0 - smoothstep(0.75, 1.15, setFrac);
-      // Daylight→sunset blend driven by the sun's HEIGHT above the horizon (not the
-      // clock): sunHeight is the disk's rise above the line in uv (radius×ellipse×
-      // elev). Within u_twSunZone of the horizon the sky is sunset-warm; above the
-      // zone it blends back to daylight blue. The zone height is the SUN ZONE knob.
-      float sunHeight = u_twRadius * u_twEllipse * elev;
-      float sunsetAmt = 1.0 - smoothstep(0.0, u_twSunZone, sunHeight);
-      twi = mix(twi, twDay * mix(0.35, 0.85, sunsetAmt), u_twilight);
-
-      vec3 NAVY_LO=vec3(0.015,0.035,0.12), NAVY=vec3(0.04,0.11,0.30);
-      vec3 STEEL=vec3(0.11,0.24,0.46),  AQUA=vec3(0.58,0.80,0.80);
-      // Twilight mutes the daytime-blue lift, but lets MORE blue back in near noon
-      // (sun high → 0.34) than at the horizon (sunset → 0.14 dusk band), and falls
-      // toward the dark night base once the sun has fully set (twDay).
-      float skyUp = mix(sunUp, twDay * mix(0.40, 0.14, sunsetAmt), u_twilight);
-      // Sky endpoints shift night→day; the horizon warms through golden hour.
-      vec3 SKY_TOP = mix(vec3(0.026,0.046,0.115), vec3(0.060,0.160,0.420), smoothstep(0.0,0.55,skyUp));
-      vec3 SKY_HOR = mix(vec3(0.060,0.112,0.245), vec3(0.330,0.560,0.820), smoothstep(0.0,0.55,skyUp));
-      SKY_HOR = mix(SKY_HOR, vec3(0.85,0.45,0.24), twi * 0.6);
-      // Twilight: warm the WHOLE gradient toward sunset — upper sky to a dusk rose
-      // (warm-dominant, not blue) and the horizon to a deep burnt orange — so it
-      // reads as a perpetual sunset rather than midday.
-      SKY_TOP = mix(SKY_TOP, vec3(0.160,0.090,0.110), u_twilight * twi);
-      SKY_HOR = mix(SKY_HOR, vec3(0.98,0.44,0.22), u_twilight * twi * 0.55);
-      // The valley-mouth glow follows the sun: warm by day/golden, cool & dim at night.
-      vec3 GLOW = mix(vec3(0.26,0.40,0.80), vec3(0.99,0.74,0.55), max(sunUp, twi));
+      // Cool zenith, a band of rose across the valley, then warm mist.
+      // Keep skyHaze free of the disk and stars so only air reaches the cliffs.
+      vec3 NAVY_LO = vec3(0.025,0.054,0.155), NAVY = vec3(0.07,0.126,0.31);
+      vec3 STEEL = vec3(0.15,0.26,0.47), AQUA = vec3(0.38,0.50,0.68);
+      vec3 SKY_TOP = mix(vec3(0.09,0.145,0.34), vec3(0.021,0.034,0.108), nightAmt);
+      vec3 SKY_MID = mix(vec3(0.48,0.43,0.62), vec3(0.105,0.145,0.34), nightAmt);
+      vec3 horizon = mix(vec3(0.69,0.71,0.91), vec3(1.0,0.655,0.53), sunset);
+      vec3 SKY_HOR = mix(horizon, vec3(0.48,0.386,0.56), nightAmt);
 
       // Perf: during the opening (u_reveal ≈ 0) only the bare sky gradient is
       // visible — the canyon raymarch, cloud march, sun god-rays and aurora all
@@ -1168,161 +1124,53 @@
 
       // ── Sky ── day/night gradient + sun glow + stars + aurora (from v1).
       float asp2 = u_res.x / max(1.0, u_sceneH);   // v9: 同 asp, 按场景区高度
-      float skyG = pow(clamp(uv.y / 0.6, 0.0, 1.0), 1.6);     // top → horizon
-      vec3 sky = mix(SKY_TOP, SKY_HOR, skyG);
-      // Intro: the bare blue gradient is the floor that's visible from the very
-      // start; the sun, valley glow, clouds, stars and aurora (skybox extras) are
-      // layered on below and only fade in over the back half of the reveal (they
-      // live at the horizon/overhead, the far end of the front-to-back sweep).
+      float skyY = clamp(uv.y / u_viewHorizon, 0.0, 1.0);
+      vec3 sky = mix(SKY_TOP, SKY_MID, smoothstep(-0.10, 0.79, skyY));
+      sky = mix(sky, SKY_HOR, smoothstep(0.36, 0.98, skyY));
       vec3 skyBare = sky;
       float skyReveal = smoothstep(0.5, 1.0, u_reveal);
-      // Fold the valley-mouth glow in, then capture skyHaze = the bare
-      // ATMOSPHERE (gradient + glow only). The far-wall haze fades toward THIS,
-      // so the sun disk / stars / aurora never bleed onto the canyon walls.
-      sky += GLOW * glow * 0.5;
+
+      // Preserve a clear focal point above the moving ridges in portrait too.
+      // The camera moves, but the sky is fixed to the page.
+      float sunX = 0.5 + min(0.21, (u_twRadius * u_twEllipseX + portraitShift(asp2)) / asp2);
+      float sunY = u_viewHorizon - u_twRadius * u_twEllipse - 0.048 - 0.092 * nightAmt;
+      vec2 orb = (uv - vec2(sunX, sunY)) * vec2(asp2, 1.0);
+      float sd = length(orb);
+      vec3 halo = mix(vec3(0.44,0.215,0.075), vec3(0.12,0.18,0.34), nightAmt);
+      sky += halo * (0.92 * exp(-sd * 6.7) + 0.50 * exp(-sd * 18.0));
       vec3 skyHaze = sky;
-      // sun — rises low on the LEFT at dawn, arcs up over the canyon, and sets
-      // just to the RIGHT of the valley opening at dusk. Keep the horizontal
-      // arc alive beyond dusk so the disk fully crosses the horizon instead of
-      // clamping at the old horizon point and falling straight down.
-      float sunArcT = clamp(aDay, -0.18, 1.18);
-      float sunPathShift = 0.052 / max(asp2, 0.001); // half an apparent sun diameter
-      float sunX = mix(-0.30, 0.55, sunArcT) - sunPathShift;
-      // sunY keeps DESCENDING as the sun drops below the horizon (elev<0) so it
-      // visibly sinks past the valley opening and the floor occludes it, instead
-      // of fading out while still aloft. Higher apex (0.0) → arcs more overhead,
-      // as if it rose behind us. (Update the JS solver's range if you change 0.0.)
-      float sunY = mix(0.47, 0.00, clamp(elev, -0.42, 1.0));
-      // Twilight mode: the sun traces a small orbit centred on the horizon line
-      // (horizontally at the pane centre), so it RISES FROM and SETS INTO the
-      // horizon — on the line at dawn/dusk, up to u_twRadius above it at noon, and
-      // below (occluded) at night. Day length is unchanged — it tracks the shorter
-      // path, so the disk drifts more slowly. The X radius is divided by the
-      // aspect so the orbit reads round at u_twEllipse = 1; lower values flatten Y.
-      float twHorizonY = u_viewHorizon;                    // active march horizon line
-      float twTheta = 3.14159265 * (1.0 - aDay);           // dawn→dusk = left→top→right
-      float twX = 0.5 + (u_twRadius / max(asp2, 0.001) * u_twEllipseX) * cos(twTheta);
-      float twY = twHorizonY - (u_twRadius * u_twEllipse) * sin(twTheta);
-      sunX = mix(sunX, twX, u_twilight);
-      sunY = mix(sunY, twY, u_twilight);
-      vec3  sunCol = mix(vec3(1.0, 0.86, 0.56), vec3(1.0, 0.40, 0.22), twi);  // reddens toward sunset
-      // Visibility follows the actual screen-space horizon instead of sun
-      // elevation. The disk stays full-strength until it is geometrically
-      // excluded below the valley mouth; the tiny terminal fade prevents a pop.
-      float sunHorizonY = u_viewHorizon;
-      float sunVis = 1.0 - smoothstep(sunHorizonY + 0.050, sunHorizonY + 0.068, sunY);
-      // ── Sun: glowing BALL of light + animated god-rays (ported from sandbox) ──
-      // (sunCol/sunVis stay unconditional — the volumetric shafts and skyHaze
-      // below need them on wall pixels too; the disk itself is sky-only.)
-      if (skyVisible) {
-        float sd   = length((uv - vec2(sunX, sunY)) * vec2(asp2, 1.0));
-        float rr     = sd / 0.052;                            // normalised radius
-        float sCore  = exp(-rr * rr * 5.0);                   // hot bright centre
-        float sBall  = smoothstep(0.62, 0.28, rr);            // soft-edged disk
-        // angular ray field: irregular noise on a circle, two scales, drifting; the
-        // rays' length & intensity vary over time via rayMod, plus a slow sweep
-        float sAng   = atan(uv.y - sunY, (uv.x - sunX) * asp2) + u_time * 0.02;
-        vec2  sAc    = vec2(cos(sAng), sin(sAng));
-        float sRayB  = fbm(sAc * 4.0 + vec2(u_time * 0.22, 3.0));
-        float sRayF  = fbm(sAc * 10.0 - vec2(u_time * 0.36, 9.0));
-        float sRayM  = pow(clamp(sRayB * (0.5 + 0.6 * sRayF), 0.0, 1.0), 2.1);
-        float sFall  = mix(2.6, 0.9, sRayM);                  // strong ray → long reach
-        float sGlowR = exp(-rr * 1.7) * 0.35 + exp(-rr * sFall) * sRayM * 0.85;
-        sky += sunVis * u_sun * 1.6 * (0.7 + 0.5 * twi) * sunCol
-               * (sCore * 0.7 + sBall + sGlowR);
-      }
+      float px = 1.0 / u_sceneH;
 
-      // Volumetric shafts: sun rays converge toward the canyon mouth and ride
-      // the same haze as the far walls. Kept soft/noisy so resize resolution
-      // changes cannot create hard bands across the scene.
-      float mouthX = 0.5 - tan(yaw) / (2.0 * fx * asp);
-      vec2 sunP = vec2(sunX * asp2, sunY);
-      vec2 mouthP = vec2(mouthX * asp2, u_viewHorizon);
-      vec2 rayAxis = normalize(mouthP - sunP + vec2(0.0001, 0.0001));
-      vec2 rayRel = vec2(uv.x * asp2, uv.y) - sunP;
-      float rayAlong = dot(rayRel, rayAxis);
-      float rayCross = abs(rayRel.x * rayAxis.y - rayRel.y * rayAxis.x);
-      float rayLow = sunVis * (1.0 - smoothstep(0.36, 0.90, elev)) * (0.38 + 0.62 * twi);
-      float rayNoise = 0.55 + 0.45 * fbm(vec2(rayAlong * 2.4 + u_time * 0.035, rayCross * 24.0 + 4.0));
-      float rayMask = smoothstep(0.00, 0.12, rayAlong)
-                    * (1.0 - smoothstep(1.05, 1.85, rayAlong))
-                    * smoothstep(0.135, 0.012, rayCross)
-                    * smoothstep(0.74, 0.34, uv.y);
-      vec3 rayCol = sunCol * (rayMask * rayNoise * rayLow * u_sun * 0.18);
-      sky += rayCol;
-      skyHaze += rayCol * 0.72;
-
-      // ── Clouds: VOLUMETRIC 3D layer (ported from the aurora sandbox) ── a real
-      // cloud deck overhead, pitched so it begins just above the valley mouth and
-      // drifts up/over the canyon as you travel. Tuned preset baked in.
-      // PERF: sky-only — wall pixels above the horizon used to pay the full
-      // 40-step cloud march for a value the composite then discarded.
-      if (skyVisible) {
-        // Fade clouds out before the heavy aurora window, then skip the cloud
-        // raymarch entirely while hidden so the aurora owns the night GPU budget.
-        float cloudHr = u_tod * 24.0;
-        float cloudDayGate = u_cloudOn * min(
-          1.0 - smoothstep(18.6, 20.4, cloudHr),  // sunset fade-out
-          smoothstep(4.0, 5.2, cloudHr)           // pre-sunrise fade-in after aurora
-        );
-        float ch = u_viewHorizon;                            // sky/valley-mouth horizon
-        vec2  P    = uv * vec2(u_res.x, u_sceneH);           // v9: 真实设备 px(尾部连续)
-        float cell = max(u_sceneH / max(u_cloudDot, 1.0), 2.0);
-        vec2  Cd   = floor(P / cell);
-        vec2  dotCenter = (Cd + 0.5) * cell;
-        vec2  dotUv = dotCenter / vec2(u_res.x, u_sceneH);
-        vec2  Cp   = (P - dotCenter) / cell;
-        // Sample the cloud deck once at the dot cell centre. The shader still
-        // executes per pixel, but every pixel inside a dot receives the same
-        // cloud value, so volumetric texture noise cannot show through the dot.
-        vec3 crd = normalize(vec3((dotUv.x - 0.5) * asp2, (ch - dotUv.y) * 1.70, 1.0));
-        if (cloudDayGate > 0.015 && crd.y > 0.001) {          // sky only
-          // PERF: the 40-step volumetric march now runs once, at half res, in
-          // the offscreen sky pass (SKY_FS) — here we just fetch its
-          // premultiplied result at the dot-cell centre. The sunset tint,
-          // visibility and halftone below need full-res dot geometry and are
-          // cheap, so they stay in this pass unchanged.
-          vec4 cl = texture2D(u_cloudTex, vec2(dotUv.x, 1.0 - dotUv.y));
-          // ── catch the sunset ── strong warm/gold tint + a brightness lift through
-          // twilight, so the deck is at its most striking right at sunset.
-          cl.rgb = mix(cl.rgb, cl.rgb * vec3(1.45, 0.92, 0.58), twi * 0.85);
-          cl.rgb *= (1.0 + 0.35 * twi);
-          // ── visibility ── more present at night (floor 0.35, was 0.12) and PEAKS
-          // through golden hour so sunset clouds don't fade with the night effect.
-          float vis  = clamp(0.35 + 0.65 * sunUp + 0.55 * twi, 0.0, 1.0) * cloudDayGate;
-          float fade = smoothstep(0.0, 0.015, crd.y) * vis;  // tiny gap above the horizon
-          cl.rgb *= fade; cl.a *= fade;
-          // HALFTONE: cloud gets its own dot-density control in the same
-          // dots-per-screen-height unit as AUR DOT.
-          float cloudDotBase = clamp(cl.a, 0.0, 1.0);
-          float jitR = (hash(Cd) - 0.5) * 0.065 * smoothstep(0.025, 0.155, cloudDotBase);
-          float cloudDotLevel = clamp(cloudDotBase + jitR, 0.0, 1.0);
-          float dotDensity = pow(smoothstep(0.025, 0.50, cloudDotLevel), 0.70);
-          float rad = mix(0.000, 0.395, dotDensity);
-          float dotDist = length(Cp);
-          float aa = 0.160;
-          float dotc = step(0.025, cloudDotBase) * smoothstep(rad + aa, rad - aa, dotDist);
-          vec3  cloudCol = cl.rgb / max(cl.a, 1e-3);         // un-premultiply → lit colour
-          sky = mix(sky, cloudCol, dotc);
+      // Screen-locked halftone. Leave air around the sun and keep the
+      // dots soft at low resolution. Phones use the noise LUT without a sky FBO.
+      if (skyVisible && nightAmt < 0.999) {
+        float cell = max(u_sceneH / u_cloudDot, 2.6);
+        vec2 dots = uv * vec2(u_res.x, u_sceneH) / cell;
+        vec2 st = (floor(dots) + 0.5) * cell / u_sceneH;
+        float density;
+        if (u_cloudOn > 0.5) {
+          vec4 cloud = texture2D(u_cloudTex, vec2(st.x / asp2, 1.0 - st.y));
+          density = smoothstep(0.025, 0.75, cloud.a);
+        } else {
+          density = smoothstep(0.31, 0.62, fbm(st * vec2(4.1, 8.5) + vec2(u_time * 0.045, 4.2)));
         }
-      }
-      // Twilight: warm-grade the whole daytime sky (gradient + glow + cloud deck)
-      // together so the deck and the open sky both sit firmly in sunset tones —
-      // the gradient endpoints alone can't reach the cloud pixels. Night elements
-      // (stars / aurora) are added afterwards and stay untouched.
-      if (skyVisible) {
-        sky = mix(sky, sky * vec3(1.55, 0.90, 0.58) + vec3(0.05, 0.018, 0.0),
-                  u_twilight * twi * 0.75);
+        float band = smoothstep(0.025, 0.22, uv.y) * (1.0 - smoothstep(0.39, 0.54, uv.y));
+        density *= smoothstep(0.02, 0.27, abs(st.x - asp2 * 0.54) + 0.11 * sin(5.0 * st.x + 9.0 * st.y));
+        float r = (0.06 + 0.34 * density) * band;
+        float d = length(fract(dots) - 0.5);
+        float dotc = 1.0 - smoothstep(r - 0.45 / cell, r + 0.45 / cell, d);
+        vec3 ink = mix(vec3(0.66,0.69,0.86), vec3(1.0,0.81,0.72), skyY);
+        sky = mix(sky, ink, dotc * density * (1.0 - nightAmt) * smoothstep(0.058, 0.16, sd) * 0.56);
       }
       // ✦ Stars — small round points of varying size & brightness that rotate
       // around a celestial pole over the night (sky rotation), and twinkle.
       if (skyVisible && nightAmt > 0.001) {
         vec2 pole = vec2(0.64, -0.22);                      // celestial pole (off-screen, upper-right)
-        float sang = mod(u_time * 0.015, 6.2831853);        // slow, steady sky rotation
+        float sang = mod(u_time * 0.002, 6.2831853);        // slow, steady sky rotation
         vec2 rel = (uv - pole) * vec2(asp2, 1.0);
         float ca = cos(sang), sa = sin(sang);
         vec2 srot = vec2(rel.x * ca - rel.y * sa, rel.x * sa + rel.y * ca);
-        vec2 g  = srot * 92.0;
+        vec2 g  = srot * 44.0;
         vec2 gi = floor(g);
         vec2 gf = fract(g) - 0.5;
         float sh = hash(gi);
@@ -1330,10 +1178,11 @@
         vec2 off = (vec2(hash(gi + 1.7), hash(gi + 4.3)) - 0.5) * 0.7;  // random position in cell
         float sz  = 0.05 + 0.16 * hash(gi + 2.1);           // varying size
         float mag = 0.30 + 0.70 * hash(gi + 5.5);           // varying brightness
-        float tw  = 0.55 + 0.45 * sin(u_time * 2.5 + sh * 50.0);        // twinkle
-        float star = present * smoothstep(sz, sz * 0.25, length(gf - off)) * mag * tw;
-        star *= smoothstep(0.62, 0.0, uv.y);                // above the horizon
-        sky += star * nightAmt * vec3(0.92, 0.95, 1.0) * 1.3;
+        float tw  = 0.76 + 0.24 * sin(u_time * 1.35 + sh * 50.0);        // twinkle
+        float radius = max(0.036, sz * 0.48);
+        float star = present * (1.0 - smoothstep(0.0, radius + px * 32.0, length(gf - off))) * mag * tw;
+        star *= 1.0 - smoothstep(0.2, 0.52, uv.y);
+        sky += star * nightAmt * vec3(0.92, 0.95, 1.0) * 0.94;
       }
       // ✦ Northern lights — two wave curtains that emit from the CENTRE of the
       // horizon (where the river runs to) and rise up, running off the top of
@@ -1361,10 +1210,12 @@
         float oy  = originY + oyIndepR - oySwap;
         float oyL = originY + oyIndepL + oySwap;
         float oyLow = max(oy, oyL);
-        float aur = texture2D(u_aurTex, vec2(uv.x, 1.0 - uv.y)).r;
+        float aurX = 0.5 + ((uv.x - 0.5) * asp2 + 0.16) * 0.82;
+        float aur = texture2D(u_aurTex, vec2(aurX, 1.0 - uv.y)).r;
+        aur *= (1.0 - smoothstep(0.24, 0.45, uv.y)) * smoothstep(0.04, 0.18, sd);
         // ── per-night colour ── latched once at sunset in JS (u_aurHue), so it
         // can never change mid-aurora: green, or the traditional violet.
-        vec3 aurCol = mix(vec3(0.26, 0.97, 0.55), vec3(0.58, 0.40, 0.98), u_aurHue);
+        vec3 aurCol = mix(vec3(0.22, 0.45, 0.48), vec3(0.28, 0.28, 0.56), u_aurHue);
         if (u_aurDot < 1.0) {
           sky += aur * aurCol * (0.55 + 0.6 * aur);
         } else {
@@ -1381,8 +1232,42 @@
           float dotc = smoothstep(rad, rad - 0.18, length(Cp));
           float aurD = aurDotLevel * dotc;
           float dotLight = mix(0.56 + 0.58 * aurD, 0.72 + 0.78 * aurD, topLift);
-          sky += aurD * aurCol * dotLight;
+          sky += (0.18 * aur + 0.55 * aurD * dotLight) * aurCol;
         }
+      }
+
+      if (skyVisible) {
+        // A luminous apricot disk gives way to a fine crescent at night.
+        float radius = mix(0.055, 0.037, nightAmt);
+        float disk = 1.0 - smoothstep(radius - px, radius + px, sd);
+        float cut = length(orb - vec2(0.016, -0.011));
+        disk *= 1.0 - nightAmt * (1.0 - smoothstep(0.034 - px, 0.034 + px, cut));
+        vec3 light = mix(vec3(1.0, 0.895, 0.74), vec3(0.95, 0.935, 0.90), nightAmt);
+        sky += light * exp(-abs(sd - radius) * 64.0) * (1.0 - nightAmt) * 0.12;
+        sky = mix(sky, light + max(0.0, -orb.y) * 1.5, disk * min(1.0, u_sun * 1.6));
+
+        if (nightAmt < 0.95 && uv.y < 0.34) {
+          float pass = mod(0.50 + u_time * 0.036, 1.75);
+          vec2 p = vec2((uv.x - 0.5) * asp2 - pass + 0.62, uv.y - 0.245 + sin(pass * 6.0) * 0.038);
+          if (abs(p.x) < 0.13 && abs(p.y) < 0.09) {
+            float flock = swift(p, 0.019, 0.0, px);
+            flock += swift(p + vec2(0.051, 0.034 + 0.008 * sin(u_time)), 0.014, 2.1, px);
+            flock += swift(p + vec2(0.098, 0.011 + 0.006 * sin(u_time * 1.4)), 0.011, 3.6, px);
+            sky = mix(sky, NAVY_LO, flock * (1.0 - nightAmt) * smoothstep(0.0, 0.18, pass) * 0.88);
+          }
+        }
+
+        // Three distant ranges. Only the nearer layers pick up camera motion.
+        float x = (uv.x - 0.5) * asp2 - 0.06 - portraitShift(asp2) + 0.030 * sin(yaw * 7.0) + u_par.x * 0.24;
+        vec3 profile = texture2D(u_terrain, vec2(0.50 + x * 0.84, 0.5)).rgb - 0.5;
+        vec3 ridges = u_viewHorizon - vec3(0.100, 0.066, 0.031)
+                    + profile * vec3(0.19, 0.21, 0.15) - abs(x) * vec3(0.17, 0.29, 0.40);
+        vec3 cover = smoothstep(ridges - px, ridges + px, vec3(uv.y));
+        vec3 farInk = mix(vec3(0.68,0.42,0.50), vec3(0.19,0.19,0.40), nightAmt);
+        vec3 nearInk = mix(vec3(0.26,0.275,0.48), vec3(0.078,0.12,0.28), nightAmt);
+        sky = mix(sky, mix(farInk, skyHaze, 0.46), cover.r);
+        sky = mix(sky, mix(farInk, nearInk, 0.44), cover.g * 0.85);
+        sky = mix(sky, nearInk, cover.b * 0.88);
       }
 
       // Refine the closest approach to a CONTINUOUS sub-step value. The march
@@ -1531,17 +1416,16 @@
                 * lowSun * smoothstep(0.38, 0.97, heightT) * (1.0 - shadow) * (0.45 + 0.55 * sunFace)
                 * (1.0 - 0.68 * lowRidgeFade) * edgeRimDamp;
       float sideContrast = mix(1.0, mix(0.58, 1.42, sunFace), wallness * lowSun);
-      float shade = clamp((ambient + 1.58 * direct + 0.52 * rim) * floorAO * sideContrast, 0.045, 2.20);
+      float shade = clamp((ambient + 0.70 * direct + 0.38 * rim) * floorAO * sideContrast, 0.40, 1.12);
       float hh = heightT;
       vec3 col = mix(NAVY_LO, NAVY, smoothstep(0.015, 0.35, hh));
       col = mix(col, STEEL, smoothstep(0.35, 0.72, hh));
       col = mix(col, AQUA,  smoothstep(0.80, 1.0,  hh) * (1.0 - 0.56 * lowRidgeFade) * edgeRimDamp);
       col *= shade;
-      vec3 coolShade = mix(vec3(0.52, 0.68, 1.14), vec3(0.64, 0.78, 1.18), nightAmt * 0.5);
-      vec3 warmSun = mix(vec3(1.20, 1.08, 0.78), vec3(1.86, 1.18, 0.54), max(twi, lowSun * 0.70));
-      col *= mix(coolShade, vec3(1.0), clamp(0.28 + 0.82 * direct + 0.20 * skyOpen, 0.0, 1.0));
-      col = mix(col, col * warmSun, clamp(direct * (0.38 + 0.36 * lowSun) + rim * 0.76, 0.0, 0.86));
-      col += vec3(1.0, 0.62, 0.30) * rim * twi * 0.09;
+      col = mix(col, vec3(0.17,0.22,0.45), 0.20 * heightT);
+      vec3 rimInk = mix(vec3(1.0,0.635,0.54), vec3(0.43,0.56,0.97), nightAmt);
+      col += rimInk * pow(max(0.0, heightT), 14.0) * 0.24 * edgeRimDamp;
+      col += rimInk * rim * 0.10;
       // River bed: the (now wider) low ground between the walls; dots cover it.
       float bed = smoothstep(1.4, 0.0, p.y) * smoothstep(3.4, 0.5, dfloor);
       col = mix(col, mix(NAVY, STEEL, 0.35), bed * 0.6);       // dim navy bed so pale dots read
@@ -1570,24 +1454,26 @@
         float radius = clamp(I + jit, 0.0, 1.0) * 0.50;
         float dotc = smoothstep(radius, radius - 0.16, length(cp));
         vec3 dotCol = mix(vec3(0.58, 0.76, 0.95), vec3(1.0, 0.99, 0.94), smoothstep(0.5, 1.0, I));
-        // ── water reacts to the sun ── warms through golden hour, picks up a
-        // sunset glint down the channel centre, and dims at night.
-        vec3 sunWarm = vec3(1.0, 0.74, 0.45);
-        dotCol = mix(dotCol, sunWarm, twi * 0.55);
-        dotCol += sunWarm * (chan * twi * 0.6 * smoothstep(0.45, 1.0, flow));   // sunset glint
-        float lit = mix(0.5, 1.0, sunUp);                                       // dimmer at night
-        col = mix(col, dotCol, dotc * (0.7 + 0.3 * I) * lit);
+        // Broken reflections follow the channel. Nearer ripples open up and
+        // warm streaks carry through the printed dot field toward the reader.
+        float ripple = vnoise(vec2(across * 6.1, along * 3.6 + fT * 4.2));
+        ripple = mix(ripple, 0.5, smoothstep(13.0, 35.0, along));
+        float beam = (uv.x - sunX) * asp2 + (ripple - 0.5) * 0.105;
+        float glint = exp(-sq(beam / (0.035 + 0.16 * max(0.0, uv.y - u_viewHorizon))));
+        glint *= bed * smoothstep(0.25, 0.86, ripple);
+        vec3 reflection = mix(vec3(1.0,0.735,0.54), vec3(0.60,0.75,1.0), nightAmt);
+        dotCol = mix(vec3(0.32,0.48,0.84), dotCol, 0.46);
+        dotCol = mix(dotCol, reflection, glint);
+        col = mix(col, dotCol, dotc * (0.54 + 0.42 * I));
+        col += reflection * glint * 0.76;
       }
 
-      // Aerial perspective: farther walls fade toward the hazy sky/glow, so an
-      // overlapping near-wall edge reads as soft atmospheric depth rather than a
-      // hard occlusion line (like the layered ridges in the reference).
-      // Strong far-fade into the ACTUAL local sky (glow-inclusive): a distant
-      // wall seen edge-on as a new bend emerges would otherwise pop as a bright
-      // vertical sliver. Fading toward the exact background behind it makes it
-      // appear seamlessly and resolve into a slope. Near walls stay crisp.
-      float haze = smoothstep(30.0, 108.0, surfT) * 0.96;
-      col = mix(col, skyHaze, haze);   // aurora-free target → curtains never bleed onto walls
+      // As the river meets the skyline, converge on the same lavender
+      // as the nearest painted range. Hide the march limit of the fast pass.
+      float haze = smoothstep(8.0, 48.0, surfT);
+      vec3 mist = mix(vec3(0.30,0.29,0.47), vec3(0.094,0.13,0.29), nightAmt);
+      col = mix(col, mist, haze);
+      col += halo * smoothstep(15.0, 34.0, surfT) * (1.0 - smoothstep(34.0, 54.0, surfT)) * 0.13;
       // Intro reveal: the canyon condenses out of the sky from the foreground back
       // to the horizon. u_reveal grows 0→1; a soft depth band sweeps a "reveal
       // front" from just in front of the camera (hidden) out past the far walls
@@ -1617,7 +1503,7 @@
       vec2 qv = (uvS - 0.5) * vec2(1.05, 1.18);
       float vigv = smoothstep(1.22, 0.10, dot(qv, qv) * 2.1);
       col *= mix(0.86, 1.0, vigv);
-      col += (hash(uv * u_res + u_time) - 0.5) * u_grain;
+      col += (hash(floor(uv * u_res)) - 0.5) * u_grain;
       // 尾部溶解: 场景 → --page-bg, smoothstep 两端导数为 0(无结节),
       // 溶解放在 vignette/grain 之后, 底部 = 纯 pageBg, 与 main 底色零色差。
       float tailT = sceneK > 1.0 ? smoothstep(1.0, sceneK, uvS.y) : 0.0;
@@ -1642,42 +1528,12 @@
   // aurora branch, and the occupancy hit measurably slowed the whole frame
   // on Apple GPUs.
   const SKY_CLOUD_FS = FS_BASE + FS_CLOUD + `
-    // Cloud layer for one scene uv. The time-of-day subset below is copied
-    // line-for-line from renderValley (sun arc / twilight orbit / sky-horizon
-    // tint) so the offscreen march sees the exact same sun. Output is the raw
-    // premultiplied march result (already clamped 0..1); the sunset tint,
-    // visibility fade and halftone stay in the main pass.
-    vec4 cloudLayer(vec2 uv){
-      float asp2 = u_res.x / max(1.0, u_res.y);
-      float aDay     = (u_tod * 24.0 - 6.0) / 12.0;
-      float elev     = sin(aDay * 3.14159265);
-      float sunUp    = smoothstep(-0.10, 0.12, elev);
-      float twi      = smoothstep(-0.33, -0.08, elev) * (1.0 - smoothstep(-0.08, 0.23, elev));
-      float elevNight = elev - 0.025;
-      float setFrac = 0.5 - elevNight * (u_twRadius * u_twEllipse) / 0.104;
-      float twDay = 1.0 - smoothstep(0.75, 1.15, setFrac);
-      float sunHeight = u_twRadius * u_twEllipse * elev;
-      float sunsetAmt = 1.0 - smoothstep(0.0, u_twSunZone, sunHeight);
-      twi = mix(twi, twDay * mix(0.35, 0.85, sunsetAmt), u_twilight);
-      float skyUp = mix(sunUp, twDay * mix(0.40, 0.14, sunsetAmt), u_twilight);
-      vec3 SKY_HOR = mix(vec3(0.060,0.112,0.245), vec3(0.330,0.560,0.820), smoothstep(0.0,0.55,skyUp));
-      SKY_HOR = mix(SKY_HOR, vec3(0.85,0.45,0.24), twi * 0.6);
-      SKY_HOR = mix(SKY_HOR, vec3(0.98,0.44,0.22), u_twilight * twi * 0.55);
-      float sunArcT = clamp(aDay, -0.18, 1.18);
-      float sunPathShift = 0.052 / max(asp2, 0.001);
-      float sunX = mix(-0.30, 0.55, sunArcT) - sunPathShift;
-      float twTheta = 3.14159265 * (1.0 - aDay);
-      float twX = 0.5 + (u_twRadius / max(asp2, 0.001) * u_twEllipseX) * cos(twTheta);
-      sunX = mix(sunX, twX, u_twilight);
-      vec3 crd = normalize(vec3((uv.x - 0.5) * asp2, (u_viewHorizon - uv.y) * 1.70, 1.0));
-      if (crd.y <= 0.001) return vec4(0.0);   // below the horizon — main pass never samples here
-      vec3 sunDir3 = normalize(vec3((sunX - 0.5) * 1.4, 0.35 + 0.7 * max(elev, 0.0), 0.55));
-      return marchClouds(vec3(0.0), crd, sunDir3, SKY_HOR);
-    }
-
     void main(){
-      vec2 uv = vec2(v_uv.x, 1.0 - v_uv.y);   // scene uv, y-down (matches main pass)
-      gl_FragColor = cloudLayer(uv);
+      vec2 uv = vec2(v_uv.x, 1.0 - v_uv.y);
+      float asp = u_res.x / max(1.0, u_res.y);
+      vec3 dir = normalize(vec3((uv.x - 0.5) * asp, (u_viewHorizon - uv.y) * 1.70, 1.0));
+      float density = dir.y > 0.001 ? marchClouds(dir) : 0.0;
+      gl_FragColor = vec4(0.0, 0.0, 0.0, density);
     }
   `;
 
@@ -1729,15 +1585,19 @@
   // rebuilt after a WebGL context loss (driver reset / GPU sleep-wake). On
   // `webglcontextrestored` rebuildGLResources() re-runs this same init path.
   let vs = compile(gl.VERTEX_SHADER, VS);
-  const FAST_FS = FS.replace("    float hash(vec2 p){", `
+  // Do not search the shader string for whitespace. The distribution build
+  // strips leading indentation before these strings are evaluated.
+  const FS = FS_BASE + FS_SCENE;
+  const FAST_FS = FS_BASE + `
+
     #define u_aaN 0.0
-    #define u_aaSigned 1.0
+    #define u_aaSigned 0.0
     #define u_refineMode 1.0
     #define u_refineSteps 4.0
     #define u_canyonMaxSteps 64.0
     #define u_canyonShadow 0.0
     #define u_hoist 1.0
-    float hash(vec2 p){`);
+  ` + FS_SCENE;
   // Desktop GPUs with parallel compilation get a real animated first frame in
   // ~2s instead of waiting for the full multi-AA shader's cold optimisation.
   // The complete shader is linked alongside it and takes over when ready. On
@@ -1758,9 +1618,9 @@
   // 所有需要的程序同时提交，但首帧只等待轻量主程序和当前主题的天空层：
   // 浅色主题先等云层，深色主题先等极光。完整版主程序与另一层后台接入，
   // 避免无关层的冷编译挡住整个开屏。
-  const initialThemeId = document.documentElement.getAttribute("data-theme") || "claude";
+  const initialThemeId = document.documentElement.getAttribute("data-theme") || "light";
   const deferredSkyName = lowSpecMode ? null
-    : (/^(linear|supabase|stripe)$/.test(initialThemeId) ? "aur" : "cloud");
+    : (/^(dark|linear|supabase|stripe)$/.test(initialThemeId) ? "cloud" : "aur");
   const firstSkyProg = deferredSkyName === "cloud" ? skyAurProg : skyCloudProg;
   let parCompile = gl.getExtension("KHR_parallel_shader_compile");
   async function waitForPrograms(progs) {
@@ -1775,10 +1635,14 @@
       await new Promise((r) => setTimeout(r, 8));
     }
   }
-  await Promise.all([
+  // Start before waiting on the GPU. No boot-path constants below their use.
+  const TERRAIN_WORKER_TIMEOUT_MS = 4000;
+  const [workerMap] = await Promise.all([
+    buildTerrainTextureAsync(512),
     waitForPrograms([prog]),
     waitForPrograms([firstSkyProg].filter(Boolean)),
   ]);
+  const terrainMap = workerMap || buildTerrainTexture(512);
   if (!checkShader(vs, "vs") || !checkShader(fs, "main") || !checkProg(prog, "main")) {
     window.__riverLive = false;
     revealStaticFallback();
@@ -1826,6 +1690,7 @@
       aurOn: gl.getUniformLocation(p, "u_aurOn"),
       cloudDot: gl.getUniformLocation(p, "u_cloudDot"),
       waterDot: gl.getUniformLocation(p, "u_waterDot"),
+      terrain: gl.getUniformLocation(p, "u_terrain"),
       txt: gl.getUniformLocation(p, "u_txt"),
       noise: gl.getUniformLocation(p, "u_noise"),
       noiseOn: gl.getUniformLocation(p, "u_noiseOn"),
@@ -1880,8 +1745,7 @@
   // null location there, and uniform1f on null is a silent no-op — so one list
   // serves both layer programs.
   const SKY_SYNC = [
-    "res", "time", "tod", "aurHue", "viewHorizon", "noiseOn",
-    "twilight", "twRadius", "twEllipse", "twEllipseX", "twSunZone",
+    "res", "time", "tod", "viewHorizon", "noiseOn",
     "aurSpeed", "aurOriginY",
   ];
   // Knobs that now live ONLY in the aurora sky program (the curtain loop left
@@ -1951,15 +1815,12 @@
   function updateSkyTextures() {
     // Match renderValley's u_reveal early-out: nothing samples the sky yet.
     if (!(uMirror.reveal > 0.001)) return;
-    // JS copies of the shader's own time-of-day gates (clouds: cloudDayGate,
-    // aurora: aurZ × u_aurOn) with slightly LOOSER thresholds, so a layer's
-    // texture is always fresh by the time the main pass starts sampling it.
+    // Start each sky pass just before it contributes to the main program.
     const hr = uMirror.tod * 24.0;
-    const cloudGate = uMirror.cloudOn > 0.5
-      ? Math.min(1 - skySmooth(18.6, 20.4, hr), skySmooth(4.0, 5.2, hr)) : 0;
+    const cloudGate = uMirror.cloudOn > 0.5 && hr > 1.75 && hr < 22.25;
     const aurGate = uMirror.aurOn > 0.5
       ? Math.max(skySmooth(19.5, 22.5, hr), 1 - skySmooth(2.0, 4.0, hr)) : 0;
-    const wantCloud = cloudGate > 0.005 && skyProgs.cloud;
+    const wantCloud = cloudGate && skyProgs.cloud;
     const wantAur = aurGate > 0.0005 && skyProgs.aur;
     if (!wantCloud && !wantAur) return;
     // ~30Hz: the layers drift slowly (cloud deck, curtain sway) and the main
@@ -1996,16 +1857,16 @@
   function applyDefaultUniforms() {
     gl.uniform2f(U.par, 0.0, 0.0);         // v14 指针视差默认居中
     setU1f("reveal", U.reveal, 1.0);       // default canyon fully shown (live loop animates 0→1)
-    setU1f("tod", U.tod, (new Date().getHours() * 60 + new Date().getMinutes()) / 1440);
+    setU1f("tod", U.tod, document.documentElement.dataset.theme === 'dark' ? 0 : 405 / 1440);
 
     // Slider-controlled defaults (mirror the original hard-coded values)
-    const KNOBS = { scroll: 1.18, grain: 0.000, flowSpd: 0.51, foam: 1.69 };
+    const KNOBS = { scroll: 0.34, grain: 0.006, flowSpd: 0.27, foam: 1.32 };
     setU1f("viewHorizon", U.viewHorizon, 0.570);   // active river/march horizon — POV HZN slider
     gl.uniform1f(U.scroll,  KNOBS.scroll);
     gl.uniform1f(U.grain,   KNOBS.grain);
     gl.uniform1f(U.flowSpd, KNOBS.flowSpd);
     gl.uniform1f(U.foam,    KNOBS.foam);
-    gl.uniform1f(U.canyonDepth, 0.50);                  // default canyon wall depth
+    gl.uniform1f(U.canyonDepth, 0.39);                  // default canyon wall depth
     gl.uniform1f(U.canyonShadow, lowSpecMode ? 0.0 : 1.0);
     gl.uniform1f(U.canyonMaxSteps, lowSpecMode ? 80.0 : 112.0);
     gl.uniform1f(U.canyonStepScale, lowSpecMode ? 1.35 : 1.18);
@@ -2018,7 +1879,7 @@
     setU1f("twEllipse", U.twEllipse, 0.90);              // twilight orbit Y scale (1 = round) — TW ELY slider
     setU1f("twEllipseX", U.twEllipseX, 0.48);            // twilight orbit X scale (1 = round) — TW ELX slider
     setU1f("twSunZone", U.twSunZone, 0.10);              // twilight sunset-zone height (uv) — TW ZONE slider
-    gl.uniform1f(U.aurDot, 186.0);                       // aurora dot density — set by AUR DOT slider
+    gl.uniform1f(U.aurDot, 144.0);                       // aurora dot density — set by AUR DOT slider
     setSkyKnob("aurPlaneSamples", 28.0);                // aurora plane sample budget — AUR SAMP slider
     setSkyKnob("aurSampleFill", 1.0);                   // filled sample cells — AUR FILL slider
     setSkyKnob("aurTopGain", 0.50);                     // upper-plane brightness — TOP GAIN slider
@@ -2033,8 +1894,8 @@
     setSkyKnob("aurFilamentTrack", 2.0);                // curve-lite
     setU1f("cloudOn", U.cloudOn, lowSpecMode ? 0.0 : 1.0);
     setU1f("aurOn", U.aurOn, lowSpecMode ? 0.0 : 1.0);
-    gl.uniform1f(U.cloudDot, 226.0);                      // cloud dot density — CLD DOT slider
-    gl.uniform1f(U.waterDot, 186.0);                      // water dot density — WATER DOT slider
+    gl.uniform1f(U.cloudDot, 144.0);                      // cloud dot density — CLD DOT slider
+    gl.uniform1f(U.waterDot, 138.0);                      // water dot density — WATER DOT slider
   }
   applyDefaultUniforms();
 
@@ -2064,7 +1925,69 @@
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.uniform1i(U.txt, 1);
-  gl.uniform1f(U.boot, 1.0);
+  gl.uniform1f(U.boot, cardMode ? 0.0 : 1.0);
+
+  // The foreground is ray-marched. Behind it three low relief profiles
+  // are sampled at different scales, so a single row replaces per-pixel FBM.
+  function buildTerrainTexture(size) {
+    const data = new Uint8Array(size * 4);
+    for (let layer = 0; layer < 3; layer++) {
+      const profile = new Float32Array(size);
+      let seed = 317 + layer * 137;
+      for (let span = size / 4, gain = 0.55; span >= 1; span /= 2, gain *= 0.57) {
+        let left = 0;
+        for (let i = 0; i < size; i += span) {
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          const right = seed / 4294967296 - 0.5;
+          for (let j = 0; j < span; j++) {
+            const f = j / span;
+            profile[i + j] += gain * (left + (right - left) * f * f * (3 - 2 * f));
+          }
+          left = right;
+        }
+      }
+      for (let x = 0; x < size; x++) {
+        data[4 * x + layer] = Math.max(0, Math.min(255, Math.round(128 + 252 * profile[x])));
+        data[4 * x + 3] = 255;
+      }
+    }
+    return data;
+  }
+
+  function buildTerrainTextureAsync(size) {
+    return new Promise(resolve => {
+      let worker, url, timer;
+      function finish(data) {
+        clearTimeout(timer);
+        if (worker) worker.terminate();
+        if (url) URL.revokeObjectURL(url);
+        resolve(data);
+      }
+      try {
+        const source = buildTerrainTexture.toString() +
+          "\nonmessage = e => { const data = buildTerrainTexture(e.data); postMessage(data, [data.buffer]); };";
+        url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
+        worker = new Worker(url);
+        worker.onmessage = e => finish(e.data);
+        worker.onerror = worker.onmessageerror = () => finish(null);
+        timer = setTimeout(() => finish(null), TERRAIN_WORKER_TIMEOUT_MS);
+        worker.postMessage(size);
+      } catch { finish(null); }
+    });
+  }
+
+  function uploadTerrain() {
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, terrainMap.length / 4, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, terrainMap);
+    gl.uniform1i(U.terrain, 2);
+    gl.activeTexture(gl.TEXTURE0);
+  }
+  uploadTerrain();
 
   // ── Baked value-noise LUT ─────────────────────────────────────
   // 256×256 RGBA. R = a 256-periodic white-noise grid; bilinear sampling of it
@@ -2197,6 +2120,11 @@
   let textScale   = 0.75;              // fixed boot text scale
 
   function sizeText() {
+    // A single transparent texel replaces the old full-frame terminal layer.
+    if (cardMode) {
+      txCanvas.width = txCanvas.height = 1;
+      return;
+    }
     // Match the render resolution so the text is sharp (not upscaled)
     txCanvas.width  = Math.max(2, canvas.width  || 1280);
     txCanvas.height = Math.max(2, sceneHDev || canvas.height || 720);   // v9: 文字层只覆盖场景区
@@ -2378,17 +2306,12 @@
   // ── Silhouette AA tuning state (driven by the right-side debug panel) ──
   // Keep the full frame at 1× for volumetric cloud performance. Silhouette
   // clarity is tested through edge-only supersampling in the shader.
-  // PERF v12.5 — browser at 50fps vs preview at 90fps was renderScale + AA cap
-  // running wide-open. 0.66 backbuffer scaled by CSS = 2.3x fewer pixels for a
-  // barely-noticeable quality hit; AA_LADDER starts at 4 (was 8) so we don't
-  // peg the GPU on the very first frame and have to recover. Combine with the
-  // existing adaptive governor — the ladder still climbs if there's headroom.
-  // v13: 恢复 river.ai 原版值（hijack 已砍, shader 是唯一 pipeline）
+  // Keep the full-resolution DOM overlay independent of the GPU budget.
   const AA = {
     taps: lowSpecMode ? 0 : 4,
     feather: 0.0,
     signed: false,
-    renderScale: lowSpecMode ? 0.50 : 0.66
+    renderScale: lowSpecMode ? 0.90 : 0.80
   };
   const AA_LADDER = [0, 4, 8, 9];
   let aaGovernor = !lowSpecMode;
@@ -2398,6 +2321,12 @@
   let frameMin = 1000 / frameCap;
 
   let dpr = 1;
+  let heroVisible = !("IntersectionObserver" in window);
+  let heroFrozen = false;
+  let sceneStarted = false;
+  // Cache the preference. Polling MediaQueryList.matches from a frame can
+  // consume a pending change before the browser delivers its change event.
+  let motionReduced = motionPreference.matches;
   function size() {
     const rect = hero.getBoundingClientRect();
     const w = Math.max(2, rect.width);
@@ -2405,14 +2334,11 @@
     const tail = cardMode ? 0 : Math.max(240, Math.min(420, Math.round(hv * 0.32)));
     const h = hv + tail;
     readPageBg();
-    // Base dpr capped at 1.0 (matches river.ai original — 2.25x fewer pixels
-    // than 1.5 cap, the single biggest win for iGPU. CSS handles the visual
-    // sharpness; the GPU only does the math). render-scale multiplies it for
-    // full-frame supersampling. CAP the result so the canvas never exceeds
-    // the GPU's max buffer — otherwise the browser silently clamps ONE axis
-    // and the whole scene + text stretch off-centre (worst at wide
-    // fullscreen). Scaling both axes by the same factor preserves aspect.
-    dpr = Math.min(window.devicePixelRatio || 1, 1.0) * liveScale;
+    // Cap both dimensions together to preserve composition.
+    // Keep halftone dots legible even on a small screen.
+    const budget = lowSpecMode ? 165000 : 410000;
+    const scale = Math.min(liveScale, Math.sqrt(budget / (w * h)));
+    dpr = Math.min(window.devicePixelRatio || 1, 1.0) * scale;
     let cw = Math.max(2, Math.round(w * dpr));
     let ch = Math.max(2, Math.round(h * dpr));
     const maxDim = Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) || 4096, 8192);
@@ -2435,7 +2361,7 @@
     // Re-paint immediately. Reassigning canvas.width/height clears the GL
     // drawing buffer; without this draw the canvas shows opaque black until
     // the next rAF tick, which flickers during window resizes.
-    draw(reduce ? 8.0 : cam.clock);
+    if (!cardMode || (sceneStarted && heroVisible && !motionReduced)) draw(cam.clock);
   }
 
   function draw(t) {
@@ -2453,6 +2379,7 @@
     if (resizeRAF) cancelAnimationFrame(resizeRAF);
     resizeRAF = requestAnimationFrame(() => {
       resizeRAF = 0;
+      if (contextLost || heroFrozen || motionReduced) return;
       liveScale = AA.renderScale;
       size();
     });
@@ -2474,10 +2401,7 @@
   // errors every frame. `contextLost` gates the loop (no GL calls while lost);
   // rebuildGLResources() re-runs the SAME init primitives used at startup.
   let contextLost = false;
-  // 冻结成功置位(静态图已接管 + 手动 loseContext 释放 GPU,见 freezeStaticHero)。
-  // 置位后 webglcontextrestored 不再全量重建:画面由 <img> 承载,重建只会把刚
-  // 释放的 GPU 又吃回来。捕获失败(url=null)不置位——那条路上下文保持完好,
-  // 靠真实 restore 后的重建重绘冻结帧,是恢复路径,必须保留。
+  // Once the responsive still is visible, a deliberate GPU release is final.
   let heroStaticReleased = false;
   let glResourceEpoch = 0;
 
@@ -2527,7 +2451,7 @@
         const value = gl.getUniform(previousProg, from);
         if (name === "res" || name === "par") gl.uniform2f(to, value[0], value[1]);
         else if (name === "pageBg") gl.uniform3f(to, value[0], value[1], value[2]);
-        else if (name === "txt" || name === "noise" || name === "cloudTex" || name === "aurTex") gl.uniform1i(to, value);
+        else if (name === "terrain" || name === "txt" || name === "noise" || name === "cloudTex" || name === "aurTex") gl.uniform1i(to, value);
         else gl.uniform1f(to, value);
       }
       // These were deliberately compiled to constants in the lean first-frame
@@ -2551,10 +2475,12 @@
 
   async function rebuildGLResources() {
     glResourceEpoch++;
+    // Restoring a context disables all extensions, including GLSL fwidth.
+    gl.getExtension("OES_standard_derivatives");
     // Recompile/relink all three programs (shader sources VS/FS/SKY_* survive
     // the loss — they are plain strings in this closure).
     vs = compile(gl.VERTEX_SHADER, VS);
-    fs = compile(gl.FRAGMENT_SHADER, FS);
+    fs = compile(gl.FRAGMENT_SHADER, lowSpecMode ? FAST_FS : FS);
     fsSkyCloud = lowSpecMode ? null : compile(gl.FRAGMENT_SHADER, SKY_CLOUD_FS);
     fsSkyAur = lowSpecMode ? null : compile(gl.FRAGMENT_SHADER, SKY_AUR_FS);
     prog = linkProg(vs, fs);
@@ -2576,8 +2502,9 @@
         await new Promise((r) => setTimeout(r, 8));
       }
     }
-    if (!checkShader(vs, "vs") || !checkShader(fs, "main")) return;
-    if (!checkProg(prog, "main")) return;
+    if (!checkShader(vs, "vs") || !checkShader(fs, "main") || !checkProg(prog, "main")) {
+      throw new Error("Failed to restore the river program");
+    }
     gl.useProgram(prog);
 
     // Fullscreen quad buffer + attrib (recreate + re-upload).
@@ -2638,6 +2565,7 @@
     textSubMode = false;   // force a full texImage2D on the next uploadText()
     txTexW = 0; txTexH = 0;
 
+    uploadTerrain();
     // Value-noise LUT texture (recreate + re-param + regenerate the 256² grid).
     noiseTex = gl.createTexture();
     gl.activeTexture(gl.TEXTURE3);
@@ -2679,35 +2607,28 @@
     size();
   }
 
-  // preventDefault on `webglcontextlost` is what ALLOWS the context to be
-  // restored (otherwise the canvas stays permanently dead). The loop checks
-  // `contextLost` and no-ops while it is true.
-  canvas.addEventListener("webglcontextlost", function (e) {
+  // Context events are outside the render-loop block. Keep a reference to
+  // its restart function so ES module block scoping cannot strand the still.
+  let resumeAfterRestore;
+  canvas.addEventListener("webglcontextlost", e => {
     e.preventDefault();
     contextLost = true;
-  }, false);
-  canvas.addEventListener("webglcontextrestored", async function () {
-    // heroStaticReleased(冻结成功+已手动释放)时不再重建:hero 是静态图,全量
-    // 重编译/重分配毫无意义。注意 90s 停机路径的手动 loseContext() 本身不会
-    // 触发本事件(WEBGL_lose_context 需显式 restoreContext(),全文件无调用),
-    // 此守卫挡的是真实 GPU reset(驱动重置/休眠唤醒)撞上冻结态的情形。
-    // contextLost 保持 true:GL 资源已死且永不重画,循环与 startLoop 双门禁不放行。
-    if (heroStaticReleased) return;
+    if (!heroStaticReleased) {
+      sceneStarted = false;
+      coverCanvas();
+    }
+  });
+  canvas.addEventListener("webglcontextrestored", async () => {
+    if (heroStaticReleased || heroFrozen) return;
     try {
       await rebuildGLResources();
-    } catch (err) {
-      // If the rebuild itself throws (a flaky driver mid-restore), don't leave
-      // the hero stuck: surface it and fall back so the page stays usable.
-      console.error("[river] context-restore rebuild failed", err);
-      if (typeof freezeStaticHero === "function") freezeStaticHero();
-      return;
+      contextLost = false;
+      resumeAfterRestore();
+    } catch (error) {
+      console.error("[river] context-restore rebuild failed", error);
+      revealStaticFallback();
     }
-    contextLost = false;
-    // Kick the loop again — it self-schedules via rAF once restarted. The live
-    // loop's IntersectionObserver/startLoop path also re-arms on its own, but
-    // calling startLoop() here covers the common in-view case immediately.
-    if (!reduce && typeof startLoop === "function") startLoop();
-  }, false);
+  });
 
   // Pointer interaction note: the legacy u_mouse/u_mAmt river-bend uniforms
   // died with the ASCII field() code (removed in the dead-code sweep) — do not
@@ -2771,7 +2692,8 @@
     return heroThemeId === 'dark' || heroThemeId === 'linear' || heroThemeId === 'supabase' || heroThemeId === 'stripe';
   }
   function themeAuroraHue() {
-    if (heroThemeId === 'supabase') return 0.0;       // locked emerald
+    if (cardMode) return 1.0;  // Keep the violet tint while changing themes.
+    if (heroThemeId === 'supabase') return 0.0;
     if (heroThemeId === 'dark' || heroThemeId === 'linear' || heroThemeId === 'stripe') return 1.0; // indigo/violet
     return 0.0;
   }
@@ -2806,14 +2728,8 @@
   new MutationObserver(function () { onHeroThemeChange(); }).observe(document.documentElement, {
     attributes: true, attributeFilter: ['data-theme']
   });
-  // Always-flattering day/night cycle: time advances through a FULL day
-  // — sunrise, daytime, sunset, night all happen — but a monotonic warp
-  // lingers on the dawn & dusk golden hours and moves quickest across
-  // midnight and noon. Combined with the lifted night floor and the
-  // softened midday (in the grade), every moment stays cinematic.
-  const TOD_CYCLE_MS = 90000;              // one full (warped) day ~90s
-  const HERO_LIVE_STOP_MS = TOD_CYCLE_MS;  // stop after the full scene cycle, not just the intro
-  const TOD_DWELL    = 0.60;               // dawn/dusk dwell strength (0..<1)
+  // Count time actually spent looking at the artwork, not time reading below.
+  const HERO_LIVE_STOP_MS = 90000;
   const todStartMin = themeTimeTarget();
   let todCurrentMin = todStartMin;
   let todTransitionTS = -1;
@@ -3147,31 +3063,9 @@
     };
   };
 
-  if (reduce) {
-    // Reduced motion: skip the boot, headline shown statically
-    state = "live";
-    liveT0 = performance.now() - 1.0e6;
-    setChrome(false);                       // reveal header (inline starts hidden)
-    gl.uniform1f(U.boot, 0.0);
-    setU1f("tod", U.tod, todFrac(0));       // static (reduced motion)
-    setU1f("aurHue", U.aurHue, auroraHue);
-    setU1f("aurSpeed", U.aurSpeed, auroraSpeed);
-    paintText(performance.now());
-    uploadText();
-    // Static end state: headline at its slid offset on wide/non-touch, hidden on
-    // narrow/touch (no slide to play).
-    heroRevealDone = true;
-    refreshHeroTextForViewport();
-    draw(8.0); // static, fully written-in (u_intro defaults to 1)
-    // 预热兜底图撤岗: 静态帧已整幅绘出, 直接交叉淡出
-    if (heroWarmupStill) { heroWarmupStill = false; heroStill.classList.remove("is-shown"); }
-  } else {
-    // Intro/boot screen ("Hi, I'm River" → press enter to continue) removed:
-    // reveal the live hero immediately instead of waiting for the user to
-    // continue. The scene still fades up and the headline types itself in.
+  {
     goLive();
-
-    // Arrow-key steering removed — deterministic flight path (u_steer stays 0).
+    if (cardMode) heroRevealDone = true;
 
     // ── Pointer parallax (v14, 2026-08-28) ──────────────────────
     // 指针归一化坐标(-1..1)→ u_par,renderValley 里摇 3D 峡谷相机射线;
@@ -3195,7 +3089,7 @@
       window.addEventListener("blur", ptrOff);
     }
 
-    let bootCur = 1.0, lastTx = 0, lastFrame = 0, fpsEma = frameCap, fpsUi = 0;
+    let bootCur = cardMode ? 0.0 : 1.0, lastTx = 0, lastFrame = 0, fpsEma = frameCap, fpsUi = 0;
     // ── Adaptive-AA governor: probe → settle → measure → keep or revert ──
     let aaCeiling = AA_LADDER.length - 1;  // highest rung known to be sustainable
     let aaPhase = "hold";        // "hold" | "verify" (just climbed, awaiting verdict)
@@ -3212,59 +3106,28 @@
       gl.uniform1f(U.aaN, AA.taps);
       if (aaModeSelect) aaModeSelect.value = String(AA.taps);
     }
-    let heroVisible = true, looping = false, heroCanRenderLive = false, heroCycleStopped = false;
+    let looping = false, heroCanRenderLive = false;
+    // The user may have paused while the shaders were compiling.
+    let paused = motionButton?.hasAttribute("data-paused");
     let loopRaf = 0;   // 挂起的 rAF id: pagehide 撤销, 防 bfcache 恢复后旧回调与 pageshow 新链双跑
 
-    // ── True-shitbox bail-out ─────────────────────────────────────
-    // If the device can't hold ~20fps even with AA already at the floor, a live
-    // raymarch looks worse than a still and just drains the battery. Render one
-    // clean sunrise frame, snapshot the canvas into the <img>, swap it in, stop
-    // the loop, and drop the GL context to reclaim the GPU.
-    let heroFrozen = false;       // true once we've bailed to the static still
-    let aaShitboxStrikes = 0;     // consecutive sub-20fps windows at the AA floor
+    // Crossfade back to the responsive, theme-aware first frame. Do not
+    // read back a large canvas or replace a night scene with a JPEG sunrise.
+    let aaShitboxStrikes = 0;
     function freezeStaticHero() {
       if (heroFrozen) return;
       heroFrozen = true;
-      looping = false;
-      let url = null;
-      try {
-        setU1f("tod", U.tod, 0.28);             // ~06:45 — warm low sun, just risen
-        if (AA_LADDER.indexOf(4) >= 0) { AA.taps = 4; gl.uniform1f(U.aaN, 4); } // crisp still
-        draw(cam.clock || 8.0);                 // render the frame…
-        // Same synchronous task as the draw → the drawing buffer hasn't been
-        // cleared yet (that happens at composite), so toDataURL captures it
-        // even without preserveDrawingBuffer.
-        url = canvas.toDataURL("image/jpeg", 0.9);
-      } catch (e) { url = null; }
-      if (url && heroStill) {
-        heroStill.onload = function () {
-          heroStill.classList.add("is-shown");  // fade still in (to 0.8, matching the canvas)
-          canvas.style.opacity = "0";           // …and fade the live canvas out
-          const lose = gl.getExtension("WEBGL_lose_context");
-          if (lose) {
-            lose.loseContext();         // reclaim the GPU now the <img> is up
-            heroStaticReleased = true;  // 冻结+释放完成: 之后真实 restore 不再重建
-          }
-        };
-        heroStill.parentElement?.querySelectorAll("source").forEach(source => source.remove());
-        heroStill.src = url;
-      }
-      // If the capture failed we simply stop looping; the last drawn frame
-      // stays on the canvas and we leave the context intact.
+      window.__riverLive = false;
+      stopLoop();
+      coverCanvas();
+      const release = () => {
+        if (!heroStill?.naturalWidth) return;
+        heroStaticReleased = true;
+        canvas.hidden = true;
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+      };
+      setTimeout(release, 1000);
     }
-    function stopLiveHeroAfterCycle() {
-      if (heroCycleStopped) return;
-      heroCycleStopped = true;
-      heroCanRenderLive = false;
-      looping = false;
-      document.body.classList.add("hero-cycle-done");
-      // 循环结束 → 切静态日出图: 截一帧晨光淡入, canvas 淡出释放 GPU。
-      // 若不切, canvas 停止渲染后缓冲被合成清除 → 全黑。v9: 过渡已在 shader
-      // 尾部(溶解到 --page-bg), toDataURL 整幅截图自带尾部, 无需取样对齐。
-      freezeStaticHero();
-    }
-    // Dev hook: call riverFreezeHero() in the console to preview the static
-    // sunrise still on any machine, without having to be an actual shitbox.
     window.riverFreezeHero = freezeStaticHero;
 
     // ── GPU frame-time probe ──────────────────────────────────────
@@ -3272,7 +3135,7 @@
     // whether the shader is "200fps fast". EXT_disjoint_timer_query measures
     // the actual GPU time spent on the hero draw; 200fps == 5.0ms/frame. We
     // keep a single query in flight and read it back a frame later.
-    const gpuExt = gl.getExtension("EXT_disjoint_timer_query");
+    let gpuExt = gl.getExtension("EXT_disjoint_timer_query");
     let gpuQuery = gpuExt ? gpuExt.createQueryEXT() : null;
     let gpuPending = false, gpuMsEma = 0;
     function gpuTimedDraw(t) {
@@ -3298,13 +3161,7 @@
 
     function loop(now) {
       // Pause the expensive WebGL hero while it's scrolled out of view.
-      // Background tabs are already throttled by the browser's own rAF.
-      if (heroFrozen) { looping = false; return; }
-      if (!heroVisible) { looping = false; return; }
-      // Context is lost (driver reset / GPU sleep-wake): all GL calls would
-      // no-op or error. Stop self-scheduling; the webglcontextrestored handler
-      // rebuilds the resources and calls startLoop() to resume.
-      if (contextLost) { looping = false; return; }
+      if (!canAnimate()) { stopLoop(); return; }
 
       // Measure the display refresh from the raw rAF cadence (this runs on every
       // tick, including throttled-away ones). Lets the governor judge fps against
@@ -3426,15 +3283,18 @@
         aaWindowEnd = now + 1500;
       }
 
-      // Boot fade: ease u_boot toward 0 once the user continues
-      bootCur += ((state === "live" ? 0.0 : 1.0) - bootCur) * 0.05;
-      gl.uniform1f(U.boot, bootCur);
+      // Only the development layout has an intro. The card starts directly
+      // on its complete landscape, matching the pre-rendered still.
+      if (!cardMode) {
+        bootCur += ((state === "live" ? 0.0 : 1.0) - bootCur) * 0.05;
+        gl.uniform1f(U.boot, bootCur);
+      }
 
       // Intro reveal — two paths. Desktop (slide): the valley condenses in
       // immediately, then the headline types + slides left. Phones/narrow (fade):
       // the text types in first over the bare sky, then fades out and the valley
       // reveals behind it (held back so it has time to load).
-      if (state === "live") {
+      if (!cardMode && state === "live") {
         if (heroTextSlides()) {
           // Desktop: the valley condenses in IMMEDIATELY on going live (from
           // liveT0); the headline waits for it (TEXT_DELAY_MS), types in, then
@@ -3482,16 +3342,13 @@
       setU1f("aurHue", U.aurHue, auroraHue);
       setU1f("aurSpeed", U.aurSpeed, auroraSpeed);  // 镜像: 极光漂移速度同步到天空 pass
 
-      // Pointer parallax: exponential follow + influence ramp. 幅度上限
-      // ~2.6°(0.05 ≈ 半视场的 4.6%),有存在感不喧宾夺主;滚离场景区
-      // (scrollY > 0.5vh)自动淡出,回顶恢复。context-restore 后 applyDefault
-      // Uniforms 重置为居中,这里每帧重写,天然自愈。
+      // Time-based damping gives 30 and 60 Hz displays the same gentle pan.
       if (ptrEnabled) {
-        const ptrGate = ptr.tAmt ? 1 : 0;
-        ptr.x += (ptr.tx - ptr.x) * 0.06;
-        ptr.y += (ptr.ty - ptr.y) * 0.06;
-        ptr.amt += (ptrGate - ptr.amt) * 0.05;
-        gl.uniform2f(U.par, ptr.x * 0.05 * ptr.amt, -ptr.y * 0.032 * ptr.amt);
+        const follow = 1 - Math.exp(-Math.min(frameDelta, 80) / 270);
+        ptr.x += (ptr.tx - ptr.x) * follow;
+        ptr.y += (ptr.ty - ptr.y) * follow;
+        ptr.amt += (ptr.tAmt - ptr.amt) * follow;
+        gl.uniform2f(U.par, ptr.x * 0.034 * ptr.amt, -ptr.y * 0.020 * ptr.amt);
       }
 
       // Repaint the terminal text while it's still animating (~14fps).
@@ -3501,7 +3358,7 @@
         (250 + HEAD_LINE.length * 36 + SUB_DELAY + SUB_LINE.length * SUB_RATE + 1400);
       const settled  = state === "live" && headDone && bootCur < 0.02;
       const txGap    = settled ? 250 : 70;
-      if (now - lastTx > txGap) {
+      if (!cardMode && now - lastTx > txGap) {
         paintText(now);
         // settled 后 live 文字全在 DOM 覆盖层, txCanvas 恒全透明(shader 贡献
         // 零像素)——首个透明帧上传完成后停掉整屏重传, 只保留 paintText 的
@@ -3521,59 +3378,86 @@
       cam.clock += cdt;
 
       gpuTimedDraw(cam.clock);
-      // 预热兜底图撤岗: live 场景首次绘制完成后立即启动静态图交叉淡出，
-      // CSS 0.6s transition 自然顺滑覆盖淡起全过程，大幅消除用户感官上的卡死等待。
-      if (heroWarmupStill && (bootCur < 0.85 || state === "live")) {
+      if (heroWarmupStill && sceneStarted && bootCur < 0.4 && !gl.isContextLost()) {
         heroWarmupStill = false;
-        if (heroStill) heroStill.classList.remove("is-shown");
+        heroStill.classList.remove("is-shown");
       }
-      if (state === "live" && liveClockAnchored && (now - liveT0) >= HERO_LIVE_STOP_MS) {
-        stopLiveHeroAfterCycle();
+      sceneStarted = true;
+      if (cam.clock * 1000 >= HERO_LIVE_STOP_MS) {
+        freezeStaticHero();
         return;
       }
       loopRaf = requestAnimationFrame(loop);
     }
 
-    function startLoop() {
-      if (!heroCanRenderLive || !heroVisible || looping || heroFrozen || heroCycleStopped) return;
-      if (contextLost) return;   // wait for webglcontextrestored → rebuild → startLoop
-      looping = true;
-      loop(performance.now());   // first frame now; it self-schedules via rAF
+    function canAnimate() {
+      return heroCanRenderLive && heroVisible && !heroFrozen && !contextLost
+        && !document.hidden && !motionReduced && !paused;
     }
+    function stopLoop() {
+      if (loopRaf) cancelAnimationFrame(loopRaf);
+      loopRaf = 0;
+      looping = false;
+      cam.lastNow = null;
+      lastFrame = lastRaf = 0;
+    }
+    function startLoop() {
+      if (looping || !canAnimate()) return;
+      looping = true;
+      loopRaf = requestAnimationFrame(loop);
+    }
+    resumeAfterRestore = () => {
+      stopLoop();
+      gpuExt = gl.getExtension("EXT_disjoint_timer_query");
+      gpuQuery = gpuExt ? gpuExt.createQueryEXT() : null;
+      gpuPending = false;
+      startLoop();
+    };
+    hero.addEventListener("heropausechange", () => {
+      paused = motionButton.hasAttribute("data-paused");
+      if (paused) stopLoop();
+      else startLoop();
+    });
+    window.addEventListener("themechange", () => {
+      if ((paused || motionReduced) && !heroFrozen) {
+        // A paused picture follows the chosen palette without restarting time.
+        heroStill.classList.add("is-shown");
+        heroWarmupStill = true;
+        todTransitionTS = -1;
+      }
+    });
+    motionPreference.addEventListener("change", event => {
+      if (heroFrozen) return;
+      motionReduced = event.matches;
+      window.__riverLive = !motionReduced;
+      if (motionReduced) {
+        stopLoop();
+        coverCanvas();
+      } else {
+        onResize();
+        startLoop();
+      }
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    });
 
     // Only render the WebGL hero while it's actually on screen.
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (ents) {
-        heroVisible = ents[0].isIntersecting;
+      new IntersectionObserver(function (entries) {
+        heroVisible = entries[entries.length - 1].isIntersecting;
         if (heroVisible) startLoop();
-        else {
-          cancelAnimationFrame(loopRaf);
-          looping = false;
-          cam.lastNow = null;
-        }
+        else stopLoop();
       }, { threshold: 0 }).observe(hero);
     }
 
-    // 离开页面时立即停机，彻底释放 GPU 与主线程，杜绝切页掉帧、死锁与资源竞争
-    window.addEventListener("pagehide", function () {
-      looping = false;
+    window.addEventListener("pagehide", () => {
       heroCanRenderLive = false;
-      // 撤销挂起的 rAF: bfcache 冻结前已入队的回调若在恢复后仍被投递, 会与
-      // pageshow 恢复路径新排的请求并存成两个永久自续循环(双倍绘制)。
-      if (loopRaf) cancelAnimationFrame(loopRaf);
-      loopRaf = 0;
+      stopLoop();
     });
-    window.addEventListener("beforeunload", function () {
-      looping = false;
-      heroCanRenderLive = false;
-    });
-    // bfcache 返回兜底(仿 axtrivc-river.js): pagehide 停机后 hero 若仍在视口,
-    // IntersectionObserver 无交叉态变化不再回调, 动画永久冻结 — persisted
-    // 恢复时恢复 heroCanRenderLive 并手动拉起; heroFrozen/heroCycleStopped/
-    // contextLost 仍由 startLoop 内部守卫挡住, 语义与首启路径一致(超 90s 时
-    // 恢复首帧即走 stopLiveHeroAfterCycle 的日出静态图路径, 与常驻页一致)。
-    window.addEventListener("pageshow", function (ev) {
-      if (!ev || !ev.persisted) return;
+    window.addEventListener("pageshow", event => {
+      if (!event.persisted) return;
       heroCanRenderLive = true;
       startLoop();
     });
