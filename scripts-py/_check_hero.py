@@ -1,5 +1,7 @@
 """首页河谷的浏览器回归检查。先构建并运行 node serve.js。"""
 
+import argparse
+
 from playwright.sync_api import sync_playwright
 
 URL = "http://127.0.0.1:4000/"
@@ -56,7 +58,26 @@ def wait_live(page):
         timeout=90_000)
 
 
-def check(browser, mobile):
+def check_idle(page, mobile):
+    # Exercise the real clock. A timeout or a poster after 90 seconds is a failure,
+    # even when the independent typewriter continues to change.
+    page.wait_for_function("riverHeroState().idle || !window.__riverLive", timeout=300_000)
+    assert page.evaluate("window.__riverLive && riverHeroState().elapsed >= 90")
+    before = page.evaluate("stats.draws")
+    page.wait_for_function("riverHeroState().elapsed >= 95 || !window.__riverLive", timeout=45_000)
+    assert page.evaluate("""window.__riverLive && riverHeroState().idle &&
+        !asciiRiver.hidden && !heroStill.classList.contains('is-shown')""")
+    after = page.evaluate("stats.draws")
+    assert after > before
+    if mobile:
+        page.evaluate("hero.dispatchEvent(new PointerEvent('pointerdown', {pointerType:'touch'}))")
+    else:
+        page.evaluate("hero.dispatchEvent(new PointerEvent('pointermove', {pointerType:'mouse'}))")
+    page.wait_for_function(f"!riverHeroState().idle && stats.draws > {after}", timeout=10_000)
+    print(f"Idle animation: {after - before} new draws past 90s, input restored normal playback")
+
+
+def check(browser, mobile, idle):
     width, height = (390, 844) if mobile else (1536, 864)
     theme = "dark" if mobile else "light"
     page = browser.new_page(viewport={"width": width, "height": height}, color_scheme=theme,
@@ -84,6 +105,8 @@ def check(browser, mobile):
     assert metrics["covered"] and metrics["first"] == [0, 1, 0 if mobile else 405 / 1440], metrics
     assert metrics["fast"] and metrics["workers"] == (0 if mobile else 1), metrics
     print(f"{width}×{height}  first WebGL frame {metrics}")
+    if idle:
+        check_idle(page, mobile)
     button = page.locator(".hero-motion")
     button.focus()
     page.keyboard.press("Space")
@@ -136,12 +159,15 @@ def check(browser, mobile):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--idle", action="store_true", help="两种尺寸都持续播放超过 90 秒并测试唤醒")
+    args = parser.parse_args()
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(
             channel="msedge", args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
         )
         for mobile in (False, True):
-            check(browser, mobile)
+            check(browser, mobile, args.idle)
         browser.close()
 
 

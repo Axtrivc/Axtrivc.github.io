@@ -2217,7 +2217,7 @@
   let textSubMode = false;
   let txTexW = 0, txTexH = 0;
   // settled(live 文字打完)后 txCanvas 恒全透明: 首个透明帧上传完成后置 true,
-  // loop 据此跳过后续整屏 texSubImage2D(~8.3MB/250ms 纯搬运直到 90s 停机)。
+  // loop 据此跳过后续整屏 texSubImage2D（每 250ms 约 8.3MB）。
   // uploadText() 入口清 false → resize/retrigger/context-rebuild 等任何
   // 重置文字画布的路径都天然恢复上传。
   let liveTxDone = false;
@@ -2728,8 +2728,6 @@
   new MutationObserver(function () { onHeroThemeChange(); }).observe(document.documentElement, {
     attributes: true, attributeFilter: ['data-theme']
   });
-  // Count time actually spent looking at the artwork, not time reading below.
-  const HERO_LIVE_STOP_MS = 90000;
   const todStartMin = themeTimeTarget();
   let todCurrentMin = todStartMin;
   let todTransitionTS = -1;
@@ -3053,8 +3051,22 @@
     }
     return m / 1440.0;
   }
+  // Inactivity reduces the render rate, never the speed of the scene clock.
+  // Use visible play time so a background tab cannot consume the idle delay.
+  const IDLE_AFTER_SECONDS = 90;
+  const IDLE_FPS = 20;
+  let idleAt = IDLE_AFTER_SECONDS;
+  function markActive() {
+    idleAt = cam.clock + IDLE_AFTER_SECONDS;
+  }
+  function isIdle() {
+    return cardMode && cam.clock >= idleAt;
+  }
+
   window.riverHeroState = function () {
     return {
+      elapsed: cam.clock,
+      idle: isIdle(),
       theme: heroThemeId,
       lightingMode: heroLightingMode,
       tod: uMirror.tod,
@@ -3074,9 +3086,12 @@
     // 居中默认);指针离窗或 hero 滚离场景区时影响淡出。每帧缓动在 loop()。
     const ptrEnabled = !reduce && !window.matchMedia("(pointer: coarse)").matches;
     const ptr = { x: 0, y: 0, tx: 0, ty: 0, amt: 0, tAmt: 0, init: false };
+    hero.addEventListener("pointerdown", markActive, { passive: true });
+    hero.addEventListener("focusin", markActive);
     if (ptrEnabled) {
       hero.addEventListener("pointermove", function (e) {
         if (e.pointerType && e.pointerType !== "mouse") return;
+        markActive();
         const r = hero.getBoundingClientRect();
         if (r.bottom < 0 || r.top > window.innerHeight) { ptr.tAmt = 0; return; }
         ptr.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
@@ -3180,7 +3195,9 @@
       // target beats down to every-other-frame = 30fps. This was the Safari
       // "stuck at 30" — Safari shows real rAF fps where Chrome hides it behind
       // the GPU-timer readout.
-      if (now - lastFrame < frameMin - 4) { loopRaf = requestAnimationFrame(loop); return; }
+      const idle = isIdle();
+      const interval = idle ? Math.max(frameMin, 1000 / IDLE_FPS) : frameMin;
+      if (now - lastFrame < interval - 4) { loopRaf = requestAnimationFrame(loop); return; }
       const frameDelta = lastFrame > 0 ? now - lastFrame : frameMin;
       lastFrame = now;
 
@@ -3197,7 +3214,7 @@
         // Feed the governor's measurement window (skip the post-change settle).
         // Gaps over 250ms are pauses (tab switch, iOS scroll suspension, GC),
         // not render speed — one 5s gap averaged in reads as a fake stall.
-        if (now >= aaMeasureFrom && frameDelta < 250) { aaFpsSum += fps; aaFpsCount++; }
+        if (!idle && now >= aaMeasureFrom && frameDelta < 250) { aaFpsSum += fps; aaFpsCount++; }
       }
       // v12.14 - 移除右下角 fps/ms 显示 (用户要求) → 不再 textContent, 节省 layout/reflow 开销
       // 保留 fpsEma / gpuMsEma 内部统计供 AA governor 使用, 仅跳过 DOM 更新
@@ -3214,8 +3231,12 @@
       // Target = the rate this cap can actually reach on the measured panel
       // (refresh ÷ whole-number) so cap-40-pegged-at-30 on 60Hz reads as healthy.
       // Held off until the intro reveal finishes (its heavy frames aren't typical).
-      if (aaGovernor && !AA.signed && state === "live" && heroRevealDone
-          && now >= aaWindowEnd) {
+      // Never diagnose intentional throttling or a sleep/wake gap as a slow GPU.
+      if (idle || frameDelta >= 1000) {
+        aaWindowEnd = 0;
+        aaShitboxStrikes = 0;
+      } else if (aaGovernor && !AA.signed && state === "live" && heroRevealDone
+                 && now >= aaWindowEnd) {
         const usingGpu = gpuMsEma > 0;
         // No verdict on the very first eligible frame (the "window" would be
         // every frame since page load — intro reveal + shader warm-up demoted
@@ -3383,10 +3404,6 @@
         heroStill.classList.remove("is-shown");
       }
       sceneStarted = true;
-      if (cam.clock * 1000 >= HERO_LIVE_STOP_MS) {
-        freezeStaticHero();
-        return;
-      }
       loopRaf = requestAnimationFrame(loop);
     }
 
@@ -3400,6 +3417,8 @@
       looping = false;
       cam.lastNow = null;
       lastFrame = lastRaf = 0;
+      aaWindowEnd = aaShitboxStrikes = 0;
+      markActive();
     }
     function startLoop() {
       if (looping || !canAnimate()) return;
@@ -3419,6 +3438,7 @@
       else startLoop();
     });
     window.addEventListener("themechange", () => {
+      markActive();
       if ((paused || motionReduced) && !heroFrozen) {
         // A paused picture follows the chosen palette without restarting time.
         heroStill.classList.add("is-shown");
