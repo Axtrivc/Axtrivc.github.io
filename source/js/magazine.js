@@ -79,6 +79,15 @@
     });
   });
 
+  const river = document.querySelector('.river-grid');
+  if (river) {
+    const summary = river.getAttribute('aria-label');
+    const compact = matchMedia('(max-width: 767px)');
+    const syncSummary = () => river.setAttribute('aria-label', compact.matches ? river.dataset.compactLabel : summary);
+    compact.addEventListener('change', syncSummary);
+    syncSummary();
+  }
+
   const daily = document.querySelector('[data-today]');
   if (daily) {
     const options = [...daily.querySelectorAll('[role="tab"]')];
@@ -87,9 +96,11 @@
       for (const option of options) {
         const panel = document.getElementById(option.getAttribute('aria-controls'));
         option.setAttribute('aria-selected', String(option === tab));
-        option.tabIndex = option === tab ? 0 : -1;
         panel.hidden = option !== tab;
-        if (option === tab) heading.textContent = panel.dataset.label;
+        if (option === tab) {
+          heading.textContent = panel.dataset.label;
+          heading.dateTime = panel.dataset.iso;
+        }
       }
       if (focus) tab.focus();
     };
@@ -98,7 +109,9 @@
       button.addEventListener('keydown', event => {
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
         event.preventDefault();
-        const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : (i + 1) % options.length;
+        const step = event.key === 'ArrowLeft' ? -1 : 1;
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1
+          : (i + step + options.length) % options.length;
         select(options[next], true);
       });
     });
@@ -204,15 +217,17 @@
   if (playerButton) {
 
     const dock = playerButton.closest('.mini-music');
-    const today = document.querySelector('.today-card');
+    const summaries = [...document.querySelectorAll('.home-river, .today-card')];
     const mobile = matchMedia('(max-width: 767px)');
     let scrollTimer;
     const updateLauncher = () => {
       const button = playerButton.getBoundingClientRect();
-      const card = today?.getBoundingClientRect();
-      const coversToday = card && button.left < card.right && button.right > card.left
-        && button.top < card.bottom && button.bottom > card.top;
-      dock.toggleAttribute('data-hide-launcher', mobile.matches && Boolean(coversToday));
+      const overlaps = mobile.matches && summaries.some(section => {
+        const card = section.getBoundingClientRect();
+        return button.left < card.right && button.right > card.left
+          && button.top < card.bottom && button.bottom > card.top;
+      });
+      dock.toggleAttribute('data-hide-launcher', overlaps);
     };
     addEventListener('scroll', () => {
       if (!mobile.matches) return;
@@ -223,7 +238,10 @@
     addEventListener('resize', updateLauncher);
     addEventListener('load', updateLauncher, { once: true });
     document.fonts.ready.then(updateLauncher);
-    if (today) new ResizeObserver(updateLauncher).observe(today);
+    if (summaries.length) {
+      const observer = new ResizeObserver(updateLauncher);
+      summaries.forEach(section => observer.observe(section));
+    }
     updateLauncher();
     const player = document.getElementById('mini-player');
     const panel = player.querySelector('[data-spotify-player]');

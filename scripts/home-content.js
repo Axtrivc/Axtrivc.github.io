@@ -1,3 +1,4 @@
+const { execFileSync } = require('node:child_process');
 const { stripHTML, unescapeHTML, url_for } = require('hexo-util');
 
 const reportPath = /(?:^|\/)(football-(?:morning|evening)|github-daily|freebie-daily)-\d{4}-\d{2}-\d{2}(?:\.md|\/|$)/;
@@ -59,15 +60,107 @@ function summaryText(post) {
   return text(post.description || post.excerpt || '');
 }
 
+// Use Shanghai calendar dates regardless of the build machine's time zone.
+const beijingTime = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+});
+const dayMs = 86400000;
+const dayKey = date => Date.parse(beijingTime.format(date.valueOf()).slice(0, 10)) / dayMs;
+
+function lastCommit() {
+  try {
+    const stamp = execFileSync('git', ['log', '-1', '--format=%ct'], {
+      cwd: hexo.base_dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']
+    }).trim();
+    if (!/^\d+$/.test(stamp)) return '';
+    const hours = Math.max(0, Math.floor((Date.now() - Number(stamp) * 1000) / 3600000));
+    return hours + ' 小时前提交';
+  } catch {
+    return '';
+  }
+}
+
+function updateRiver(posts) {
+  const today = dayKey(new Date());
+  const date = new Date(today * dayMs);
+  const monday = today - (date.getUTCDay() + 6) % 7;
+  const counts = new Map();
+  let reports = 0, originals = 0;
+  for (const post of posts) {
+    const day = dayKey(post.date);
+    if (day > today) continue;
+    counts.set(day, (counts.get(day) || 0) + 1);
+    if (day >= monday) {
+      if (kind(post)) reports++;
+      else originals++;
+    }
+  }
+  const end = counts.has(today) ? today : today - 1;
+  let streak = 0;
+  while (counts.has(end - streak)) streak++;
+
+  // Seven consecutive days per column, ending today. The streak can span
+  // more days than are visible in either layout.
+  const weeks = 36, compactWeeks = 18;
+  const start = today - weeks * 7 + 1;
+  const cells = Array.from({ length: weeks * 7 }, (_, i) => {
+    const day = start + i;
+    const count = counts.get(day) || 0;
+    return { iso: new Date(day * dayMs).toISOString().slice(0, 10), count,
+      level: count >= 4 ? 3 : Math.min(count, 2) };
+  });
+  const months = Array(weeks).fill('');
+  cells.forEach(({ iso }, i) => {
+    const month = Number(iso.slice(5, 7));
+    if ((!i || iso.endsWith('-01')) && (date.getUTCMonth() + 1 - month) % 2 === 0) {
+      months[Math.floor(i / 7)] = month + '月';
+    }
+  });
+  const summary = n => {
+    const total = cells.slice(-n * 7).reduce((sum, cell) => sum + cell.count, 0);
+    return '近 ' + n + ' 周共 ' + total + ' 篇，连续 ' + streak + ' 天';
+  };
+  return { cells, months, weeks, compactWeeks, reports, originals, streak,
+    summary: summary(weeks), compactSummary: summary(compactWeeks) };
+}
+
+function updated(post) {
+  if (!post) return { date: '', iso: '' };
+  const time = beijingTime.format(post.date.valueOf());
+  return { date: time.slice(5, 10).replace('-', '.') + ' · ' + time.slice(11) + ' 更新',
+    iso: new Date(post.date.valueOf()).toISOString() };
+}
+
+function reportTitle(post) {
+  return text(post.digest_title) || summaryText(post).split(/[·•]/)[0].trim() || title(post.title);
+}
+
+// Older editions have no digest_scores. Only read completed games from
+// their own match rows, never another day's results.
+function legacyScores(post) {
+  const scores = [];
+  for (const row of (post.content || '').split('<div class="fm-m">').slice(1)) {
+    const teams = Array.from(row.matchAll(/<span class="nm">([^<]+)<\/span>/g), m => text(m[1]));
+    const score = row.match(/class="fm-score">\s*(\d+\s*[-–:]\s*\d+)\s*</);
+    if (teams.length === 2 && score) scores.push({ teams: teams.join(' – '), score: score[1] });
+    if (scores.length === 4) break;
+  }
+  return scores;
+}
+
 function homeReport(post) {
-  if (!post) return { date: '', title: '等待下一期日报', edition: '', counts: '', scores: [], href: '/football/' };
-  const issue = kind(post).endsWith('morning') ? '早报' : '晚报';
-  const scores = (post.digest_scores || []).slice(0, 4);
-  const counts = Number.isInteger(post.digest_match_count) && Number.isInteger(post.digest_news_count)
-    ? '今日 ' + post.digest_match_count + ' 场 · 新闻 ' + post.digest_news_count + ' 条'
-    : '';
-  const headline = text(post.digest_title) || summaryText(post).split(/[·•]/)[0].trim() || title(post.title);
-  return { date: post.date.format('MM.DD'), title: headline, edition: issue, counts, scores, href: route(post.path) };
+  if (!post) return { ...updated(), title: '等待下一期日报', scores: [], href: '/football/' };
+  const games = Array.isArray(post.digest_scores) ? post.digest_scores : legacyScores(post);
+  const scores = games.map(game => {
+    const [home, away] = text(game.teams).split(/\s+[–—-]\s+/);
+    return { home, away, score: text(game.score).replace(/\s*[-–—:]\s*/, ' : ') };
+  }).filter(game => game.home && game.away && game.score).slice(0, 4);
+  const total = post.digest_match_count;
+  const remaining = limit => Number.isInteger(total) && total >= scores.length
+    ? total - Math.min(limit, scores.length) : null;
+  return { ...updated(post), title: reportTitle(post), scores, href: route(post.path),
+    remaining: remaining(4), compactRemaining: remaining(3) };
 }
 
 hexo.extend.generator.register('index', () => ({
@@ -85,18 +178,21 @@ hexo.extend.helper.register('magazine_body', editorialMarkup);
 hexo.extend.helper.register('magazine_home', () => {
   const posts = currentPosts();
   const original = posts.filter(post => !kind(post));
-  const football = posts.find(post => kind(post).startsWith('football-'));
+  const morning = posts.find(post => kind(post) === 'football-morning');
+  const evening = posts.find(post => kind(post) === 'football-evening');
   const github = posts.find(post => kind(post) === 'github-daily');
   const archive = hexo.locals.get('categories').findOne({ name: 'GitHub 日报' });
   const archiveUrl = archive ? route(archive.path) : '/articles/';
   return {
     count: posts.length, month: beijingMonth(),
     recent: original.slice(0, 4).map(summary), years: groupYears(original),
-    football: homeReport(football),
+    lastCommit: lastCommit(), river: updateRiver(posts),
+    morning: homeReport(morning), evening: homeReport(evening),
+    latest: evening && (!morning || byDate(evening, morning) < 0) ? 'evening' : 'morning',
     github: github ? {
-      title: summaryText(github) || title(github.title), date: github.date.format('MM.DD'),
+      title: summaryText(github) || title(github.title), ...updated(github),
       href: route(github.path), archive: archiveUrl
-    } : { title: '等待下一期日报', date: '', href: archiveUrl, archive: archiveUrl }
+    } : { title: '等待下一期日报', ...updated(), href: archiveUrl, archive: archiveUrl }
   };
 });
 
@@ -204,7 +300,7 @@ function archiveHeadlines(post) {
     if (value && !items.some(item => sameHeadline(item, headline))) items.push(headline);
   }
   if (!items.length) {
-    const value = title(homeReport(post).title);
+    const value = title(reportTitle(post));
     items.push({ title: value, english: englishHeadline(value) });
   }
   return items;

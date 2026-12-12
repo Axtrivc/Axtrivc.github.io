@@ -29,31 +29,75 @@ const columns = [
     </div>
   </section>
   <div class="home-side">
+    <section class="home-now" aria-label="此刻">
+      <% site.data.now.forEach((item, i) => { %>
+        <a href="<%= item.href %>">
+          <span class="mono"><%= item.label %></span>
+          <strong><%= item.title %></strong>
+          <small><%= i === 2 && home.lastCommit ? home.lastCommit : item.note %></small>
+        </a>
+      <% }); %>
+    </section>
     <section class="recent-writing" aria-labelledby="recent-title">
       <div class="section-rule"><h2 id="recent-title">最近写的</h2><a href="/articles/">全部<span>文章</span> →</a></div>
       <ul class="recent-list">
         <% home.recent.forEach(post => { %><li><time datetime="<%= post.iso %>"><%= post.date %></time><a href="<%= post.href %>"><%= post.title %></a><span class="category-pill"><%= post.category %></span></li><% }); %>
       </ul>
     </section>
-    <div class="column-cards">
-      <% columns.forEach(item => { %><a href="<%= item.href %>"><span class="mono"><%= item.id %></span><strong><%= item.name %></strong><small><%= item.meta %></small></a><% }); %>
-    </div>
-    <section class="today-card" data-today aria-label="今日简报">
+    <% const { river, latest } = home; %>
+    <section class="home-river" aria-label="更新热力图">
+      <div class="river-head">
+        <h2 class="mono">RIVER · 近 <span class="wide-only"><%= river.weeks %></span><span class="compact-only"><%= river.compactWeeks %></span> 周</h2>
+        <span>一格一天，颜色越深更新越多</span>
+      </div>
+      <div class="river-grid" role="img" aria-label="<%= river.summary %>" data-compact-label="<%= river.compactSummary %>">
+        <% river.cells.forEach(cell => { %><i data-level="<%= cell.level %>" title="<%= cell.iso %> · <%= cell.count %> 篇" aria-hidden="true"></i><% }); %>
+      </div>
+      <div class="river-months mono" aria-hidden="true">
+        <% river.months.forEach(label => { %><span><%= label %></span><% }); %>
+      </div>
+      <div class="river-foot">
+        <span>本周 <%= river.reports %> 篇日报 · <%= river.originals %> 篇原创</span>
+        <span>连续更新 <%= river.streak %> 天</span>
+      </div>
+    </section>
+    <% const tabs = [
+      { id: 'morning', label: '足球早报', report: home.morning },
+      { id: 'evening', label: '晚报', report: home.evening },
+      { id: 'github', label: 'GitHub', report: home.github }
+    ]; %>
+    <section class="today-card" data-today aria-labelledby="today-heading">
       <div class="today-head">
-        <div class="mono today-label" data-today-label>TODAY · <%= home.football.date %> <%= home.football.edition %></div>
-        <div role="tablist" aria-label="日报类型" class="today-tabs"><button id="today-football" type="button" role="tab" aria-controls="today-panel-football" aria-selected="true">足球</button><button id="today-github" type="button" role="tab" aria-controls="today-panel-github" aria-selected="false" tabindex="-1">GitHub</button></div>
+        <h2 id="today-heading">今日</h2>
+        <div role="tablist" aria-label="日报类型" class="today-tabs">
+          <% tabs.forEach(({ id, label }) => { %>
+            <button id="today-<%= id %>" type="button" role="tab" aria-controls="today-panel-<%= id %>" aria-selected="<%= id === latest %>"><%= label %></button>
+          <% }); %>
+        </div>
+        <time data-today-label datetime="<%= home[latest].iso %>"><%= home[latest].date %></time>
       </div>
-      <div id="today-panel-football" role="tabpanel" aria-labelledby="today-football" data-label="TODAY · <%= home.football.date %> <%= home.football.edition %>">
-        <h2 class="today-title"><%= home.football.title %></h2>
-        <% if (home.football.scores.length) { %>
-        <dl class="today-scores"><% home.football.scores.forEach(score => { %><div><dt><%= score.teams %></dt><dd><%= score.score %></dd></div><% }); %></dl>
-        <% } %>
-        <div class="today-foot"><span><%= home.football.counts %></span><a href="<%= home.football.href %>">看完整<%= home.football.edition || '日报' %> →</a></div>
-      </div>
-      <div id="today-panel-github" role="tabpanel" aria-labelledby="today-github" data-label="TODAY · <%= home.github.date %> GitHub" hidden>
-        <h2 class="today-title"><%= home.github.title %></h2>
-        <div class="today-foot"><a href="<%= home.github.href %>">看完整日报 →</a><a href="<%= home.github.archive %>">全部 GitHub 日报 →</a></div>
-      </div>
+      <% tabs.forEach(({ id, report }) => { %>
+        <div id="today-panel-<%= id %>" role="tabpanel" aria-labelledby="today-<%= id %>" data-label="<%= report.date %>" data-iso="<%= report.iso %>"<%- id === latest ? '' : ' hidden' %>>
+          <h3 class="today-title"><%= report.title %></h3>
+          <% if (id === 'github') { %>
+            <div class="today-foot"><a href="<%= report.href %>">看完整日报 →</a><a href="<%= report.archive %>">全部 GitHub 日报 →</a></div>
+          <% } else { %>
+            <% if (report.scores.length) { %>
+              <ul class="today-scores" aria-label="比赛结果">
+                <% report.scores.forEach(({ home, away, score }) => { %>
+                  <li><span title="<%= home %>"><%= home %></span><b class="mono"><%= score %></b><span title="<%= away %>"><%= away %></span></li>
+                <% }); %>
+              </ul>
+            <% } %>
+            <div class="today-foot">
+              <% if (report.remaining != null) { %>
+                <span>另外 <span class="wide-only"><%= report.remaining %></span><span class="compact-only"><%= report.compactRemaining %></span> 场</span>
+              <% } %>
+              <a href="<%= report.href %>">读全文 →</a>
+            </div>
+          <% } %>
+        </div>
+      <% }); %>
     </section>
   </div>
 </div>
