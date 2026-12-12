@@ -221,8 +221,8 @@ aside: false
     <p>一些实用的小工具，纯前端运行，数据不离开浏览器</p>
   </div>
 
-  <!-- ToolHub 完整版入口：指向子域名 toolhub.axtrivc.com(351+ 英文工具),传递主域权重 -->
-  <a href="https://toolhub.axtrivc.com" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:30px">
+  <!-- ToolHub 完整版入口：指向主域名 axtrivc.com(351+ 英文工具),传递主域权重 -->
+  <a href="https://axtrivc.com" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:30px">
     <div style="background:linear-gradient(135deg,var(--accent-button) 0%,var(--accent-secondary) 100%);border-radius:14px;padding:22px 24px;color:var(--accent-contrast);display:flex;align-items:center;gap:16px;box-shadow:0 4px 18px color-mix(in srgb,var(--accent-button) 25%,transparent);transition:transform 0.25s">
       <div style="flex:1;min-width:0">
         <div style="font-size:17px;font-weight:800;margin-bottom:3px">ToolHub — 351+ Free Online Tools</div>

@@ -9,8 +9,8 @@ from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 
-SITE = "https://axtrivc.com"
-HOSTS = {"axtrivc.com", "www.axtrivc.com", "axtrivc.github.io", "www.axtrivc.github.io"}
+SITE = "https://axtrivc.cv"
+HOSTS = {"axtrivc.cv", "www.axtrivc.cv", "axtrivc.github.io", "www.axtrivc.github.io"}
 
 
 SCRIPTS = re.compile(r"<script\b[^>]*>[\s\S]*?</script\s*>", re.I)

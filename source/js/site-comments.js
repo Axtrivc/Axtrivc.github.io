@@ -4,7 +4,7 @@
 
   function theme() {
     const mode = document.documentElement.dataset.themeMode === 'dark' ? 'dark' : 'light';
-    return 'https://axtrivc.com/css/giscus-' + mode + '.css';
+    return 'https://axtrivc.cv/css/giscus-' + mode + '.css';
   }
 
   function mount(section) {
