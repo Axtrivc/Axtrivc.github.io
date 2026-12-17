@@ -1,0 +1,168 @@
+{
+ "v": 1,
+ "updated": "2026-12-17T16:30:55+08:00",
+ "teams": [
+  {
+   "slug": "arsenal",
+   "id": "359",
+   "name": "阿森纳",
+   "league": "英超",
+   "rank": 1,
+   "points": 34,
+   "played": 15,
+   "form": "DDDLW",
+   "next": {
+    "opponent": "曼联",
+    "opponent_id": "360",
+    "home": true,
+    "kickoff": "2026-12-21T00:30:00+08:00",
+    "competition": "英超",
+    "live": false
+   }
+  },
+  {
+   "slug": "barcelona",
+   "id": "83",
+   "name": "巴塞罗那",
+   "league": "西甲",
+   "rank": 1,
+   "points": 48,
+   "played": 17,
+   "form": "WWWWW",
+   "next": {
+    "opponent": "皇家社会",
+    "opponent_id": "89",
+    "home": true,
+    "kickoff": "2026-12-20T04:00:00+08:00",
+    "competition": "西甲",
+    "live": false
+   }
+  },
+  {
+   "slug": "bayern",
+   "id": "132",
+   "name": "拜仁慕尼黑",
+   "league": "德甲",
+   "rank": 4,
+   "points": 26,
+   "played": 13,
+   "form": "DWWLL",
+   "next": {
+    "opponent": "不来梅",
+    "opponent_id": "137",
+    "home": true,
+    "kickoff": "2026-12-19T03:30:00+08:00",
+    "competition": "德甲",
+    "live": false
+   }
+  },
+  {
+   "slug": "como",
+   "id": "2572",
+   "name": "科莫",
+   "league": "意甲",
+   "rank": 5,
+   "points": 32,
+   "played": 15,
+   "form": "WWLLW",
+   "next": {
+    "opponent": "AC米兰",
+    "opponent_id": "103",
+    "home": false,
+    "kickoff": "2026-12-20T01:00:00+08:00",
+    "competition": "意甲",
+    "live": false
+   }
+  },
+  {
+   "slug": "mancity",
+   "id": "382",
+   "name": "曼城",
+   "league": "英超",
+   "rank": 2,
+   "points": 28,
+   "played": 15,
+   "form": "WDLDW",
+   "next": {
+    "opponent": "赫尔城",
+    "opponent_id": "306",
+    "home": true,
+    "kickoff": "2026-12-19T23:00:00+08:00",
+    "competition": "英超",
+    "live": false
+   }
+  },
+  {
+   "slug": "manutd",
+   "id": "360",
+   "name": "曼联",
+   "league": "英超",
+   "rank": 19,
+   "points": 11,
+   "played": 15,
+   "form": "LLLWL",
+   "next": {
+    "opponent": "阿森纳",
+    "opponent_id": "359",
+    "home": false,
+    "kickoff": "2026-12-21T00:30:00+08:00",
+    "competition": "英超",
+    "live": false
+   }
+  },
+  {
+   "slug": "miami",
+   "id": "20232",
+   "name": "迈阿密国际",
+   "league": "美职联",
+   "rank": 2,
+   "points": 60,
+   "played": 34,
+   "form": "DWDLL",
+   "next": {
+    "opponent": "辛辛那提",
+    "opponent_id": "18267",
+    "home": true,
+    "kickoff": "2027-02-20T09:00:00+08:00",
+    "competition": "美职联",
+    "live": false
+   }
+  },
+  {
+   "slug": "psg",
+   "id": "160",
+   "name": "巴黎圣日耳曼",
+   "league": "法甲",
+   "rank": 1,
+   "points": 35,
+   "played": 14,
+   "form": "WWDWW",
+   "next": {
+    "opponent": "St-Pierre",
+    "opponent_id": "134087",
+    "home": false,
+    "kickoff": "2026-12-20T04:00:00+08:00",
+    "competition": "法国杯",
+    "live": false
+   }
+  },
+  {
+   "slug": "spain",
+   "id": "164",
+   "name": "西班牙",
+   "league": "欧国联",
+   "rank": 2,
+   "points": 15,
+   "played": 6,
+   "form": "WWWWL",
+   "next": {
+    "opponent": "法国",
+    "opponent_id": "478",
+    "home": true,
+    "kickoff": "2027-03-26T03:45:00+08:00",
+    "competition": "欧国联",
+    "live": false
+   }
+  }
+ ]
+}
