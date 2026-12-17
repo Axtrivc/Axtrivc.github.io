@@ -74,8 +74,9 @@ def subsets(cache):
             keys = ("digest_title:", "description:", "title:")
             headline = next((s for key in keys for s in front.splitlines() if s.startswith(key)), "")
             featured.update(map(ord, headline))
-    for directory in ("themes/dusk/layout", "source/espanol", "source/football/teams",
-                      "source/tools", "source/music", "source/guestbook"):
+    # scripts/ 生成首页、文章库和归档的固定文字；source/about 为关于页
+    for directory in ("themes/dusk/layout", "scripts", "source/espanol", "source/football/teams",
+                      "source/tools", "source/music", "source/about"):
         for file in (ROOT / directory).rglob("*"):
             if file.suffix in (".html", ".ejs", ".js", ".md"):
                 selected = chars(file)
