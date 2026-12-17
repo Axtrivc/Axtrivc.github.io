@@ -24,9 +24,13 @@
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/css/magazine.css">
+<link rel="stylesheet" href="/css/football.css">
+<link rel="stylesheet" href="/css/lesson.css">
+<link rel="stylesheet" href="/css/pages.css">
 <% if (page.team) { %><link rel="stylesheet" href="/football/assets/common.css"><% } %>
 <% if (page.courseHub) { %><link rel="stylesheet" href="/espanol/course.css"><% } %>
 <script src="/js/magazine.js" defer></script>
+<% if (page.courseHub || (post && /(^|\/)espanol-/.test(page.source || ''))) { %><script src="/js/lesson.js" defer></script><% } %>
 <% if (post || section === 'guestbook') { %><script src="/js/site-comments.js" defer></script><% } %>
 </head>
 <body class="<%= home ? 'is-home' : '' %><%= post ? ' is-post' : '' %>">

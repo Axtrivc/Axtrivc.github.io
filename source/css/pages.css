@@ -1,0 +1,15 @@
+/* 独立页面样式：工具、音乐、留言板、关于、404 以外的杂项页面。
+   工作流 D 维护；只用 tokens.css 的语义令牌。 */
+
+/* 音乐页（由 magazine.css 原样拆出） */
+.music-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(164px,1fr)); gap:16px; }
+.music-card { min-width:0; overflow:hidden; border:1px solid var(--rule); border-radius:var(--radius-md); background:var(--card); }
+.music-card button { display:block; width:100%; background:transparent; border:0; padding:0; text-align:left; }
+.music-card button:focus-visible { outline-offset:-3px; }
+.music-cover { display:grid; place-items:center; width:100%; aspect-ratio:1.55; background:linear-gradient(135deg,var(--night),var(--deep)); color:var(--dusk); font-size:32px; }
+.music-cover img { display:block; width:100%; height:100%; object-fit:cover; }
+.music-card h2 { margin:12px 16px; font-size:17px; }
+.music-card div:empty { display:none; }
+.music-card iframe { display:block; }
+.music-card:has(iframe) { grid-column:span 2; }
+@media(max-width:767px) { .music-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }

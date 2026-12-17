@@ -1,0 +1,4 @@
+/* 西语课文（_posts/espanol-*）与学习中心共用的样式。
+   工作流 C 维护；只用 tokens.css 的语义令牌。 */
+
+[data-speech-rate]:hover { border-color: var(--accent); }
