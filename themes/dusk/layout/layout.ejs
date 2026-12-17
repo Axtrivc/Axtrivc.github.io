@@ -2,24 +2,46 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <% const home = page.magazineHome === true;
    const post = is_post();
    const section = magazine_section(page);
    const is404 = page.path === '404.html';
    const meta = magazine_meta(page);
+   const shell = magazine_shell();
    const title = home ? 'Axtrivc' : meta.title + ' · Axtrivc';
-   const navigation = [{name:'文章', href:'/articles/', id:'articles'}, {name:'西语', href:'/espanol/', id:'espanol'}, {name:'足球', href:'/football/', id:'football'}, {name:'工具', href:'/tools/', id:'tools'}, {name:'音乐', href:'/music/', id:'music'}, {name:'留言', href:'/guestbook/', id:'guestbook'}]; %>
+   const ogImage = config.url + '/hero/hero-static.jpg';
+   const article = post ? magazine_article(page) : null;
+   const icons = {
+     search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>',
+     theme: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path fill="currentColor" stroke="none" d="M12 4a8 8 0 0 1 0 16Z"></path></svg>',
+     close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>',
+     menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>',
+     note: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"></path><circle cx="6.5" cy="18" r="2.5"></circle><circle cx="16.5" cy="16" r="2.5"></circle></svg>',
+     arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>'
+   }; %>
 <title><%= title %></title>
 <link rel="canonical" href="<%= meta.canonical %>">
 <meta name="description" content="<%= meta.description %>">
+<meta property="og:site_name" content="Axtrivc">
 <meta property="og:title" content="<%= title %>">
 <meta property="og:description" content="<%= meta.description %>">
 <meta property="og:url" content="<%= meta.canonical %>">
 <meta property="og:type" content="<%= post ? 'article' : 'website' %>">
+<meta property="og:image" content="<%= ogImage %>">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<% if (article) { %><meta property="article:published_time" content="<%= article.published %>">
+<meta property="article:modified_time" content="<%= article.modified %>">
+<script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: meta.title, description: meta.description, datePublished: article.published, dateModified: article.modified, inLanguage: 'zh-CN', mainEntityOfPage: meta.canonical, image: ogImage, author: { '@type': 'Person', name: 'Axtrivc', url: config.url + '/' } }).replace(/</g, '\\u003c') %></script><% } %>
 <% if (meta.noindex || is404) { %><meta name="robots" content="noindex, follow"><% } %>
+<% if (page.redirect) { %><meta http-equiv="refresh" content="0; url=<%= url_for(page.redirect) %>"><% } %>
+<meta name="theme-color" content="#f5f0e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1326" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/img/favicon.png">
-<link rel="alternate" type="application/atom+xml" title="Axtrivc" href="/atom.xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Axtrivc · 原创" href="/atom.xml">
+<link rel="alternate" type="application/atom+xml" title="Axtrivc · 足球日报" href="/football.xml">
 <script src="/js/theme-system.js"></script>
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/fonts/fonts.css">
@@ -31,52 +53,81 @@
 <% if (page.courseHub) { %><link rel="stylesheet" href="/espanol/course.css"><% } %>
 <script src="/js/magazine.js" defer></script>
 <% if (page.courseHub || (post && /(^|\/)espanol-/.test(page.source || ''))) { %><script src="/js/lesson.js" defer></script><% } %>
-<% if (post || section === 'guestbook') { %><script src="/js/site-comments.js" defer></script><% } %>
 </head>
-<body class="<%= home ? 'is-home' : '' %><%= post ? ' is-post' : '' %>">
+<body class="<%= [home && 'is-home', post && 'is-post', section && 'in-' + section].filter(Boolean).join(' ') %>">
 <a class="skip-link" href="#main">跳到正文</a>
-<header class="site-top">
+<header class="site-top" data-site-top>
   <div class="site-nav">
     <a class="wordmark" href="/" aria-label="Axtrivc 首页">Axtrivc<span class="wordmark-dot">.</span></a>
     <nav class="nav-links" aria-label="主导航">
-      <% navigation.forEach(link => { %><a href="<%= link.href %>" <% if(section === link.id) { %>aria-current="page"<% } %>><%= link.name %></a><% }); %>
+      <% shell.nav.filter(link => !link.secondary).forEach(link => { %><a href="<%= link.href %>"<% if (section === link.id) { %> aria-current="page"<% } %>><%= link.name %></a><% }); %>
     </nav>
     <div class="site-actions">
-      <button class="icon-button" type="button" aria-label="搜索" aria-haspopup="dialog" data-open-dialog="site-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></button>
-      <button class="icon-button desktop-theme" type="button" data-theme-button aria-label="切换主题"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path fill="currentColor" stroke="none" d="M12 4a8 8 0 0 1 0 16Z"></path></svg></button>
-      <button class="icon-button menu-button" type="button" aria-label="打开菜单" aria-haspopup="dialog" data-open-dialog="site-drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+      <button class="search-pill" type="button" aria-label="搜索（Ctrl K）" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" data-open-dialog="site-search"><%- icons.search %><span class="search-pill-text">搜索</span><kbd class="mono" data-shortcut>Ctrl K</kbd></button>
+      <button class="icon-button desktop-theme" type="button" data-theme-button aria-label="切换主题"><%- icons.theme %></button>
+      <button class="icon-button menu-button" type="button" aria-label="打开菜单" aria-haspopup="dialog" aria-controls="site-drawer" data-open-dialog="site-drawer"><%- icons.menu %></button>
     </div>
   </div>
   <% if (post) { %><div class="reading-progress" aria-hidden="true"><div></div></div><% } %>
 </header>
-<dialog id="site-drawer" class="site-drawer" aria-label="主导航">
-  <div class="dialog-bar">
-    <button class="icon-button" type="button" data-theme-button aria-label="切换主题">◐</button>
-    <button class="icon-button" type="button" aria-label="关闭菜单" data-close-dialog>×</button>
+<dialog id="site-drawer" class="site-drawer" aria-label="菜单">
+  <div class="drawer-bar">
+    <a class="wordmark" href="/">Axtrivc<span class="wordmark-dot">.</span></a>
+    <button class="icon-button" type="button" aria-label="关闭菜单" data-close-dialog><%- icons.close %></button>
   </div>
-  <nav aria-label="手机导航"><% navigation.forEach(link => { %><a href="<%= link.href %>" <% if(section === link.id) { %>aria-current="page"<% } %>><%= link.name %></a><% }); %></nav>
+  <button class="drawer-search" type="button" data-open-dialog="site-search"><%- icons.search %><span>搜索文章、课文、球队</span></button>
+  <nav class="drawer-nav" aria-label="手机导航">
+    <% shell.nav.forEach((link, i) => { %><a href="<%= link.href %>"<% if (section === link.id) { %> aria-current="page"<% } %>><span class="drawer-index mono"><%= String(i + 1).padStart(2, '0') %></span><strong><%= link.name %></strong><small><%= link.desc %></small></a><% }); %>
+  </nav>
+  <div class="drawer-foot">
+    <div class="theme-switch" role="group" aria-label="主题">
+      <button type="button" data-theme-set="system" aria-pressed="false">跟随</button>
+      <button type="button" data-theme-set="light" aria-pressed="false">纸面</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">夜色</button>
+    </div>
+    <button class="drawer-music" type="button" aria-controls="mini-player" aria-expanded="false" data-mini-player data-close-dialog><%- icons.note %><span>播放我的歌单</span></button>
+  </div>
 </dialog>
 <dialog id="site-search" class="site-search" aria-labelledby="search-heading">
-  <div class="dialog-bar">
-    <h2 id="search-heading">搜索文章</h2>
-    <button class="icon-button" type="button" data-close-dialog aria-label="关闭搜索">×</button>
+  <div class="search-bar">
+    <h2 id="search-heading" class="visually-hidden">搜索</h2>
+    <label class="search-field"><%- icons.search %><span class="visually-hidden">关键词</span><input id="search-query" type="search" autocomplete="off" placeholder="搜索文章、课文、球队、日报" aria-controls="search-results" autofocus></label>
+    <button class="search-close mono" type="button" data-close-dialog aria-label="关闭搜索">Esc</button>
   </div>
-  <label class="search-label">关键词<input id="search-query" type="search" autocomplete="off" autofocus></label>
-  <div id="search-summary" role="status" tabindex="-1"></div>
-  <ol id="search-results"></ol>
-  <div id="search-pages" aria-label="搜索分页"></div>
+  <div id="search-summary" class="search-summary" role="status" tabindex="-1"></div>
+  <ol id="search-results" class="search-results" aria-label="搜索结果"></ol>
+  <div id="search-pages" class="search-pages" aria-label="搜索分页"></div>
+  <nav class="search-empty" data-search-empty aria-label="栏目入口">
+    <span class="ds-kicker">栏目</span>
+    <div><% shell.nav.forEach(link => { %><a href="<%= link.href %>"><%= link.name %></a><% }); %></div>
+  </nav>
+  <p class="search-hint mono" aria-hidden="true"><span>↑↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span></p>
 </dialog>
 <main id="main" tabindex="-1" class="<%= page.magazineStandalone ? 'standalone ' + section + '-standalone' : '' %>"><%- post ? body : magazine_body(body) %></main>
-<footer class="site-footer"><span>© 2026 Axtrivc</span> · <a href="/atom.xml">RSS</a> · <a href="https://github.com/Axtrivc">GitHub</a></footer>
-<% if (post || home) { %>
-<div class="mini-music<%= home ? ' mobile-only' : '' %>">
-  <div id="mini-player" class="mini-player" hidden>
-    <div class="dialog-bar"><strong>音乐</strong><button class="icon-button" type="button" aria-label="收起播放条" data-close-player>×</button></div>
-    <div data-spotify-player></div>
-    <a href="/music/">查看全部歌单 →</a>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="wordmark" href="/">Axtrivc<span class="wordmark-dot">.</span></a>
+      <p>西语课程、足球日报、小工具和歌单。</p>
+    </div>
+    <nav aria-labelledby="footer-sections"><h2 id="footer-sections" class="ds-kicker">栏目</h2><ul>
+      <% shell.nav.forEach(link => { %><li><a href="<%= link.href %>"><%= link.name %></a></li><% }); %>
+    </ul></nav>
+    <nav aria-labelledby="footer-feeds"><h2 id="footer-feeds" class="ds-kicker">订阅</h2><ul>
+      <li><a href="/atom.xml">原创 <span class="mono">atom.xml</span></a></li>
+      <li><a href="/football.xml">足球日报 <span class="mono">football.xml</span></a></li>
+    </ul></nav>
+    <nav aria-labelledby="footer-site"><h2 id="footer-site" class="ds-kicker">站点</h2><ul>
+      <li><a href="https://github.com/Axtrivc" rel="me">GitHub</a></li>
+      <li><a href="<%= shell.toolhub %>">ToolHub</a></li>
+      <li><a href="https://github.com/Axtrivc/Axtrivc.github.io">本站源码</a></li>
+    </ul></nav>
   </div>
-  <button class="icon-button music-button" type="button" aria-expanded="false" aria-controls="mini-player" aria-label="展开音乐播放条" data-mini-player>♪</button>
-</div>
-<% } %>
+  <div class="footer-base mono"><span>© 2026 Axtrivc</span><span>构建于 <time datetime="<%= shell.builtIso %>"><%= shell.built %></time> 北京时间</span></div>
+</footer>
+<aside id="mini-player" class="mini-player" aria-label="音乐播放条" hidden>
+  <div class="mini-player-bar"><span class="ds-kicker">正在播放 · 我的歌单</span><a href="/music/">全部歌单</a><button class="icon-button" type="button" aria-label="收起播放条" data-close-player><%- icons.close %></button></div>
+  <div data-spotify-player></div>
+</aside>
 </body>
 </html>

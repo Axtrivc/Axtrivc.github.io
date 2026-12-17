@@ -1,1 +1,19 @@
+<% if (page.type === 'categories' || page.type === 'tags') { const list = magazine_taxonomy(page.type); const own = list.filter(item => !item.auto); const auto = list.filter(item => item.auto); %>
+<section class="page-frame is-wide taxonomy-page">
+  <header class="page-head">
+    <span class="ds-kicker">索引</span>
+    <h1><%= magazine_title(page.title) %></h1>
+    <p class="page-lede"><%= page.type === 'tags' ? '按标签找文章。' : '按分类找文章。' %>只含自动日报的<%= page.type === 'tags' ? '标签' : '分类' %>排在后面，标「自动」。</p>
+  </header>
+  <% [['原创', own], ['自动日报', auto]].forEach(([label, items]) => { if (!items.length) return; %>
+  <section class="taxonomy-group" aria-label="<%= label %>">
+    <div class="ds-head"><h2><%= label %></h2><span class="mono"><%= items.length %> 个</span></div>
+    <ul class="taxonomy-list">
+      <% items.forEach(item => { %><li><a href="<%= item.href %>"><span class="taxonomy-name"><%= item.name %></span><span class="taxonomy-count mono"><%= item.auto ? item.count : item.own %></span><% if (item.auto) { %><span class="ds-pill is-outline">自动</span><% } else if (item.count > item.own) { %><span class="taxonomy-extra mono">+<%= item.count - item.own %> 日报</span><% } %></a></li><% }); %>
+    </ul>
+  </section>
+  <% }); %>
+</section>
+<% } else { %>
 <article class="page-frame prose"><h1><%= magazine_title(page.title) %></h1><%- page.content %></article>
+<% } %>

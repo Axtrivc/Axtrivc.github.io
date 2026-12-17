@@ -1,136 +1,75 @@
+/* ==========================================================================
+   设计令牌 · 设计系统 v1（refactor-2026-12）
+   只有工作流 A 修改本文件。新代码只用语义名（--bg、--fg、--line、--accent-fg…），
+   旧名（--paper、--ink、--rule、--quiet-text、--theme-* 等）在文末作为别名保留兼容，
+   全部指向语义令牌，不再单独取值。
+   基准：足球日报 v8 (.fd)。平面、2px 墨线分栏、等宽数字、一种强调色。
+   ========================================================================== */
+
+/* ---------- 纸面（浅色）：色值的唯一来源 ---------- */
 :root {
   color-scheme: light;
-  --paper: #f5f0e7;
-  --paper-2: #ece5d8;
-  --card: #faf7f1;
-  --ink: #1a1c24;
-  --ink-2: #5b5d66;
-  --ink-3: #8c8a86;
-  --rule: #ddd5c6;
-  --accent: #b4513a;
+
+  /* 河谷与夜空的固定色面，两种主题都不变 */
   --night: #0b1230;
   --deep: #060a1c;
   --dusk: #e9b9a6;
   --sun: #f4dcc0;
   --on-night: #f3ede4;
   --night-rule: rgb(255 255 255 / 12%);
-  --quiet-text: color-mix(in srgb, var(--ink-3) 62%, var(--ink));
-  --accent-text: color-mix(in srgb, var(--accent) 82%, var(--ink));
-  --on-accent: #fff;
-  --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
-  --sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-  --mono: "JetBrains Mono", "Microsoft YaHei", monospace;
-  --wordmark: "Instrument Serif", Georgia, serif;
-  --radius-lg: 22px;
-  --radius-md: 16px;
-  --radius-sm: 14px;
-  --pill: 99px;
-  --unit: 8px;
-  --gutter: 40px;
-  --header-h: 64px;
-  --hero-tail: 0px;
 
-  /* 课程和球队页面共享相同色面。 */
-  --bg-canvas: var(--paper);
-  --page-bg: var(--paper);
-  --theme-body: var(--paper);
-  --theme-card: var(--card);
-  --theme-border: var(--rule);
-  --theme-accent: var(--accent-text);
-  --theme-secondary: var(--ink-2);
-  --theme-heading: var(--ink);
-  --theme-text: var(--ink);
-  --theme-body-current: var(--paper);
-  --theme-card-current: var(--card);
-  --theme-accent-current: var(--accent-text);
-  --theme-border-current: var(--rule);
-  --theme-secondary-current: var(--ink-2);
-  --accent-button: var(--accent);
-  --accent-contrast: var(--on-accent);
-  --code-bg: var(--paper-2);
-}
-
-:root[data-theme-mode="dark"] {
-  color-scheme: dark;
-  --paper: #0e1326;
-  --paper-2: #11172d;
-  --card: #151b33;
-  --ink: #e9e4da;
-  --ink-2: #a6a39c;
-  --ink-3: #a6a39c;
-  --rule: #262d48;
-  --accent: #e9b9a6;
-  --quiet-text: var(--ink-3);
-  --accent-text: var(--accent);
-  --on-accent: var(--deep);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme-mode]) {
-    color-scheme: dark;
-    --paper: #0e1326;
-    --paper-2: #11172d;
-    --card: #151b33;
-    --ink: #e9e4da;
-    --ink-2: #a6a39c;
-    --ink-3: #a6a39c;
-    --rule: #262d48;
-    --accent: #e9b9a6;
-    --quiet-text: var(--ink-3);
-    --accent-text: var(--accent);
-    --on-accent: var(--deep);
-  }
-}
-
-@media (max-width: 767px) {
-  :root { --gutter: 20px; --header-h: 56px; }
-}
-
-/* ==========================================================================
-   设计系统 v1（refactor-2026-12）
-   语义层：新代码只用下面的名字，不再直接写 --paper / --ink / --rule 等原始色。
-   原始色和上方的旧别名（--theme-*、--bg-canvas 等）保留兼容，工作流 A 迁移完成后删除。
-   基准：足球日报 v8 (.fd)。平面、2px 墨线分栏、等宽数字、一种强调色。
-   ========================================================================== */
-:root {
   /* 表面 */
-  --bg: var(--paper);                 /* 页面底色 */
-  --bg-sunk: var(--paper-2);          /* 下沉区：代码块、输入框底、骨架屏 */
-  --bg-raised: var(--card);           /* 少量浮起面：弹窗、播放器、提示 */
-  --bg-inverse: var(--ink);           /* 反白块：完场胶囊实心、头版标签 */
-  --bg-hover: color-mix(in srgb, var(--ink) 5%, transparent);
-  --bg-press: color-mix(in srgb, var(--ink) 9%, transparent);
+  --bg: #f5f0e7;                      /* 页面底色 */
+  --bg-sunk: #ece5d8;                 /* 下沉区：代码块、输入框底、骨架屏 */
+  --bg-raised: #faf7f1;               /* 少量浮起面：弹窗、播放器、提示 */
+  --bg-inverse: #1a1c24;              /* 反白块：完场胶囊实心、头版标签 */
+  --bg-hover: color-mix(in srgb, var(--fg) 5%, transparent);
+  --bg-press: color-mix(in srgb, var(--fg) 9%, transparent);
   --scrim: color-mix(in srgb, var(--deep) 64%, transparent);
 
   /* 文字（均满足 AA，小字也可用） */
-  --fg: var(--ink);
-  --fg-2: var(--ink-2);               /* 次要正文、说明 */
+  --fg: #1a1c24;
+  --fg-2: #5b5d66;                    /* 次要正文、说明 */
   --fg-3: #66656a;                    /* 元信息、时间、角标 */
-  --fg-deco: var(--ink-3);            /* 仅装饰：分隔符、比分横线、占位图形，不承载文字 */
-  --fg-inverse: var(--paper);
+  --fg-deco: #8c8a86;                 /* 仅装饰：分隔符、比分横线、占位图形，不承载文字 */
+  --fg-inverse: var(--bg);
 
   /* 线 */
-  --line: var(--rule);                /* 1px 发丝线：行分隔 */
-  --line-soft: color-mix(in srgb, var(--rule) 60%, transparent);
-  --line-strong: var(--ink);          /* 2px 栏目顶线、表头下线 */
+  --line: #ddd5c6;                    /* 1px 发丝线：行分隔 */
+  --line-soft: color-mix(in srgb, var(--line) 60%, transparent);
+  --line-strong: var(--fg);           /* 2px 栏目顶线、表头下线 */
   --line-w: 1px;
   --line-w-strong: 2px;
 
   /* 强调色：全站只有这一种 */
-  --accent-fg: var(--accent-text);    /* 文字链接、编号、当前项 */
+  --accent: #b4513a;                  /* 色面：标签底、进度、下划线、焦点环 */
+  --accent-fg: color-mix(in srgb, var(--accent) 82%, var(--fg)); /* 文字：链接、编号、当前项 */
   --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
   --accent-line: color-mix(in srgb, var(--accent) 55%, transparent);
-  /* --accent（色面）与 --on-accent（色面上的字）沿用上方定义 */
+  --on-accent: #fff;
 
   /* 信号色：只表达状态，不做装饰 */
   --signal-live: #c31833;             /* 直播、红牌；作色面配白字 */
   --signal-live-fg: #b8141f;          /* 直播红作文字 */
+  --on-signal: #fff;                  /* 直播红、红牌色面上的字 */
   --signal-caution: #c8981c;          /* 黄牌、提醒；只作色面 */
   --signal-positive: #1f7a4a;         /* 胜、完成、在线 */
   --signal-negative: var(--signal-live-fg);
   --focus-ring: var(--accent);
 
-  /* 字体：沿用 --serif（标题）、--sans（正文与外来文字）、--mono（数字与角标）、--wordmark（字标） */
+  /* 滚动条：可见但淡 */
+  --scrollbar-thumb: color-mix(in srgb, var(--fg) 22%, transparent);
+  --scrollbar-thumb-hover: color-mix(in srgb, var(--fg) 38%, transparent);
+
+  /* 浏览器地址栏（同 --bg，供 meta theme-color 对照） */
+  --theme-color: #f5f0e7;
+
+  /* 字体：--serif（标题）、--sans（正文与外来文字）、--mono（数字与角标）、--wordmark（字标） */
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Microsoft YaHei", monospace;
+  --wordmark: "Instrument Serif", Georgia, serif;
+
   --fs-2xs: 10.5px;                   /* 等宽眉标、徽章，配 --track-eyebrow */
   --fs-xs: 12px;                      /* 元信息、胶囊、表头 */
   --fs-sm: 13px;                      /* 说明、图注、次要列表 */
@@ -161,6 +100,9 @@
   --sp-8: 64px;
   --sp-9: 96px;
   --section-gap: var(--sp-7);         /* 栏目之间 */
+  --gutter: 40px;
+  --header-h: 64px;
+  --hero-tail: 0px;
 
   /* 版心 */
   --w-prose: 680px;                   /* 长文 */
@@ -198,32 +140,115 @@
   --stagger: 40ms;                    /* 列表逐行延迟，最多 8 行 */
 }
 
+/* ---------- 夜色（深色） ----------
+   两处写法必须保持一致：手动夜色，和没有脚本时跟随系统。 */
 :root[data-theme-mode="dark"] {
-  --fg-3: #8f8d92;
+  color-scheme: dark;
+  --bg: #0e1326;
+  --bg-sunk: #11172d;
+  --bg-raised: #151b33;
+  --bg-inverse: #e9e4da;
+  --bg-hover: color-mix(in srgb, var(--fg) 6%, transparent);
+  --bg-press: color-mix(in srgb, var(--fg) 11%, transparent);
+  --fg: #e9e4da;
+  --fg-2: #a6a39c;                    /* 次要：7.3:1 */
+  --fg-3: #8f8d92;                    /* 三级：5.6:1，与 --fg-2 拉开一档 */
   --fg-deco: #5d6380;
-  --bg-hover: color-mix(in srgb, var(--ink) 6%, transparent);
-  --bg-press: color-mix(in srgb, var(--ink) 11%, transparent);
+  --line: #262d48;
+  --accent: #e9b9a6;
+  --accent-fg: var(--accent);
+  --on-accent: var(--deep);
   --signal-live: #c31833;
   --signal-live-fg: #ff6b6b;
   --signal-caution: #e3bb4f;
   --signal-positive: #6fbf8e;
-  --shadow-pop: 0 12px 40px rgb(0 0 0 / 45%), 0 0 0 1px var(--rule);
+  --scrollbar-thumb: color-mix(in srgb, var(--fg) 20%, transparent);
+  --scrollbar-thumb-hover: color-mix(in srgb, var(--fg) 34%, transparent);
+  --theme-color: #0e1326;
+  --shadow-pop: 0 12px 40px rgb(0 0 0 / 45%), 0 0 0 1px var(--line);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme-mode]) {
+    color-scheme: dark;
+    --bg: #0e1326;
+    --bg-sunk: #11172d;
+    --bg-raised: #151b33;
+    --bg-inverse: #e9e4da;
+    --bg-hover: color-mix(in srgb, var(--fg) 6%, transparent);
+    --bg-press: color-mix(in srgb, var(--fg) 11%, transparent);
+    --fg: #e9e4da;
+    --fg-2: #a6a39c;
     --fg-3: #8f8d92;
     --fg-deco: #5d6380;
-    --bg-hover: color-mix(in srgb, var(--ink) 6%, transparent);
-    --bg-press: color-mix(in srgb, var(--ink) 11%, transparent);
+    --line: #262d48;
+    --accent: #e9b9a6;
+    --accent-fg: var(--accent);
+    --on-accent: var(--deep);
     --signal-live: #c31833;
     --signal-live-fg: #ff6b6b;
     --signal-caution: #e3bb4f;
     --signal-positive: #6fbf8e;
-    --shadow-pop: 0 12px 40px rgb(0 0 0 / 45%), 0 0 0 1px var(--rule);
+    --scrollbar-thumb: color-mix(in srgb, var(--fg) 20%, transparent);
+    --scrollbar-thumb-hover: color-mix(in srgb, var(--fg) 34%, transparent);
+    --theme-color: #0e1326;
+    --shadow-pop: 0 12px 40px rgb(0 0 0 / 45%), 0 0 0 1px var(--line);
   }
+}
+
+@media (max-width: 767px) {
+  :root { --gutter: 20px; --header-h: 56px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms; --rise: 0px; --stagger: 0ms; }
+}
+
+/* ---------- 旧名兼容（只读别名，新代码不准再用） ----------
+   夜色里旧 --ink-3 曾与 --ink-2 同值，现在指向 --fg-3，三级文字恢复层次。
+   --theme-* / --bg-canvas 仍被课程页与球队页旧样式引用，等 B、C 迁移后删除。 */
+:root, :root[data-theme-mode="dark"] {
+  --paper: var(--bg);
+  --paper-2: var(--bg-sunk);
+  --card: var(--bg-raised);
+  --ink: var(--fg);
+  --ink-2: var(--fg-2);
+  --ink-3: var(--fg-deco);
+  --rule: var(--line);
+  --quiet-text: color-mix(in srgb, var(--fg-deco) 62%, var(--fg));
+  --accent-text: var(--accent-fg);
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 14px;
+  --pill: var(--r-pill);
+  --unit: 8px;
+  --bg-canvas: var(--bg);
+  --page-bg: var(--bg);
+  --theme-body: var(--bg);
+  --theme-card: var(--bg-raised);
+  --theme-border: var(--line);
+  --theme-accent: var(--accent-fg);
+  --theme-secondary: var(--fg-2);
+  --theme-heading: var(--fg);
+  --theme-text: var(--fg);
+  --theme-body-current: var(--bg);
+  --theme-card-current: var(--bg-raised);
+  --theme-accent-current: var(--accent-fg);
+  --theme-border-current: var(--line);
+  --theme-secondary-current: var(--fg-2);
+  --accent-button: var(--accent);
+  --accent-contrast: var(--on-accent);
+  --code-bg: var(--bg-sunk);
+}
+
+:root[data-theme-mode="dark"] {
+  --ink-3: var(--fg-3);
+  --quiet-text: var(--fg-3);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme-mode]) {
+    --ink-3: var(--fg-3);
+    --quiet-text: var(--fg-3);
+  }
 }
