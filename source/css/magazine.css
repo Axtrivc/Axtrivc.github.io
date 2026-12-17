@@ -782,3 +782,11 @@ dialog::backdrop { background: var(--scrim); }
   .motion-ready [data-reveal], .motion-ready [data-reveal] .ds-row { opacity: 1 !important; translate: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* 无脚本：弹窗类控件（搜索、主题、菜单、播放条）打不开，直接隐藏；手机端把栏目改成可横滑的一行 */
+@media (scripting: none) {
+  .search-pill, .desktop-theme, .menu-button, [data-mini-player], [data-theme-button] { display: none !important; }
+}
+@media (scripting: none) and (max-width: 767px) {
+  .nav-links { display: flex; margin-left: auto; gap: 14px; min-width: 0; overflow-x: auto; scrollbar-width: none; font-size: var(--fs-sm); }
+}
