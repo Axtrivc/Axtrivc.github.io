@@ -33,11 +33,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"ir\"动词yo的变位是？","options":["soy","voy","hago","vengo"],"answer":1,"explain":"ir的yo变位是voy"},
-        {"type":"fill","q":"\"tener\"的yo变位是？","answer":"tengo","explain":"tener→tengo(加g)"},
-        {"type":"choice","q":"\"poder\"的yo变位是？","options":["podo","puedo","podes","puedes"],"answer":1,"explain":"poder 词根 o→ue：puedo、puedes，nosotros 不变：podemos。"},
-        {"type":"fill","q":"\"hacer\"的yo变位是？","answer":"hago","explain":"hacer 的 yo 形式是 hago（c 变 g）。"},
-        {"type":"choice","q":"\"Estoy cansado\" 的意思是？","options":["我很饿","我很累","我很忙","我很高兴"],"answer":1,"explain":"estar + 形容词表示状态：estoy cansado（我累了）。"}
+        {"type":"choice","q":"“ir”动词yo的变位是？","options":["soy","voy","hago","vengo"],"answer":1,"explain":"ir的yo变位是voy"},
+        {"type":"fill","q":"“tener”的yo变位是？","answer":"tengo","explain":"tener→tengo(加g)"},
+        {"type":"choice","q":"“poder”的yo变位是？","options":["podo","puedo","podes","puedes"],"answer":1,"explain":"poder 词根 o→ue：puedo、puedes，nosotros 不变：podemos。"},
+        {"type":"fill","q":"“hacer”的yo变位是？","answer":"hago","explain":"hacer 的 yo 形式是 hago（c 变 g）。"},
+        {"type":"choice","q":"“Estoy cansado” 的意思是？","options":["我很饿","我很累","我很忙","我很高兴"],"answer":1,"explain":"estar + 形容词表示状态：estoy cansado（我累了）。"}
       ]
     },
     {
@@ -69,10 +69,10 @@ export default {
       },
       quiz: [
         {"type":"fill","q":"“比……更……”用西语怎么说？","answer":"más ... que","explain":"más + 形容词 + que：Madrid es más grande que Sevilla。","accept":["más que","más ... que","mas que"]},
-        {"type":"choice","q":"\"一样高\"用西语怎么说？","options":["más alta que","menos alta que","tan alta como","muy alta que"],"answer":2,"explain":"tan+形容词+como=一样..."},
+        {"type":"choice","q":"“一样高”用西语怎么说？","options":["más alta que","menos alta que","tan alta como","muy alta que"],"answer":2,"explain":"tan+形容词+como=一样..."},
         {"type":"choice","q":"“¿Cuánto cuesta?” 的意思是？","answer":1,"explain":"¿Cuánto cuesta? = 多少钱？","options":["几点了？","多少钱？","有多远？","要多久？"]},
-        {"type":"choice","q":"\"mejor\" 用的时候前面需要加 más 吗？","options":["需要","不需要，mejor本身是比较级","加不加都行","看情况"],"answer":1,"explain":"mejor/peor本身已经是bueno/malo的比较级"},
-        {"type":"choice","q":"\"tan inteligente como\" 的意思是？","options":["比...更聪明","不如...聪明","和...一样聪明","非常聪明"],"answer":2,"explain":"tan+adj+como=和...一样"}
+        {"type":"choice","q":"“mejor” 用的时候前面需要加 más 吗？","options":["需要","不需要，mejor本身是比较级","加不加都行","看情况"],"answer":1,"explain":"mejor/peor本身已经是bueno/malo的比较级"},
+        {"type":"choice","q":"“tan inteligente como” 的意思是？","options":["比...更聪明","不如...聪明","和...一样聪明","非常聪明"],"answer":2,"explain":"tan+adj+como=和...一样"}
       ]
     },
     {
@@ -103,11 +103,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"fill","q":"\"hablar\"的yo不定过去时是？","answer":"hablé","explain":"-ar动词→-é"},
+        {"type":"fill","q":"“hablar”的yo不定过去时是？","answer":"hablé","explain":"-ar动词→-é"},
         {"type":"choice","q":"“comer” 的 yo 不定过去时词尾是？","options":["-é","-í","-ó","-aste"],"answer":1,"explain":"-er、-ir 动词：-í、-iste、-ió、-imos、-ieron，如 comí、viví。"},
-        {"type":"fill","q":"\"hacer\"的él不定过去时是？","answer":"hizo","explain":"hacer 的第三人称单数是 hizo（c 变 z，保持读音）。"},
-        {"type":"choice","q":"\"fue\"可能是哪个动词的变位？","options":["hacer","ir或ser","tener","estar"],"answer":1,"explain":"ir 和 ser 的不定过去时同形：fui、fuiste、fue。"},
-        {"type":"fill","q":"\"去年\"用西语？","answer":"el año pasado","explain":"el año pasado=去年"}
+        {"type":"fill","q":"“hacer”的él不定过去时是？","answer":"hizo","explain":"hacer 的第三人称单数是 hizo（c 变 z，保持读音）。"},
+        {"type":"choice","q":"“fue”可能是哪个动词的变位？","options":["hacer","ir或ser","tener","estar"],"answer":1,"explain":"ir 和 ser 的不定过去时同形：fui、fuiste、fue。"},
+        {"type":"fill","q":"“去年”用西语？","answer":"el año pasado","explain":"el año pasado=去年"}
       ]
     },
     {
@@ -136,10 +136,10 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"hablaba\" 是什么时态？","options":["现在时","不定过去时","过去未完成时","将来时"],"answer":2,"explain":"-aba结尾=过去未完成时"},
-        {"type":"fill","q":"\"comer\"的yo过去未完成时是？","answer":"comía","explain":"-er/-ir动词→-ía"},
-        {"type":"choice","q":"\"Cuando era niño, jugaba...\" 中为什么用过去未完成时？","options":["因为hacer不规则","因为是过去的习惯","因为是昨天的动作","因为jugar以-ar结尾"],"answer":1,"explain":"小时候的习惯/状态用过去未完成时"},
-        {"type":"fill","q":"\"ser\"的yo过去未完成时是？","answer":"era","explain":"ser 的过去未完成时不规则：era、eras、era、éramos、erais、eran。"},
+        {"type":"choice","q":"“hablaba” 是什么时态？","options":["现在时","不定过去时","过去未完成时","将来时"],"answer":2,"explain":"-aba结尾=过去未完成时"},
+        {"type":"fill","q":"“comer”的yo过去未完成时是？","answer":"comía","explain":"-er/-ir动词→-ía"},
+        {"type":"choice","q":"“Cuando era niño, jugaba...” 中为什么用过去未完成时？","options":["因为hacer不规则","因为是过去的习惯","因为是昨天的动作","因为jugar以-ar结尾"],"answer":1,"explain":"小时候的习惯/状态用过去未完成时"},
+        {"type":"fill","q":"“ser”的yo过去未完成时是？","answer":"era","explain":"ser 的过去未完成时不规则：era、eras、era、éramos、erais、eran。"},
         {"type":"choice","q":"以下哪个更适合用过去未完成时？","options":["昨天我去了学校","我以前每天走路去学校","上周我买了一本书","去年我去了西班牙"],"answer":1,"explain":"每天...=习惯/重复=过去未完成时"}
       ]
     },
@@ -169,11 +169,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"Me gusta el café\" 中 me 是什么？","options":["直接宾语","间接宾语","主语","动词"],"answer":1,"explain":"gustar用间接宾语：me gusta=对我来说喜欢"},
-        {"type":"fill","q":"\"他看见我\"用西语？","answer":"Me ve","explain":"直接宾语代词 me 放在变位动词前。","accept":["Me ve"]},
-        {"type":"choice","q":"\"lo\" 替代的是什么？","options":["人(间接)","阳性单数事物(直接)","阴性复数","我们"],"answer":1,"explain":"lo=直接宾语，阳性单数"},
-        {"type":"fill","q":"\"我把它给他\"用西语？","answer":"Se lo doy","explain":"le + lo 变成 se lo，避免 le lo。","accept":["Se lo doy"]},
-        {"type":"choice","q":"\"¿Me puedes ayudar?\" 中 me 放在哪里？","options":["动词后面","动词前面","句末","任意位置"],"answer":1,"explain":"代词放在变位动词前面"}
+        {"type":"choice","q":"“Me gusta el café” 中 me 是什么？","options":["直接宾语","间接宾语","主语","动词"],"answer":1,"explain":"gustar用间接宾语：me gusta=对我来说喜欢"},
+        {"type":"fill","q":"“他看见我”用西语？","answer":"Me ve","explain":"直接宾语代词 me 放在变位动词前。","accept":["Me ve"]},
+        {"type":"choice","q":"“lo” 替代的是什么？","options":["人(间接)","阳性单数事物(直接)","阴性复数","我们"],"answer":1,"explain":"lo=直接宾语，阳性单数"},
+        {"type":"fill","q":"“我把它给他”用西语？","answer":"Se lo doy","explain":"le + lo 变成 se lo，避免 le lo。","accept":["Se lo doy"]},
+        {"type":"choice","q":"“¿Me puedes ayudar?” 中 me 放在哪里？","options":["动词后面","动词前面","句末","任意位置"],"answer":1,"explain":"代词放在变位动词前面"}
       ]
     },
     {
@@ -202,11 +202,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"fill","q":"\"hablar\"的yo将来时是？","answer":"hablaré","explain":"将来时规则：动词原形+ré"},
-        {"type":"choice","q":"口语中说\"我要去学习\"更常用哪个？","options":["Estudiaré","Voy a estudiar","Debo estudiar","Puedo estudiar"],"answer":1,"explain":"口语中ir a+inf.比将来时更常用"},
-        {"type":"fill","q":"\"tener\"的yo将来时是？","answer":"tendré","explain":"tener→tendr-(不规则)+ré"},
-        {"type":"choice","q":"\"hacer\"的将来时词根变化是？","options":["hac-","har-","haz-","hag-"],"answer":1,"explain":"hacer→har-(将来时不规则)"},
-        {"type":"fill","q":"\"下周\"用西语？","answer":"la próxima semana","explain":"la próxima semana，也可以说 la semana que viene。","accept":["la próxima semana","la semana que viene","proxima semana"]}
+        {"type":"fill","q":"“hablar”的yo将来时是？","answer":"hablaré","explain":"将来时规则：动词原形+ré"},
+        {"type":"choice","q":"口语中说“我要去学习”更常用哪个？","options":["Estudiaré","Voy a estudiar","Debo estudiar","Puedo estudiar"],"answer":1,"explain":"口语中ir a+inf.比将来时更常用"},
+        {"type":"fill","q":"“tener”的yo将来时是？","answer":"tendré","explain":"tener→tendr-(不规则)+ré"},
+        {"type":"choice","q":"“hacer”的将来时词根变化是？","options":["hac-","har-","haz-","hag-"],"answer":1,"explain":"hacer→har-(将来时不规则)"},
+        {"type":"fill","q":"“下周”用西语？","answer":"la próxima semana","explain":"la próxima semana，也可以说 la semana que viene。","accept":["la próxima semana","la semana que viene","proxima semana"]}
       ]
     },
     {
@@ -235,11 +235,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"Me duele la cabeza\" 的意思是？","options":["我头大","我头疼","我头秃","我头晕"],"answer":1,"explain":"Me duele la cabeza=我头疼"},
-        {"type":"fill","q":"\"我胃痛\"用西语？","answer":"Me duele el estómago","explain":"Me duele el estómago，或 Tengo dolor de estómago。","accept":["Me duele el estómago","Tengo dolor de estómago","me duele el estomago"]},
-        {"type":"choice","q":"\"Tengo fiebre\" 的意思是？","options":["我冷","我发烧了","我咳嗽","我感冒"],"answer":1,"explain":"tener fiebre=发烧"},
-        {"type":"fill","q":"\"我病了\"(男性说)用西语？","answer":"Estoy enfermo","explain":"estar + enfermo / enferma（男 / 女）。","accept":["Estoy enfermo"]},
-        {"type":"choice","q":"\"我腿疼\"应该用duelen还是duele？","options":["duele(pierna单数)","duelen(piernas复数)","都用","都不用"],"answer":1,"explain":"piernas是复数，所以用duelen"}
+        {"type":"choice","q":"“Me duele la cabeza” 的意思是？","options":["我头大","我头疼","我头秃","我头晕"],"answer":1,"explain":"Me duele la cabeza=我头疼"},
+        {"type":"fill","q":"“我胃痛”用西语？","answer":"Me duele el estómago","explain":"Me duele el estómago，或 Tengo dolor de estómago。","accept":["Me duele el estómago","Tengo dolor de estómago","me duele el estomago"]},
+        {"type":"choice","q":"“Tengo fiebre” 的意思是？","options":["我冷","我发烧了","我咳嗽","我感冒"],"answer":1,"explain":"tener fiebre=发烧"},
+        {"type":"fill","q":"“我病了”(男性说)用西语？","answer":"Estoy enfermo","explain":"estar + enfermo / enferma（男 / 女）。","accept":["Estoy enfermo"]},
+        {"type":"choice","q":"“我腿疼”应该用duelen还是duele？","options":["duele(pierna单数)","duelen(piernas复数)","都用","都不用"],"answer":1,"explain":"piernas是复数，所以用duelen"}
       ]
     },
     {

@@ -29,11 +29,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"Espero que ___\"后面用什么？","options":["不定式","虚拟式","直陈式","将来时"],"answer":1,"explain":"espero que+虚拟式"},
-        {"type":"fill","q":"\"hablar\"的yo虚拟式是？","answer":"hable","explain":"-ar→-e"},
-        {"type":"choice","q":"\"No creo que + sea\"中sea是？","options":["ser直陈式","ser虚拟式","ir虚拟式","ser将来时"],"answer":1,"explain":"否定的 creer 表示怀疑，后接虚拟式：No creo que sea verdad。"},
-        {"type":"fill","q":"\"comer\"的él虚拟式是？","answer":"coma","explain":"-er→-a"},
-        {"type":"choice","q":"\"Ojalá\"后面跟什么？","options":["直陈式","不定式","虚拟式","条件式"],"answer":2,"explain":"Ojalá+虚拟式"}
+        {"type":"choice","q":"“Espero que ___”后面用什么？","options":["不定式","虚拟式","直陈式","将来时"],"answer":1,"explain":"espero que+虚拟式"},
+        {"type":"fill","q":"“hablar”的yo虚拟式是？","answer":"hable","explain":"-ar→-e"},
+        {"type":"choice","q":"“No creo que + sea”中sea是？","options":["ser直陈式","ser虚拟式","ir虚拟式","ser将来时"],"answer":1,"explain":"否定的 creer 表示怀疑，后接虚拟式：No creo que sea verdad。"},
+        {"type":"fill","q":"“comer”的él虚拟式是？","answer":"coma","explain":"-er→-a"},
+        {"type":"choice","q":"“Ojalá”后面跟什么？","options":["直陈式","不定式","虚拟式","条件式"],"answer":2,"explain":"Ojalá+虚拟式"}
       ]
     },
     {
@@ -62,11 +62,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"hablaría\"是什么时态？","options":["过去时","将来时","条件式","虚拟式"],"answer":2,"explain":"条件式=would"},
-        {"type":"fill","q":"\"me gustaría\"意思是？","answer":"我想要","explain":"me gustaría = 我想（委婉）。","accept":["我想要","我想","我希望"]},
-        {"type":"choice","q":"\"Si tuviera dinero, ___\"后半句？","options":["compro","compraría","compré","voy a comprar"],"answer":1,"explain":"si + 虚拟式过去未完成时，主句用条件式：compraría。"},
-        {"type":"fill","q":"\"你应该休息\"：__ descansar.","answer":"deberías","explain":"debería=应该"},
-        {"type":"choice","q":"\"a menos que\"后面跟？","options":["直陈式","不定式","虚拟式","条件式"],"answer":2,"explain":"a menos que+虚拟式"}
+        {"type":"choice","q":"“hablaría”是什么时态？","options":["过去时","将来时","条件式","虚拟式"],"answer":2,"explain":"条件式=would"},
+        {"type":"fill","q":"“me gustaría”意思是？","answer":"我想要","explain":"me gustaría = 我想（委婉）。","accept":["我想要","我想","我希望"]},
+        {"type":"choice","q":"“Si tuviera dinero, ___”后半句？","options":["compro","compraría","compré","voy a comprar"],"answer":1,"explain":"si + 虚拟式过去未完成时，主句用条件式：compraría。"},
+        {"type":"fill","q":"“你应该休息”：__ descansar.","answer":"deberías","explain":"debería=应该"},
+        {"type":"choice","q":"“a menos que”后面跟？","options":["直陈式","不定式","虚拟式","条件式"],"answer":2,"explain":"a menos que+虚拟式"}
       ]
     },
     {
@@ -93,11 +93,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"fill","q":"\"ser\"的虚拟式yo是？","answer":"sea","explain":"ser→sea"},
-        {"type":"fill","q":"\"ir\"的虚拟式yo是？","answer":"vaya","explain":"ir→vaya"},
-        {"type":"fill","q":"\"saber\"的虚拟式yo是？","answer":"sepa","explain":"saber→sepa"},
-        {"type":"choice","q":"\"Dudo que ___\"后跟？","options":["直陈式","不定式","虚拟式","将来时"],"answer":2,"explain":"dudar que+虚拟式"},
-        {"type":"fill","q":"\"haber\"的虚拟式yo是？","answer":"haya","explain":"haber→haya"}
+        {"type":"fill","q":"“ser”的虚拟式yo是？","answer":"sea","explain":"ser→sea"},
+        {"type":"fill","q":"“ir”的虚拟式yo是？","answer":"vaya","explain":"ir→vaya"},
+        {"type":"fill","q":"“saber”的虚拟式yo是？","answer":"sepa","explain":"saber→sepa"},
+        {"type":"choice","q":"“Dudo que ___”后跟？","options":["直陈式","不定式","虚拟式","将来时"],"answer":2,"explain":"dudar que+虚拟式"},
+        {"type":"fill","q":"“haber”的虚拟式yo是？","answer":"haya","explain":"haber→haya"}
       ]
     },
     {
@@ -124,11 +124,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"que\"可以指代人还是物？","options":["只有人","只有物","人/物都可以","只有地点"],"answer":2,"explain":"que 最通用，人和物都可以指代。"},
-        {"type":"fill","q":"\"我住的城市\"：La ciudad __ vivo.","answer":"donde","explain":"donde=地点关系代词"},
-        {"type":"choice","q":"\"cuyo\"的意思是？","options":["谁","哪个","谁的","什么时候"],"answer":2,"explain":"cuyo=所属(谁的)"},
-        {"type":"fill","q":"\"所有你说的\"：Todo __ dijiste.","answer":"lo que","explain":"todo lo que"},
-        {"type":"choice","q":"\"quien\"只能指代？","options":["物","人","地点","时间"],"answer":1,"explain":"quien只能指人"}
+        {"type":"choice","q":"“que”可以指代人还是物？","options":["只有人","只有物","人/物都可以","只有地点"],"answer":2,"explain":"que 最通用，人和物都可以指代。"},
+        {"type":"fill","q":"“我住的城市”：La ciudad __ vivo.","answer":"donde","explain":"donde=地点关系代词"},
+        {"type":"choice","q":"“cuyo”的意思是？","options":["谁","哪个","谁的","什么时候"],"answer":2,"explain":"cuyo=所属(谁的)"},
+        {"type":"fill","q":"“所有你说的”：Todo __ dijiste.","answer":"lo que","explain":"todo lo que"},
+        {"type":"choice","q":"“quien”只能指代？","options":["物","人","地点","时间"],"answer":1,"explain":"quien只能指人"}
       ]
     },
     {
@@ -157,11 +157,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"fill","q":"\"hablar\"的yo现在完成时是？","answer":"he hablado","explain":"he+hablado"},
-        {"type":"choice","q":"\"¿Has ido alguna vez a España?\"意思是？","options":["你去过西班牙吗？","你要去西班牙吗？","你昨天去西班牙了吗？","你什么时候去西班牙？"],"answer":0,"explain":"alguna vez + 现在完成时 = 问经历：“去过吗”。"},
-        {"type":"fill","q":"\"我已经吃过了\"：Ya __ comido.","answer":"he","explain":"ya he comido"},
-        {"type":"choice","q":"\"Acabo de llegar\"意思是？","options":["我到达了很久","我刚刚到","我要到达","我到达不了"],"answer":1,"explain":"acabar de+inf.=刚刚…"},
-        {"type":"fill","q":"\"我学了三年西语\"：Llevo tres años __ español.","answer":"estudiando","explain":"llevar+gerundio"}
+        {"type":"fill","q":"“hablar”的yo现在完成时是？","answer":"he hablado","explain":"he+hablado"},
+        {"type":"choice","q":"“¿Has ido alguna vez a España?”意思是？","options":["你去过西班牙吗？","你要去西班牙吗？","你昨天去西班牙了吗？","你什么时候去西班牙？"],"answer":0,"explain":"alguna vez + 现在完成时 = 问经历：“去过吗”。"},
+        {"type":"fill","q":"“我已经吃过了”：Ya __ comido.","answer":"he","explain":"ya he comido"},
+        {"type":"choice","q":"“Acabo de llegar”意思是？","options":["我到达了很久","我刚刚到","我要到达","我到达不了"],"answer":1,"explain":"acabar de+inf.=刚刚…"},
+        {"type":"fill","q":"“我学了三年西语”：Llevo tres años __ español.","answer":"estudiando","explain":"llevar+gerundio"}
       ]
     },
     {
@@ -189,11 +189,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"sin embargo\"的意思？","options":["因为","然而","所以","而且"],"answer":1,"explain":"sin embargo=然而"},
-        {"type":"fill","q":"\"因此\"用西语？","answer":"por lo tanto","explain":"por lo tanto=因此"},
-        {"type":"choice","q":"\"ya que\"表示？","options":["转折","递进","因果(既然)","让步"],"answer":2,"explain":"ya que=既然"},
-        {"type":"fill","q":"\"由于\"用西语？","answer":"debido a","explain":"debido a=由于"},
-        {"type":"choice","q":"\"además de\"的意思？","options":["然而","由于","除了…还","因此"],"answer":2,"explain":"además de=除了…还"}
+        {"type":"choice","q":"“sin embargo”的意思？","options":["因为","然而","所以","而且"],"answer":1,"explain":"sin embargo=然而"},
+        {"type":"fill","q":"“因此”用西语？","answer":"por lo tanto","explain":"por lo tanto=因此"},
+        {"type":"choice","q":"“ya que”表示？","options":["转折","递进","因果(既然)","让步"],"answer":2,"explain":"ya que=既然"},
+        {"type":"fill","q":"“由于”用西语？","answer":"debido a","explain":"debido a=由于"},
+        {"type":"choice","q":"“además de”的意思？","options":["然而","由于","除了…还","因此"],"answer":2,"explain":"además de=除了…还"}
       ]
     },
     {
@@ -220,11 +220,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"fill","q":"\"hablar\"的yo过去完成时是？","answer":"había hablado","explain":"había+hablado"},
+        {"type":"fill","q":"“hablar”的yo过去完成时是？","answer":"había hablado","explain":"había+hablado"},
         {"type":"choice","q":"过去完成时表示什么？","options":["将来要做的","过去某时之前已完成的","现在的习惯","命令"],"answer":1,"explain":"had done"},
-        {"type":"fill","q":"\"comer\"的nosotros过去完成时是？","answer":"habíamos comido","explain":"habíamos+comido"},
-        {"type":"choice","q":"\"Cuando llegué, ya se había ido\"意思是？","options":["我到时他还没走","我到时他已经走了","我们同时到","他等我到"],"answer":1,"explain":"ya+过去完成时=已经…了"},
-        {"type":"fill","q":"\"vivir\"的ellos过去完成时是？","answer":"habían vivido","explain":"habían+vivido"}
+        {"type":"fill","q":"“comer”的nosotros过去完成时是？","answer":"habíamos comido","explain":"habíamos+comido"},
+        {"type":"choice","q":"“Cuando llegué, ya se había ido”意思是？","options":["我到时他还没走","我到时他已经走了","我们同时到","他等我到"],"answer":1,"explain":"ya+过去完成时=已经…了"},
+        {"type":"fill","q":"“vivir”的ellos过去完成时是？","answer":"habían vivido","explain":"habían+vivido"}
       ]
     },
     {
@@ -252,9 +252,9 @@ export default {
       },
       quiz: [
         {"type":"choice","q":"被动语态用什么动词？","options":["estar","ser","haber","tener"],"answer":1,"explain":"ser+过去分词=被动"},
-        {"type":"choice","q":"\"Se habla español aquí\"是什么结构？","options":["自反","se 被动","虚拟式","命令式"],"answer":1,"explain":"se + 第三人称动词构成被动，不说出执行者：Se habla español。"},
-        {"type":"fill","q":"\"América fue descubierta __ 1492.\"空格？","answer":"en","explain":"en+年份"},
-        {"type":"choice","q":"\"por\"在被动句中表示什么？","options":["原因","为了","被(执行者)","通过"],"answer":2,"explain":"por+人=被某人做"},
+        {"type":"choice","q":"“Se habla español aquí”是什么结构？","options":["自反","se 被动","虚拟式","命令式"],"answer":1,"explain":"se + 第三人称动词构成被动，不说出执行者：Se habla español。"},
+        {"type":"fill","q":"“América fue descubierta __ 1492.”空格？","answer":"en","explain":"en+年份"},
+        {"type":"choice","q":"“por”在被动句中表示什么？","options":["原因","为了","被(执行者)","通过"],"answer":2,"explain":"por+人=被某人做"},
         {"type":"fill","q":"“《堂吉诃德》是塞万提斯写的”：El Quijote fue escrito __ Cervantes.","answer":"por","explain":"被动句中用 por 引出动作执行者。"}
       ]
     }

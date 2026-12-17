@@ -27,10 +27,10 @@ export default {
         ]
       },
       quiz: [
-        {"type":"fill","q":"\"hablar\"的yo虚拟式过去未完成时是？","answer":"hablara","explain":"-ar→-ara"},
-        {"type":"choice","q":"\"Si fuera rico, compraría una casa\"是？","options":["真实条件","与现在事实相反的假设","过去事实","将来计划"],"answer":1,"explain":"si + 虚拟式过去未完成时 + 条件式：与现在事实相反或可能性很小。"},
-        {"type":"fill","q":"\"comer\"的él虚拟式过去未完成时是？","answer":"comiera","explain":"-er→-iera"},
-        {"type":"choice","q":"\"Como si tuviera\"中tuviera是什么？","options":["直陈式","虚拟式过去未完成时","不定式","将来时"],"answer":1,"explain":"como si+虚拟式过去未完成时=好像..."},
+        {"type":"fill","q":"“hablar”的yo虚拟式过去未完成时是？","answer":"hablara","explain":"-ar→-ara"},
+        {"type":"choice","q":"“Si fuera rico, compraría una casa”是？","options":["真实条件","与现在事实相反的假设","过去事实","将来计划"],"answer":1,"explain":"si + 虚拟式过去未完成时 + 条件式：与现在事实相反或可能性很小。"},
+        {"type":"fill","q":"“comer”的él虚拟式过去未完成时是？","answer":"comiera","explain":"-er→-iera"},
+        {"type":"choice","q":"“Como si tuviera”中tuviera是什么？","options":["直陈式","虚拟式过去未完成时","不定式","将来时"],"answer":1,"explain":"como si+虚拟式过去未完成时=好像..."},
         {"type":"choice","q":"“Ojalá lloviera” 中 lloviera 是什么形式？","answer":1,"explain":"ojalá + 虚拟式过去未完成时：表示不太可能实现的愿望。","options":["直陈式过去未完成时","虚拟式过去未完成时","条件式","虚拟式现在时"]}
       ]
     },
@@ -60,11 +60,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"Aunque llueva, iré\"中llueva为什么用虚拟式？","options":["因为 llover 不规则","因为表达的是假设","因为 aunque 后一律用虚拟式","因为主句是将来时"],"answer":1,"explain":"aunque + 虚拟式表示假设：即使下雨。说事实时用直陈式：Aunque llueve。"},
+        {"type":"choice","q":"“Aunque llueva, iré”中llueva为什么用虚拟式？","options":["因为 llover 不规则","因为表达的是假设","因为 aunque 后一律用虚拟式","因为主句是将来时"],"answer":1,"explain":"aunque + 虚拟式表示假设：即使下雨。说事实时用直陈式：Aunque llueve。"},
         {"type":"fill","q":"“不管多么努力”的开头用西语怎么说？","answer":"por mucho que","explain":"por mucho que / por más que + 虚拟式。","accept":["por mucho que","por más que","por mas que"]},
-        {"type":"choice","q":"\"cuando llegues\"中llegues是？","options":["直陈式","虚拟式","不定式","命令式"],"answer":1,"explain":"cuando+虚拟式=当你(将来)...时"},
-        {"type":"fill","q":"\"sea como sea\"意思是？","answer":"无论如何","explain":"sea como sea = 无论如何。","accept":["无论如何","不管怎样","不管怎么样"]},
-        {"type":"choice","q":"\"en caso de que\"后面跟？","options":["直陈式","不定式","虚拟式","条件式"],"answer":2,"explain":"en caso de que+虚拟式=万一"}
+        {"type":"choice","q":"“cuando llegues”中llegues是？","options":["直陈式","虚拟式","不定式","命令式"],"answer":1,"explain":"cuando+虚拟式=当你(将来)...时"},
+        {"type":"fill","q":"“sea como sea”意思是？","answer":"无论如何","explain":"sea como sea = 无论如何。","accept":["无论如何","不管怎样","不管怎么样"]},
+        {"type":"choice","q":"“en caso de que”后面跟？","options":["直陈式","不定式","虚拟式","条件式"],"answer":2,"explain":"en caso de que+虚拟式=万一"}
       ]
     },
     {
@@ -91,11 +91,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"He ido a España\" 用了哪种时态？","options":["不定过去时","现在完成时","过去未完成时","过去完成时"],"answer":1,"explain":"He ido=现在完成时(haber的现在时+过去分词)"},
+        {"type":"choice","q":"“He ido a España” 用了哪种时态？","options":["不定过去时","现在完成时","过去未完成时","过去完成时"],"answer":1,"explain":"He ido=现在完成时(haber的现在时+过去分词)"},
         {"type":"choice","q":"“去年我去了西班牙”用哪种过去时？","answer":1,"explain":"el año pasado 是已经结束的明确时间，用不定过去时：El año pasado fui a España。","options":["现在完成时","不定过去时","过去未完成时","过去完成时"]},
-        {"type":"choice","q":"\"Cuando era niño, jugaba\" 用了哪种时态？","options":["不定过去时","现在完成时","过去未完成时","将来时"],"answer":2,"explain":"小时候的习惯/状态→过去未完成时"},
+        {"type":"choice","q":"“Cuando era niño, jugaba” 用了哪种时态？","options":["不定过去时","现在完成时","过去未完成时","将来时"],"answer":2,"explain":"小时候的习惯/状态→过去未完成时"},
         {"type":"choice","q":"“Cuando llegué, ya se había ido” 中 se había ido 是什么时态？","answer":3,"explain":"había + 过去分词 = 过去完成时，表示“过去的过去”。","options":["现在完成时","不定过去时","过去未完成时","过去完成时"]},
-        {"type":"choice","q":"\"Todavía no he comido\" 的意思是？","options":["我还没吃","我已经吃了","我正在吃","我不想吃"],"answer":0,"explain":"todavía no+现在完成时=还没..."}
+        {"type":"choice","q":"“Todavía no he comido” 的意思是？","options":["我还没吃","我已经吃了","我正在吃","我不想吃"],"answer":0,"explain":"todavía no+现在完成时=还没..."}
       ]
     },
     {
@@ -124,11 +124,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"En mi opinión\" 的意思是？","options":["说实话","在我看来","顺便说说","突然想起"],"answer":1,"explain":"En mi opinión=在我看来/我的观点是"},
-        {"type":"fill","q":"\"你认为呢？\"用西语？","answer":"¿Qué opinas?","explain":"opinar = 认为；也可以说 ¿Qué piensas?","accept":["¿Qué opinas?","¿Qué piensas?","¿Tú qué opinas?","que opinas"]},
-        {"type":"choice","q":"\"No creo que...\" 后面跟什么？","options":["直陈式","虚拟式","不定式","条件式"],"answer":1,"explain":"否定形式的creer/opinar后用虚拟式"},
-        {"type":"fill","q":"\"一方面...另一方面...\"用西语？","answer":"Por un lado... por otro lado...","explain":"por un lado…, por otro (lado)… 是论证常用的过渡。","accept":["Por un lado… por otro lado…","por un lado por otro lado","por un lado por otro"]},
-        {"type":"choice","q":"\"Tienes razón\" 的意思是？","options":["你错了吗","你有道理","你认识路吗","你忙吗"],"answer":1,"explain":"tener razón=有道理/对的"}
+        {"type":"choice","q":"“En mi opinión” 的意思是？","options":["说实话","在我看来","顺便说说","突然想起"],"answer":1,"explain":"En mi opinión=在我看来/我的观点是"},
+        {"type":"fill","q":"“你认为呢？”用西语？","answer":"¿Qué opinas?","explain":"opinar = 认为；也可以说 ¿Qué piensas?","accept":["¿Qué opinas?","¿Qué piensas?","¿Tú qué opinas?","que opinas"]},
+        {"type":"choice","q":"“No creo que...” 后面跟什么？","options":["直陈式","虚拟式","不定式","条件式"],"answer":1,"explain":"否定形式的creer/opinar后用虚拟式"},
+        {"type":"fill","q":"“一方面...另一方面...”用西语？","answer":"Por un lado... por otro lado...","explain":"por un lado…, por otro (lado)… 是论证常用的过渡。","accept":["Por un lado… por otro lado…","por un lado por otro lado","por un lado por otro"]},
+        {"type":"choice","q":"“Tienes razón” 的意思是？","options":["你错了吗","你有道理","你认识路吗","你忙吗"],"answer":1,"explain":"tener razón=有道理/对的"}
       ]
     },
     {
@@ -157,11 +157,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"Lo que quiero\" 中 lo que 指代什么？","options":["特定名词","前面的句子/抽象概念","一个人","一个地方"],"answer":1,"explain":"lo que=无先行词的关系代词，指代前面内容或抽象概念"},
-        {"type":"fill","q":"\"...的地方\"用西语关系代词？","answer":"donde","explain":"donde=地点关系代词"},
-        {"type":"choice","q":"\"cuyo\" 后面的名词要怎样？","options":["加冠词","保持性数一致","用复数","用虚拟式"],"answer":1,"explain":"cuyo与后面名词保持性数一致：cuyo hermano(阳)/cuya hermana(阴)"},
-        {"type":"fill","q":"\"无论谁\"用西语？","answer":"quienquiera que","explain":"quienquiera que+虚拟式=无论谁"},
-        {"type":"choice","q":"\"el cual\" 比 \"que\" 多了什么特点？","options":["不能指人","有性数变化，可以接在介词后","只能指物","更口语化"],"answer":1,"explain":"el cual 随先行词变化（la cual、los cuales……），常接在介词后，语体更正式。"}
+        {"type":"choice","q":"“Lo que quiero” 中 lo que 指代什么？","options":["特定名词","前面的句子/抽象概念","一个人","一个地方"],"answer":1,"explain":"lo que=无先行词的关系代词，指代前面内容或抽象概念"},
+        {"type":"fill","q":"“...的地方”用西语关系代词？","answer":"donde","explain":"donde=地点关系代词"},
+        {"type":"choice","q":"“cuyo” 后面的名词要怎样？","options":["加冠词","保持性数一致","用复数","用虚拟式"],"answer":1,"explain":"cuyo与后面名词保持性数一致：cuyo hermano(阳)/cuya hermana(阴)"},
+        {"type":"fill","q":"“无论谁”用西语？","answer":"quienquiera que","explain":"quienquiera que+虚拟式=无论谁"},
+        {"type":"choice","q":"“el cual” 比 “que” 多了什么特点？","options":["不能指人","有性数变化，可以接在介词后","只能指物","更口语化"],"answer":1,"explain":"el cual 随先行词变化（la cual、los cuales……），常接在介词后，语体更正式。"}
       ]
     },
     {
@@ -191,11 +191,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"fill","q":"\"hablar\"的tú命令式(肯定)是？","answer":"habla","explain":"tú 的肯定命令式与陈述式第三人称单数同形：habla、come、vive。"},
-        {"type":"choice","q":"否定命令式\"No hables\"中hables是什么？","options":["直陈式","虚拟式现在时","不定式","命令式"],"answer":1,"explain":"否定命令=No+虚拟式现在时"},
-        {"type":"fill","q":"\"ir\"的usted命令式是？","answer":"vaya","explain":"ir→vaya(不规则usted命令式)"},
-        {"type":"choice","q":"\"Dime\" 中代词me在什么位置？","options":["动词前面","动词后面连写","句末","任意位置"],"answer":1,"explain":"肯定命令式中代词在动词后连写：di+me→dime"},
-        {"type":"fill","q":"\"你别吃\"用西语？","answer":"No comas","explain":"no + 虚拟式现在时：comer → no comas。","accept":["No comas"]}
+        {"type":"fill","q":"“hablar”的tú命令式(肯定)是？","answer":"habla","explain":"tú 的肯定命令式与陈述式第三人称单数同形：habla、come、vive。"},
+        {"type":"choice","q":"否定命令式“No hables”中hables是什么？","options":["直陈式","虚拟式现在时","不定式","命令式"],"answer":1,"explain":"否定命令=No+虚拟式现在时"},
+        {"type":"fill","q":"“ir”的usted命令式是？","answer":"vaya","explain":"ir→vaya(不规则usted命令式)"},
+        {"type":"choice","q":"“Dime” 中代词me在什么位置？","options":["动词前面","动词后面连写","句末","任意位置"],"answer":1,"explain":"肯定命令式中代词在动词后连写：di+me→dime"},
+        {"type":"fill","q":"“你别吃”用西语？","answer":"No comas","explain":"no + 虚拟式现在时：comer → no comas。","accept":["No comas"]}
       ]
     },
     {
@@ -228,11 +228,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"fill","q":"\"想念\"用西语习语？","answer":"echar de menos","explain":"echar de menos（西班牙常用），拉美多说 extrañar。","accept":["echar de menos","extrañar"]},
-        {"type":"choice","q":"\"valer la pena\" 的意思是？","options":["很贵","没有价值","值得","浪费时间"],"answer":2,"explain":"valer la pena=值得(做某事)"},
-        {"type":"fill","q":"\"达成一致\"用西语？","answer":"ponerse de acuerdo","explain":"ponerse de acuerdo con alguien=与某人达成一致"},
-        {"type":"choice","q":"\"Me di cuenta\" 的意思是？","options":["我跑了","我意识到了","我睡着了","我起床了"],"answer":1,"explain":"darse cuenta de=意识到"},
-        {"type":"fill","q":"\"总而言之\"用西语？","answer":"en resumidas cuentas","explain":"en resumidas cuentas=总而言之/简而言之"}
+        {"type":"fill","q":"“想念”用西语习语？","answer":"echar de menos","explain":"echar de menos（西班牙常用），拉美多说 extrañar。","accept":["echar de menos","extrañar"]},
+        {"type":"choice","q":"“valer la pena” 的意思是？","options":["很贵","没有价值","值得","浪费时间"],"answer":2,"explain":"valer la pena=值得(做某事)"},
+        {"type":"fill","q":"“达成一致”用西语？","answer":"ponerse de acuerdo","explain":"ponerse de acuerdo con alguien=与某人达成一致"},
+        {"type":"choice","q":"“Me di cuenta” 的意思是？","options":["我跑了","我意识到了","我睡着了","我起床了"],"answer":1,"explain":"darse cuenta de=意识到"},
+        {"type":"fill","q":"“总而言之”用西语？","answer":"en resumidas cuentas","explain":"en resumidas cuentas=总而言之/简而言之"}
       ]
     },
     {
@@ -262,10 +262,10 @@ export default {
       },
       quiz: [
         {"type":"fill","q":"正式信函结尾常用的“此致”用西语怎么说？","answer":"Atentamente","explain":"Atentamente 是最常见的正式结尾。"},
-        {"type":"choice","q":"\"Le escribo para...\" 用了哪种人称？","options":["tú(你)","usted(您)","nosotros(我们)","ellos(他们)"],"answer":1,"explain":"le 是 usted 的间接宾语代词，用于正式场合。"},
+        {"type":"choice","q":"“Le escribo para...” 用了哪种人称？","options":["tú(你)","usted(您)","nosotros(我们)","ellos(他们)"],"answer":1,"explain":"le 是 usted 的间接宾语代词，用于正式场合。"},
         {"type":"fill","q":"“随信附上”用西语形容词怎么说？","answer":"adjunto","explain":"adjunto/a：Adjunto mi currículum（随信附上我的简历）。","accept":["adjunto","adjunta"]},
-        {"type":"choice","q":"\"Saludos cordiales\" 的意思是？","options":["你好","诚挚问候","谢谢","再见"],"answer":1,"explain":"Saludos cordiales=诚挚问候(正式邮件结尾)"},
-        {"type":"fill","q":"\"尊敬的加西亚女士\"用西语开头？","answer":"Estimada Sra. García","explain":"Estimada Sra. + 姓氏，后面加冒号。","accept":["Estimada Sra. García","Estimada señora García"]}
+        {"type":"choice","q":"“Saludos cordiales” 的意思是？","options":["你好","诚挚问候","谢谢","再见"],"answer":1,"explain":"Saludos cordiales=诚挚问候(正式邮件结尾)"},
+        {"type":"fill","q":"“尊敬的加西亚女士”用西语开头？","answer":"Estimada Sra. García","explain":"Estimada Sra. + 姓氏，后面加冒号。","accept":["Estimada Sra. García","Estimada señora García"]}
       ]
     }
   ]

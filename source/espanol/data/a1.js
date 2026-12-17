@@ -62,13 +62,13 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"字母 H 在西语中如何发音？","options":["像英语h","不发音（哑音）","像j一样","像中文喝"],"answer":1,"explain":"H永远不发音，是哑音字母。"},
-        {"type":"choice","q":"\"Ñ\" 发音最接近中文哪个声母？","options":["n(呢)","ny(妮)","ng(昂)","m(嗯)"],"answer":1,"explain":"ñ 读 /ɲ/，接近“尼”的声母，如 niño、España。"},
+        {"type":"choice","q":"字母 H 在西语中如何发音？","options":["像英语的 h","不发音（哑音）","像 j 一样","像中文的“喝”"],"answer":1,"explain":"h 永远不发音，是哑音字母。"},
+        {"type":"choice","q":"ñ 的发音最接近中文哪个声母？","options":["n（呢）","ny（妮）","ng（昂）","m（嗯）"],"answer":1,"explain":"ñ 读 /ɲ/，接近“尼”的声母，如 niño、España。"},
         {"type":"fill","q":"西语有几个元音字母？（填数字）","answer":"5","explain":"a, e, i, o, u 五个元音。"},
         {"type":"choice","q":"字母 C 在 e/i 前面发什么音？","options":["/k/","/θ/或/s/","/g/","/x/"],"answer":1,"explain":"c 在 e、i 前，西班牙读 /θ/，拉美读 /s/；在 a、o、u 前读 /k/。"},
         {"type":"choice","q":"vino 里的 v 怎么读？","options":["像英语 v，咬下唇","和 b 一样，读 /b/","不发音","像 f"],"answer":1,"explain":"西班牙语里 b 和 v 读音相同，都不咬下唇。"},
-        {"type":"choice","q":"\"gracias\" 的意思是？","options":["你好","再见","谢谢","请"],"answer":2,"explain":"gracias = 谢谢。"},
-        {"type":"fill","q":"\"再见\"用西语怎么说？","answer":"adiós","explain":"adiós = 再见。"}
+        {"type":"choice","q":"“gracias” 的意思是？","options":["你好","再见","谢谢","请"],"answer":2,"explain":"gracias = 谢谢。"},
+        {"type":"fill","q":"“再见”用西语怎么说？","answer":"adiós","explain":"adiós = 再见。"}
       ]
     },
     {
@@ -110,12 +110,12 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"Me llamo\" 的意思是？","options":["我来自...","我叫...","我有...","我是..."],"answer":1,"explain":"llamarse 字面是“自己被叫作”，me llamo 就是“我叫……”。"},
-        {"type":"choice","q":"\"ser\"动词yo的变位是？","options":["eres","es","soy","somos"],"answer":2,"explain":"yo soy = 我是"},
-        {"type":"fill","q":"用西语说\"我来自中国\"：Soy __ China.","answer":"de","explain":"Soy de China，de表示来自。"},
-        {"type":"choice","q":"如何问\"你来自哪里\"？","options":["¿Cómo estás?","¿De dónde eres?","¿Cuántos años tienes?","¿Cómo te llamas?"],"answer":1,"explain":"¿De dónde eres? = 你来自哪里？"},
-        {"type":"fill","q":"\"很高兴认识你\"（男性说）","answer":"encantado","explain":"男性说 encantado，女性说 encantada。","accept":["encantado"]},
-        {"type":"choice","q":"\"Tengo 20 años\" 的意思是？","options":["我有20个东西","我想要20岁","我20岁","我是20岁"],"answer":2,"explain":"西语用 tener（有）表达年龄：tengo 20 años，字面是“我有 20 岁”。"}
+        {"type":"choice","q":"“Me llamo” 的意思是？","options":["我来自...","我叫...","我有...","我是..."],"answer":1,"explain":"llamarse 字面是“自己被叫作”，me llamo 就是“我叫……”。"},
+        {"type":"choice","q":"“ser”动词yo的变位是？","options":["eres","es","soy","somos"],"answer":2,"explain":"yo soy = 我是"},
+        {"type":"fill","q":"用西语说“我来自中国”：Soy __ China.","answer":"de","explain":"Soy de China，de表示来自。"},
+        {"type":"choice","q":"如何问“你来自哪里”？","options":["¿Cómo estás?","¿De dónde eres?","¿Cuántos años tienes?","¿Cómo te llamas?"],"answer":1,"explain":"¿De dónde eres? = 你来自哪里？"},
+        {"type":"fill","q":"“很高兴认识你”（男性说）","answer":"encantado","explain":"男性说 encantado，女性说 encantada。","accept":["encantado"]},
+        {"type":"choice","q":"“Tengo 20 años” 的意思是？","options":["我有20个东西","我想要20岁","我20岁","我是20岁"],"answer":2,"explain":"西语用 tener（有）表达年龄：tengo 20 años，字面是“我有 20 岁”。"}
       ]
     },
     {
@@ -152,12 +152,12 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"Son las cinco\" 意思是？","options":["五月","五号","五点钟","五岁"],"answer":2,"explain":"Son las + 数字 = ...点钟"},
+        {"type":"choice","q":"“Son las cinco” 意思是？","options":["五月","五号","五点钟","五岁"],"answer":2,"explain":"Son las + 数字 = ...点钟"},
         {"type":"fill","q":"星期一用西语怎么说？","answer":"lunes","explain":"lunes。西语的星期首字母小写。"},
-        {"type":"choice","q":"\"¿Qué hora es?\" 的意思？","options":["今天几号","现在几点","你几岁","你叫什么"],"answer":1,"explain":"¿Qué hora es? = 现在几点？"},
-        {"type":"choice","q":"\"cien\" 是多少？","options":["10","20","100","1000"],"answer":2,"explain":"cien=100，diez=10，mil=1000"},
+        {"type":"choice","q":"“¿Qué hora es?” 的意思？","options":["今天几号","现在几点","你几岁","你叫什么"],"answer":1,"explain":"¿Qué hora es? = 现在几点？"},
+        {"type":"choice","q":"“cien” 是多少？","options":["10","20","100","1000"],"answer":2,"explain":"cien=100，diez=10，mil=1000"},
         {"type":"fill","q":"一月份用西语怎么说？","answer":"enero","explain":"enero(1月) febrero(2月) marzo(3月)..."},
-        {"type":"choice","q":"\"Son las tres y cuarto\" 是几点？","options":["3:04","3:15","3:25","3:30"],"answer":1,"explain":"y cuarto 是“一刻”，即 15 分；y media 是“半”。"}
+        {"type":"choice","q":"“Son las tres y cuarto” 是几点？","options":["3:04","3:15","3:25","3:30"],"answer":1,"explain":"y cuarto 是“一刻”，即 15 分；y media 是“半”。"}
       ]
     },
     {
@@ -199,12 +199,12 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"hermano\" 的阴性形式是？","options":["hermano","hermana","hermanas","hermanita"],"answer":1,"explain":"-o结尾变-a：hermano → hermana"},
-        {"type":"fill","q":"\"祖母\"用西语怎么说？","answer":"la abuela","explain":"el abuelo（祖父）/ la abuela（祖母）。","accept":["la abuela","abuela"]},
-        {"type":"choice","q":"\"alto\" 的阴性形式是？","options":["alto","alta","altoa","altos"],"answer":1,"explain":"-o结尾形容词阴性变-a"},
-        {"type":"choice","q":"\"¿Tienes hermanos?\" 的意思是？","options":["你叫什么","你多大了","你有兄弟姐妹吗","你住哪里"],"answer":2,"explain":"¿Tienes...? = 你有...吗？"},
-        {"type":"choice","q":"\"inteligente\" 有阴性变化吗？","options":["有，inteligenta","有，inteligento","没有，不变","有，inteligentea"],"answer":2,"explain":"-e结尾的形容词阴阳性相同"},
-        {"type":"fill","q":"\"好看的\"男性形式用西语怎么说？","answer":"guapo","explain":"guapo(男) / guapa(女)"}
+        {"type":"choice","q":"“hermano” 的阴性形式是？","options":["hermano","hermana","hermanas","hermanita"],"answer":1,"explain":"-o结尾变-a：hermano → hermana"},
+        {"type":"fill","q":"“祖母”用西语怎么说？","answer":"la abuela","explain":"el abuelo（祖父）/ la abuela（祖母）。","accept":["la abuela","abuela"]},
+        {"type":"choice","q":"“alto” 的阴性形式是？","options":["alto","alta","altoa","altos"],"answer":1,"explain":"-o结尾形容词阴性变-a"},
+        {"type":"choice","q":"“¿Tienes hermanos?” 的意思是？","options":["你叫什么","你多大了","你有兄弟姐妹吗","你住哪里"],"answer":2,"explain":"¿Tienes...? = 你有...吗？"},
+        {"type":"choice","q":"“inteligente” 有阴性变化吗？","options":["有，inteligenta","有，inteligento","没有，不变","有，inteligentea"],"answer":2,"explain":"-e结尾的形容词阴阳性相同"},
+        {"type":"fill","q":"“好看的”男性形式用西语怎么说？","answer":"guapo","explain":"guapo(男) / guapa(女)"}
       ]
     },
     {
@@ -244,11 +244,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"Me gusta el café\" 的意思是？","options":["我不喜欢咖啡","我喜欢咖啡","咖啡在喝我","我有一杯咖啡"],"answer":1,"explain":"me gusta = 我喜欢"},
-        {"type":"choice","q":"说\"我喜欢狗(复数)\"用哪个？","options":["Me gusta el perro","Me gustan los perros","Me gusta perros","Me gustan perro"],"answer":1,"explain":"复数名词用gustan，且需加定冠词los"},
-        {"type":"fill","q":"\"午餐\"用西语怎么说？","answer":"el almuerzo","explain":"午餐是 el almuerzo，西班牙也常说 la comida。","accept":["el almuerzo","almuerzo","la comida","comida"]},
-        {"type":"choice","q":"\"¿Qué van a tomar?\" 在餐厅意思是？","options":["你们要去哪里","你们想喝/吃什么","你们几点到","你们是谁"],"answer":1,"explain":"tomar在此语境=点餐/吃喝"},
-        {"type":"fill","q":"\"Una cerveza, __ favor.\" 空格填什么？","answer":"por","explain":"por favor = 请"}
+        {"type":"choice","q":"“Me gusta el café” 的意思是？","options":["我不喜欢咖啡","我喜欢咖啡","咖啡在喝我","我有一杯咖啡"],"answer":1,"explain":"me gusta = 我喜欢"},
+        {"type":"choice","q":"说“我喜欢狗(复数)”用哪个？","options":["Me gusta el perro","Me gustan los perros","Me gusta perros","Me gustan perro"],"answer":1,"explain":"复数名词用gustan，且需加定冠词los"},
+        {"type":"fill","q":"“午餐”用西语怎么说？","answer":"el almuerzo","explain":"午餐是 el almuerzo，西班牙也常说 la comida。","accept":["el almuerzo","almuerzo","la comida","comida"]},
+        {"type":"choice","q":"“¿Qué van a tomar?” 在餐厅意思是？","options":["你们要去哪里","你们想喝/吃什么","你们几点到","你们是谁"],"answer":1,"explain":"tomar在此语境=点餐/吃喝"},
+        {"type":"fill","q":"“Una cerveza, __ favor.” 空格填什么？","answer":"por","explain":"por favor = 请"}
       ]
     },
     {
@@ -281,12 +281,12 @@ export default {
         ]
       },
       quiz: [
-        {"type":"fill","q":"\"hablar\"的yo变位是？","answer":"hablo","explain":"-ar动词：去-ar加-o"},
-        {"type":"choice","q":"\"comer\"的nosotros变位是？","options":["comes","come","comemos","comen"],"answer":2,"explain":"-er动词nosotros：-emos"},
-        {"type":"fill","q":"\"vivir\"的tú变位是？","answer":"vives","explain":"-ir动词tú：-es"},
-        {"type":"choice","q":"\"habláis\" 是哪个人称？","options":["yo","nosotros","vosotros","ellos"],"answer":2,"explain":"-áis是vosotros(你们)的-ar动词结尾"},
-        {"type":"choice","q":"\"escribir\" 属于哪类动词？","options":["-ar动词","-er动词","-ir动词","不规则动词"],"answer":2,"explain":"escribir以-ir结尾，是-ir规则动词"},
-        {"type":"fill","q":"\"我们学习\"用西语？","answer":"estudiamos","explain":"estudiar是-ar动词，nosotros加-amos"}
+        {"type":"fill","q":"“hablar”的yo变位是？","answer":"hablo","explain":"-ar动词：去-ar加-o"},
+        {"type":"choice","q":"“comer”的nosotros变位是？","options":["comes","come","comemos","comen"],"answer":2,"explain":"-er动词nosotros：-emos"},
+        {"type":"fill","q":"“vivir”的tú变位是？","answer":"vives","explain":"-ir动词tú：-es"},
+        {"type":"choice","q":"“habláis” 是哪个人称？","options":["yo","nosotros","vosotros","ellos"],"answer":2,"explain":"-áis是vosotros(你们)的-ar动词结尾"},
+        {"type":"choice","q":"“escribir” 属于哪类动词？","options":["-ar动词","-er动词","-ir动词","不规则动词"],"answer":2,"explain":"escribir以-ir结尾，是-ir规则动词"},
+        {"type":"fill","q":"“我们学习”用西语？","answer":"estudiamos","explain":"estudiar是-ar动词，nosotros加-amos"}
       ]
     },
     {
@@ -318,11 +318,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"fill","q":"\"...在哪里？\"用西语？","answer":"¿Dónde está?","explain":"¿Dónde está…? = ……在哪里？","accept":["¿Dónde está?","donde esta"]},
-        {"type":"choice","q":"\"Gira a la derecha\" 的意思是？","options":["往左转","直走","往右转","后退"],"answer":2,"explain":"a la derecha=往右"},
-        {"type":"fill","q":"\"直走\"用西语？","answer":"Sigue todo recto","explain":"todo recto = 一直往前；sigue 是“继续”。","accept":["Sigue todo recto","todo recto"]},
-        {"type":"choice","q":"\"cerca\" 的反义词是？","options":["grande","lejos","pequeño","cerca"],"answer":1,"explain":"cerca(近) ↔ lejos(远)"},
-        {"type":"fill","q":"\"在...旁边\"用西语？","answer":"al lado de","explain":"al lado de=在...旁边"}
+        {"type":"fill","q":"“...在哪里？”用西语？","answer":"¿Dónde está?","explain":"¿Dónde está…? = ……在哪里？","accept":["¿Dónde está?","donde esta"]},
+        {"type":"choice","q":"“Gira a la derecha” 的意思是？","options":["往左转","直走","往右转","后退"],"answer":2,"explain":"a la derecha=往右"},
+        {"type":"fill","q":"“直走”用西语？","answer":"Sigue todo recto","explain":"todo recto = 一直往前；sigue 是“继续”。","accept":["Sigue todo recto","todo recto"]},
+        {"type":"choice","q":"“cerca” 的反义词是？","options":["grande","lejos","pequeño","cerca"],"answer":1,"explain":"cerca(近) ↔ lejos(远)"},
+        {"type":"fill","q":"“在...旁边”用西语？","answer":"al lado de","explain":"al lado de=在...旁边"}
       ]
     },
     {
@@ -354,12 +354,12 @@ export default {
         ]
       },
       quiz: [
-        {"type":"fill","q":"\"今天天气怎么样？\"用西语？","answer":"¿Qué tiempo hace hoy?","explain":"¿Qué tiempo hace?=天气怎么样？"},
-        {"type":"choice","q":"\"Hace frío\" 的意思是？","options":["做饭很冷","天冷","他很冷","冰箱"],"answer":1,"explain":"hace frío=天气冷"},
-        {"type":"fill","q":"\"正在下雨\"用西语？","answer":"Está lloviendo","explain":"estar+现在分词=正在进行"},
-        {"type":"choice","q":"\"Me gusta jugar al fútbol\" 中 jugar 后面加什么？","options":["de","en","al","con"],"answer":2,"explain":"jugar al+运动=玩...运动"},
-        {"type":"fill","q":"\"我喜欢听音乐\"用西语？","answer":"Me gusta escuchar música","explain":"me gusta + 动词原形 = 我喜欢做……","accept":["Me gusta escuchar música","Me gusta escuchar musica"]},
-        {"type":"choice","q":"\"hace sol\" 的反义表达是？","options":["hace frío","hace calor","está nublado","hace viento"],"answer":2,"explain":"hace sol 是晴天，está nublado 是阴天。"}
+        {"type":"fill","q":"“今天天气怎么样？”用西语？","answer":"¿Qué tiempo hace hoy?","explain":"¿Qué tiempo hace?=天气怎么样？"},
+        {"type":"choice","q":"“Hace frío” 的意思是？","options":["做饭很冷","天冷","他很冷","冰箱"],"answer":1,"explain":"hace frío=天气冷"},
+        {"type":"fill","q":"“正在下雨”用西语？","answer":"Está lloviendo","explain":"estar+现在分词=正在进行"},
+        {"type":"choice","q":"“Me gusta jugar al fútbol” 中 jugar 后面加什么？","options":["de","en","al","con"],"answer":2,"explain":"jugar al+运动=玩...运动"},
+        {"type":"fill","q":"“我喜欢听音乐”用西语？","answer":"Me gusta escuchar música","explain":"me gusta + 动词原形 = 我喜欢做……","accept":["Me gusta escuchar música","Me gusta escuchar musica"]},
+        {"type":"choice","q":"“hace sol” 的反义表达是？","options":["hace frío","hace calor","está nublado","hace viento"],"answer":2,"explain":"hace sol 是晴天，está nublado 是阴天。"}
       ]
     }
   ]

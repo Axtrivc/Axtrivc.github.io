@@ -33,7 +33,8 @@ function lessonsFrom(locals) {
     .map(post => ({
       unit: post.unit, href: url_for.call(hexo, post.path),
       title: post.title, short: String(post.title).split(/[：:]/).at(-1).trim(),
-      date: post.date.format('YYYY.MM.DD')
+      date: post.date.format('YYYY.MM.DD'),
+      description: String(post.description || '').trim()
     }));
 }
 

@@ -12,15 +12,24 @@ const attr = esc;
 const pad = n => String(n).padStart(2, '0');
 const unitHref = id => '/espanol/' + id + '/';
 
-// 西语原文中“/”分隔的多种说法、省略号和占位说明都不适合直接朗读，取第一种说法。
+// 朗读用的纯文本：「/」「·」分隔的几种说法依次读、中间停顿；去掉括注、中文说明、
+// 「+ inf.」之类的句型占位、阴阳性后缀「/a」和省略号。与 lesson.js 中的同名函数保持一致。
 function speakable(text) {
   return String(text || '')
-    .split(/\s\/\s|\s·\s/)[0]
-    .replace(/\+.*$/, '')
-    .replace(/[（(][^）)]*[）)]/g, '')
-    .replace(/\.\.\.|…/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+    .split(/\s\/\s|\s·\s/)
+    .map(part => part
+      .replace(/[（(][^）)]*[）)]/g, ' ')
+      .replace(/\s*\+\s*(?:inf\.|subj\.|gerundio|participio|deporte|[\u3400-\u9fff]).*$/, '')
+      .replace(/\s*\+\s*/g, ' ')
+      .replace(/[\u3400-\u9fff\u3000-\u303f\uff00-\uffef]+/g, ' ')
+      .replace(/([^\s/]+)\/[^\s/]+/g, '$1')
+      .replace(/\s*(?:\.\.\.|…)\s*(?=[?!.,;:]|$)/g, '')
+      .replace(/\s*(?:\.\.\.|…)\s*/g, ', ')
+      .replace(/\s+([?!.,;:])/g, '$1')
+      .replace(/\s+/g, ' ')
+      .trim())
+    .filter(Boolean)
+    .join(', ');
 }
 const hasLatin = text => /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ¿¡]/.test(text);
 
@@ -120,7 +129,7 @@ function renderHub(levels, lessons) {
       html += '<li class="es-unit-row"><a href="' + attr(lesson.href) + '">'
         + '<span class="es-unit-num">' + esc(unit ? unit.level + '·' + pad(unit.number) : '') + '</span>'
         + '<span class="es-unit-text"><span class="es-unit-title">' + esc(lesson.short) + '</span>'
-        + '<span class="es-unit-summary">对应单元：' + esc(unit ? unit.title : lesson.unit) + '</span></span>'
+        + '<span class="es-unit-summary">' + esc(lesson.description || ('对应单元：' + (unit ? unit.title : lesson.unit))) + '</span></span>'
         + '<span class="es-date">' + esc(lesson.date) + '</span>'
         + '</a></li>';
     }
@@ -130,7 +139,7 @@ function renderHub(levels, lessons) {
   html += '<section class="es-level es-review-cta" aria-labelledby="review-title">'
     + '<header class="es-head"><h2 id="review-title">复习</h2><span class="es-head-aside">间隔重复</span></header>'
     + '<p class="es-level-summary">通过单元测验后，这个单元的词汇会进入复习。答对的词隔几天再出现，答错的词第二天再来。</p>'
-    + '<p><a class="es-button" href="/espanol/review/">开始复习' + ICON_ARROW + '</a></p>'
+    + '<p class="es-review-cta-action"><a class="es-button" href="/espanol/review/">开始复习' + ICON_ARROW + '</a></p>'
     + '</section>';
   html += '</div>';
   return html;

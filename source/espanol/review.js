@@ -3,6 +3,7 @@
 // 盒子 0–6 对应下次间隔 0、1、2、4、7、15、30 天：记得升一盒，模糊原地明天再来，忘了回到第 1 盒、本轮末尾再出现一次。
 const INTERVALS = [0, 1, 2, 4, 7, 15, 30];
 const SESSION_SIZE = 20;
+const ICON_SAY = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.8v12.4l-4.8-3.7H4z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>';
 
 export async function start(stage, api) {
   const { readReview, writeReview, localDay, say, speech, updateProgress, touchStreak } = api;
@@ -73,7 +74,7 @@ export async function start(stage, api) {
     stage.innerHTML = '<div class="es-card" data-state="front">'
       + '<div class="es-card-bar"><span>' + escapeHTML(level + ' · ' + unit.title) + '</span><span>' + (done + 1) + ' / ' + stage.dataset.total + '</span></div>'
       + '<p class="es-card-word" lang="es" tabindex="-1">' + escapeHTML(word.es) + '</p>'
-      + (speech.supported ? '<p class="es-card-say"><button type="button" class="es-button is-quiet" data-play>朗读</button></p>' : '')
+      + (speech.supported ? '<p class="es-card-say"><button type="button" class="es-button is-quiet" data-play>' + ICON_SAY + '朗读</button></p>' : '')
       + '<div class="es-card-back" hidden><p class="es-card-zh">' + escapeHTML(word.zh) + '</p>'
       + (word.ex ? '<p class="es-card-ex" lang="es">' + escapeHTML(word.ex) + '</p>' : '') + '</div>'
       + '<div class="es-card-actions">'
@@ -137,13 +138,13 @@ export async function start(stage, api) {
     if (event.target.closest('[data-show]')) show();
     const button = event.target.closest('[data-grade]');
     if (button) grade(Number(button.dataset.grade));
-    if (event.target.closest('[data-play]') && current) say(lookup.get(current).word.es.split(/\s\/\s/)[0], event.target.closest('[data-play]'));
+    if (event.target.closest('[data-play]') && current) say(lookup.get(current).word.es, event.target.closest('[data-play]'));
   });
   document.addEventListener('keydown', event => {
     if (!current || event.altKey || event.ctrlKey || event.metaKey || event.target.matches('input, textarea')) return;
     if (event.key === ' ' && !revealed) { event.preventDefault(); show(); }
     else if (/^[123]$/.test(event.key) && revealed) { event.preventDefault(); grade(Number(event.key)); }
-    else if (event.key.toLowerCase() === 'p' && speech.supported) say(lookup.get(current).word.es.split(/\s\/\s/)[0], stage.querySelector('[data-play]'));
+    else if (event.key.toLowerCase() === 'p' && speech.supported) say(lookup.get(current).word.es, stage.querySelector('[data-play]'));
   });
 
   if (due.length) begin(due);

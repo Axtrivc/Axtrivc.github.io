@@ -25,11 +25,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"fill","q":"\"haber\"的yo虚拟式现在时是？","answer":"haya","explain":"haya是haber的虚拟式现在时"},
-        {"type":"fill","q":"\"haber\"的yo虚拟式过去未完成时是？","answer":"hubiera","explain":"hubiera是haber的虚拟式过去未完成时"},
-        {"type":"choice","q":"\"Ojalá hubiera venido\"中hubiera venido是？","options":["虚拟式现在完成时","虚拟式过去完成时","条件式","不定过去时"],"answer":1,"explain":"hubiera+pp=虚拟式过去完成时，表达对过去未实现的遗憾"},
-        {"type":"fill","q":"\"我希望你已经完成了\"用西语虚拟式完成时？","answer":"Espero que hayas terminado","explain":"espero que + haya 的变位 + 过去分词：hayas terminado。","accept":["Espero que hayas terminado","Espero que hayas acabado"]},
-        {"type":"choice","q":"\"Dudo que haya llegado\"中haya llegado为什么用虚拟式？","options":["因为 dudar 表示怀疑，要求虚拟式","因为 llegar 不规则","因为是过去时","因为 haber 只有虚拟式"],"answer":0,"explain":"dudar que 后接虚拟式；haya llegado 是虚拟式现在完成时。"}
+        {"type":"fill","q":"“haber”的yo虚拟式现在时是？","answer":"haya","explain":"haya是haber的虚拟式现在时"},
+        {"type":"fill","q":"“haber”的yo虚拟式过去未完成时是？","answer":"hubiera","explain":"hubiera是haber的虚拟式过去未完成时"},
+        {"type":"choice","q":"“Ojalá hubiera venido”中hubiera venido是？","options":["虚拟式现在完成时","虚拟式过去完成时","条件式","不定过去时"],"answer":1,"explain":"hubiera+pp=虚拟式过去完成时，表达对过去未实现的遗憾"},
+        {"type":"fill","q":"“我希望你已经完成了”用西语虚拟式完成时？","answer":"Espero que hayas terminado","explain":"espero que + haya 的变位 + 过去分词：hayas terminado。","accept":["Espero que hayas terminado","Espero que hayas acabado"]},
+        {"type":"choice","q":"“Dudo que haya llegado”中haya llegado为什么用虚拟式？","options":["因为 dudar 表示怀疑，要求虚拟式","因为 llegar 不规则","因为是过去时","因为 haber 只有虚拟式"],"answer":0,"explain":"dudar que 后接虚拟式；haya llegado 是虚拟式现在完成时。"}
       ]
     },
     {
@@ -59,10 +59,10 @@ export default {
       },
       quiz: [
         {"type":"choice","q":"“Vengo mañana.” 转述成“他说……”，vengo 变成什么时态？","options":["现在时","不定过去时","过去未完成时","将来时"],"answer":2,"explain":"现在时 → 过去未完成时：Dijo que venía al día siguiente。"},
-        {"type":"fill","q":"\"¿Tienes tiempo?\"转间接引语？","answer":"Me preguntó si tenía tiempo","explain":"一般疑问句转述用 si，tienes → tenía。","accept":["Me preguntó si tenía tiempo","Me pregunto si tenia tiempo"]},
-        {"type":"choice","q":"\"Fui al cine\"转间接引语后fui变成？","options":["fue","había ido","iba","iría"],"answer":1,"explain":"不定过去时fui→过去完成时había ido"},
-        {"type":"fill","q":"引述动词\"否认\"用西语？","answer":"negar","explain":"negar que+虚拟式=否认"},
-        {"type":"choice","q":"\"Iré a la fiesta\"转间接引语？","options":["Dijo que irá","Dijo que iba","Dijo que iría","Dijo que ha ido"],"answer":2,"explain":"将来时→条件式：iré→iría"}
+        {"type":"fill","q":"“¿Tienes tiempo?”转间接引语？","answer":"Me preguntó si tenía tiempo","explain":"一般疑问句转述用 si，tienes → tenía。","accept":["Me preguntó si tenía tiempo","Me pregunto si tenia tiempo"]},
+        {"type":"choice","q":"“Fui al cine”转间接引语后fui变成？","options":["fue","había ido","iba","iría"],"answer":1,"explain":"不定过去时fui→过去完成时había ido"},
+        {"type":"fill","q":"引述动词“否认”用西语？","answer":"negar","explain":"negar que+虚拟式=否认"},
+        {"type":"choice","q":"“Iré a la fiesta”转间接引语？","options":["Dijo que irá","Dijo que iba","Dijo que iría","Dijo que ha ido"],"answer":2,"explain":"将来时→条件式：iré→iría"}
       ]
     },
     {
@@ -90,11 +90,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"Si estudio, apruebo\"属于哪种条件句？","options":["事实、规律","可能实现","与现在相反","与过去相反"],"answer":0,"explain":"si + 现在时 + 现在时 = 一般事实或规律。"},
+        {"type":"choice","q":"“Si estudio, apruebo”属于哪种条件句？","options":["事实、规律","可能实现","与现在相反","与过去相反"],"answer":0,"explain":"si + 现在时 + 现在时 = 一般事实或规律。"},
         {"type":"choice","q":"“Si hubiera estudiado, habría aprobado” 中 hubiera estudiado 是什么形式？","answer":1,"explain":"与过去事实相反：si + 虚拟式过去完成时，主句用条件式完成时。","options":["虚拟式现在完成时","虚拟式过去完成时","条件式完成时","过去完成时"]},
-        {"type":"choice","q":"\"a no ser que\"后面跟什么？","options":["直陈式","不定式","虚拟式","条件式"],"answer":2,"explain":"a no ser que+虚拟式=除非"},
+        {"type":"choice","q":"“a no ser que”后面跟什么？","options":["直陈式","不定式","虚拟式","条件式"],"answer":2,"explain":"a no ser que+虚拟式=除非"},
         {"type":"fill","q":"不用 si，用 de + 动词原形说“要是早知道的话”：","answer":"De haberlo sabido","explain":"与过去相反时用 de + haber + 过去分词。","accept":["de haber sabido","de haberlo sabido antes"]},
-        {"type":"choice","q":"混合条件\"如果当初学了，现在就会说\"怎么表达？","options":["Si estudiara, hablo","Si hubiera estudiado, hablaría","Si estudié, hablaré","Si estudiaba, hablaría"],"answer":1,"explain":"过去的条件用 hubiera + 过去分词，现在的结果用条件式。"}
+        {"type":"choice","q":"混合条件“如果当初学了，现在就会说”怎么表达？","options":["Si estudiara, hablo","Si hubiera estudiado, hablaría","Si estudié, hablaré","Si estudiaba, hablaría"],"answer":1,"explain":"过去的条件用 hubiera + 过去分词，现在的结果用条件式。"}
       ]
     },
     {
@@ -123,11 +123,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"Se vendieron muchas casas\"中se的作用是？","options":["自反代词","被动标记","间接宾语","直接宾语"],"answer":1,"explain":"这是 se 被动：动词 vendieron 与复数名词 casas 一致。"},
-        {"type":"fill","q":"\"禁止停车\"用无人称se？","answer":"Se prohíbe aparcar","explain":"se prohíbe + 动词原形 = 禁止……；告示上也常写 Prohibido aparcar。","accept":["Se prohíbe aparcar","Prohibido aparcar","se prohibe aparcar"]},
-        {"type":"choice","q":"\"El edificio fue construido\"和\"Se construyó el edificio\"的区别？","options":["没有区别","前者可以用 por 点出执行者，更书面；后者更自然","前者更口语","后者强调执行者"],"answer":1,"explain":"ser + 过去分词可以接 por；se 被动不说执行者，更常用。"},
-        {"type":"fill","q":"\"预计明天到达\"用se被动？","answer":"Se espera que llegue mañana","explain":"se espera que+虚拟式=预计"},
-        {"type":"choice","q":"\"está cerrado\"和\"fue cerrado\"的区别？","options":["没区别","前者表状态，后者表动作","前者表动作，后者表状态","前者是现在时，后者是将来时"],"answer":1,"explain":"estar+pp=状态(关着)；ser+pp=被动动作(被关了)"}
+        {"type":"choice","q":"“Se vendieron muchas casas”中se的作用是？","options":["自反代词","被动标记","间接宾语","直接宾语"],"answer":1,"explain":"这是 se 被动：动词 vendieron 与复数名词 casas 一致。"},
+        {"type":"fill","q":"“禁止停车”用无人称se？","answer":"Se prohíbe aparcar","explain":"se prohíbe + 动词原形 = 禁止……；告示上也常写 Prohibido aparcar。","accept":["Se prohíbe aparcar","Prohibido aparcar","se prohibe aparcar"]},
+        {"type":"choice","q":"“El edificio fue construido”和“Se construyó el edificio”的区别？","options":["没有区别","前者可以用 por 点出执行者，更书面；后者更自然","前者更口语","后者强调执行者"],"answer":1,"explain":"ser + 过去分词可以接 por；se 被动不说执行者，更常用。"},
+        {"type":"fill","q":"“预计明天到达”用se被动？","answer":"Se espera que llegue mañana","explain":"se espera que+虚拟式=预计"},
+        {"type":"choice","q":"“está cerrado”和“fue cerrado”的区别？","options":["没区别","前者表状态，后者表动作","前者表动作，后者表状态","前者是现在时，后者是将来时"],"answer":1,"explain":"estar+pp=状态(关着)；ser+pp=被动动作(被关了)"}
       ]
     },
     {
@@ -158,10 +158,10 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"哪个是\"然而\"的正式表达？","options":["pero","no obstante","también","porque"],"answer":1,"explain":"no obstante 是比 pero 更正式的“然而”。"},
-        {"type":"fill","q":"\"因此\"的正式书面表达是？","answer":"por lo tanto","explain":"por lo tanto / por consiguiente，替代口语里的 así que、entonces。","accept":["por lo tanto","por consiguiente","en consecuencia","por tanto"]},
+        {"type":"choice","q":"哪个是“然而”的正式表达？","options":["pero","no obstante","también","porque"],"answer":1,"explain":"no obstante 是比 pero 更正式的“然而”。"},
+        {"type":"fill","q":"“因此”的正式书面表达是？","answer":"por lo tanto","explain":"por lo tanto / por consiguiente，替代口语里的 así que、entonces。","accept":["por lo tanto","por consiguiente","en consecuencia","por tanto"]},
         {"type":"choice","q":"“A pesar de que era difícil, lo logró” 中为什么用直陈式 era？","options":["因为 a pesar de que 只能接直陈式","因为说的是已知事实","因为是过去时","因为主语相同"],"answer":1,"explain":"a pesar de que 接直陈式陈述事实；接虚拟式表示假设或不重要的已知信息。"},
-        {"type":"fill","q":"\"综上所述\"用西语书面语？","answer":"en conclusión","explain":"en conclusión / en resumen / en definitiva。","accept":["en conclusión","en resumen","en definitiva","en conclusion"]},
+        {"type":"fill","q":"“综上所述”用西语书面语？","answer":"en conclusión","explain":"en conclusión / en resumen / en definitiva。","accept":["en conclusión","en resumen","en definitiva","en conclusion"]},
         {"type":"choice","q":"学术写作中应避免什么？","options":["使用虚拟式","使用太多y和pero","使用连接词","使用长句"],"answer":1,"explain":"写作应避免过度使用简单连接词y/pero，改用sin embargo/por lo tanto等"}
       ]
     },
@@ -193,11 +193,11 @@ export default {
         ]
       },
       quiz: [
-        {"type":"fill","q":"\"我最喜欢的是旅行\"用lo que？","answer":"Lo que más me gusta es viajar","explain":"lo que + 从句 = ……的东西。","accept":["Lo que más me gusta es viajar"]},
-        {"type":"choice","q":"\"Habiendo terminado, se fue\"是什么结构？","options":["结果从句","复合副动词（独立结构）","被动语态","条件句"],"answer":1,"explain":"habiendo + 过去分词表示先于主句完成的动作。"},
-        {"type":"fill","q":"\"无论谁\"用西语？","answer":"quienquiera que","explain":"quienquiera que+虚拟式=无论谁"},
-        {"type":"choice","q":"\"lo cual\"指代什么？","options":["前面的名词","前面的整个从句","时间","原因"],"answer":1,"explain":"lo cual指代前面的整个句子内容"},
-        {"type":"fill","q":"强调\"正是他做的\"用西语？","answer":"Fue él quien lo hizo","explain":"ser + 被强调成分 + quien / el que。","accept":["Fue él quien lo hizo","Fue él el que lo hizo"]}
+        {"type":"fill","q":"“我最喜欢的是旅行”用lo que？","answer":"Lo que más me gusta es viajar","explain":"lo que + 从句 = ……的东西。","accept":["Lo que más me gusta es viajar"]},
+        {"type":"choice","q":"“Habiendo terminado, se fue”是什么结构？","options":["结果从句","复合副动词（独立结构）","被动语态","条件句"],"answer":1,"explain":"habiendo + 过去分词表示先于主句完成的动作。"},
+        {"type":"fill","q":"“无论谁”用西语？","answer":"quienquiera que","explain":"quienquiera que+虚拟式=无论谁"},
+        {"type":"choice","q":"“lo cual”指代什么？","options":["前面的名词","前面的整个从句","时间","原因"],"answer":1,"explain":"lo cual指代前面的整个句子内容"},
+        {"type":"fill","q":"强调“正是他做的”用西语？","answer":"Fue él quien lo hizo","explain":"ser + 被强调成分 + quien / el que。","accept":["Fue él quien lo hizo","Fue él el que lo hizo"]}
       ]
     },
     {
@@ -227,9 +227,9 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"Sus ojos son dos luceros\"用了什么修辞？","options":["明喻","隐喻","拟人","夸张"],"answer":1,"explain":"隐喻直接把眼睛说成星星，不用 como；用 como 的是明喻。"},
+        {"type":"choice","q":"“Sus ojos son dos luceros”用了什么修辞？","options":["明喻","隐喻","拟人","夸张"],"answer":1,"explain":"隐喻直接把眼睛说成星星，不用 como；用 como 的是明喻。"},
         {"type":"choice","q":"《堂吉诃德》的作者是谁？","answer":1,"explain":"Miguel de Cervantes，《堂吉诃德》（El Quijote）被视为第一部现代小说。","options":["博尔赫斯","塞万提斯","洛尔卡","加西亚·马尔克斯"]},
-        {"type":"choice","q":"\"El viento susurra\"用了什么修辞？","options":["隐喻","拟人","夸张","反问"],"answer":1,"explain":"赋予风\"低语\"的人类行为=拟人"},
+        {"type":"choice","q":"“El viento susurra”用了什么修辞？","options":["隐喻","拟人","夸张","反问"],"answer":1,"explain":"赋予风“低语”的人类行为=拟人"},
         {"type":"choice","q":"“Un silencio atronador” 用了什么修辞？","answer":1,"explain":"把相互矛盾的词放在一起：矛盾修辞（oxímoron）。","options":["夸张","矛盾修辞","明喻","拟人"]},
         {"type":"choice","q":"《百年孤独》的作者是？","options":["博尔赫斯","聂鲁达","加西亚·马尔克斯","塞万提斯"],"answer":2,"explain":"García Márquez，魔幻现实主义大师"}
       ]
@@ -261,10 +261,10 @@ export default {
         ]
       },
       quiz: [
-        {"type":"choice","q":"\"Ojalá hubiera sabido\"用了什么时态？","options":["虚拟式现在完成时","虚拟式过去完成时","条件式完成时","不定过去时"],"answer":1,"explain":"hubiera+pp=虚拟式过去完成时"},
-        {"type":"fill","q":"\"No obstante\"的意思？","answer":"然而/不过","explain":"正式连接词，相当于 sin embargo。","accept":["然而","不过","然而/不过","但是"]},
-        {"type":"choice","q":"\"Habiendo terminado\"是什么结构？","options":["结果从句","复合副动词（独立结构）","条件从句","定语从句"],"answer":1,"explain":"habiendo + 过去分词表示先完成的动作。"},
-        {"type":"fill","q":"成语\"小题大做\"用西语？","answer":"ahogarse en un vaso de agua","explain":"字面：淹死在一杯水里"},
+        {"type":"choice","q":"“Ojalá hubiera sabido”用了什么时态？","options":["虚拟式现在完成时","虚拟式过去完成时","条件式完成时","不定过去时"],"answer":1,"explain":"hubiera+pp=虚拟式过去完成时"},
+        {"type":"fill","q":"“No obstante”的意思？","answer":"然而/不过","explain":"正式连接词，相当于 sin embargo。","accept":["然而","不过","然而/不过","但是"]},
+        {"type":"choice","q":"“Habiendo terminado”是什么结构？","options":["结果从句","复合副动词（独立结构）","条件从句","定语从句"],"answer":1,"explain":"habiendo + 过去分词表示先完成的动作。"},
+        {"type":"fill","q":"成语“小题大做”用西语？","answer":"ahogarse en un vaso de agua","explain":"字面：淹死在一杯水里"},
         {"type":"choice","q":"C1水平应该能做什么？","options":["只会自我介绍","能读文学作品原文","只能点餐","只会说数字"],"answer":1,"explain":"C1是高级水平，可以阅读文学原著、参与专业讨论"}
       ]
     }

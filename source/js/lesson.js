@@ -118,7 +118,28 @@
     root.setAttribute('data-es-speech', 'off');
   }
 
+  // 朗读用的纯文本：「/」「·」分隔的几种说法依次读、中间停顿；去掉括注、中文说明、
+  // 「+ inf.」之类的句型占位、阴阳性后缀「/a」和省略号。与 source/espanol/_course/render.js 中的同名函数保持一致。
+  function speakable(text) {
+    return String(text || '')
+      .split(/\s\/\s|\s·\s/)
+      .map(part => part
+        .replace(/[（(][^）)]*[）)]/g, ' ')
+        .replace(/\s*\+\s*(?:inf\.|subj\.|gerundio|participio|deporte|[\u3400-\u9fff]).*$/, '')
+        .replace(/\s*\+\s*/g, ' ')
+        .replace(/[\u3400-\u9fff\u3000-\u303f\uff00-\uffef]+/g, ' ')
+        .replace(/([^\s/]+)\/[^\s/]+/g, '$1')
+        .replace(/\s*(?:\.\.\.|…)\s*(?=[?!.,;:]|$)/g, '')
+        .replace(/\s*(?:\.\.\.|…)\s*/g, ', ')
+        .replace(/\s+([?!.,;:])/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim())
+      .filter(Boolean)
+      .join(', ');
+  }
+
   function say(text, element) {
+    text = speakable(text);
     if (!speech.supported || !text) return;
     speechSynthesis.cancel();
     speech.active?.removeAttribute('data-speaking');
@@ -249,7 +270,6 @@
   const page = document.querySelector('[data-es-page]');
   if (!page) return;
   initRate();
-  if (!reduceMotion.matches) root.classList.add('es-motion');
   const hint = document.querySelector('[data-es-hint]');
   if (hint && !speech.supported) hint.textContent = '这个浏览器不支持朗读，内容照常可读。';
 
@@ -266,25 +286,21 @@
     });
   }
 
-  // 只出现一次的逐行入场：最多 8 行带延迟，其余直接显示。
+  // 只出现一次的逐行入场：只给载入时已经在视口里的行播放（最多 8 行带延迟），
+  // 视口外的行保持原样，不会因为没滚到、锚点跳转或整页截图而停在透明状态。
+  // 用 Web Animations 的 fill: backwards，动画结束或被取消后元素自然回到可见。
   function reveal(lists) {
-    if (reduceMotion.matches || !('IntersectionObserver' in window)) return;
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        observer.unobserve(entry.target);
-        [...entry.target.children].forEach((item, i) => item.style.setProperty('--i', Math.min(i, 8)));
-        entry.target.classList.add('is-in');
+    if (reduceMotion.matches || typeof Element.prototype.animate !== 'function') return;
+    let n = 0;
+    for (const list of lists) {
+      for (const item of list.children) {
+        const box = item.getBoundingClientRect();
+        if (box.bottom <= 0 || box.top >= innerHeight) continue;
+        item.animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 320, delay: Math.min(n, 7) * 40, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+        if (++n >= 8) return;
       }
-    }, { rootMargin: '0px 0px -8% 0px' });
-    lists.forEach(list => {
-      const box = list.getBoundingClientRect();
-      if (box.top < innerHeight && box.bottom > 0) {
-        [...list.children].forEach((item, i) => item.style.setProperty('--i', Math.min(i, 8)));
-      }
-      list.classList.add('is-waiting');
-      observer.observe(list);
-    });
+    }
   }
 
   // ───────────── 课程地图 ─────────────
@@ -321,6 +337,18 @@
     addEventListener('pageshow', event => { if (event.persisted) paint(readProgress()); });
     reveal([...page.querySelectorAll('[data-es-reveal]')]);
 
+    // 等级导航吸顶后才补分隔线：在它上方放一个 1px 哨兵，哨兵滚出顶栏就算吸顶。
+    const tabs = page.querySelector('.es-levels');
+    if (tabs && 'IntersectionObserver' in window) {
+      const sentinel = document.createElement('div');
+      sentinel.setAttribute('aria-hidden', 'true');
+      sentinel.style.height = '1px';
+      tabs.before(sentinel);
+      const headerH = parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 64;
+      new IntersectionObserver(([entry]) => tabs.classList.toggle('is-stuck', !entry.isIntersecting && entry.boundingClientRect.top < headerH + 1),
+        { rootMargin: '-' + Math.round(headerH) + 'px 0px 0px 0px' }).observe(sentinel);
+    }
+
     // 等级导航：滚动到哪一级就标出哪一级。
     const links = [...page.querySelectorAll('[data-es-level]')];
     const levels = links.map(link => document.getElementById('level-' + link.dataset.esLevel)).filter(Boolean);
@@ -328,7 +356,8 @@
       const visible = new Map();
       const spy = new IntersectionObserver(entries => {
         entries.forEach(entry => visible.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0));
-        const current = levels.find(level => visible.get(level.id) > 0);
+        const current = levels.find(level => visible.get(level.id) > 0) || (scrollY < levels[0].offsetTop ? levels[0] : null);
+        if (!current) return;
         links.forEach(link => {
           if (current && 'level-' + link.dataset.esLevel === current.id) link.setAttribute('aria-current', 'true');
           else link.removeAttribute('aria-current');
@@ -343,7 +372,7 @@
   if (page.dataset.esPage === 'review') {
     const stage = page.querySelector('[data-es-review]');
     import('/espanol/review.js').then(module => module.start(stage, {
-      readReview, writeReview, localDay, say, speech, updateProgress, touchStreak, reduceMotion
+      readReview, writeReview, localDay, say, speech, updateProgress, touchStreak, reduceMotion, speakable
     })).catch(() => {
       stage.innerHTML = '<p class="es-empty">复习模块没有加载出来，请刷新页面再试。</p>';
     });
