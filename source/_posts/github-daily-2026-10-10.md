@@ -1,9 +1,8 @@
 ---
-title: GitHub 日报 · 2026年10月10日 星期六
+title: GitHub 日报 · 10月10日
 date: 2026-10-10 23:59:00
-excerpt: 2026年10月10日 共 15 次提交,涉及 4 个仓库:toolhub、Axtrivc.github.io、whatif、black-camel(自动汇总)
-description: 2026年10月10日 共 15 次提交,涉及 4 个仓库:toolhub、Axtrivc.github.io、whatif、black-camel(自动汇总)
-cover_color: '#0D1117'
+excerpt: 2026年10月10日 共 15 次提交,涉及 4 个仓库:toolhub、Axtrivc.github.io、whatif、black-camel
+description: 2026年10月10日 共 15 次提交,涉及 4 个仓库:toolhub、Axtrivc.github.io、whatif、black-camel
 tags:
   - GitHub
   - 开发日志

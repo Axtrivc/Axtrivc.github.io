@@ -1,9 +1,8 @@
 ---
-title: GitHub 日报 · 2026年11月8日 星期日
+title: GitHub 日报 · 11月8日
 date: 2026-11-08 23:59:00
-excerpt: 2026年11月8日 共 11 次提交,涉及 6 个仓库:Axtrivc.github.io、handwriting-layout-app、toolhub、aether-lyra、black-camel、whatif(自动汇总)
-description: 2026年11月8日 共 11 次提交,涉及 6 个仓库:Axtrivc.github.io、handwriting-layout-app、toolhub、aether-lyra、black-camel、whatif(自动汇总)
-cover_color: '#0D1117'
+excerpt: 2026年11月8日 共 11 次提交,涉及 6 个仓库:Axtrivc.github.io、handwriting-layout-app、toolhub、aether-lyra、black-camel、whatif
+description: 2026年11月8日 共 11 次提交,涉及 6 个仓库:Axtrivc.github.io、handwriting-layout-app、toolhub、aether-lyra、black-camel、whatif
 tags:
   - GitHub
   - 开发日志

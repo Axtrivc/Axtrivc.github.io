@@ -34,18 +34,24 @@ BEIJING = timezone(timedelta(hours=8))
 GITHUB_API_ORIGIN = "https://api.github.com"
 
 TYPE_LABELS = {
-    "feat": "✨ 新功能",
-    "fix": "🐛 修复",
-    "docs": "📝 文档",
-    "style": "🎨 样式",
-    "refactor": "♻️ 重构",
-    "perf": "⚡ 性能",
-    "test": "✅ 测试",
-    "build": "📦 构建",
-    "ci": "👷 CI",
-    "chore": "🔧 杂项",
-    "other": "📌 其他",
+    "feat": "新功能",
+    "fix": "修复",
+    "docs": "文档",
+    "style": "样式",
+    "refactor": "重构",
+    "perf": "性能",
+    "test": "测试",
+    "build": "构建",
+    "ci": "CI",
+    "chore": "杂项",
+    "other": "其他",
 }
+# 日报、球队和 freebie 等自动任务的提交，即使挂在本人账号下也不算当天的人工提交。
+AUTOMATED_MESSAGE = re.compile(
+    r"^(?:feat\(freebie\)|chore\((?:football|github|freebie|daily)\))"
+    r"|白嫖日报|自动更新|\[skip ci\]|^Merge (?:branch|pull request|remote-tracking)",
+    re.IGNORECASE,
+)
 TYPE_ORDER = ["feat", "fix", "perf", "refactor", "style", "docs", "test", "build", "ci", "chore", "other"]
 
 WEEKDAYS = "一二三四五六日"
@@ -112,13 +118,18 @@ def github_api_get(url: str, headers: dict, optional: bool = False):
 
 
 def is_actions_bot_commit(item: dict) -> bool:
+    """作者或提交者是任意 [bot] 账号（github-actions、dependabot 等）。"""
     commit = item.get("commit") or {}
     identities = []
     for holder in (item.get("author"), item.get("committer"),
                    commit.get("author"), commit.get("committer")):
         if isinstance(holder, dict):
-            identities.extend(str(holder.get(key) or "").lower() for key in ("login", "name"))
-    return "github-actions[bot]" in identities
+            identities.extend(str(holder.get(key) or "").lower() for key in ("login", "name", "type"))
+    return any(identity.endswith("[bot]") or identity == "bot" for identity in identities)
+
+
+def is_automated_message(message: str) -> bool:
+    return AUTOMATED_MESSAGE.search((message or "").strip()) is not None
 
 
 def normalize_commit(item: dict, target: date, repo_full_name: str = None):
@@ -143,7 +154,9 @@ def normalize_commit(item: dict, target: date, repo_full_name: str = None):
     if not full_name:
         return None
     repo_url = repository.get("html_url") or f"https://github.com/{full_name}"
-    msg = (c.get("message") or "").splitlines()[0].strip() or "（无提交说明）"
+    msg = ((c.get("message") or "").splitlines() or [""])[0].strip() or "（无提交说明）"
+    if is_automated_message(msg):
+        return None
     return {
         "repo": full_name,
         "repo_short": full_name.rsplit("/", 1)[-1],
@@ -269,7 +282,7 @@ def type_summary(commits: list) -> str:
     parts = []
     for t in TYPE_ORDER:
         if t in counts:
-            label = TYPE_LABELS[t].split(" ", 1)[1]  # 去掉 emoji
+            label = TYPE_LABELS[t]
             parts.append(f"{counts[t]} {label}")
     return "、".join(parts)
 
@@ -277,7 +290,8 @@ def type_summary(commits: list) -> str:
 def render(target: date, commits: list) -> str:
     weekday = WEEKDAYS[target.weekday()]
     date_cn = f"{target.year}年{target.month}月{target.day}日"
-    title = f"GitHub 日报 · {date_cn} 星期{weekday}"
+    # 短标题：桌面一行放得下；完整日期在 date 字段和正文里。
+    title = f"GitHub 日报 · {target.month}月{target.day}日"
 
     # 按仓库分组,提交数降序
     repos = {}
@@ -288,7 +302,7 @@ def render(target: date, commits: list) -> str:
     total = len(commits)
     n_repos = len(ordered)
     repo_names = "、".join(lst[0]["repo_short"] for lst in ordered)
-    excerpt = f"{date_cn} 共 {total} 次提交,涉及 {n_repos} 个仓库:{repo_names}(自动汇总)"
+    excerpt = f"{date_cn}（星期{weekday}）共 {total} 次提交，涉及 {n_repos} 个仓库：{repo_names}"
 
     lines = []
     lines.append("---")
@@ -296,7 +310,6 @@ def render(target: date, commits: list) -> str:
     lines.append(f"date: {target.isoformat()} 23:59:00")
     lines.append(f"excerpt: {excerpt}")
     lines.append(f"description: {excerpt}")
-    lines.append("cover_color: '#0D1117'")
     lines.append("tags:")
     lines.append("  - GitHub")
     lines.append("  - 开发日志")
@@ -307,9 +320,9 @@ def render(target: date, commits: list) -> str:
     lines.append("")
 
     # 概览
-    lines.append("## 📊 今日概览")
+    lines.append("## 概览")
     lines.append("")
-    lines.append(f"**{date_cn}**(北京时间),全天共向 **{n_repos} 个仓库**推送了 **{total} 次提交**。")
+    lines.append(f"{date_cn}（北京时间）共向 {n_repos} 个仓库推送 {total} 次提交，自动任务的提交不计入。")
     lines.append("")
     lines.append("| 仓库 | 提交数 | 主要内容 |")
     lines.append("| --- | --- | --- |")
@@ -321,7 +334,7 @@ def render(target: date, commits: list) -> str:
     # 每个仓库一节
     for lst in ordered:
         c0 = lst[0]
-        lines.append(f"## 🗂️ {c0['repo']}")
+        lines.append(f"## {c0['repo']}")
         lines.append("")
         by_type = {}
         for c in lst:
@@ -337,7 +350,7 @@ def render(target: date, commits: list) -> str:
 
     lines.append("---")
     lines.append("")
-    lines.append("> 本文由 GitHub Actions 于每日 0 点(北京时间)自动汇总生成,数据来自 GitHub Search API 与近期 PushEvent 活跃分支补查。")
+    lines.append("> 每日 0 点（北京时间）由 GitHub Actions 汇总，数据来自 GitHub Search API 与近期活跃分支。")
     lines.append("")
     return "\n".join(lines)
 
@@ -397,7 +410,7 @@ def main():
     commits = collect_commits(GITHUB_USER, target, headers)
 
     if not commits:
-        print("Search 与近期 PushEvent 分支补充均为 0；当天没有可统计提交，跳过生成。")
+        print("Search 与近期 PushEvent 分支补充均为 0；当天没有人工提交，不发刊。")
         return
 
     md = render(target, commits)

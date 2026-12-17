@@ -1,16 +1,53 @@
 ---
 title: 音乐
+description: 常听的 Spotify 歌单与单曲，点封面即可在页面里播放。
 layout: standalone
 ---
-<section class="page-frame"><h1>音乐</h1><div class="music-cards">
-<article class="music-card"><button type="button" data-spotify="6T6g0jNwBR1YLNfCO5miEo" data-spotify-type="playlist" data-title="我的歌单" aria-expanded="false" aria-controls="player-0" aria-label="播放我的歌单"><span class="music-cover"><img src="/music/covers/6T6g0jNwBR1YLNfCO5miEo.jpg" alt="我的歌单封面" loading="lazy"></span><h2>我的歌单</h2></button><div id="player-0" data-spotify-player></div></article>
-<article class="music-card"><button type="button" data-spotify="70kdlALLmDuFcagVQznClA" data-spotify-type="track" data-title="精选单曲" aria-expanded="false" aria-controls="player-1" aria-label="播放精选单曲"><span class="music-cover"><img src="/music/covers/70kdlALLmDuFcagVQznClA.jpg" alt="精选单曲封面" loading="lazy"></span><h2>精选单曲</h2></button><div id="player-1" data-spotify-player></div></article>
-<article class="music-card"><button type="button" data-spotify="37i9dQZF1DX4sWSpwq3LiO" data-spotify-type="playlist" data-title="静心钢琴" aria-expanded="false" aria-controls="player-2" aria-label="播放静心钢琴"><span class="music-cover"><img src="/music/covers/37i9dQZF1DX4sWSpwq3LiO.jpg" alt="静心钢琴封面" loading="lazy"></span><h2>静心钢琴</h2></button><div id="player-2" data-spotify-player></div></article>
-<article class="music-card"><button type="button" data-spotify="37i9dQZF1DWZd79rJ6a7lp" data-spotify-type="playlist" data-title="轻柔纯音乐" aria-expanded="false" aria-controls="player-3" aria-label="播放轻柔纯音乐"><span class="music-cover"><img src="/music/covers/37i9dQZF1DWZd79rJ6a7lp.jpg" alt="轻柔纯音乐封面" loading="lazy"></span><h2>轻柔纯音乐</h2></button><div id="player-3" data-spotify-player></div></article>
-<article class="music-card"><button type="button" data-spotify="37i9dQZF1DXcBWIGoYBM5M" data-spotify-type="playlist" data-title="今日热门" aria-expanded="false" aria-controls="player-4" aria-label="播放今日热门"><span class="music-cover"><img src="/music/covers/37i9dQZF1DXcBWIGoYBM5M.jpg" alt="今日热门封面" loading="lazy"></span><h2>今日热门</h2></button><div id="player-4" data-spotify-player></div></article>
-<article class="music-card"><button type="button" data-spotify="37i9dQZF1DX9XIFQuFvzM4" data-spotify-type="playlist" data-title="热门流行" aria-expanded="false" aria-controls="player-5" aria-label="播放热门流行"><span class="music-cover"><img src="/music/covers/37i9dQZF1DX9XIFQuFvzM4.jpg" alt="热门流行封面" loading="lazy"></span><h2>热门流行</h2></button><div id="player-5" data-spotify-player></div></article>
-<article class="music-card"><button type="button" data-spotify="37i9dQZF1DXBx6DKB6jL6R" data-spotify-type="playlist" data-title="运动节拍" aria-expanded="false" aria-controls="player-6" aria-label="播放运动节拍"><span class="music-cover"><span aria-hidden="true">音乐</span></span><h2>运动节拍</h2></button><div id="player-6" data-spotify-player></div></article>
-<article class="music-card"><button type="button" data-spotify="37i9dQZF1DX0XUsuxKHRJZ" data-spotify-type="playlist" data-title="训练歌单" aria-expanded="false" aria-controls="player-7" aria-label="播放训练歌单"><span class="music-cover"><span aria-hidden="true">音乐</span></span><h2>训练歌单</h2></button><div id="player-7" data-spotify-player></div></article>
-<article class="music-card"><button type="button" data-spotify="37i9dQZF1DX4dyzvuaRJ0n" data-spotify-type="playlist" data-title="电子精选" aria-expanded="false" aria-controls="player-8" aria-label="播放电子精选"><span class="music-cover"><img src="/music/covers/37i9dQZF1DX4dyzvuaRJ0n.jpg" alt="电子精选封面" loading="lazy"></span><h2>电子精选</h2></button><div id="player-8" data-spotify-player></div></article>
-<article class="music-card"><button type="button" data-spotify="37i9dQZF1DX1H8t5R8EiV" data-spotify-type="playlist" data-title="随机推荐" aria-expanded="false" aria-controls="player-9" aria-label="播放随机推荐"><span class="music-cover"><span aria-hidden="true">音乐</span></span><h2>随机推荐</h2></button><div id="player-9" data-spotify-player></div></article>
-</div></section>
+<div class="pg pg-music">
+  <header class="pg-head pg-reveal">
+    <span class="pg-kicker">音乐 · Spotify</span>
+    <h1>音乐</h1>
+    <p class="pg-lede">常听的歌单和单曲。点封面在页面上方播放，同一时间只放一个。</p>
+  </header>
+
+  <section class="pg-sec" aria-labelledby="music-stage-title" data-music>
+    <div class="pg-sec-head music-head" data-music-head>
+      <h2 id="music-stage-title" data-music-label>推荐</h2>
+      <button class="pg-btn pg-btn--small" type="button" data-music-close>收起播放器</button>
+    </div>
+    <div class="music-stage" data-music-stage>
+      <div class="music-stage-cover"><img src="/music/covers/6T6g0jNwBR1YLNfCO5miEo.webp" alt="" width="640" height="640" fetchpriority="high" data-music-cover></div>
+      <div class="music-stage-body">
+        <div class="music-stage-info">
+          <span class="pg-kicker">歌单 · Spotify</span>
+          <h3 class="music-stage-title">我的歌单</h3>
+          <p>自己整理的歌单，在 Spotify 上叫 Me。</p>
+          <dl class="music-facts">
+            <div><dt>类型</dt><dd>歌单</dd></div>
+            <div><dt>来源</dt><dd>Spotify</dd></div>
+            <div><dt>播放</dt><dd>点「播放」或下方任一封面，在这里播放；再点一次停止</dd></div>
+          </dl>
+          <div class="pg-actions">
+            <a class="pg-btn pg-btn--solid" href="https://open.spotify.com/playlist/6T6g0jNwBR1YLNfCO5miEo" rel="noopener" data-spotify="6T6g0jNwBR1YLNfCO5miEo" data-spotify-type="playlist" data-title="我的歌单" data-cover="/music/covers/6T6g0jNwBR1YLNfCO5miEo.webp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" stroke="none"/></svg>播放</a>
+            <a class="pg-btn" href="https://open.spotify.com/playlist/6T6g0jNwBR1YLNfCO5miEo" rel="noopener">在 Spotify 打开 <span class="pg-arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="music-stage-player" data-music-player></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-sec" aria-labelledby="music-list-title">
+    <div class="pg-sec-head"><h2 id="music-list-title">全部歌单</h2><span>Spotify</span></div>
+    <ul class="music-grid pg-reveal">
+      <li class="music-item"><a href="https://open.spotify.com/track/70kdlALLmDuFcagVQznClA" rel="noopener" data-spotify="70kdlALLmDuFcagVQznClA" data-spotify-type="track" data-title="精选单曲" data-cover="/music/covers/70kdlALLmDuFcagVQznClA.webp"><span class="music-cover"><img src="/music/covers/70kdlALLmDuFcagVQznClA.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><span class="music-now"><span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span>正在播放</span><span class="music-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></span></span><span class="music-text"><strong>精选单曲</strong><small>船長 · 单曲</small></span></a></li>
+      <li class="music-item"><a href="https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO" rel="noopener" data-spotify="37i9dQZF1DX4sWSpwq3LiO" data-spotify-type="playlist" data-title="静心钢琴" data-cover="/music/covers/37i9dQZF1DX4sWSpwq3LiO.webp"><span class="music-cover"><img src="/music/covers/37i9dQZF1DX4sWSpwq3LiO.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><span class="music-now"><span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span>正在播放</span><span class="music-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></span></span><span class="music-text"><strong>静心钢琴</strong><small>Peaceful Piano · 钢琴</small></span></a></li>
+      <li class="music-item"><a href="https://open.spotify.com/playlist/37i9dQZF1DWZd79rJ6a7lp" rel="noopener" data-spotify="37i9dQZF1DWZd79rJ6a7lp" data-spotify-type="playlist" data-title="轻柔纯音乐" data-cover="/music/covers/37i9dQZF1DWZd79rJ6a7lp.webp"><span class="music-cover"><img src="/music/covers/37i9dQZF1DWZd79rJ6a7lp.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><span class="music-now"><span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span>正在播放</span><span class="music-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></span></span><span class="music-text"><strong>轻柔纯音乐</strong><small>Sleep · 助眠</small></span></a></li>
+      <li class="music-item"><a href="https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M" rel="noopener" data-spotify="37i9dQZF1DXcBWIGoYBM5M" data-spotify-type="playlist" data-title="今日热门" data-cover="/music/covers/37i9dQZF1DXcBWIGoYBM5M.webp"><span class="music-cover"><img src="/music/covers/37i9dQZF1DXcBWIGoYBM5M.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><span class="music-now"><span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span>正在播放</span><span class="music-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></span></span><span class="music-text"><strong>今日热门</strong><small>Today’s Top Hits · 流行</small></span></a></li>
+      <li class="music-item"><a href="https://open.spotify.com/playlist/37i9dQZF1DX9XIFQuFvzM4" rel="noopener" data-spotify="37i9dQZF1DX9XIFQuFvzM4" data-spotify-type="playlist" data-title="热门流行" data-cover="/music/covers/37i9dQZF1DX9XIFQuFvzM4.webp"><span class="music-cover"><img src="/music/covers/37i9dQZF1DX9XIFQuFvzM4.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><span class="music-now"><span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span>正在播放</span><span class="music-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></span></span><span class="music-text"><strong>热门流行</strong><small>Feelin’ Good · 轻快</small></span></a></li>
+      <li class="music-item"><a href="https://open.spotify.com/playlist/37i9dQZF1DX4dyzvuaRJ0n" rel="noopener" data-spotify="37i9dQZF1DX4dyzvuaRJ0n" data-spotify-type="playlist" data-title="电子精选" data-cover="/music/covers/37i9dQZF1DX4dyzvuaRJ0n.webp"><span class="music-cover"><img src="/music/covers/37i9dQZF1DX4dyzvuaRJ0n.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><span class="music-now"><span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span>正在播放</span><span class="music-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></span></span><span class="music-text"><strong>电子精选</strong><small>mint · 电子</small></span></a></li>
+    </ul>
+    <p class="music-source">播放器由 Spotify 提供，未登录 Spotify 时通常只能试听片段。</p>
+  </section>
+</div>
+<script src="/music/music.js" defer></script>

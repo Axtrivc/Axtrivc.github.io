@@ -15,8 +15,8 @@ from unittest import mock
 import github_daily as daily
 
 
-def commit_item(sha, when="2026-11-28T02:00:00+08:00", bot=False):
-    identity = "github-actions[bot]" if bot else "Axtrivc"
+def commit_item(sha, when="2026-11-28T02:00:00+08:00", bot=False, message="feat: test coverage"):
+    identity = bot if isinstance(bot, str) else ("github-actions[bot]" if bot else "Axtrivc")
     return {
         "sha": sha,
         "html_url": f"https://github.com/Axtrivc/example/commit/{sha}",
@@ -28,7 +28,7 @@ def commit_item(sha, when="2026-11-28T02:00:00+08:00", bot=False):
             "html_url": "https://github.com/Axtrivc/example",
         },
         "commit": {
-            "message": "feat: test coverage",
+            "message": message,
             "author": {"name": identity},
             "committer": {"name": identity, "date": when},
         },
@@ -59,6 +59,54 @@ class GithubDailyTests(unittest.TestCase):
         valid = daily.normalize_commit(commit_item("c" * 40), target)
         self.assertEqual(valid["full_sha"], "c" * 40)
         self.assertEqual(valid["time"].date(), target)
+
+    def test_any_bot_author_is_excluded(self):
+        target = date(2026, 11, 28)
+        for login in ("dependabot[bot]", "renovate[bot]", "github-actions[bot]"):
+            with self.subTest(login=login):
+                self.assertIsNone(daily.normalize_commit(commit_item("d" * 40, bot=login), target))
+
+    def test_automated_commit_messages_are_excluded_even_from_own_account(self):
+        target = date(2026, 11, 28)
+        automated = [
+            "feat(freebie): 白嫖日报 2026-12-16（43 条）",
+            "chore(football): 足球日报 2026-12-16 晚报",
+            "chore(github): GitHub 日报 2026-12-15",
+            "docs: 自动更新 README",
+            "Merge branch 'main' into refactor-d",
+        ]
+        for message in automated:
+            with self.subTest(message=message):
+                self.assertIsNone(daily.normalize_commit(commit_item("e" * 40, message=message), target))
+        for message in ("fix(freebie): 清理历史隐私内容", "feat(football): 头版加入集锦", "chore: 升级依赖"):
+            with self.subTest(message=message):
+                self.assertIsNotNone(daily.normalize_commit(commit_item("f" * 40, message=message), target))
+
+    def test_render_has_short_title_and_no_emoji(self):
+        target = date(2026, 12, 16)
+        commit = daily.normalize_commit(commit_item("9" * 40, "2026-12-16T10:00:00+08:00",
+                                                    message="fix(tools): 修复 GPA 输入"), target)
+        md = daily.render(target, [commit])
+        title = next(line for line in md.splitlines() if line.startswith("title:"))
+        self.assertEqual(title, "title: GitHub 日报 · 12月16日")
+        self.assertLessEqual(len(title) - len("title: "), 18)
+        self.assertNotRegex(md, "[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50]")
+        self.assertNotIn("#0D1117", md)
+        self.assertIn("1 修复", md)
+
+    def test_no_report_when_only_automated_commits(self):
+        target = date(2026, 12, 16)
+        items = [commit_item("a" * 40, "2026-12-16T09:18:00+08:00", message="feat(freebie): 白嫖日报 2026-12-15（59 条）"),
+                 commit_item("b" * 40, "2026-12-16T09:27:00+08:00", bot=True, message="chore(football): 日报")]
+        with tempfile.TemporaryDirectory() as tmp:
+            commits = [c for c in (daily.normalize_commit(i, target) for i in items) if c]
+            with mock.patch.object(daily, "POSTS_DIR", tmp), \
+                 mock.patch.object(sys, "argv", ["github_daily.py", "2026-12-16"]), \
+                 mock.patch.dict(os.environ, {}, clear=True), \
+                 mock.patch.object(daily, "collect_commits", return_value=commits), \
+                 redirect_stdout(io.StringIO()):
+                daily.main()
+            self.assertEqual(list(Path(tmp).iterdir()), [])
 
     def test_active_branch_results_are_deduplicated_by_full_sha(self):
         target = date(2026, 11, 28)
