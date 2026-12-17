@@ -64,12 +64,20 @@ jobs:
             args+=(--scheduled-at "$created_at")
           fi
           python scripts-py/football_daily_v2.py "${args[@]}"
+      - name: 球队快照与旧期译题
+        # 失败只留警告：日报照常发布，球队页沿用上一份快照
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+        run: |
+          python scripts-py/team_snapshot.py || echo '::warning::球队快照失败，沿用上一份'
+          python scripts-py/football_titles_zh.py --limit 120 || echo '::warning::旧期译题补译失败'
       - name: 提交并推送日报
         id: publish
         env:
           REPORT_DATE: ${{ steps.report.outputs.report_date }}
         run: |
           git add -- "source/_posts/football-$EDITION-$REPORT_DATE.md" source/football/index.html
+          git add -- source/football/data source/football/assets/crests source/_data/football_titles_zh.json
           if [ -d source/football/assets/news ]; then git add -- source/football/assets/news; fi
           if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
