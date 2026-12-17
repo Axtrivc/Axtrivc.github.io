@@ -85,3 +85,145 @@
 @media (max-width: 767px) {
   :root { --gutter: 20px; --header-h: 56px; }
 }
+
+/* ==========================================================================
+   设计系统 v1（refactor-2026-12）
+   语义层：新代码只用下面的名字，不再直接写 --paper / --ink / --rule 等原始色。
+   原始色和上方的旧别名（--theme-*、--bg-canvas 等）保留兼容，工作流 A 迁移完成后删除。
+   基准：足球日报 v8 (.fd)。平面、2px 墨线分栏、等宽数字、一种强调色。
+   ========================================================================== */
+:root {
+  /* 表面 */
+  --bg: var(--paper);                 /* 页面底色 */
+  --bg-sunk: var(--paper-2);          /* 下沉区：代码块、输入框底、骨架屏 */
+  --bg-raised: var(--card);           /* 少量浮起面：弹窗、播放器、提示 */
+  --bg-inverse: var(--ink);           /* 反白块：完场胶囊实心、头版标签 */
+  --bg-hover: color-mix(in srgb, var(--ink) 5%, transparent);
+  --bg-press: color-mix(in srgb, var(--ink) 9%, transparent);
+  --scrim: color-mix(in srgb, var(--deep) 64%, transparent);
+
+  /* 文字（均满足 AA，小字也可用） */
+  --fg: var(--ink);
+  --fg-2: var(--ink-2);               /* 次要正文、说明 */
+  --fg-3: #66656a;                    /* 元信息、时间、角标 */
+  --fg-deco: var(--ink-3);            /* 仅装饰：分隔符、比分横线、占位图形，不承载文字 */
+  --fg-inverse: var(--paper);
+
+  /* 线 */
+  --line: var(--rule);                /* 1px 发丝线：行分隔 */
+  --line-soft: color-mix(in srgb, var(--rule) 60%, transparent);
+  --line-strong: var(--ink);          /* 2px 栏目顶线、表头下线 */
+  --line-w: 1px;
+  --line-w-strong: 2px;
+
+  /* 强调色：全站只有这一种 */
+  --accent-fg: var(--accent-text);    /* 文字链接、编号、当前项 */
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 55%, transparent);
+  /* --accent（色面）与 --on-accent（色面上的字）沿用上方定义 */
+
+  /* 信号色：只表达状态，不做装饰 */
+  --signal-live: #c31833;             /* 直播、红牌；作色面配白字 */
+  --signal-live-fg: #b8141f;          /* 直播红作文字 */
+  --signal-caution: #c8981c;          /* 黄牌、提醒；只作色面 */
+  --signal-positive: #1f7a4a;         /* 胜、完成、在线 */
+  --signal-negative: var(--signal-live-fg);
+  --focus-ring: var(--accent);
+
+  /* 字体：沿用 --serif（标题）、--sans（正文与外来文字）、--mono（数字与角标）、--wordmark（字标） */
+  --fs-2xs: 10.5px;                   /* 等宽眉标、徽章，配 --track-eyebrow */
+  --fs-xs: 12px;                      /* 元信息、胶囊、表头 */
+  --fs-sm: 13px;                      /* 说明、图注、次要列表 */
+  --fs-md: 15px;                      /* 界面正文 */
+  --fs-lg: 16.5px;                    /* 长文正文 */
+  --fs-xl: 19px;                      /* 小标题、列表标题、导语 */
+  --fs-2xl: 22px;                     /* 栏目标题 h2 */
+  --fs-3xl: clamp(24px, 2.4vw, 30px); /* 区块大标题 */
+  --fs-display: clamp(32px, 4.2vw, 48px); /* 页面 H1 */
+  --fs-hero: clamp(44px, 6vw, 64px);  /* 大数字、倒计时 */
+  --fs-score: clamp(68px, 9.4vw, 112px); /* 仅头版比分 */
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-ui: 1.55;
+  --lh-prose: 1.95;
+  --track-eyebrow: .14em;
+  --track-tight: -.02em;
+  --weight-serif: 600;                /* 宋体子集只有 500-600 */
+
+  /* 间距：4px 基数 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --section-gap: var(--sp-7);         /* 栏目之间 */
+
+  /* 版心 */
+  --w-prose: 680px;                   /* 长文 */
+  --w-page: 920px;                    /* 栏目页、日报、球队页 */
+  --w-wide: 1160px;                   /* 首页下半、归档表格 */
+
+  /* 圆角：平面为主，圆角只给可点的小部件与媒体 */
+  --r-xs: 2px;                        /* 方形标签（头版 · 日期） */
+  --r-sm: 6px;                        /* 图片、输入框、代码块 */
+  --r-md: 10px;                       /* 弹窗、播放器、下拉 */
+  --r-lg: 16px;                       /* 仅首页河谷卡片 */
+  --r-pill: 999px;                    /* 胶囊、圆形图标按钮 */
+
+  /* 控件尺寸 */
+  --control-h: 34px;                  /* 桌面图标按钮、胶囊按钮 */
+  --control-h-lg: 40px;               /* 输入框、主按钮 */
+  --tap: 44px;                        /* 触屏最小热区 */
+
+  /* 阴影：只给浮层 */
+  --shadow-pop: 0 12px 40px rgb(16 18 28 / 16%), 0 1px 2px rgb(16 18 28 / 8%);
+
+  /* 层级 */
+  --z-header: 5;
+  --z-float: 8;                       /* 音乐按钮、回到顶部 */
+  --z-skip: 10;
+
+  /* 动效：只动 translate / opacity / color / scale */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --dur-1: 120ms;                     /* 悬停变色、下划线 */
+  --dur-2: 200ms;                     /* 按压、展开小部件 */
+  --dur-3: 320ms;                     /* 入场、面板切换 */
+  --dur-4: 560ms;                     /* 数字滚动、头版揭示 */
+  --rise: 8px;                        /* 入场位移 */
+  --stagger: 40ms;                    /* 列表逐行延迟，最多 8 行 */
+}
+
+:root[data-theme-mode="dark"] {
+  --fg-3: #8f8d92;
+  --fg-deco: #5d6380;
+  --bg-hover: color-mix(in srgb, var(--ink) 6%, transparent);
+  --bg-press: color-mix(in srgb, var(--ink) 11%, transparent);
+  --signal-live: #c31833;
+  --signal-live-fg: #ff6b6b;
+  --signal-caution: #e3bb4f;
+  --signal-positive: #6fbf8e;
+  --shadow-pop: 0 12px 40px rgb(0 0 0 / 45%), 0 0 0 1px var(--rule);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme-mode]) {
+    --fg-3: #8f8d92;
+    --fg-deco: #5d6380;
+    --bg-hover: color-mix(in srgb, var(--ink) 6%, transparent);
+    --bg-press: color-mix(in srgb, var(--ink) 11%, transparent);
+    --signal-live: #c31833;
+    --signal-live-fg: #ff6b6b;
+    --signal-caution: #e3bb4f;
+    --signal-positive: #6fbf8e;
+    --shadow-pop: 0 12px 40px rgb(0 0 0 / 45%), 0 0 0 1px var(--rule);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms; --rise: 0px; --stagger: 0ms; }
+}
