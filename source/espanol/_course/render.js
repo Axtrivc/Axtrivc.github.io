@@ -81,7 +81,7 @@ function renderHub(levels, lessons) {
     + '<p class="es-lede">从字母发音到 C1 书面语，' + total + ' 个单元按欧洲语言共同参考框架（CEFR）的 A1 到 C1 排列。每个单元有讲解、词汇、对话和测验，学习进度只保存在这台设备上。</p>'
     + '</header>';
 
-  html += '<dl class="es-figures" aria-label="学习概况">'
+  html += '<dl class="es-figures" aria-label="学习概况" data-es-progress hidden>'
     + figure('已学单元', '<span data-es-fig="done">0</span><small> / ' + total + '</small>')
     + figure('待复习', '<span data-es-fig="due">0</span><small> 个词</small>')
     + figure('连续学习', '<span data-es-fig="streak">0</span><small> 天</small>')
@@ -95,8 +95,8 @@ function renderHub(levels, lessons) {
     html += '<li><a href="#level-' + id + '" data-es-level="' + id + '">'
       + '<span class="es-levels-name">' + esc(level.level) + '</span>'
       + '<span class="es-levels-title">' + esc(level.title) + '</span>'
-      + '<span class="es-meter" aria-hidden="true"><i data-es-meter="' + id + '"></i></span>'
-      + '<span class="es-levels-count"><span data-es-count="' + id + '">0</span> / ' + level.units.length + '</span>'
+      + '<span class="es-meter" aria-hidden="true" data-es-progress hidden><i data-es-meter="' + id + '"></i></span>'
+      + '<span class="es-levels-count" data-es-progress hidden><span data-es-count="' + id + '">0</span> / ' + level.units.length + '</span>'
       + '</a></li>';
   }
   html += '</ol></nav>';

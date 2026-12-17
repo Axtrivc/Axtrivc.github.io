@@ -52,4 +52,4 @@ http.createServer((req, res) => {
     res.writeHead(200, {'Content-Type': mime[ext] || 'application/octet-stream'});
     res.end(data);
   });
-}).listen(4000, () => console.log('Static server running at http://localhost:4000'));
+}).listen(Number(process.env.PORT) || 4000, () => console.log('Static server running at http://localhost:4000'));

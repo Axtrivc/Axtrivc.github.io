@@ -15,7 +15,6 @@ categories:
 
 > 虚拟式（subjuntivo）是西语学习者公认的难点。它不是一个时态，而是一种语气，用来表达愿望、情感、建议和怀疑。
 
-<p class="lesson-unit"><a href="/espanol/b1-01/"><span class="lesson-unit-k">学习中心 · B1 · 第 01 单元</span><span class="lesson-unit-t">虚拟式入门：变位表、触发句型和 5 道测验</span></a></p>
 
 ## 什么是虚拟式
 

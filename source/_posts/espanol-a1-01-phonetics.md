@@ -13,7 +13,6 @@ categories:
 
 > 西班牙语的拼写和读音几乎一一对应。学会 27 个字母和三条重音规则，就能读出绝大多数单词。
 
-<p class="lesson-unit"><a href="/espanol/a1-01/"><span class="lesson-unit-k">学习中心 · A1 · 第 01 单元</span><span class="lesson-unit-t">字母与发音：点字母听发音，做 7 道测验</span></a></p>
 
 全世界约有 6 亿人使用西班牙语，其中近 5 亿人以它为母语。它的元音只有五个，而且读音固定，对说汉语的人来说，入门比英语轻松。
 

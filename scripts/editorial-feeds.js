@@ -27,9 +27,10 @@ hexo.extend.generator.register('sitemap', locals => {
   if (locals.pages.toArray().some(page => page.path === 'about/index.html')) columns.push('about/');
   const teams = fs.readdirSync(path.join(hexo.source_dir, 'football', 'teams'))
     .filter(file => file.endsWith('.html')).map(file => 'football/teams/' + file);
-  const articles = locals.posts.toArray().filter(post => !automated.test(post.source || ''));
+  const articles = locals.posts.toArray().filter(post => !automated.test(post.source || '') && post.noindex !== true);
   const entries = [
     ...columns.concat(teams).map(uri => ({ url: absolute(uri) })),
+    ...(locals.espanol_units || []).map(uri => ({ url: absolute(uri) })),
     ...articles.map(post => ({ url: absolute(post.path), modified: date(post.updated || post.date) }))
   ];
   return { path: 'sitemap.xml', data: '<?xml version="1.0" encoding="UTF-8"?>\n' +
@@ -61,7 +62,7 @@ function feed(posts, self, title, full = true) {
 
 hexo.extend.generator.register('atom', locals => {
   const posts = locals.posts.toArray().sort(dateOrder);
-  const original = posts.filter(post => !automated.test(post.source || '')).slice(0, 20);
+  const original = posts.filter(post => !automated.test(post.source || '') && post.noindex !== true).slice(0, 20);
   const matches = posts.filter(post => football.test(post.source || '')).slice(0, 20);
   return [
     { path: 'atom.xml', data: feed(original, 'atom.xml', hexo.config.title) },

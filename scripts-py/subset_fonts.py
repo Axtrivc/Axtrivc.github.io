@@ -83,6 +83,8 @@ def subsets(cache):
                 all_used |= selected
                 if file == ROOT / "themes/dusk/layout/index.ejs":
                     featured |= selected
+    # lesson.js 在课文页和学习中心里写入固定文案（语速、朗读、测验反馈），也用宋体
+    all_used |= chars(ROOT / "source/js/lesson.js")
     # Opening lines share the first paint font. The rest of the deck gets
     # its own range so a new phrase won't pull in the article font.
     phrases = (ROOT / "source/_data/hero.yml").read_text(encoding="utf-8")

@@ -31,6 +31,8 @@
 .es-sub::before { content: ""; width: 3px; height: 11px; background: var(--accent); }
 
 /* ───────── 数字条（v8 .fd-figures） ───────── */
+/* 学习进度计数只在脚本运行后显示（render.js 输出 hidden，lesson.js 移除） */
+[data-es-progress][hidden] { display: none !important; }
 .es-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--sp-6); border-top: var(--line-w-strong) solid var(--line-strong); border-bottom: var(--line-w) solid var(--line); }
 .es-figure { min-width: 0; padding: var(--sp-3) var(--sp-4) var(--sp-4); }
 .es-figure + .es-figure { border-left: var(--line-w) solid var(--line); }

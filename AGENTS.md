@@ -1,21 +1,29 @@
 # Axtrivc 的博客
 
-Hexo 7 + `themes/dusk`，部署到 GitHub Pages，域名 https://axtrivc.com。
+Hexo 7 + `themes/dusk`，部署到 GitHub Pages，域名 https://axtrivc.cv。ToolHub 是独立项目，域名 https://axtrivc.com（`Axtrivc/toolhub`）。
 
 ## Git 与构建
 
 - 改完代码常规 commit/push，提交消息用中文 conventional commits。force-push、rebase main、删分支需要先问。Git 代理使用 `http://127.0.0.1:7897`，连接失败先确认代理。
 - `main` 是生产源码，日报读取并推送 `main`。`redesign` 的视觉改动待截图确认后再合并。旧 `master` 历史保留。
 - GitHub Pages 工作流共用 `pages` 并发组和 `queue: max`，避免多个等待任务互相替换。构建 `npx hexo clean && npx hexo generate`，`public/`、`db.json`、`node_modules/` 不提交。
-- 修改用字后先运行 `python -m pip install -r scripts-py/requirements-fonts.txt` 与 `python scripts-py/subset_fonts.py`。三种 WOFF2 字体从本地同源加载。标题宋体、正文系统黑体、数字等宽，Instrument Serif 专用字标。
+- 构建前 CI 会运行 `python scripts-py/freebie_daily.py --normalize`，把 Muse 推到 main 的自由格式白嫖日报规整成表格。
+- 修改用字后先运行 `python -m pip install -r scripts-py/requirements-fonts.txt` 与 `python scripts-py/subset_fonts.py`。扫描范围含 `themes/dusk/layout`、`scripts/`、`source/espanol`、`source/tools`、`source/music`、`source/about` 与 `source/js/lesson.js`。三种 WOFF2 字体从本地同源加载。标题宋体、正文系统黑体、数字等宽，Instrument Serif 专用字标。
 - `node serve.js` 预览 public/，`scripts-py/_shot_public.py` 截 1536×864 和 390×844。运行 `python scripts-py/audit_public.py --strict` 检查站内链接、图片、H1 和脚本以外的 HTML emoji，音乐按钮的 ♪ 除外。
 
 ## 页面与主题
 
 - Hexo 自动加载 `scripts/` 下的 JS。`scripts/home-content.js` 生成首页、文章库、逐月足球归档。首页只列原创，今日卡从日报 front matter 构建。日常文章由 `themes/dusk/layout/post.ejs` 处理。过往内容的装饰字符在渲染和生成目录前清理，名单与课件前端只输出文字和等宽编号。
-- `tokens.css` 为浅色、夜色色值来源，原始 `--ink-3` 与 `--accent` 用于设计色面，小字用满足 AA 的衍生前景色。默认跟随系统，兼容旧主题存储并派发 `themechange`。入场动效只用 `translate` 和 `opacity`。
+- `tokens.css` 是浅色、夜色色值的唯一来源。其他 CSS、模板和脚本里不写十六进制色值，只用语义令牌（`--bg`、`--fg`、`--fg-2/3`、`--line`、`--accent`、`--accent-fg` 等）；例外只有 mask 里的 `#000`、打印样式和 v8 日报 `.fd` 的固定色。`--accent` 只用于色面，小字用满足 AA 的 `--accent-fg`。旧色名（`--paper`、`--ink` 等）只作别名保留，新代码不用。默认跟随系统，兼容旧主题存储并派发 `themechange`。入场动效只用 `translate` 和 `opacity`。
 - SEO 路由由 `scripts/editorial-feeds.js` 统一生成。日报页面 noindex，独立足球 Feed 为 `football.xml`，原创 Feed 为 `atom.xml`。CMS 仅从 `/admin/` 访问。
-- Giscus 留言板使用仓库的 Guestbook 分类与 specific 映射，固定 term 为 `guestbook`。仓库 Actions 变量 `GISCUS_GUESTBOOK_ID` 存放该分类的 ID。文章使用 General 分类的 pathname 映射。
+- 站内没有留言板和评论。`/guestbook/` 只是 noindex 跳转首页的页面，保留旧链接。
+- 独立页面都用 `layout: standalone`，共用 `source/css/pages.css` 的 `.pg` 版式：`source/tools/`（站内本地小工具，脚本 `tools.js`）、`source/music/`（Spotify 歌单，脚本 `music.js`，封面在 `covers/`）、`source/about/`（关于页，只写站点已公开的信息）。
+
+## 西语学习中心
+
+- 课程数据只有一份：`source/espanol/data/{a1,a2,b1,b2,c1}.js`，每级若干单元（id 形如 `a1-01`）。`scripts/espanol-course.js` 用 `source/espanol/_course/render.js` 生成 `/espanol/` 课程地图、`/espanol/<单元>/` 单元页和 noindex 的 `/espanol/review/` 复习页，并通过 `hexo.locals.espanol_units` 把单元页交给 sitemap。
+- 课文是 `source/_posts/espanol-<级别>-<两位序号>-<slug>.md`，front matter 用 `unit: a1-01` 关联单元。`post.ejs` 用 `espanol_unit(page)` 读单元位置（第 N 单元 / 共 M 单元）并渲染去单元页的链接，课文正文里不再手写单元链接。
+- 前端脚本 `source/js/lesson.js`：点读、语速（手机上移到标题下方）、测验和间隔复习。进度只存在本机 localStorage（`espanol_progress`、`espanol_review`），所以学习中心的进度计数默认 `hidden`，只有脚本运行后才显示。
 
 ## 河谷 Hero
 
@@ -38,4 +46,5 @@ Hexo 7 + `themes/dusk`，部署到 GitHub Pages，域名 https://axtrivc.com。
 - 关注队本地徽标和详情页保持现有 9 个 slug。其余队徽用 ESPN CDN 与 no-referrer。**保留 `.fm-container img{margin:0}`**。新版不使用 Butterfly lazyload 重写，发布页图片用浏览器原生 lazy，hero still 优先加载。
 - 新闻可用 Actions secret `DEEPL_API_KEY` 批量翻译，失败以「英」标注原题。新日报的 Sky/BBC 图下载为同源 WebP 缩略图。无图时显示占位。
 - 球队页用北京日期计算赛季，欧洲联赛 7 月 1 日起算，MLS 和国家队采用自然年。九个球队页共用 team.ejs；展示赛季与 ESPN 请求由同一次 currentSeason() 结果计算。8 秒超时，2.5 秒后重试一次，5 分钟自动刷新。可选 TODO：每 6 小时预取 9 队的赛程与榜单到同源 JSON，以改善直连 ESPN 的稳定性。
-- `python scripts-py/freebie_daily.py --input <JSON 文件>` 生成限制 15 条的四列表格，`--clean-history` 批量清理隐私内容，`--check` 验证后续文章。旧文公开版本的清理不改写 Git 提交历史。
+- `python scripts-py/freebie_daily.py --input <JSON 文件>` 生成限制 15 条的四列表格；`--normalize [文件…]` 把 Muse 的自由格式日报改写成同样的表格（不给文件时处理全部，已规整的跳过，CI 构建前自动运行）；`--clean-history` 批量清理隐私内容；`--check` 检查所有白嫖日报是否符合约定，不符合时返回非零。
+- GitHub 日报排除机器人和自动任务提交。只汇报了自动提交的旧日报保留文件和地址，但在 front matter 写 `noindex: true`，不进 sitemap 和 Feed。旧文公开版本的清理不改写 Git 提交历史。

@@ -13,7 +13,6 @@ categories:
 
 > 学完字母和发音，就可以开口说第一句西语了。本单元学最基础的自我介绍句型和动词 ser 的变位。
 
-<p class="lesson-unit"><a href="/espanol/a1-02/"><span class="lesson-unit-k">学习中心 · A1 · 第 02 单元</span><span class="lesson-unit-t">问候与自我介绍：完整对话、词汇和 6 道测验</span></a></p>
 
 ## 情境对话
 

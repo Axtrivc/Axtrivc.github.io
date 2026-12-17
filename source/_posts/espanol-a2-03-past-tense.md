@@ -15,7 +15,6 @@ categories:
 
 > 讲过去的事，最常用的是不定过去时（pretérito indefinido），用来说过去某个时间完成的动作。
 
-<p class="lesson-unit"><a href="/espanol/a2-03/"><span class="lesson-unit-k">学习中心 · A2 · 第 03 单元</span><span class="lesson-unit-t">不定过去时：变位表、时间词和 5 道测验</span></a></p>
 
 ## 什么时候用
 

@@ -306,6 +306,8 @@
   // ───────────── 课程地图 ─────────────
   if (page.dataset.esPage === 'hub') {
     const total = Number(page.dataset.esTotal) || 40;
+    // 进度只存在本机，没有脚本时读不到：计数默认 hidden，脚本运行后才显示。
+    page.querySelectorAll('[data-es-progress]').forEach(el => { el.hidden = false; });
     const paint = state => {
       paintStatus(state);
       const done = Object.entries(state.units).filter(([, entry]) => entry.done);

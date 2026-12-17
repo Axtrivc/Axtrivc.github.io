@@ -7,6 +7,7 @@ tags:
   - GitHub
   - 开发日志
   - 自动化
+noindex: true
 categories:
   - GitHub 日报
 ---

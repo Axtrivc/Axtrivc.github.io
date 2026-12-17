@@ -1,19 +1,23 @@
 <% const article = magazine_article(page);
-const directory = toc(article.content, { list_number: false, max_depth: 3 }); %>
+const directory = toc(article.content, { list_number: false, max_depth: 3 });
+// 课文所属单元及其在等级中的位置都从课程数据读（scripts/espanol-course.js），不在模板里写死。
+const unit = article.series ? espanol_unit(page) : null;
+const pad = n => String(n).padStart(2, '0');
+const kicker = unit ? '西语 · ' + unit.level + ' · 第 ' + pad(unit.number) + ' 单元' : article.kicker; %>
 <div class="post-grid<%= article.football ? ' football-post' : '' %><%= article.daily ? ' daily-post' : '' %>">
   <% if (directory && !article.football) { %><nav class="post-toc" aria-label="目录"><div class="ds-kicker">目录</div><%- directory %></nav><% } %>
   <article class="post-copy">
     <header class="post-head">
-      <div class="post-kicker ds-kicker"><%= article.kicker %></div>
+      <div class="post-kicker ds-kicker"><%= kicker %></div>
       <h1><%= article.title %></h1>
       <% if (article.description) { %><p class="post-lede"><%= article.description %></p><% } %>
       <div class="post-meta mono">
         <time datetime="<%= article.iso %>"><%= article.date %></time>
         <% if (!article.daily) { %><span>约 <%= article.chars.toLocaleString('en-US') %> 字</span><% } %>
         <span>阅读约 <%= article.minutes %> 分钟</span>
-        <% if (article.series && article.seriesTotal) { %><span><%= article.series.level %> · <%= article.series.number %> / <%= article.seriesTotal %></span><% } %>
+        <% if (unit) { %><span><%= unit.level %> · 第 <%= unit.number %> 单元 / 共 <%= unit.total %> 单元</span><% } %>
       </div>
-      <% if (article.unit) { %><a class="unit-link" href="/espanol/#<%= article.unit.id %>"><span class="ds-kicker">学习中心</span><span>本课对应 <b class="mono"><%= article.unit.label %></b> 单元，去练习</span><span aria-hidden="true">→</span></a><% } %>
+      <% if (unit) { %><a class="unit-link" href="<%= unit.href %>"><span class="ds-kicker">学习中心</span><span><b class="mono"><%= unit.level %> · <%= pad(unit.number) %></b> <%= unit.title %>：去单元练习</span><span aria-hidden="true">→</span></a><% } %>
       <% if (directory && !article.football) { %><details class="toc-compact"><summary>目录</summary><%- directory %></details><% } %>
     </header>
     <div class="prose" id="article-container" <% if(article.series) { %>data-spanish-lesson<% } %>><%- article.content %></div>

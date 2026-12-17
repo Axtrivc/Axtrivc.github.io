@@ -46,12 +46,13 @@ jobs:
 
       - name: Build Hexo
         env:
-          GISCUS_GUESTBOOK_ID: ${{ vars.GISCUS_GUESTBOOK_ID }}
           # 首页「在做 · ToolHub」读 Axtrivc/toolhub 最近一次提交；带令牌避开匿名 API 的速率限制
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python -m pip install -r scripts-py/requirements-fonts.txt
           python scripts-py/subset_fonts.py
+          # Muse 直接往 main 推自由格式的白嫖日报，构建前统一规整成 15 行四列表格（只改工作区，不回写仓库）
+          python scripts-py/freebie_daily.py --normalize
           npx hexo clean && npx hexo generate
 
       - name: Upload Pages artifact

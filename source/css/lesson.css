@@ -23,14 +23,6 @@
 /* ───────── 课文页 ───────── */
 [data-speech-rate]:hover { border-color: var(--accent); }
 
-/* 顶部「本课对应学习中心」 */
-.prose .lesson-unit { margin: 0 0 var(--sp-6); }
-.prose .lesson-unit a { display: grid; gap: 2px; padding: var(--sp-3) 0; border-top: var(--line-w-strong) solid var(--line-strong); border-bottom: var(--line-w) solid var(--line); text-decoration: none; }
-.lesson-unit-k { color: var(--accent-fg); font: 400 var(--fs-2xs)/1.6 var(--mono); letter-spacing: var(--track-eyebrow); }
-.lesson-unit-t { color: var(--fg); font: 500 var(--fs-md)/1.55 var(--sans); transition: color var(--dur-1) var(--ease-out); }
-.lesson-unit-t::after { content: " →"; color: var(--accent-fg); }
-.prose .lesson-unit a:hover .lesson-unit-t { color: var(--accent-fg); }
-
 /* 对话的中文译文 */
 .prose .lesson-zh { display: inline-block; margin-top: 2px; color: var(--fg-2); font-size: var(--fs-sm); }
 

@@ -25,7 +25,7 @@ categories:
 ### ✨ 新功能
 
 - `18:54` [feat(freebie): 白嫖日报 2026-12-10（46 条）](https://github.com/Axtrivc/Axtrivc.github.io/commit/a5e5bb1030aa76eeb7bc454ab8250af3011cc505) `a5e5bb1`
-- `19:58` [feat(guestbook): 接入讨论留言并补充双端验收工具](https://github.com/Axtrivc/Axtrivc.github.io/commit/9fb2ac6e933fb188229e75a3af51bde28d6d9b7c) `9fb2ac6`
+- `19:58` 接入讨论留言并补充双端验收工具（留言功能已下线） `9fb2ac6`
 - `20:21` [feat(theme): 新建暮色杂志配色与同源字体](https://github.com/Axtrivc/Axtrivc.github.io/commit/c6e7dfaf021d683b6c760494c70049e707affcf6) `c6e7dfa`
 - `20:29` [feat(blog): 重构暮色杂志外壳和各栏目的双端布局](https://github.com/Axtrivc/Axtrivc.github.io/commit/ce3ba930f85c1a6b2cc1248fe8805ecee27387f6) `ce3ba93`
 

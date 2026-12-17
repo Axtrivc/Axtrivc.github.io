@@ -14,7 +14,6 @@ categories:
 
 > 能打招呼之后，下一步是描述每天做什么。本单元学西语三类规则动词的现在时变位，顺带认识几个最常用的不规则动词。
 
-<p class="lesson-unit"><a href="/espanol/a1-06/"><span class="lesson-unit-k">学习中心 · A1 · 第 06 单元</span><span class="lesson-unit-t">规则动词现在时：变位表、10 个动词和 6 道测验</span></a></p>
 
 ## 三类动词
 
