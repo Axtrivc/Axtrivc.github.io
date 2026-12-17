@@ -1,0 +1,429 @@
+{
+ "v": 1,
+ "slug": "bayern",
+ "updated": "2026-12-17T20:28:16+08:00",
+ "current": "2026-27",
+ "seasons": {
+  "2026-27": {
+   "year": 2026,
+   "league": "ger.1",
+   "league_zh": "德甲",
+   "matches": [
+    {
+     "id": "401873679",
+     "date": "2026-08-22T18:30Z",
+     "comp": "ger.super_cup",
+     "comp_zh": "德超杯",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "124",
+      "name": "多特蒙德",
+      "name_en": "Dortmund",
+      "abbr": "DOR"
+     },
+     "gf": 2,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401873679/bayern-munich-borussia-dortmund"
+    },
+    {
+     "id": "401884817",
+     "date": "2026-08-28T18:30Z",
+     "comp": "ger.1",
+     "comp_zh": "德甲",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "134",
+      "name": "斯图加特",
+      "name_en": "Stuttgart",
+      "abbr": "VFB"
+     },
+     "gf": 5,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401884817/vfb-stuttgart-bayern-munich"
+    },
+    {
+     "id": "401875174",
+     "date": "2026-09-02T18:45Z",
+     "comp": "ger.dfb_pokal",
+     "comp_zh": "德国杯",
+     "round": "第一轮",
+     "home": false,
+     "opp": {
+      "id": "7013",
+      "name": "奥斯纳布吕克",
+      "name_en": "Osnabruck",
+      "abbr": "OSN"
+     },
+     "gf": 4,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401875174/bayern-munich-vfl-osnabruck"
+    },
+    {
+     "id": "401884801",
+     "date": "2026-09-05T16:30Z",
+     "comp": "ger.1",
+     "comp_zh": "德甲",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "133",
+      "name": "沙尔克04",
+      "name_en": "Schalke",
+      "abbr": "S04"
+     },
+     "gf": 0,
+     "ga": 0,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401884801/bayern-munich-schalke-04"
+    },
+    {
+     "id": "401915443",
+     "date": "2026-09-10T19:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": true,
+     "opp": {
+      "id": "2980",
+      "name": "博德闪耀",
+      "name_en": "Bodo/Glimt",
+      "abbr": "BODO"
+     },
+     "gf": 5,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915443/bodoglimt-bayern-munich"
+    },
+    {
+     "id": "401884791",
+     "date": "2026-09-13T15:30Z",
+     "comp": "ger.1",
+     "comp_zh": "德甲",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "10388",
+      "name": "埃尔弗斯贝格",
+      "name_en": "Elversberg",
+      "abbr": "ELV"
+     },
+     "gf": 2,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401884791/bayern-munich-sv-elversberg"
+    },
+    {
+     "id": "401884790",
+     "date": "2026-09-18T18:30Z",
+     "comp": "ger.1",
+     "comp_zh": "德甲",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "598",
+      "name": "柏林联合",
+      "name_en": "Union Berlin",
+      "abbr": "FCU"
+     },
+     "gf": 7,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401884790/1-fc-union-berlin-bayern-munich"
+    },
+    {
+     "id": "401884777",
+     "date": "2026-10-10T13:30Z",
+     "comp": "ger.1",
+     "comp_zh": "德甲",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "3841",
+      "name": "奥格斯堡",
+      "name_en": "Augsburg",
+      "abbr": "FCA"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401884777/bayern-munich-fc-augsburg"
+    },
+    {
+     "id": "401915411",
+     "date": "2026-10-13T19:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": false,
+     "opp": {
+      "id": "510",
+      "name": "维京",
+      "name_en": "Viking FK",
+      "abbr": "VFK"
+     },
+     "gf": 3,
+     "ga": 3,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915411/bayern-munich-viking-fk"
+    },
+    {
+     "id": "401884772",
+     "date": "2026-10-17T16:30Z",
+     "comp": "ger.1",
+     "comp_zh": "德甲",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "11420",
+      "name": "莱比锡",
+      "name_en": "RB Leipzig",
+      "abbr": "RBL"
+     },
+     "gf": 6,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401884772/rb-leipzig-bayern-munich"
+    },
+    {
+     "id": "401915312",
+     "date": "2026-10-21T19:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": true,
+     "opp": {
+      "id": "359",
+      "name": "阿森纳",
+      "name_en": "Arsenal",
+      "abbr": "ARS"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915312/arsenal-bayern-munich"
+    },
+    {
+     "id": "401884759",
+     "date": "2026-10-25T16:30Z",
+     "comp": "ger.1",
+     "comp_zh": "德甲",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "126",
+      "name": "弗赖堡",
+      "name_en": "Freiburg",
+      "abbr": "SCF"
+     },
+     "gf": 3,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401884759/bayern-munich-sc-freiburg"
+    },
+    {
+     "id": "401917035",
+     "date": "2026-10-28T19:45Z",
+     "comp": "ger.dfb_pokal",
+     "comp_zh": "德国杯",
+     "round": "第二轮",
+     "home": true,
+     "opp": {
+      "id": "10382",
+      "name": "马格德堡",
+      "name_en": "Magdeburg",
+      "abbr": "FCM"
+     },
+     "gf": 6,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401917035/1-fc-magdeburg-bayern-munich"
+    },
+    {
+     "id": "401884754",
+     "date": "2026-10-31T17:30Z",
+     "comp": "ger.1",
+     "comp_zh": "德甲",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "124",
+      "name": "多特蒙德",
+      "name_en": "Dortmund",
+      "abbr": "DOR"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401884754/borussia-dortmund-bayern-munich"
+    },
+    {
+     "id": "401915386",
+     "date": "2026-11-03T20:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": false,
+     "opp": {
+      "id": "1068",
+      "name": "马德里竞技",
+      "name_en": "Atlético",
+      "abbr": "ATM"
+     },
+     "gf": 2,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915386/bayern-munich-atletico-madrid"
+    },
+    {
+     "id": "401884740",
+     "date": "2026-11-07T14:30Z",
+     "comp": "ger.1",
+     "comp_zh": "德甲",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "2950",
+      "name": "美因茨",
+      "name_en": "Mainz",
+      "abbr": "M05"
+     },
+     "gf": 2,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401884740/bayern-munich-mainz"
+    },
+    {
+     "id": "401884736",
+     "date": "2026-11-20T19:30Z",
+     "comp": "ger.1",
+     "comp_zh": "德甲",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "122",
+      "name": "科隆",
+      "name_en": "Cologne",
+      "abbr": "KOE"
+     },
+     "gf": 1,
+     "ga": 1,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401884736/fc-cologne-bayern-munich"
+    },
+    {
+     "id": "401915377",
+     "date": "2026-11-25T20:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": false,
+     "opp": {
+      "id": "166",
+      "name": "里尔",
+      "name_en": "Lille",
+      "abbr": "LILL"
+     },
+     "gf": 1,
+     "ga": 2,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915377/bayern-munich-lille"
+    },
+    {
+     "id": "401884722",
+     "date": "2026-11-28T14:30Z",
+     "comp": "ger.1",
+     "comp_zh": "德甲",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "127",
+      "name": "汉堡",
+      "name_en": "Hamburg",
+      "abbr": "HSV"
+     },
+     "gf": 0,
+     "ga": 0,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401884722/bayern-munich-hamburg-sv"
+    },
+    {
+     "id": "401932935",
+     "date": "2026-12-01T19:45Z",
+     "comp": "ger.dfb_pokal",
+     "comp_zh": "德国杯",
+     "round": "16 强",
+     "home": true,
+     "opp": {
+      "id": "129",
+      "name": "柏林赫塔",
+      "name_en": "Hertha",
+      "abbr": "BSC"
+     },
+     "gf": 6,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401932935/hertha-berlin-bayern-munich"
+    },
+    {
+     "id": "401884718",
+     "date": "2026-12-04T19:30Z",
+     "comp": "ger.1",
+     "comp_zh": "德甲",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "3307",
+      "name": "帕德博恩",
+      "name_en": "Paderborn",
+      "abbr": "SCP"
+     },
+     "gf": 1,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401884718/sc-paderborn-07-bayern-munich"
+    },
+    {
+     "id": "401915284",
+     "date": "2026-12-08T20:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": true,
+     "opp": {
+      "id": "494",
+      "name": "布拉格斯拉维亚",
+      "name_en": "Slavia Prague",
+      "abbr": "SLP"
+     },
+     "gf": 3,
+     "ga": 5,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915284/slavia-prague-bayern-munich"
+    },
+    {
+     "id": "401884707",
+     "date": "2026-12-13T16:30Z",
+     "comp": "ger.1",
+     "comp_zh": "德甲",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "7911",
+      "name": "霍芬海姆",
+      "name_en": "Hoffenheim",
+      "abbr": "TSG"
+     },
+     "gf": 1,
+     "ga": 3,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401884707/bayern-munich-tsg-hoffenheim"
+    }
+   ]
+  }
+ }
+}

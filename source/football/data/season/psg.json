@@ -1,0 +1,429 @@
+{
+ "v": 1,
+ "slug": "psg",
+ "updated": "2026-12-17T20:28:16+08:00",
+ "current": "2026-27",
+ "seasons": {
+  "2026-27": {
+   "year": 2026,
+   "league": "fra.1",
+   "league_zh": "法甲",
+   "matches": [
+    {
+     "id": "401873624",
+     "date": "2026-08-12T19:00Z",
+     "comp": "uefa.super_cup",
+     "comp_zh": "欧超杯",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "362",
+      "name": "阿斯顿维拉",
+      "name_en": "Aston Villa",
+      "abbr": "AVL"
+     },
+     "gf": 2,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401873624/aston-villa-paris-saint-germain"
+    },
+    {
+     "id": "401873661",
+     "date": "2026-08-16T18:45Z",
+     "comp": "fra.super_cup",
+     "comp_zh": "法超杯",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "175",
+      "name": "朗斯",
+      "name_en": "Lens",
+      "abbr": "RCL"
+     },
+     "gf": 0,
+     "ga": 1,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401873661/paris-saint-germain-lens"
+    },
+    {
+     "id": "401876487",
+     "date": "2026-08-23T18:45Z",
+     "comp": "fra.1",
+     "comp_zh": "法甲",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "169",
+      "name": "雷恩",
+      "name_en": "Rennes",
+      "abbr": "REN"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401876487/paris-saint-germain-stade-rennais"
+    },
+    {
+     "id": "401876476",
+     "date": "2026-08-28T19:00Z",
+     "comp": "fra.1",
+     "comp_zh": "法甲",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "166",
+      "name": "里尔",
+      "name_en": "Lille",
+      "abbr": "LILL"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401876476/paris-saint-germain-lille"
+    },
+    {
+     "id": "401876469",
+     "date": "2026-09-04T19:05Z",
+     "comp": "fra.1",
+     "comp_zh": "法甲",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "174",
+      "name": "摩纳哥",
+      "name_en": "Monaco",
+      "abbr": "MON"
+     },
+     "gf": 1,
+     "ga": 2,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401876469/as-monaco-paris-saint-germain"
+    },
+    {
+     "id": "401915445",
+     "date": "2026-09-09T19:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": true,
+     "opp": {
+      "id": "521",
+      "name": "斯洛万",
+      "name_en": "S Bratislava",
+      "abbr": "SLB"
+     },
+     "gf": 6,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915445/slovan-bratislava-paris-saint-germain"
+    },
+    {
+     "id": "401876465",
+     "date": "2026-09-13T18:45Z",
+     "comp": "fra.1",
+     "comp_zh": "法甲",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "6997",
+      "name": "布雷斯特",
+      "name_en": "Brest",
+      "abbr": "BRE"
+     },
+     "gf": 1,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401876465/paris-saint-germain-brest"
+    },
+    {
+     "id": "401876449",
+     "date": "2026-09-20T18:45Z",
+     "comp": "fra.1",
+     "comp_zh": "法甲",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "176",
+      "name": "马赛",
+      "name_en": "Marseille",
+      "abbr": "OLM"
+     },
+     "gf": 2,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401876449/paris-saint-germain-marseille"
+    },
+    {
+     "id": "401876442",
+     "date": "2026-10-10T18:45Z",
+     "comp": "fra.1",
+     "comp_zh": "法甲",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "2697",
+      "name": "勒芒",
+      "name_en": "Le Mans",
+      "abbr": "MNS"
+     },
+     "gf": 3,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401876442/le-mans-paris-saint-germain"
+    },
+    {
+     "id": "401915407",
+     "date": "2026-10-14T19:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": false,
+     "opp": {
+      "id": "382",
+      "name": "曼城",
+      "name_en": "Man City",
+      "abbr": "MNC"
+     },
+     "gf": 4,
+     "ga": 2,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915407/paris-saint-germain-manchester-city"
+    },
+    {
+     "id": "401876432",
+     "date": "2026-10-17T15:15Z",
+     "comp": "fra.1",
+     "comp_zh": "法甲",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "180",
+      "name": "斯特拉斯堡",
+      "name_en": "Strasbourg",
+      "abbr": "STR"
+     },
+     "gf": 3,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401876432/paris-saint-germain-strasbourg"
+    },
+    {
+     "id": "401915399",
+     "date": "2026-10-20T19:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": true,
+     "opp": {
+      "id": "83",
+      "name": "巴塞罗那",
+      "name_en": "Barcelona",
+      "abbr": "BAR"
+     },
+     "gf": 4,
+     "ga": 2,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915399/barcelona-paris-saint-germain"
+    },
+    {
+     "id": "401876422",
+     "date": "2026-10-26T19:30Z",
+     "comp": "fra.1",
+     "comp_zh": "法甲",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "167",
+      "name": "里昂",
+      "name_en": "Lyon",
+      "abbr": "LYON"
+     },
+     "gf": 2,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401876422/lyon-paris-saint-germain"
+    },
+    {
+     "id": "401876421",
+     "date": "2026-10-30T18:00Z",
+     "comp": "fra.1",
+     "comp_zh": "法甲",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "3236",
+      "name": "勒阿弗尔",
+      "name_en": "Le Havre AC",
+      "abbr": "HAC"
+     },
+     "gf": 5,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401876421/paris-saint-germain-le-havre-ac"
+    },
+    {
+     "id": "401915309",
+     "date": "2026-11-03T20:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": false,
+     "opp": {
+      "id": "102",
+      "name": "比利亚雷亚尔",
+      "name_en": "Villarreal",
+      "abbr": "VIL"
+     },
+     "gf": 6,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915309/paris-saint-germain-villarreal"
+    },
+    {
+     "id": "401876407",
+     "date": "2026-11-07T20:05Z",
+     "comp": "fra.1",
+     "comp_zh": "法甲",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "170",
+      "name": "特鲁瓦",
+      "name_en": "Troyes",
+      "abbr": "TRY"
+     },
+     "gf": 1,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401876407/troyes-paris-saint-germain"
+    },
+    {
+     "id": "401876398",
+     "date": "2026-11-21T16:15Z",
+     "comp": "fra.1",
+     "comp_zh": "法甲",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "2502",
+      "name": "尼斯",
+      "name_en": "Nice",
+      "abbr": "NICE"
+     },
+     "gf": 3,
+     "ga": 2,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401876398/paris-saint-germain-nice"
+    },
+    {
+     "id": "401915374",
+     "date": "2026-11-25T20:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": true,
+     "opp": {
+      "id": "104",
+      "name": "罗马",
+      "name_en": "AS Roma",
+      "abbr": "ROMA"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915374/as-roma-paris-saint-germain"
+    },
+    {
+     "id": "401876387",
+     "date": "2026-11-28T19:45Z",
+     "comp": "fra.1",
+     "comp_zh": "法甲",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "273",
+      "name": "洛里昂",
+      "name_en": "Lorient",
+      "abbr": "LOR"
+     },
+     "gf": 2,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401876387/lorient-paris-saint-germain"
+    },
+    {
+     "id": "401876378",
+     "date": "2026-12-04T19:45Z",
+     "comp": "fra.1",
+     "comp_zh": "法甲",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "179",
+      "name": "图卢兹",
+      "name_en": "Toulouse",
+      "abbr": "TOU"
+     },
+     "gf": 2,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401876378/paris-saint-germain-toulouse"
+    },
+    {
+     "id": "401915286",
+     "date": "2026-12-08T20:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": false,
+     "opp": {
+      "id": "362",
+      "name": "阿斯顿维拉",
+      "name_en": "Aston Villa",
+      "abbr": "AVL"
+     },
+     "gf": 1,
+     "ga": 1,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915286/paris-saint-germain-aston-villa"
+    },
+    {
+     "id": "401876370",
+     "date": "2026-12-12T16:15Z",
+     "comp": "fra.1",
+     "comp_zh": "法甲",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "6851",
+      "name": "巴黎FC",
+      "name_en": "Paris FC",
+      "abbr": "PAR"
+     },
+     "gf": 2,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401876370/paris-fc-paris-saint-germain"
+    },
+    {
+     "id": "401931554",
+     "date": "2026-12-16T16:00Z",
+     "comp": "fifa.intercontinental_cup",
+     "comp_zh": "洲际杯",
+     "round": "决赛",
+     "home": true,
+     "opp": {
+      "id": "7084",
+      "name": "马梅洛迪日落",
+      "name_en": "M Sundowns",
+      "abbr": "MSU"
+     },
+     "gf": 2,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401931554/mamelodi-sundowns-paris-saint-germain"
+    }
+   ]
+  }
+ }
+}

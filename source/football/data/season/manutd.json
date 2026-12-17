@@ -1,0 +1,303 @@
+{
+ "v": 1,
+ "slug": "manutd",
+ "updated": "2026-12-17T20:28:16+08:00",
+ "current": "2026-27",
+ "seasons": {
+  "2026-27": {
+   "year": 2026,
+   "league": "eng.1",
+   "league_zh": "英超",
+   "matches": [
+    {
+     "id": "401879322",
+     "date": "2026-08-22T11:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "306",
+      "name": "赫尔城",
+      "name_en": "Hull",
+      "abbr": "HUL"
+     },
+     "gf": 0,
+     "ga": 2,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879322/manchester-united-hull-city"
+    },
+    {
+     "id": "401879293",
+     "date": "2026-08-30T15:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "373",
+      "name": "伊普斯维奇",
+      "name_en": "Ipswich",
+      "abbr": "IPS"
+     },
+     "gf": 5,
+     "ga": 2,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879293/ipswich-town-manchester-united"
+    },
+    {
+     "id": "401879291",
+     "date": "2026-09-06T13:00Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "368",
+      "name": "埃弗顿",
+      "name_en": "Everton",
+      "abbr": "EVE"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879291/manchester-united-everton"
+    },
+    {
+     "id": "401879278",
+     "date": "2026-09-13T15:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "382",
+      "name": "曼城",
+      "name_en": "Man City",
+      "abbr": "MNC"
+     },
+     "gf": 0,
+     "ga": 1,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879278/manchester-city-manchester-united"
+    },
+    {
+     "id": "401914261",
+     "date": "2026-09-16T19:00Z",
+     "comp": "eng.league_cup",
+     "comp_zh": "联赛杯",
+     "round": "第三轮",
+     "home": true,
+     "opp": {
+      "id": "331",
+      "name": "布莱顿",
+      "name_en": "Brighton",
+      "abbr": "BHA"
+     },
+     "gf": 2,
+     "ga": 3,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401914261/brighton-hove-albion-manchester-united"
+    },
+    {
+     "id": "401878777",
+     "date": "2026-09-20T15:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "370",
+      "name": "富勒姆",
+      "name_en": "Fulham",
+      "abbr": "FUL"
+     },
+     "gf": 1,
+     "ga": 1,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401878777/manchester-united-fulham"
+    },
+    {
+     "id": "401878773",
+     "date": "2026-10-10T16:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "367",
+      "name": "热刺",
+      "name_en": "Spurs",
+      "abbr": "TOT"
+     },
+     "gf": 1,
+     "ga": 1,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401878773/tottenham-hotspur-manchester-united"
+    },
+    {
+     "id": "401879260",
+     "date": "2026-10-18T13:00Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "357",
+      "name": "利兹联",
+      "name_en": "Leeds",
+      "abbr": "LEE"
+     },
+     "gf": 1,
+     "ga": 1,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879260/manchester-united-leeds-united"
+    },
+    {
+     "id": "401879252",
+     "date": "2026-10-25T14:00Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "349",
+      "name": "伯恩茅斯",
+      "name_en": "Bournemouth",
+      "abbr": "BOU"
+     },
+     "gf": 0,
+     "ga": 3,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879252/afc-bournemouth-manchester-united"
+    },
+    {
+     "id": "401879248",
+     "date": "2026-10-31T12:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "363",
+      "name": "切尔西",
+      "name_en": "Chelsea",
+      "abbr": "CHE"
+     },
+     "gf": 0,
+     "ga": 2,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879248/manchester-united-chelsea"
+    },
+    {
+     "id": "401879240",
+     "date": "2026-11-08T16:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "362",
+      "name": "阿斯顿维拉",
+      "name_en": "Aston Villa",
+      "abbr": "AVL"
+     },
+     "gf": 4,
+     "ga": 4,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879240/aston-villa-manchester-united"
+    },
+    {
+     "id": "401878755",
+     "date": "2026-11-22T16:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "364",
+      "name": "利物浦",
+      "name_en": "Liverpool",
+      "abbr": "LIV"
+     },
+     "gf": 0,
+     "ga": 4,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401878755/manchester-united-liverpool"
+    },
+    {
+     "id": "401879226",
+     "date": "2026-11-28T15:00Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "337",
+      "name": "布伦特福德",
+      "name_en": "Brentford",
+      "abbr": "BRE"
+     },
+     "gf": 0,
+     "ga": 4,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879226/brentford-manchester-united"
+    },
+    {
+     "id": "401879217",
+     "date": "2026-12-02T20:15Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "361",
+      "name": "纽卡斯尔",
+      "name_en": "Newcastle",
+      "abbr": "NEW"
+     },
+     "gf": 1,
+     "ga": 2,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879217/manchester-united-newcastle-united"
+    },
+    {
+     "id": "401879210",
+     "date": "2026-12-05T16:35Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "388",
+      "name": "考文垂",
+      "name_en": "Coventry",
+      "abbr": "COV"
+     },
+     "gf": 3,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879210/coventry-city-manchester-united"
+    },
+    {
+     "id": "401879207",
+     "date": "2026-12-13T19:00Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "384",
+      "name": "水晶宫",
+      "name_en": "C Palace",
+      "abbr": "CRY"
+     },
+     "gf": 1,
+     "ga": 2,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879207/manchester-united-crystal-palace"
+    }
+   ]
+  }
+ }
+}

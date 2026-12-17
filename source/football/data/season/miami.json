@@ -1,0 +1,753 @@
+{
+ "v": 1,
+ "slug": "miami",
+ "updated": "2026-12-17T20:28:16+08:00",
+ "current": "2026",
+ "seasons": {
+  "2026": {
+   "year": 2026,
+   "league": "usa.1",
+   "league_zh": "美职联",
+   "matches": [
+    {
+     "id": "761448",
+     "date": "2026-02-22T02:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "18966",
+      "name": "洛杉矶FC",
+      "name_en": "LAFC",
+      "abbr": "LAFC"
+     },
+     "gf": 0,
+     "ga": 3,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761448/inter-miami-cf-lafc"
+    },
+    {
+     "id": "761467",
+     "date": "2026-03-02T00:00Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "12011",
+      "name": "奥兰多城",
+      "name_en": "Orlando",
+      "abbr": "ORL"
+     },
+     "gf": 4,
+     "ga": 2,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761467/inter-miami-cf-orlando-city-sc"
+    },
+    {
+     "id": "761471",
+     "date": "2026-03-07T21:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "193",
+      "name": "华盛顿联",
+      "name_en": "D.C. United",
+      "abbr": "DC"
+     },
+     "gf": 2,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761471/inter-miami-cf-dc-united"
+    },
+    {
+     "id": "762635",
+     "date": "2026-03-11T23:30Z",
+     "comp": "concacaf.champions",
+     "comp_zh": "中北美冠军杯",
+     "round": "16 强",
+     "home": false,
+     "opp": {
+      "id": "18986",
+      "name": "纳什维尔",
+      "name_en": "Nashville",
+      "abbr": "NSH"
+     },
+     "gf": 0,
+     "ga": 0,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/762635/inter-miami-cf-nashville-sc"
+    },
+    {
+     "id": "761489",
+     "date": "2026-03-14T23:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "21300",
+      "name": "夏洛特",
+      "name_en": "Charlotte",
+      "abbr": "CLT"
+     },
+     "gf": 0,
+     "ga": 0,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761489/inter-miami-cf-charlotte-fc"
+    },
+    {
+     "id": "762639",
+     "date": "2026-03-18T23:00Z",
+     "comp": "concacaf.champions",
+     "comp_zh": "中北美冠军杯",
+     "round": "16 强",
+     "home": true,
+     "opp": {
+      "id": "18986",
+      "name": "纳什维尔",
+      "name_en": "Nashville",
+      "abbr": "NSH"
+     },
+     "gf": 1,
+     "ga": 1,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/762639/nashville-sc-inter-miami-cf"
+    },
+    {
+     "id": "761510",
+     "date": "2026-03-22T17:00Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "17606",
+      "name": "纽约城",
+      "name_en": "NYCFC",
+      "abbr": "NYC"
+     },
+     "gf": 3,
+     "ga": 2,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761510/inter-miami-cf-new-york-city-fc"
+    },
+    {
+     "id": "761522",
+     "date": "2026-04-04T23:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "20906",
+      "name": "奥斯汀",
+      "name_en": "Austin",
+      "abbr": "ATX"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761522/austin-fc-inter-miami-cf"
+    },
+    {
+     "id": "761533",
+     "date": "2026-04-11T23:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "190",
+      "name": "纽约红牛",
+      "name_en": "Red Bull NY",
+      "abbr": "RBNY"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761533/red-bull-new-york-inter-miami-cf"
+    },
+    {
+     "id": "761546",
+     "date": "2026-04-18T20:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "184",
+      "name": "科罗拉多急流",
+      "name_en": "Colorado",
+      "abbr": "COL"
+     },
+     "gf": 3,
+     "ga": 2,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761546/inter-miami-cf-colorado-rapids"
+    },
+    {
+     "id": "761567",
+     "date": "2026-04-23T01:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "4771",
+      "name": "皇家盐湖城",
+      "name_en": "Salt Lake",
+      "abbr": "RSL"
+     },
+     "gf": 2,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761567/inter-miami-cf-real-salt-lake"
+    },
+    {
+     "id": "761574",
+     "date": "2026-04-25T23:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "189",
+      "name": "新英格兰革命",
+      "name_en": "New England",
+      "abbr": "NE"
+     },
+     "gf": 1,
+     "ga": 1,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761574/new-england-revolution-inter-miami-cf"
+    },
+    {
+     "id": "761587",
+     "date": "2026-05-02T23:15Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "12011",
+      "name": "奥兰多城",
+      "name_en": "Orlando",
+      "abbr": "ORL"
+     },
+     "gf": 3,
+     "ga": 4,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761587/orlando-city-sc-inter-miami-cf"
+    },
+    {
+     "id": "761611",
+     "date": "2026-05-09T17:00Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "7318",
+      "name": "多伦多FC",
+      "name_en": "Toronto",
+      "abbr": "TOR"
+     },
+     "gf": 4,
+     "ga": 2,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761611/inter-miami-cf-toronto-fc"
+    },
+    {
+     "id": "761619",
+     "date": "2026-05-13T23:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "18267",
+      "name": "辛辛那提",
+      "name_en": "Cincinnati",
+      "abbr": "CIN"
+     },
+     "gf": 5,
+     "ga": 3,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761619/inter-miami-cf-fc-cincinnati"
+    },
+    {
+     "id": "761642",
+     "date": "2026-05-17T22:00Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "9723",
+      "name": "波特兰伐木者",
+      "name_en": "Portland",
+      "abbr": "POR"
+     },
+     "gf": 2,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761642/portland-timbers-inter-miami-cf"
+    },
+    {
+     "id": "761657",
+     "date": "2026-05-24T23:00Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "10739",
+      "name": "费城联合",
+      "name_en": "Philadelphia",
+      "abbr": "PHI"
+     },
+     "gf": 6,
+     "ga": 4,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761657/philadelphia-union-inter-miami-cf"
+    },
+    {
+     "id": "761667",
+     "date": "2026-07-22T23:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "182",
+      "name": "芝加哥火焰",
+      "name_en": "Chicago",
+      "abbr": "CHI"
+     },
+     "gf": 3,
+     "ga": 2,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761667/chicago-fire-fc-inter-miami-cf"
+    },
+    {
+     "id": "761687",
+     "date": "2026-07-25T23:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "9720",
+      "name": "蒙特利尔",
+      "name_en": "CF Montréal",
+      "abbr": "MTL"
+     },
+     "gf": 1,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761687/inter-miami-cf-cf-montreal"
+    },
+    {
+     "id": "761701",
+     "date": "2026-08-02T00:10Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "183",
+      "name": "哥伦布机员",
+      "name_en": "Columbus",
+      "abbr": "CLB"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761701/columbus-crew-inter-miami-cf"
+    },
+    {
+     "id": "401863561",
+     "date": "2026-08-05T23:30Z",
+     "comp": "concacaf.leagues.cup",
+     "comp_zh": "联赛杯",
+     "round": "联赛阶段",
+     "home": true,
+     "opp": {
+      "id": "15720",
+      "name": "Atl. San Luis",
+      "name_en": "Atl. San Luis",
+      "abbr": "ASL"
+     },
+     "gf": 4,
+     "ga": 2,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401863561/atletico-de-san-luis-inter-miami-cf"
+    },
+    {
+     "id": "401863595",
+     "date": "2026-08-09T00:00Z",
+     "comp": "concacaf.leagues.cup",
+     "comp_zh": "联赛杯",
+     "round": "联赛阶段",
+     "home": true,
+     "opp": {
+      "id": "220",
+      "name": "Monterrey",
+      "name_en": "Monterrey",
+      "abbr": "MTY"
+     },
+     "gf": 1,
+     "ga": 2,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401863595/monterrey-inter-miami-cf"
+    },
+    {
+     "id": "401863614",
+     "date": "2026-08-12T23:30Z",
+     "comp": "concacaf.leagues.cup",
+     "comp_zh": "联赛杯",
+     "round": "联赛阶段",
+     "home": true,
+     "opp": {
+      "id": "228",
+      "name": "León",
+      "name_en": "León",
+      "abbr": "LEO"
+     },
+     "gf": 2,
+     "ga": 3,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401863614/leon-inter-miami-cf"
+    },
+    {
+     "id": "761716",
+     "date": "2026-08-16T00:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "18986",
+      "name": "纳什维尔",
+      "name_en": "Nashville",
+      "abbr": "NSH"
+     },
+     "gf": 1,
+     "ga": 4,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761716/inter-miami-cf-nashville-sc"
+    },
+    {
+     "id": "761727",
+     "date": "2026-08-19T23:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "10739",
+      "name": "费城联合",
+      "name_en": "Philadelphia",
+      "abbr": "PHI"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761727/inter-miami-cf-philadelphia-union"
+    },
+    {
+     "id": "761742",
+     "date": "2026-08-22T23:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "7318",
+      "name": "多伦多FC",
+      "name_en": "Toronto",
+      "abbr": "TOR"
+     },
+     "gf": 1,
+     "ga": 2,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761742/toronto-fc-inter-miami-cf"
+    },
+    {
+     "id": "761757",
+     "date": "2026-08-29T23:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "9720",
+      "name": "蒙特利尔",
+      "name_en": "CF Montréal",
+      "abbr": "MTL"
+     },
+     "gf": 7,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761757/cf-montreal-inter-miami-cf"
+    },
+    {
+     "id": "761777",
+     "date": "2026-09-06T01:05Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "18418",
+      "name": "亚特兰大联",
+      "name_en": "Atlanta",
+      "abbr": "ATL"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761777/atlanta-united-fc-inter-miami-cf"
+    },
+    {
+     "id": "761792",
+     "date": "2026-09-10T00:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "182",
+      "name": "芝加哥火焰",
+      "name_en": "Chicago",
+      "abbr": "CHI"
+     },
+     "gf": 1,
+     "ga": 1,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761792/inter-miami-cf-chicago-fire-fc"
+    },
+    {
+     "id": "761800",
+     "date": "2026-09-12T23:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "18986",
+      "name": "纳什维尔",
+      "name_en": "Nashville",
+      "abbr": "NSH"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761800/nashville-sc-inter-miami-cf"
+    },
+    {
+     "id": "761829",
+     "date": "2026-09-20T23:00Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "22529",
+      "name": "圣迭戈",
+      "name_en": "San Diego",
+      "abbr": "SD"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761829/san-diego-fc-inter-miami-cf"
+    },
+    {
+     "id": "761844",
+     "date": "2026-09-27T23:00Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "183",
+      "name": "哥伦布机员",
+      "name_en": "Columbus",
+      "abbr": "CLB"
+     },
+     "gf": 1,
+     "ga": 2,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761844/inter-miami-cf-columbus-crew"
+    },
+    {
+     "id": "761847",
+     "date": "2026-10-10T23:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "193",
+      "name": "华盛顿联",
+      "name_en": "D.C. United",
+      "abbr": "DC"
+     },
+     "gf": 4,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761847/dc-united-inter-miami-cf"
+    },
+    {
+     "id": "761861",
+     "date": "2026-10-14T23:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "17606",
+      "name": "纽约城",
+      "name_en": "NYCFC",
+      "abbr": "NYC"
+     },
+     "gf": 2,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761861/new-york-city-fc-inter-miami-cf"
+    },
+    {
+     "id": "761880",
+     "date": "2026-10-17T23:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "18418",
+      "name": "亚特兰大联",
+      "name_en": "Atlanta",
+      "abbr": "ATL"
+     },
+     "gf": 3,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761880/inter-miami-cf-atlanta-united-fc"
+    },
+    {
+     "id": "761891",
+     "date": "2026-10-24T21:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "190",
+      "name": "纽约红牛",
+      "name_en": "Red Bull NY",
+      "abbr": "RBNY"
+     },
+     "gf": 0,
+     "ga": 2,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761891/inter-miami-cf-red-bull-new-york"
+    },
+    {
+     "id": "761908",
+     "date": "2026-10-28T23:30Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "18267",
+      "name": "辛辛那提",
+      "name_en": "Cincinnati",
+      "abbr": "CIN"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761908/fc-cincinnati-inter-miami-cf"
+    },
+    {
+     "id": "761932",
+     "date": "2026-11-02T00:00Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "189",
+      "name": "新英格兰革命",
+      "name_en": "New England",
+      "abbr": "NE"
+     },
+     "gf": 2,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761932/inter-miami-cf-new-england-revolution"
+    },
+    {
+     "id": "761938",
+     "date": "2026-11-07T21:00Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "21300",
+      "name": "夏洛特",
+      "name_en": "Charlotte",
+      "abbr": "CLT"
+     },
+     "gf": 3,
+     "ga": 3,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/761938/charlotte-fc-inter-miami-cf"
+    },
+    {
+     "id": "401933739",
+     "date": "2026-11-21T23:00Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "183",
+      "name": "哥伦布机员",
+      "name_en": "Columbus",
+      "abbr": "CLB"
+     },
+     "gf": 0,
+     "ga": 3,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401933739/columbus-crew-inter-miami-cf"
+    },
+    {
+     "id": "401933727",
+     "date": "2026-11-28T01:00Z",
+     "comp": "usa.1",
+     "comp_zh": "美职联",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "183",
+      "name": "哥伦布机员",
+      "name_en": "Columbus",
+      "abbr": "CLB"
+     },
+     "gf": 0,
+     "ga": 1,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401933727/inter-miami-cf-columbus-crew"
+    }
+   ]
+  }
+ }
+}

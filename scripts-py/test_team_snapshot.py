@@ -157,6 +157,42 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(snap["news"], [{"title": "x"}])
 
 
+class SeasonArchiveTests(unittest.TestCase):
+    def match(self, eid, days, result, comp="eng.1", gf=1, ga=0):
+        return {"id": eid, "date": (NOW + timedelta(days=days)).isoformat(), "comp": comp, "comp_zh": "英超",
+                "round": "", "state": "post", "home": True, "opp": {"id": "1", "name": "对手"},
+                "gf": gf, "ga": ga, "result": result, "link": "", "venue": "x"}
+
+    def test_merge_accumulates_by_id_and_keeps_old_matches(self):
+        first = ts.merge_season(None, "arsenal", "eng.1", 2026, [self.match("1", -20, "W"), self.match("2", -10, "D")], NOW)
+        # 下一次只拉到最近一场：之前的比赛留在档案里，同 id 的新数据覆盖旧数据
+        again = ts.merge_season(first, "arsenal", "eng.1", 2026, [self.match("2", -10, "L", gf=0, ga=1),
+                                                                   self.match("3", -3, "W")], NOW)
+        matches = again["seasons"]["2026-27"]["matches"]
+        self.assertEqual([m["id"] for m in matches], ["1", "2", "3"])
+        self.assertEqual(matches[1]["result"], "L")
+        self.assertNotIn("venue", matches[0])
+        self.assertEqual(again["current"], "2026-27")
+
+    def test_merge_skips_other_seasons_and_unplayed(self):
+        old = self.match("9", -400, "W")
+        pre = dict(self.match("8", 2, "W"), state="pre")
+        archive = ts.merge_season(None, "arsenal", "eng.1", 2026, [old, pre, self.match("1", -1, "W")], NOW)
+        self.assertEqual([m["id"] for m in archive["seasons"]["2026-27"]["matches"]], ["1"])
+        kept = ts.merge_season({"seasons": {"2025-26": {"matches": [old]}}}, "arsenal", "eng.1", 2026, [], NOW)
+        self.assertIn("2025-26", kept["seasons"])
+
+    def test_points_progress_counts_league_only(self):
+        matches = [self.match("1", -9, "W"), self.match("2", -8, "W", comp="uefa.champions"),
+                   self.match("3", -7, "D"), self.match("4", -6, "L")]
+        self.assertEqual(ts.points_progress(matches, "eng.1"), [(1, 3), (2, 4), (3, 4)])
+
+    def test_calendar_fixtures_are_future_and_limited(self):
+        events = [{"state": "pre", "date": (NOW + timedelta(days=d)).isoformat()} for d in (-1, 1, 2, 3)]
+        self.assertEqual(len(ts.calendar_fixtures(events, NOW, limit=2)), 2)
+        self.assertTrue(all(ts.parse_time(m["date"]) > NOW for m in ts.calendar_fixtures(events, NOW)))
+
+
 class CrestTests(unittest.TestCase):
     def test_crest_ids_are_numeric(self):
         snap = {"id": ARSENAL, "recent": [{"opp": {"id": "360"}}], "upcoming": [{"opp": {"id": ""}}],

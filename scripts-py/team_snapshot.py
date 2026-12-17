@@ -4,6 +4,7 @@
 
 每支关注球队写一份 source/football/data/<slug>.json，再汇总成 teams.json：
 赛季、积分（整张分组表）、近 5 场、未来 5 场（fixture=true）、球员统计、本队新闻、更新时间。
+另有 data/season/<slug>.json 赛季档案：每次运行把拉到的已赛按比赛 id 并进去，跨赛季保留，球队页画积分走势与赛果表。
 球队页（team.ejs）在构建时直接读这些文件输出完整 HTML；前端只在快照过旧时向 ESPN 补一次。
 
 数据全部来自 ESPN 公开接口。某一块拉取失败时沿用上一份快照里的同一块，并在 errors 里记下，
@@ -13,6 +14,7 @@
   python scripts-py/team_snapshot.py                 # 9 队全量
   python scripts-py/team_snapshot.py --team arsenal  # 只更新一队（可重复）
   python scripts-py/team_snapshot.py --no-translate --no-crests
+  python scripts-py/team_snapshot.py --season-only   # 只补赛季档案，不动快照
 """
 
 import argparse
@@ -410,6 +412,7 @@ def build_team(slug, previous=None, now=None, get=espn, names=None):
         upcoming = [m for m in upcoming if (parse_time(m.get('date')) or now) > now - timedelta(minutes=5)]
     else:
         live, recent, upcoming = split_events(events, now)
+    calendar = calendar_fixtures(events, now) if events and not all_failed else previous.get('calendar') or upcoming
 
     table = fetch_table(tid, league, now.date(), names, get)
     if not table:
@@ -438,6 +441,8 @@ def build_team(slug, previous=None, now=None, get=espn, names=None):
         'live': live,
         'next': upcoming[0] if upcoming else None,
         'upcoming': upcoming,
+        # 订阅日历（/football/calendar/<slug>.ics）用：未来更长一段的赛程
+        'calendar': calendar,
         'recent': recent,
         'table': table,
         'squad': players,
@@ -447,7 +452,64 @@ def build_team(slug, previous=None, now=None, get=espn, names=None):
         'sources': {'schedule': [u for i, u in enumerate(urls) if i % 3 != 1],
                     'standings': (table or {}).get('source', '')},
         'errors': errors,
+        # 赛季档案的原料：本次拉到的全部已赛，main() 合并进 data/season/<slug>.json 后丢弃
+        '_events': events if not all_failed else [],
     }
+
+
+def calendar_fixtures(events, now, limit=20):
+    """未赛（含延期待定以外的全部 pre），近 -> 远，最多 limit 场。"""
+    return [m for m in events if m['state'] == 'pre' and parse_time(m['date']) > now - timedelta(minutes=5)][:limit]
+
+
+SEASON_KEYS = ('id', 'date', 'comp', 'comp_zh', 'round', 'home', 'opp', 'gf', 'ga', 'result', 'pens', 'link')
+
+
+def season_start(league, year):
+    """赛季起点（北京时间）：欧洲俱乐部 7 月 1 日，MLS 与国家队 1 月 1 日。"""
+    month = 1 if league.startswith(CALENDAR_YEAR) else 7
+    return datetime(year, month, 1, tzinfo=BJ)
+
+
+def merge_season(previous, slug, league, year, events, now):
+    """把本次拉到的已赛并进赛季档案：按比赛 id 去重，新数据覆盖旧数据，旧赛季原样保留。
+
+    previous: data/season/<slug>.json 的内容（或 None）。返回新的档案 dict。
+    """
+    label = season_label(league, year)
+    start = season_start(league, year)
+    end = season_start(league, year + 1)
+    archive = previous if isinstance(previous, dict) and isinstance(previous.get('seasons'), dict) else {}
+    seasons = dict(archive.get('seasons') or {})
+    current = seasons.get(label) or {}
+    by_id = {m['id']: m for m in current.get('matches') or [] if m.get('id')}
+    for m in events or []:
+        when = parse_time(m.get('date'))
+        if m.get('state') != 'post' or not m.get('result') or not when or not (start <= when < end):
+            continue
+        by_id[m['id']] = {k: m[k] for k in SEASON_KEYS if k in m}
+    matches = sorted(by_id.values(), key=lambda m: parse_time(m['date']))
+    seasons[label] = {'year': year, 'league': league, 'league_zh': COMP_ZH.get(league, ''), 'matches': matches}
+    return {'v': SCHEMA, 'slug': slug, 'updated': iso_bj(now), 'current': label, 'seasons': seasons}
+
+
+def points_progress(matches, league):
+    """联赛积分走势：[(第几轮, 累计积分)]，只算本联赛的比赛。"""
+    total, out = 0, []
+    for m in matches:
+        if m.get('comp') != league or m.get('result') not in ('W', 'D', 'L'):
+            continue
+        total += {'W': 3, 'D': 1, 'L': 0}[m['result']]
+        out.append((len(out) + 1, total))
+    return out
+
+
+def write_season(slug, league, year, events, now, directory=None):
+    directory = Path(directory or DATA_DIR / 'season')
+    path = directory / f'{slug}.json'
+    archive = merge_season(read_json(path), slug, league, year, events, now)
+    write_json(path, archive)
+    return archive
 
 
 def team_row(snap):
@@ -565,6 +627,7 @@ def main(argv=None):
     parser.add_argument('--team', action='append', choices=sorted(PAGE), help='只更新指定球队，可重复')
     parser.add_argument('--no-translate', action='store_true', help='新闻保留英文原题')
     parser.add_argument('--no-crests', action='store_true', help='不下载对手队徽')
+    parser.add_argument('--season-only', action='store_true', help='只拉赛程，更新赛季档案 data/season/*.json')
     args = parser.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         try:
@@ -576,6 +639,18 @@ def main(argv=None):
     slugs = args.team or list(PAGE)
     previous_all = {slug: read_json(DATA_DIR / f'{slug}.json') or {} for slug in PAGE}
     now = now_bj()
+    if args.season_only:
+        for slug in slugs:
+            cfg = PAGE[slug]
+            urls = schedule_urls(cfg['id'], cfg['league'], now.date(), cfg.get('extra', ()))
+            payloads, failed = fetch_schedule(urls)
+            year = ((previous_all.get(slug) or {}).get('season') or {}).get('year') or season_year(cfg['league'], now.date())
+            if failed:
+                print(f'{slug}: 赛程拉取失败，赛季档案不变')
+                continue
+            archive = write_season(slug, cfg['league'], year, merge_events(payloads, cfg['id'], names), now)
+            print(f'{slug}: 赛季档案 {archive["current"]} · {len(archive["seasons"][archive["current"]]["matches"])} 场')
+        return 0
     fresh = []
     for slug in slugs:
         snap = build_team(slug, previous_all.get(slug), now=now, names=names)
@@ -590,6 +665,9 @@ def main(argv=None):
         print(f'新缓存队徽 {added} 个')
 
     for snap in fresh:
+        events = snap.pop('_events', [])
+        if events:
+            write_season(snap['slug'], snap['league'], snap['season']['year'], events, now)
         write_json(DATA_DIR / f'{snap["slug"]}.json', snap)
         previous_all[snap['slug']] = snap
     rows = [team_row(previous_all[slug]) for slug in PAGE if previous_all.get(slug)]

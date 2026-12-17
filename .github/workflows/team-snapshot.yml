@@ -3,6 +3,7 @@ name: Team Snapshot
 # 9 支关注球队的同源快照（source/football/data/*.json）。北京时间 06–24 点每 3 小时一次：
 # 06:41 09:41 12:41 15:41 18:41 21:41 00:41（UTC 22 1 4 7 10 13 16 点）。
 # 快照提交带 [skip ci]，不触发 deploy.yml；本任务自己构建并部署一次，和其他 Pages 任务共用 pages 并发组排队。
+# 同一次运行还会累积赛季档案 data/season/*.json；构建时据此重新生成 /football/calendar/*.ics 赛程订阅。
 on:
   schedule:
     - cron: '41 22,1,4,7,10,13,16 * * *'

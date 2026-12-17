@@ -16,6 +16,7 @@
     <% if (s.figures) { %><div class="team-figures" data-team-part="figures"><%- s.figures %></div><% } %>
     <% if (team.intro) { %><p class="team-intro"><%= team.intro %></p><% } %>
     <p class="team-dateline" data-team-stamp><% if (fresh) { %>数据截至 <time datetime="<%= snap.updated %>"><%= view.stamp %></time> 北京时间<% } else { %>数据快照暂缺，打开页面后实时加载<% } %><span class="t-dot" aria-hidden="true">·</span>来源 ESPN</p>
+    <div class="team-tools"><%- view.subscribe %></div>
   </header>
 
   <section class="team-sec" aria-labelledby="team-next">
@@ -33,6 +34,13 @@
     <div class="team-head"><h2 id="team-season">赛季</h2><span class="team-head-k"><%= snap && snap.season ? snap.season.label : '' %> · <%= team.leagueName %></span></div>
     <div data-team-part="season"><%- s.season %></div>
   </section>
+
+  <% if (s.archive) { %>
+  <section class="team-sec" aria-labelledby="team-archive">
+    <div class="team-head"><h2 id="team-archive">赛季档案</h2><span class="team-head-k">积分走势 · 赛果</span></div>
+    <%- s.archive %>
+  </section>
+  <% } %>
 
   <section class="team-sec" aria-labelledby="team-table">
     <div class="team-head"><h2 id="team-table"><%= team.standingsTitle || team.leagueName + '积分榜' %></h2><span class="team-head-k"><%= view.groupLabel %></span></div>

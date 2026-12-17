@@ -9,8 +9,27 @@
 .fb-kicker-k { padding: 3px 8px 2px; border-radius: var(--r-xs); background: var(--accent); color: var(--on-accent); letter-spacing: .08em; }
 .fb-title-row { display: flex; align-items: flex-end; gap: var(--sp-4); margin-bottom: var(--sp-5); }
 .fb-title-row h1 { margin: 0; font: var(--weight-serif) var(--fs-display)/var(--lh-tight) var(--serif); letter-spacing: var(--track-tight); }
-.fb-feed { margin-left: auto; padding-bottom: 6px; font: 400 var(--fs-xs)/1.4 var(--mono); color: var(--accent-fg); }
+.fb-title-tools { display: flex; align-items: center; gap: var(--sp-4); margin-left: auto; padding-bottom: 6px; }
+.fb-feed { font: 400 var(--fs-xs)/1.4 var(--mono); color: var(--accent-fg); }
 .fb-feed:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 订阅赛程：<details> 浮层，无脚本时展开即可用；复制按钮由脚本显示 */
+.fb-cal { position: relative; }
+.fb-cal > summary { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 10px; border: var(--line-w) solid var(--line); border-radius: var(--r-pill); font: 400 var(--fs-xs)/1 var(--mono); color: var(--fg-2); list-style: none; cursor: pointer; transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); }
+.fb-cal > summary::-webkit-details-marker { display: none; }
+.fb-cal > summary:hover, .fb-cal[open] > summary { background: var(--bg-hover); color: var(--fg); }
+.fb-cal > summary svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fb-cal-panel { position: absolute; top: calc(100% + 8px); right: 0; z-index: var(--z-float); width: min(344px, calc(100vw - 2 * var(--gutter))); padding: var(--sp-4); border: var(--line-w) solid var(--line); border-radius: var(--r-md); background: var(--bg-raised); box-shadow: var(--shadow-pop); text-align: left; }
+.fb-cal-note { margin: 0 0 var(--sp-3); font: 400 var(--fs-sm)/1.6 var(--sans); color: var(--fg-2); }
+.fb-cal-label { display: block; margin-bottom: 6px; font: 400 var(--fs-2xs)/1.4 var(--mono); letter-spacing: var(--track-eyebrow); color: var(--fg-3); }
+.fb-cal-row { display: flex; gap: var(--sp-2); }
+.fb-cal-url { flex: 1; min-width: 0; height: var(--control-h); padding: 0 10px; border: var(--line-w) solid var(--line); border-radius: var(--r-sm); background: var(--bg-sunk); color: var(--fg); font: 400 var(--fs-xs)/1 var(--mono); }
+.fb-cal-url:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.fb-cal-copy { flex: none; height: var(--control-h); padding: 0 12px; border: 0; border-radius: var(--r-pill); background: var(--bg-inverse); color: var(--fg-inverse); font: 400 var(--fs-xs)/1 var(--sans); cursor: pointer; }
+.fb-cal-copy[data-copied] { background: var(--accent); color: var(--on-accent); }
+.fb-cal-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin: var(--sp-3) 0 0; font: 400 var(--fs-xs)/1.5 var(--sans); }
+.fb-cal-actions a { color: var(--accent-fg); text-decoration: underline 1px transparent; text-underline-offset: 3px; transition: text-decoration-color var(--dur-1) var(--ease-out); }
+.fb-cal-actions a:hover { text-decoration-color: currentColor; }
 .fb-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: var(--section-gap); border-top: var(--line-w-strong) solid var(--line-strong); border-bottom: var(--line-w) solid var(--line); }
 .fb-figures > div { display: flex; align-items: baseline; gap: 10px; min-width: 0; padding: 10px 16px 9px 0; }
 .fb-figures > div + div { padding-left: 16px; border-left: var(--line-w) solid var(--line); }

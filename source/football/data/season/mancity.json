@@ -1,0 +1,447 @@
+{
+ "v": 1,
+ "slug": "mancity",
+ "updated": "2026-12-17T20:28:16+08:00",
+ "current": "2026-27",
+ "seasons": {
+  "2026-27": {
+   "year": 2026,
+   "league": "eng.1",
+   "league_zh": "英超",
+   "matches": [
+    {
+     "id": "401879320",
+     "date": "2026-08-23T13:00Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "349",
+      "name": "伯恩茅斯",
+      "name_en": "Bournemouth",
+      "abbr": "BOU"
+     },
+     "gf": 2,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879320/afc-bournemouth-manchester-city"
+    },
+    {
+     "id": "401879294",
+     "date": "2026-08-28T19:00Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "384",
+      "name": "水晶宫",
+      "name_en": "C Palace",
+      "abbr": "CRY"
+     },
+     "gf": 4,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879294/manchester-city-crystal-palace"
+    },
+    {
+     "id": "401879287",
+     "date": "2026-09-05T14:00Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "388",
+      "name": "考文垂",
+      "name_en": "Coventry",
+      "abbr": "COV"
+     },
+     "gf": 1,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879287/coventry-city-manchester-city"
+    },
+    {
+     "id": "401915425",
+     "date": "2026-09-08T19:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": false,
+     "opp": {
+      "id": "437",
+      "name": "波尔图",
+      "name_en": "FC Porto",
+      "abbr": "FCP"
+     },
+     "gf": 2,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915425/manchester-city-fc-porto"
+    },
+    {
+     "id": "401879278",
+     "date": "2026-09-13T15:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "360",
+      "name": "曼联",
+      "name_en": "Man Utd",
+      "abbr": "MAN"
+     },
+     "gf": 1,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879278/manchester-city-manchester-united"
+    },
+    {
+     "id": "401914260",
+     "date": "2026-09-17T18:30Z",
+     "comp": "eng.league_cup",
+     "comp_zh": "联赛杯",
+     "round": "第三轮",
+     "home": true,
+     "opp": {
+      "id": "381",
+      "name": "诺维奇",
+      "name_en": "Norwich City",
+      "abbr": "NOR"
+     },
+     "gf": 5,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401914260/norwich-city-manchester-city"
+    },
+    {
+     "id": "401879272",
+     "date": "2026-09-20T13:00Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "366",
+      "name": "桑德兰",
+      "name_en": "Sunderland",
+      "abbr": "SUN"
+     },
+     "gf": 5,
+     "ga": 3,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879272/sunderland-manchester-city"
+    },
+    {
+     "id": "401879264",
+     "date": "2026-10-11T15:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "364",
+      "name": "利物浦",
+      "name_en": "Liverpool",
+      "abbr": "LIV"
+     },
+     "gf": 3,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879264/manchester-city-liverpool"
+    },
+    {
+     "id": "401915407",
+     "date": "2026-10-14T19:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": true,
+     "opp": {
+      "id": "160",
+      "name": "巴黎圣日耳曼",
+      "name_en": "PSG",
+      "abbr": "PSG"
+     },
+     "gf": 2,
+     "ga": 4,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915407/paris-saint-germain-manchester-city"
+    },
+    {
+     "id": "401879259",
+     "date": "2026-10-17T14:00Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "373",
+      "name": "伊普斯维奇",
+      "name_en": "Ipswich",
+      "abbr": "IPS"
+     },
+     "gf": 3,
+     "ga": 2,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879259/ipswich-town-manchester-city"
+    },
+    {
+     "id": "401915401",
+     "date": "2026-10-20T19:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": true,
+     "opp": {
+      "id": "887",
+      "name": "雅典AEK",
+      "name_en": "AEK Athens",
+      "abbr": "AEK"
+     },
+     "gf": 5,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915401/aek-athens-manchester-city"
+    },
+    {
+     "id": "401879256",
+     "date": "2026-10-24T11:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "362",
+      "name": "阿斯顿维拉",
+      "name_en": "Aston Villa",
+      "abbr": "AVL"
+     },
+     "gf": 1,
+     "ga": 2,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879256/manchester-city-aston-villa"
+    },
+    {
+     "id": "401921834",
+     "date": "2026-10-28T19:30Z",
+     "comp": "eng.league_cup",
+     "comp_zh": "联赛杯",
+     "round": "第四轮",
+     "home": true,
+     "opp": {
+      "id": "331",
+      "name": "布莱顿",
+      "name_en": "Brighton",
+      "abbr": "BHA"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401921834/brighton-hove-albion-manchester-city"
+    },
+    {
+     "id": "401879245",
+     "date": "2026-10-31T15:00Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "331",
+      "name": "布莱顿",
+      "name_en": "Brighton",
+      "abbr": "BHA"
+     },
+     "gf": 0,
+     "ga": 1,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879245/brighton-hove-albion-manchester-city"
+    },
+    {
+     "id": "401915306",
+     "date": "2026-11-04T20:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": false,
+     "opp": {
+      "id": "11420",
+      "name": "莱比锡",
+      "name_en": "RB Leipzig",
+      "abbr": "RBL"
+     },
+     "gf": 3,
+     "ga": 2,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915306/manchester-city-rb-leipzig"
+    },
+    {
+     "id": "401878757",
+     "date": "2026-11-07T17:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "393",
+      "name": "诺丁汉森林",
+      "name_en": "Nottm Forest",
+      "abbr": "NFO"
+     },
+     "gf": 1,
+     "ga": 3,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401878757/manchester-city-nottingham-forest"
+    },
+    {
+     "id": "401879233",
+     "date": "2026-11-21T12:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "370",
+      "name": "富勒姆",
+      "name_en": "Fulham",
+      "abbr": "FUL"
+     },
+     "gf": 1,
+     "ga": 1,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879233/fulham-manchester-city"
+    },
+    {
+     "id": "401915379",
+     "date": "2026-11-24T20:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": true,
+     "opp": {
+      "id": "114",
+      "name": "那不勒斯",
+      "name_en": "Napoli",
+      "abbr": "NAP"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915379/napoli-manchester-city"
+    },
+    {
+     "id": "401878753",
+     "date": "2026-11-29T16:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "359",
+      "name": "阿森纳",
+      "name_en": "Arsenal",
+      "abbr": "ARS"
+     },
+     "gf": 2,
+     "ga": 2,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401878753/manchester-city-arsenal"
+    },
+    {
+     "id": "401879218",
+     "date": "2026-12-02T19:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "357",
+      "name": "利兹联",
+      "name_en": "Leeds",
+      "abbr": "LEE"
+     },
+     "gf": 2,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879218/leeds-united-manchester-city"
+    },
+    {
+     "id": "401879214",
+     "date": "2026-12-05T20:00Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "337",
+      "name": "布伦特福德",
+      "name_en": "Brentford",
+      "abbr": "BRE"
+     },
+     "gf": 1,
+     "ga": 1,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879214/manchester-city-brentford"
+    },
+    {
+     "id": "401915285",
+     "date": "2026-12-08T20:00Z",
+     "comp": "uefa.champions",
+     "comp_zh": "欧冠",
+     "round": "联赛阶段",
+     "home": false,
+     "opp": {
+      "id": "83",
+      "name": "巴塞罗那",
+      "name_en": "Barcelona",
+      "abbr": "BAR"
+     },
+     "gf": 1,
+     "ga": 2,
+     "result": "L",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401915285/manchester-city-barcelona"
+    },
+    {
+     "id": "401878742",
+     "date": "2026-12-12T17:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "363",
+      "name": "切尔西",
+      "name_en": "Chelsea",
+      "abbr": "CHE"
+     },
+     "gf": 3,
+     "ga": 3,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401878742/chelsea-manchester-city"
+    },
+    {
+     "id": "401932185",
+     "date": "2026-12-15T20:00Z",
+     "comp": "eng.league_cup",
+     "comp_zh": "联赛杯",
+     "round": "1/4 决赛",
+     "home": true,
+     "opp": {
+      "id": "387",
+      "name": "Bradford",
+      "name_en": "Bradford",
+      "abbr": "BRA"
+     },
+     "gf": 5,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401932185/bradford-city-manchester-city"
+    }
+   ]
+  }
+ }
+}
