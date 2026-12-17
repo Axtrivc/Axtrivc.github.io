@@ -1966,10 +1966,14 @@ categories:
     return '\n'.join(html_parts)
 
 # ==================== 归档页更新 ====================
+ARCHIVE_INDEX = ("---\ntitle: 足球\nlayout: football\n"
+                 "description: 足球早报与晚报、关注的 9 支球队和逐月归档。\n---\n")
+
+
 def update_archive_index():
     """保留归档入口；Hexo 从 front matter 生成逐月页面。"""
     archive_path = POSTS_DIR.parent / "football" / "index.html"
-    atomic_write_text(archive_path, "---\ntitle: 足球日报\nlayout: football\n---\n")
+    atomic_write_text(archive_path, ARCHIVE_INDEX)
 
 def export_report_date(target_date):
     """把统一刊期交给 workflow，commit message 不再另取 UTC 日期。"""

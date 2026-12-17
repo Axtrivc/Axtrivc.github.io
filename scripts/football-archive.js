@@ -56,11 +56,13 @@ const headlineKey = value => value.normalize('NFKC').toLowerCase().replace(/[^\p
 const sameHeadline = (left, right) => left && right && (
   (left.key && left.key === right.key) || headlineKey(left.title) === headlineKey(right.title)
 );
-// 中文译题：新一期写在 front matter 的 digest_title_zh；旧期由 football_titles_zh.py 按原题指纹补译进 _data
+// 中文译题：新一期写在 front matter 的 digest_title_zh；旧期由 scripts-py/football_titles_zh.py 按原题指纹
+// （与下面 headlineKey 同算法）补译进 source/_data/football_titles_zh.json
 const translations = () => hexo.locals.get('data').football_titles_zh || {};
 function localized(headline) {
   if (!headline.english) return headline;
-  const zh = translations()[headline.key || headlineKey(headline.title)];
+  const cache = translations();
+  const zh = cache[headlineKey(headline.title)] || (headline.key && cache[headline.key]);
   return zh ? { title: zh, key: headline.key, english: false, original: headline.title } : headline;
 }
 
