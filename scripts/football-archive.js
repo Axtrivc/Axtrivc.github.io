@@ -178,6 +178,12 @@ function localCrests() {
       .filter(file => file.endsWith('.webp')).map(file => file.slice(0, -5)));
   } catch (error) { return new Set(); }
 }
+function missingCrests() {
+  // ESPN 没有队徽的球队（快照下载时 404），页面只留占位，不再外链
+  try {
+    return new Set(JSON.parse(fs.readFileSync(nodePath.join(hexo.source_dir, 'football', 'assets', 'crests', 'missing.json'), 'utf8')).map(String));
+  } catch (error) { return new Set(); }
+}
 const pageSlug = page => nodePath.basename(page.source || page.path || '', '.html');
 const calendarYear = /^(usa\.|fifa\.|uefa\.nations|uefa\.euro)/;
 function fallbackSources(team, now = new Date()) {
@@ -202,7 +208,8 @@ hexo.extend.helper.register('team_page', function (page) {
   const snap = readSnapshot(slug);
   const crests = localCrests();
   const ics = snap && snap.next && !snap.live ? '/football/data/' + slug + '-next.ics' : '';
-  const ctx = { crests, ics };
+  const missing = missingCrests();
+  const ctx = { crests, missing, ics };
   const base = snap || { id: String(page.team.teamId), name: page.title, league_zh: page.team.leagueName };
   const ids = new Set();
   if (snap) {
@@ -227,6 +234,7 @@ hexo.extend.helper.register('team_page', function (page) {
       updated: snap ? snap.updated : null,
       sources: snap && snap.sources ? snap.sources : fallbackSources(page.team),
       crests: [...ids].filter(id => crests.has(id)),
+      missing: [...ids].filter(id => missing.has(id)),
       ics
     })
   };

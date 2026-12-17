@@ -511,10 +511,16 @@ def cache_crests(ids, directory=CREST_DIR, size=64):
     except ImportError:
         return 0
     directory.mkdir(parents=True, exist_ok=True)
+    missing_file = directory / 'missing.json'
+    try:
+        missing = set(json.loads(missing_file.read_text(encoding='utf-8')))
+    except (OSError, ValueError):
+        missing = set()
+    before = set(missing)
     added = 0
     for tid in sorted(ids):
         target = directory / f'{tid}.webp'
-        if target.is_file():
+        if target.is_file() or tid in missing:
             continue
         url = f'{fd.ESPN_TEAM_LOGOS}/{tid}.png'
         try:
@@ -532,7 +538,11 @@ def cache_crests(ids, directory=CREST_DIR, size=64):
                 os.replace(tmp, target)
                 added += 1
         except Exception as ex:  # noqa: BLE001 队徽只是装饰
+            if getattr(ex, 'code', None) == 404:
+                missing.add(tid)  # ESPN 没有这支队的队徽：记下来，页面只留占位，不再请求
             print(f'   队徽 {tid} 下载失败，页面回退 ESPN：{type(ex).__name__}')
+    if missing != before:
+        fd.atomic_write_text(missing_file, json.dumps(sorted(missing, key=int)) + '\n')
     return added
 
 

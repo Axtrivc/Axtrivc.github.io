@@ -159,7 +159,7 @@
     let src = '';
     if (FOLLOWED.has(tid)) src = '/football/assets/logos/' + tid + '.png';
     else if (ctx && ctx.crests && ctx.crests.has(tid)) src = '/football/assets/crests/' + tid + '.webp';
-    else if (/^\d+$/.test(tid)) src = ESPN_LOGO + tid + '.png';
+    else if (/^\d+$/.test(tid) && !(ctx && ctx.missing && ctx.missing.has(tid))) src = ESPN_LOGO + tid + '.png';
     const img = src ? '<img src="' + esc(src) + '" alt="" width="' + size + '" height="' + size + '" loading="lazy" decoding="async"' +
       (src.startsWith('https:') ? ' referrerpolicy="no-referrer"' : '') + '>' : '';
     return '<span class="t-crest' + (extra ? ' ' + extra : '') + '" style="--s:' + size + 'px" aria-hidden="true">' + img + '</span>';

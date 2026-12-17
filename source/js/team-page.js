@@ -143,7 +143,7 @@
     if (!reduced.matches) { node.classList.remove('is-updated'); void node.offsetWidth; node.classList.add('is-updated'); }
   }
   function render(snap) {
-    const ctx = { crests: new Set(cfg.crests || []), ics: snap.live ? '' : cfg.ics };
+    const ctx = { crests: new Set(cfg.crests || []), missing: new Set(cfg.missing || []), ics: snap.live ? '' : cfg.ics };
     swap('figures', View.figures(snap));
     swap('next', View.next(snap, ctx));
     swap('form', View.form(snap, ctx));
