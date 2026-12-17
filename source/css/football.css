@@ -115,23 +115,135 @@
   .fb-eds { grid-column: 2; }
 }
 
+/* 历史期皮肤：v7「FotMob」日报 (.fm-container，约 280 期) 与世界杯期 (.wc-container，43 期)。
+   正文 Markdown 只读不改，这里把内联 <style> 的卡片、圆角、阴影和写死的品牌色全部换成 v8 的墨线分栏与令牌。
+   内联变量在更近的作用域里重新定义即可覆盖；元素上的 style 属性才用 !important。 */
 .football-post #article-container .fm-container {
-  --fm-bg: var(--paper); --fm-card: var(--card); --fm-text: var(--ink); --fm-sub: var(--ink-2);
-  --fm-line: var(--rule); --fm-green: var(--accent-text); --fm-green-d: var(--accent-text); --fm-red: var(--accent-text);
-  color:var(--ink); background:transparent; box-shadow:none; border-radius:0; padding:0; font-family:var(--sans);
+  --fm-bg: transparent; --fm-card: transparent; --fm-text: var(--fg); --fm-sub: var(--fg-3);
+  --fm-line: var(--line); --fm-green: var(--accent-fg); --fm-green-d: var(--accent-fg); --fm-red: var(--signal-live-fg);
+  max-width: none; margin: 0; padding: 0; border-radius: 0; background: transparent; box-shadow: none;
+  color: var(--fg); font: 400 var(--fs-md)/1.55 var(--sans);
 }
 .football-post .fm-container img { margin: 0; }
-.football-post .fm-container .fm-card { background:var(--card); border-color:var(--rule); box-shadow:none; }
-.football-post .fm-container .fm-issue-title { display:none; }
-.football-post .fm-container .fm-hero { background:var(--paper-2); color:var(--ink); }
-.football-post .fm-container .fm-logo { background:var(--paper-2); color:var(--ink-2); }
-.football-post .fm-container .fm-thumb, .football-post .fm-container .fm-heroimg { object-fit:cover; }
-.football-post .fm-container a.fm-team { background:var(--night) !important; color:var(--on-night); }
-.football-post .fm-container .fm-fb2.w { background:var(--accent-text); }
-.fm-lang { margin-inline-start:.4em; font:11px var(--mono); color:var(--ink-2); }
-
+.football-post .fm-container a, .football-post .fm-container a:hover { color: inherit; text-decoration: none; }
+.football-post #article-container .fm-container .fm-card { margin: 0 0 40px; overflow: visible; border-top: var(--line-w-strong) solid var(--line-strong); border-radius: 0; background: transparent; box-shadow: none; }
+.football-post .fm-container .fm-issue-title { display: none; }
+/* 报头 */
+.football-post #article-container .fm-container .fm-hero { padding: 10px 0 0; border-top: 0; background: transparent; color: var(--fg); }
+.football-post .fm-container .fm-kicker { gap: var(--sp-2); font: 400 var(--fs-2xs)/1.4 var(--mono); letter-spacing: var(--track-eyebrow); color: var(--fg-3); }
+.football-post .fm-container .fm-pulse { width: 3px; height: 11px; border-radius: 0; background: var(--accent); box-shadow: none; }
+.football-post .fm-container .fm-date { margin-top: 6px; font: 400 var(--fs-xs)/1.5 var(--mono); color: var(--fg-3); }
+.football-post .fm-container .fm-chips { gap: 0; margin-top: var(--sp-3); border-top: var(--line-w-strong) solid var(--line-strong); border-bottom: var(--line-w) solid var(--line); }
+.football-post .fm-container .fm-chip { padding: 10px 16px 9px 0; border-radius: 0; background: transparent; font: 400 var(--fs-xs)/1.35 var(--sans); color: var(--fg-2); }
+.football-post .fm-container .fm-chip + .fm-chip { padding-left: 16px; border-left: var(--line-w) solid var(--line); }
+/* 栏目头 */
+.football-post .fm-container .fm-sec-title { gap: 10px; padding: 10px 0 var(--sp-3); font: var(--weight-serif) var(--fs-2xl)/1.25 var(--serif); letter-spacing: -.03em; color: var(--fg); }
+.football-post .fm-container .fm-sec-title::before { width: 4px; height: .9em; border-radius: 1px; background: var(--accent); }
+.football-post .fm-container .fm-count { padding: 0; border-radius: 0; background: transparent; font: 400 var(--fs-2xs)/1.4 var(--mono); letter-spacing: .08em; color: var(--fg-3); }
+.football-post .fm-container .fm-count::before { content: "共 "; }
+.football-post .fm-container .fm-count::after { content: " 条"; }
+/* 比赛 */
+.football-post .fm-container .fm-league { gap: var(--sp-2); padding: var(--sp-4) 0 6px; font: 600 var(--fs-sm)/1.4 var(--sans); letter-spacing: 0; color: var(--fg); }
+.football-post .fm-container .fm-league .fm-lgline { height: 1px; border-radius: 0; background: var(--line-soft); }
+.football-post .fm-container .fm-m { padding: 10px 0; border-top: var(--line-w) solid var(--line-soft); }
+.football-post .fm-container .fm-t { font: 500 var(--fs-md)/1.35 var(--sans); }
+.football-post .fm-container .fm-logo .fm-fp { border: var(--line-w) solid var(--line); background: var(--bg-sunk); font: 400 9px/1 var(--mono); color: var(--fg-3); }
+.football-post .fm-container .fm-score { font: 500 var(--fs-xl)/1.1 var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--fg); }
+.football-post .fm-container .fm-time { font: 400 var(--fs-sm)/1.2 var(--mono); font-variant-numeric: tabular-nums; color: var(--fg-2); }
+.football-post .fm-container .fm-mdate { font: 400 10px/1.3 var(--mono); color: var(--fg-3); }
+.football-post .fm-container .fm-livepill { padding: 2px 8px; border-radius: var(--r-pill); background: var(--signal-live); color: var(--on-accent); font: 400 var(--fs-2xs)/1.5 var(--mono); animation: none; }
+:root[data-theme-mode="dark"] .football-post .fm-container .fm-livepill { color: var(--fg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme-mode]) .football-post .fm-container .fm-livepill { color: var(--fg); } }
+.football-post .fm-container .fm-empty { padding: var(--sp-3) 0; font-size: var(--fs-sm); color: var(--fg-3); }
+/* 新闻 */
+.football-post #article-container .fm-container .fm-card:has(> .fm-heroimg, > a > .fm-heroimg, > .fm-news-picture, > a > .fm-news-picture) { padding-top: var(--sp-4); }
+.football-post .fm-container .fm-heroimg { border-radius: var(--r-sm); background: var(--bg-sunk); }
+.football-post .fm-container .fm-nbody { padding: var(--sp-3) 0 var(--sp-2); }
+.football-post .fm-container .fm-t1 { font: 600 var(--fs-xl)/1.4 var(--sans); color: var(--fg); }
+.football-post .fm-container .fm-t1 a { transition: color var(--dur-1) var(--ease-out); }
+.football-post .fm-container .fm-t1 a:hover, .football-post .fm-container .fm-nrow:hover .fm-t2 { color: var(--accent-fg); }
+.football-post .fm-container .fm-meta { gap: 6px; font: 400 var(--fs-xs)/1.4 var(--mono); color: var(--fg-3); }
+.football-post .fm-container .fm-ava { width: 16px; height: 16px; background: var(--bg-inverse) !important; color: var(--fg-inverse); font: 400 9px/1 var(--mono); }
+.football-post .fm-container .fm-nrow { gap: var(--sp-4); padding: var(--sp-3) 0; border-top: var(--line-w) solid var(--line-soft); }
+.football-post .fm-container .fm-thumb, .football-post .fm-container .fm-thumb-fb { width: 96px; height: 64px; border-radius: var(--r-sm); object-fit: cover; background: var(--bg-sunk) !important; }
+.football-post .fm-container .fm-thumb-fb { color: var(--fg-3); font: 400 var(--fs-md)/1 var(--mono); }
+.football-post .fm-container .fm-t2 { font: 600 var(--fs-md)/1.45 var(--sans); color: var(--fg); transition: color var(--dur-1) var(--ease-out); }
+.fm-lang { margin-inline-start: .4em; padding: 0 4px; border: var(--line-w) solid var(--line); border-radius: var(--r-xs); font: 400 10px/1.5 var(--mono); color: var(--fg-3); vertical-align: 2px; }
+/* 我的关注：深色渐变卡改成浅底列表；「休赛期 · 赛程待定」发布时就是错的，只有这一句时整行隐藏 */
+.football-post .fm-container .fm-teams { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 0; border-top: var(--line-w) solid var(--line); }
+.football-post .fm-container a.fm-team { min-height: 0; padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; border-bottom: var(--line-w) solid var(--line); border-radius: 0; background: transparent !important; color: var(--fg); box-shadow: none; transition: background-color var(--dur-1) var(--ease-out); }
+.football-post .fm-container a.fm-team:not(:nth-child(3n + 1)) { padding-left: var(--sp-3); border-left: var(--line-w) solid var(--line); }
+.football-post .fm-container a.fm-team:hover { background: var(--bg-hover) !important; color: var(--fg); transform: none; box-shadow: none; }
+.football-post .fm-container .fm-team::before, .football-post .fm-container .fm-team::after { content: none; }
+.football-post .fm-container .fm-team img { width: 30px; height: 30px; filter: none; }
+.football-post .fm-container .fm-team .nm { font: 600 var(--fs-md)/1.3 var(--sans); }
+.football-post .fm-container a.fm-team:hover .nm { color: var(--accent-fg); }
+.football-post .fm-container .fm-team .nx { margin-top: 6px; padding-top: 0; font: 400 var(--fs-xs)/1.5 var(--sans); color: var(--fg-2); opacity: 1; }
+.football-post .fm-container .fm-team .nx:has(> span:only-child) { display: none; }
+.football-post .fm-container .fm-team .ha { border: var(--line-w) solid var(--line); border-radius: var(--r-xs); background: transparent; font: 400 10px/1.4 var(--mono); color: var(--fg-3); }
+.football-post .fm-container .fm-team .cta { margin-top: 6px; padding-top: 0; border-top: 0; font: 400 var(--fs-2xs)/1.4 var(--mono); letter-spacing: .04em; color: var(--fg-3); opacity: 1; }
+.football-post .fm-container .fm-form { gap: 3px; margin-top: var(--sp-2); }
+.football-post .fm-container .fm-fb2 { width: 18px; height: 18px; border: var(--line-w) solid var(--line); border-radius: var(--r-xs); background: transparent; font: 400 10px/1 var(--sans); color: var(--fg-2); }
+.football-post .fm-container .fm-fb2.w { border-color: var(--bg-inverse); background: var(--bg-inverse); color: var(--fg-inverse); }
+.football-post .fm-container .fm-fb2.d { background: transparent; }
+.football-post .fm-container .fm-fb2.l { border-color: var(--accent); background: transparent; color: var(--accent-fg); }
+.football-post .fm-container .fm-foot { padding: var(--sp-3) 0 0; border-top: var(--line-w) solid var(--line); font: 400 var(--fs-xs)/1.9 var(--mono); color: var(--fg-3); text-align: left; }
+@media (max-width: 640px) {
+  .football-post .fm-container .fm-teams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .football-post .fm-container a.fm-team:nth-child(n) { padding: var(--sp-3) var(--sp-2) var(--sp-3) 0; border-left: 0; }
+  .football-post .fm-container a.fm-team:nth-child(2n) { padding-left: var(--sp-3); border-left: var(--line-w) solid var(--line); }
+  .football-post .fm-container .fm-chip { padding-right: 10px; }
+  .football-post .fm-container .fm-chip + .fm-chip { padding-left: 10px; }
+  .football-post .fm-container .fm-thumb, .football-post .fm-container .fm-thumb-fb { width: 80px; height: 54px; }
+}
 .fm-news-picture { display: block; flex: none; }
-.fm-news-summary { color: var(--ink-2); margin: 0; font-size: 13px; }
+.fm-news-summary { margin: 0; font-size: var(--fs-sm); color: var(--fg-2); }
+
+/* 世界杯期：内联样式改了 :root 变量和 body 底色，夜色下整页发白；用更高优先级把 body 还给站点 */
+html body:has(.wc-container) { margin: 0; background: var(--bg); color: var(--fg); font: 400 var(--fs-md)/1.55 var(--sans); }
+.football-post .wc-container {
+  --bg-page: var(--bg); --bg-card: transparent; --color-score: var(--fg); --color-time: var(--fg-2);
+  --color-title: var(--fg); --color-body: var(--fg); --color-muted: var(--fg-3);
+  --color-qualify: var(--signal-positive); --color-playoff: var(--signal-caution); --color-eliminated: var(--line);
+  --header-bg: transparent; --radius-card: 0; --radius-score: var(--r-xs); --radius-pill: var(--r-pill);
+  max-width: none; color: var(--fg);
+}
+.football-post .wc-container img { margin: 0; }
+.football-post .wc-container a { color: inherit; text-decoration: none; }
+.football-post .wc-container .wc-header { margin-bottom: 40px; padding: 10px 0 var(--sp-3); border-top: var(--line-w-strong) solid var(--line-strong); border-bottom: var(--line-w) solid var(--line); color: var(--fg); text-align: left; }
+.football-post .wc-container .wc-header :is(h1, .fm-issue-title) { display: none; }
+.football-post .wc-container .wc-header .sub { margin-top: 6px; font: 400 var(--fs-xs)/1.5 var(--mono); color: var(--fg-3); opacity: 1; }
+.football-post .wc-container .wc-badge { padding: 3px 8px 2px; border-radius: var(--r-xs); background: var(--accent); color: var(--on-accent); font: 400 var(--fs-2xs)/1.3 var(--mono); letter-spacing: .08em; }
+.football-post .wc-container .wc-section { margin: 0 0 40px; border-top: var(--line-w-strong) solid var(--line-strong); border-radius: 0; background: transparent; overflow: visible; }
+.football-post .wc-container .wc-section-title { display: flex; align-items: center; gap: 10px; padding: 10px 0 var(--sp-3); border-bottom: 0; font: var(--weight-serif) var(--fs-2xl)/1.25 var(--serif); letter-spacing: -.03em; color: var(--fg); }
+.football-post .wc-container .wc-section-title::before { content: ""; width: 4px; height: .9em; border-radius: 1px; background: var(--accent); }
+.football-post .wc-container .wc-section > div[style] { padding: var(--sp-4) 0 6px !important; color: var(--fg) !important; font: 600 var(--fs-sm)/1.4 var(--sans) !important; }
+.football-post .wc-container .wc-match-row { padding: 10px 0; border-bottom: var(--line-w) solid var(--line-soft); border-top: 0; }
+.football-post .wc-container .wc-match-row:last-child { border-bottom: 0; }
+.football-post .wc-container .wc-match-team { font: 500 var(--fs-md)/1.35 var(--sans); color: var(--fg); }
+.football-post .wc-container .wc-flag { background: var(--bg-sunk); }
+.football-post .wc-container .wc-score { padding: 2px 10px; border-radius: var(--r-xs); background: var(--bg-inverse); color: var(--fg-inverse); font: 500 var(--fs-md)/1.4 var(--mono); font-variant-numeric: tabular-nums; animation: none; }
+.football-post .wc-container .wc-time { font: 400 var(--fs-sm)/1.4 var(--mono); font-variant-numeric: tabular-nums; color: var(--fg-2); }
+.football-post .wc-container .wc-status { font: 400 10px/1.4 var(--mono); color: var(--fg-3); }
+.football-post .wc-container .wc-standings th { border-bottom: var(--line-w-strong) solid var(--line-strong); font: 400 var(--fs-xs)/1.4 var(--mono); color: var(--fg-3); }
+.football-post .wc-container .wc-standings td { border-bottom: var(--line-w) solid var(--line-soft); font-variant-numeric: tabular-nums; }
+.football-post .wc-container .wc-standings :is(th, td):first-child { padding-left: 0; }
+.football-post .wc-container .wc-scorer-row { padding: 8px 0; border-bottom: var(--line-w) solid var(--line-soft); }
+.football-post .wc-container .wc-scorer-rank { font: 400 var(--fs-xs)/1.4 var(--mono); color: var(--fg-3); }
+.football-post .wc-container .wc-scorer-name { font: 600 var(--fs-md)/1.35 var(--sans); }
+.football-post .wc-container .wc-scorer-team { font: 400 var(--fs-xs)/1.4 var(--sans); color: var(--fg-3); }
+.football-post .wc-container .wc-scorer-bar { height: 4px; border-radius: 0; background: var(--accent); }
+.football-post .wc-container .wc-scorer-goals { font: 500 var(--fs-xl)/1 var(--mono); font-variant-numeric: tabular-nums; }
+.football-post .wc-container .wc-news-card { gap: var(--sp-4); padding: var(--sp-3) 0; border-bottom: var(--line-w) solid var(--line-soft); }
+.football-post .wc-container .wc-news-thumb { border-radius: var(--r-sm); background: var(--bg-sunk); }
+.football-post .wc-container div.wc-news-thumb:empty { display: none; }
+.football-post .wc-container .wc-news-title { font: 600 var(--fs-md)/1.45 var(--sans); color: var(--fg); transition: color var(--dur-1) var(--ease-out); }
+.football-post .wc-container .wc-news-card:hover .wc-news-title { color: var(--accent-fg); }
+.football-post .wc-container .wc-news-meta { font: 400 var(--fs-xs)/1.4 var(--mono); color: var(--fg-3); }
+.football-post .wc-container .wc-news-source { color: var(--fg-2); }
+.football-post .wc-container details summary { padding: var(--sp-3) 0 !important; border-top: var(--line-w-strong) solid var(--line-strong); font: var(--weight-serif) var(--fs-xl)/1.3 var(--serif) !important; color: var(--fg); cursor: pointer; }
+.football-post .wc-container .wc-followed-card { border: var(--line-w) solid var(--line); border-radius: 0; background: transparent !important; color: var(--fg); }
+.football-post .wc-container > div[style]:last-child { padding: var(--sp-3) 0 !important; border-top: var(--line-w) solid var(--line); color: var(--fg-3) !important; font: 400 var(--fs-xs)/1.9 var(--mono) !important; text-align: left !important; }
 
 /* 足球日报 v8 · 硬新闻版 (.fd): 栏目色条眉标、紧凑胶囊、密排标题栈; 颜色取主题变量, 直播红只给直播与红牌 */
 .post-grid.football-post:has(.fd) { grid-template-columns: minmax(0, 1fr) minmax(0, 920px) minmax(0, 1fr); }
