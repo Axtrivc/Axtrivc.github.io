@@ -1,6 +1,7 @@
 ---
 title: 白嫖日报 · 2026年11月14日 星期六
 date: 2026-11-14 08:00:00
+description: "星辰超级智能体免费云电脑 · NiceCloud 美国三网精品 VPS · Deepgram 新号 $200 免费额度 · ZCode 周末卡 5 亿 GLM-5.3-Flash · OrcaRouter DeepSeek V4.1 Fl…"
 tags:
   - 白嫖日报
   - 免费试用
@@ -8,38 +9,14 @@ categories:
   - 白嫖日报
 ---
 
-> 🆓 免费薅羊毛日报 · 记录当天新发现的免费 VPS / GPU / AI 额度 / 域名 / 工具试用。部分条目尚未实际验证，领取前请自行核对是否需要绑卡或手机验证；免费规则随时可能变化，以官网为准。
+当天新发现的免费额度与试用。规则随时可能变化，领取前以官网为准。
 
-今日新增 **7** 条。
-
-## 云主机
-
-### 星辰超级智能体免费云电脑
-
-🔍 跟进中
-
-### NiceCloud 美国三网精品 VPS（TG签到+优惠码，约$0.01/月）
-
-## 试用额度
-
-### Deepgram 新号 $200 免费额度
-
-### ZCode 周末卡 5 亿 GLM-5.3-Flash
-
-评估 嘀嘀嘀 AI 时由 allagent.wiki 当日免费额度汇总带出。智谱 ZCode 客户端内发卡：每天 19:00 发卡、当晚 23:00 生效、次日 09:00 清零；周末卡 5 亿 tokens、工作日卡 3 亿，对应 GLM-5.3-Flash（100 万上下文）。领取门槛低：登录 ZCode 客户端即可领，无需绑卡、无需买套餐；领完需在客户端设置里把模型通道切到免费通道（Start Plan/Global Building 入口）否则仍扣 Coding Plan 套餐额度。 最新：allagent.wiki 当日汇总确认本周末卡已发：11 月 20 日周五 19:00 发 WEEKEND BUILD 周末卡 5 亿 tokens，23:00 生效，11 月 23 日 09:00 清零；一张卡覆盖整个周末，工作日卡与周末卡不叠加。
-
-🔍 跟进中
-
-### OrcaRouter DeepSeek V4.1 Flash Free
-
-🔍 跟进中
-
-### Coarena 免费 Claude API（每天 $5）
-
-🔍 跟进中
-
-### Claude Code 免费 Token 抽奖第三期（10人×100亿）
-
----
-
-*数据来源：个人白嫖追踪板记录。*
+| 名称 | 额度 | 门槛 | 来源 |
+| --- | --- | --- | --- |
+| 星辰超级智能体免费云电脑 | 详见来源 | 未核实 | — |
+| NiceCloud 美国三网精品 VPS | TG签到+优惠码，约$0.01/月 | 未核实 | — |
+| Deepgram 新号 $200 免费额度 | $200 免费 | 未核实 | — |
+| ZCode 周末卡 5 亿 GLM-5.3-Flash | 详见来源 | 免绑卡 | — |
+| OrcaRouter DeepSeek V4.1 Fl… | 详见来源 | 未核实 | — |
+| Coarena 免费 Claude API | 每天 $5 | 未核实 | — |
+| Claude Code 免费 Token 抽奖第三期 | 详见来源 | 未核实 | — |
