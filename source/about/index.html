@@ -1,0 +1,59 @@
+---
+title: 关于
+description: 关于 Axtrivc 这个个人网站：有哪些栏目、怎么做的、怎么联系。
+layout: standalone
+---
+<div class="pg pg--prose pg-about">
+  <header class="pg-head pg-reveal">
+    <span class="pg-kicker">关于 · About</span>
+    <h1>关于这个站</h1>
+    <p class="pg-lede">这里是 Axtrivc 的个人网站，放原创文章、西班牙语课程、足球日报和几个小工具。</p>
+  </header>
+
+  <dl class="pg-figures" aria-label="站点数字">
+    <div><dt>篇原创</dt><dd><!--about:originals--></dd></div>
+    <div><dt>期足球日报</dt><dd><!--about:football--></dd></div>
+    <div><dt>支关注球队</dt><dd><!--about:teams--></dd></div>
+    <div><dt>天 · 自首篇文章</dt><dd><!--about:days--></dd></div>
+  </dl>
+
+  <section class="pg-sec" aria-labelledby="about-sections">
+    <div class="pg-sec-head"><h2 id="about-sections">有什么</h2><span>栏目</span></div>
+    <ul class="about-list">
+      <li><a href="/articles/"><span class="pg-num">01</span><strong>文章</strong><span class="pg-arrow" aria-hidden="true">→</span><span>原创随笔和开发记录，自动生成的日报另外归档。</span></a></li>
+      <li><a href="/espanol/"><span class="pg-num">02</span><strong>西语</strong><span class="pg-arrow" aria-hidden="true">→</span><span>从 A1 到 C1 的西班牙语学习中心，配几篇课文讲义，例词可以点读。</span></a></li>
+      <li><a href="/football/"><span class="pg-num">03</span><strong>足球</strong><span class="pg-arrow" aria-hidden="true">→</span><span>每天早晚两期足球日报，按北京时间整理赛果、赛程和新闻，另有关注球队的专页。</span></a></li>
+      <li><a href="/tools/"><span class="pg-num">04</span><strong>工具</strong><span class="pg-arrow" aria-hidden="true">→</span><span>几个在浏览器本地运行的小工具。更多工具在 ToolHub。</span></a></li>
+      <li><a href="/music/"><span class="pg-num">05</span><strong>音乐</strong><span class="pg-arrow" aria-hidden="true">→</span><span>常听的 Spotify 歌单，可以在页面里直接播放。</span></a></li>
+      <li><a href="/guestbook/"><span class="pg-num">06</span><strong>留言</strong><span class="pg-arrow" aria-hidden="true">→</span><span>用 GitHub 账号留言，内容公开。</span></a></li>
+    </ul>
+  </section>
+
+  <section class="pg-sec" aria-labelledby="about-stack">
+    <div class="pg-sec-head"><h2 id="about-stack">怎么做的</h2><span>技术栈</span></div>
+    <dl class="about-stack">
+      <div><dt>生成</dt><dd>Hexo 7 静态生成，主题 dusk 为本站自写</dd></div>
+      <div><dt>托管</dt><dd>GitHub Pages，推送即部署</dd></div>
+      <div><dt>日报</dt><dd>GitHub Actions 运行生成脚本，赛事数据来自 ESPN</dd></div>
+      <div><dt>调度</dt><dd>Cloudflare Worker 定时触发，Actions 计划任务兜底</dd></div>
+      <div><dt>字体</dt><dd>Noto Serif SC 子集、JetBrains Mono、Instrument Serif，均同源加载</dd></div>
+      <div><dt>评论</dt><dd>giscus，数据存在 GitHub Discussions</dd></div>
+    </dl>
+  </section>
+
+  <section class="pg-sec" aria-labelledby="about-recent">
+    <div class="pg-sec-head"><h2 id="about-recent">最近写的</h2><a href="/articles/">全部文章 →</a></div>
+    <ul class="about-list"><!--about:recent--></ul>
+  </section>
+
+  <section class="pg-sec" aria-labelledby="about-contact">
+    <div class="pg-sec-head"><h2 id="about-contact">联系与订阅</h2></div>
+    <ul class="about-list">
+      <li><a href="https://github.com/Axtrivc" rel="noopener"><span class="pg-num">GH</span><strong>GitHub · Axtrivc</strong><span class="pg-arrow" aria-hidden="true">→</span><span>代码与本站源码都在这里。</span></a></li>
+      <li><a href="https://toolhub.axtrivc.com" rel="noopener"><span class="pg-num">TH</span><strong>ToolHub</strong><span class="pg-arrow" aria-hidden="true">→</span><span>另一个项目：在线工具合集，界面为英文。</span></a></li>
+      <li><a href="/guestbook/"><span class="pg-num">MSG</span><strong>留言板</strong><span class="pg-arrow" aria-hidden="true">→</span><span>有问题或建议，留言最快。</span></a></li>
+      <li><a href="/atom.xml"><span class="pg-num">RSS</span><strong>原创订阅</strong><span class="pg-arrow" aria-hidden="true">→</span><span>atom.xml，只含原创文章。</span></a></li>
+      <li><a href="/football.xml"><span class="pg-num">RSS</span><strong>足球日报订阅</strong><span class="pg-arrow" aria-hidden="true">→</span><span>football.xml，早晚两期。</span></a></li>
+    </ul>
+  </section>
+</div>

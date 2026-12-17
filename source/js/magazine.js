@@ -258,17 +258,4 @@
       playerButton.focus();
     });
   }
-
-  document.querySelectorAll('[data-spotify]').forEach(button => {
-    button.addEventListener('click', () => {
-      const container = button.closest('article').querySelector('[data-spotify-player]');
-      const open = button.getAttribute('aria-expanded') !== 'true';
-      document.querySelectorAll('.music-cards [data-spotify-player]').forEach(place => place.replaceChildren());
-      document.querySelectorAll('[data-spotify]').forEach(control => control.setAttribute('aria-expanded', 'false'));
-      if (open) {
-        button.setAttribute('aria-expanded', 'true');
-        play(container, button.dataset.spotify, button.dataset.title, '352', button.dataset.spotifyType);
-      }
-    });
-  });
 })();

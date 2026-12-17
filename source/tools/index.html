@@ -1,0 +1,177 @@
+---
+title: 工具
+description: 几个在浏览器本地运行的小工具：GPA 计算、倒计时、番茄钟、单位换算、颜色取值与 JSON 格式化。数据不离开设备。
+date: 2026-04-05 00:00:00
+layout: standalone
+---
+<div class="pg pg-tools">
+  <header class="pg-head pg-reveal">
+    <span class="pg-kicker">工具 · 本地运行</span>
+    <h1>工具</h1>
+    <p class="pg-lede">几个顺手的小工具，都在浏览器里运行，输入的数据不离开你的设备。</p>
+  </header>
+
+  <section class="pg-sec" aria-labelledby="tools-title">
+    <div class="pg-sec-head"><h2 id="tools-title">站内小工具</h2><span class="tools-hint">可用链接直达，例如 /tools/#gpa</span></div>
+    <div class="tools-layout" data-tools>
+      <nav aria-label="工具目录">
+        <ol class="tools-index pg-reveal">
+          <li><a href="#gpa" data-tool-link="gpa"><span class="pg-num">01</span><strong>GPA 计算器</strong><span class="pg-arrow" aria-hidden="true">→</span><small>百分制换算 4.0 加权</small></a></li>
+          <li><a href="#countdown" data-tool-link="countdown"><span class="pg-num">02</span><strong>倒计时</strong><span class="pg-arrow" aria-hidden="true">→</span><small>考试、假期、纪念日</small></a></li>
+          <li><a href="#pomodoro" data-tool-link="pomodoro"><span class="pg-num">03</span><strong>番茄钟</strong><span class="pg-arrow" aria-hidden="true">→</span><small>25 分钟专注 · 5 分钟休息</small></a></li>
+          <li><a href="#convert" data-tool-link="convert"><span class="pg-num">04</span><strong>单位换算</strong><span class="pg-arrow" aria-hidden="true">→</span><small>长度、重量、温度、面积</small></a></li>
+          <li><a href="#color" data-tool-link="color"><span class="pg-num">05</span><strong>颜色取值</strong><span class="pg-arrow" aria-hidden="true">→</span><small>HEX、RGB、HSL 互转</small></a></li>
+          <li><a href="#json" data-tool-link="json"><span class="pg-num">06</span><strong>JSON 格式化</strong><span class="pg-arrow" aria-hidden="true">→</span><small>美化、压缩、校验</small></a></li>
+        </ol>
+      </nav>
+
+      <div class="tools-panels">
+        <!-- 01 GPA -->
+        <section class="tool" id="gpa" aria-labelledby="gpa-title">
+          <div class="tool-head"><span class="pg-num">01</span><h2 id="gpa-title">GPA 计算器</h2><p>90 分以上计 4.0，60 分以下计 0</p><a class="tool-back" href="#tools-title">回到目录 <span aria-hidden="true">↑</span></a></div>
+          <div class="tool-body">
+            <table class="gpa-table">
+              <colgroup><col class="gpa-c-name"><col class="gpa-c-num"><col class="gpa-c-num"><col class="gpa-c-point"><col></colgroup>
+              <thead><tr><th scope="col">科目</th><th scope="col">成绩</th><th scope="col">学分</th><th scope="col">绩点</th><th scope="col"><span class="pg-sr">删除</span></th></tr></thead>
+              <tbody data-gpa-body>
+                <tr><td><input class="pg-input" type="text" value="语文" aria-label="科目名称"></td><td><input class="pg-input" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="分数" aria-label="语文成绩" data-gpa-grade></td><td><input class="pg-input" type="number" inputmode="decimal" min="0" step="0.5" value="5" aria-label="语文学分" data-gpa-credit></td><td class="gpa-point" data-gpa-point>—</td><td><button class="icon-del" type="button" data-gpa-remove aria-label="删除这一行"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></td></tr>
+                <tr><td><input class="pg-input" type="text" value="数学" aria-label="科目名称"></td><td><input class="pg-input" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="分数" aria-label="数学成绩" data-gpa-grade></td><td><input class="pg-input" type="number" inputmode="decimal" min="0" step="0.5" value="5" aria-label="数学学分" data-gpa-credit></td><td class="gpa-point" data-gpa-point>—</td><td><button class="icon-del" type="button" data-gpa-remove aria-label="删除这一行"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></td></tr>
+                <tr><td><input class="pg-input" type="text" value="英语" aria-label="科目名称"></td><td><input class="pg-input" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="分数" aria-label="英语成绩" data-gpa-grade></td><td><input class="pg-input" type="number" inputmode="decimal" min="0" step="0.5" value="4" aria-label="英语学分" data-gpa-credit></td><td class="gpa-point" data-gpa-point>—</td><td><button class="icon-del" type="button" data-gpa-remove aria-label="删除这一行"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></td></tr>
+                <tr><td><input class="pg-input" type="text" value="物理" aria-label="科目名称"></td><td><input class="pg-input" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="分数" aria-label="物理成绩" data-gpa-grade></td><td><input class="pg-input" type="number" inputmode="decimal" min="0" step="0.5" value="4" aria-label="物理学分" data-gpa-credit></td><td class="gpa-point" data-gpa-point>—</td><td><button class="icon-del" type="button" data-gpa-remove aria-label="删除这一行"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></td></tr>
+              </tbody>
+            </table>
+            <div class="pg-actions">
+              <button class="pg-btn pg-btn--small" type="button" data-gpa-add><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>添加科目</button>
+              <button class="pg-btn pg-btn--small" type="button" data-gpa-clear>清空成绩</button>
+            </div>
+            <div class="tool-result" data-empty data-gpa-result>
+              <div>
+                <span class="tool-result-label" id="gpa-out-label">加权平均 GPA · 4.0 制</span>
+                <output aria-live="polite" aria-labelledby="gpa-out-label" data-gpa-value>—</output>
+                <small data-gpa-detail>填入成绩后自动计算</small>
+              </div>
+              <button class="pg-btn pg-btn--small pg-copy" type="button" data-copy-from="[data-gpa-value]" disabled><svg class="pg-clip" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="pg-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4 4 10-10"/></svg><span class="pg-swap"><span>复制</span><span aria-hidden="true">已复制</span></span></button>
+            </div>
+            <template data-gpa-template><tr class="is-new"><td><input class="pg-input" type="text" placeholder="科目名称" aria-label="科目名称"></td><td><input class="pg-input" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="分数" aria-label="成绩" data-gpa-grade></td><td><input class="pg-input" type="number" inputmode="decimal" min="0" step="0.5" placeholder="学分" aria-label="学分" data-gpa-credit></td><td class="gpa-point" data-gpa-point>—</td><td><button class="icon-del" type="button" data-gpa-remove aria-label="删除这一行"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></td></tr></template>
+          </div>
+        </section>
+
+        <!-- 02 倒计时 -->
+        <section class="tool" id="countdown" aria-labelledby="countdown-title">
+          <div class="tool-head"><span class="pg-num">02</span><h2 id="countdown-title">倒计时</h2><p>按本机时间计算</p><a class="tool-back" href="#tools-title">回到目录 <span aria-hidden="true">↑</span></a></div>
+          <div class="tool-body">
+            <form class="pg-row" data-cd-form>
+              <label class="pg-field"><span>事件</span><input class="pg-input" type="text" name="name" value="元旦" maxlength="24"></label>
+              <label class="pg-field"><span>日期</span><input class="pg-input pg-mono" type="date" name="date" required></label>
+              <div class="pg-field"><span aria-hidden="true">&nbsp;</span><button class="pg-btn pg-btn--solid" type="submit">开始倒计时</button></div>
+            </form>
+            <div class="cd-presets" aria-label="常用日期">
+              <button class="pg-btn pg-btn--small" type="button" data-cd-preset="new-year">元旦</button>
+              <button class="pg-btn pg-btn--small" type="button" data-cd-preset="spring">春节</button>
+              <button class="pg-btn pg-btn--small" type="button" data-cd-preset="gaokao">高考</button>
+            </div>
+            <p class="cd-title" data-cd-title aria-live="polite" hidden></p>
+            <div class="cd-grid" data-cd-grid hidden>
+              <div><b data-cd="d">0</b><span>天</span></div>
+              <div><b data-cd="h">00</b><span>时</span></div>
+              <div><b data-cd="m">00</b><span>分</span></div>
+              <div><b data-cd="s">00</b><span>秒</span></div>
+            </div>
+            <p class="tool-error" data-cd-error hidden></p>
+          </div>
+        </section>
+
+        <!-- 03 番茄钟 -->
+        <section class="tool" id="pomodoro" aria-labelledby="pomodoro-title">
+          <div class="tool-head"><span class="pg-num">03</span><h2 id="pomodoro-title">番茄钟</h2><p>专注 25 分钟，休息 5 分钟</p><a class="tool-back" href="#tools-title">回到目录 <span aria-hidden="true">↑</span></a></div>
+          <div class="tool-body pomo">
+            <div class="pomo-ring" data-pomo-ring data-mode="focus">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="56"/><circle class="bar" cx="60" cy="60" r="56" data-pomo-bar/></svg>
+              <output aria-live="off" data-pomo-time>25:00<small data-pomo-mode>专注</small></output>
+            </div>
+            <div>
+              <p class="pomo-status" data-pomo-status aria-live="polite">准备好就开始。</p>
+              <div class="pg-actions">
+                <button class="pg-btn pg-btn--solid" type="button" data-pomo-toggle>开始专注</button>
+                <button class="pg-btn" type="button" data-pomo-reset>重置</button>
+                <button class="pg-btn" type="button" data-pomo-skip>跳过这一段</button>
+              </div>
+              <p class="pomo-count">今天已完成 <b data-pomo-count>0</b> 个番茄</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 单位换算 -->
+        <section class="tool" id="convert" aria-labelledby="convert-title">
+          <div class="tool-head"><span class="pg-num">04</span><h2 id="convert-title">单位换算</h2><p>保留 10 位有效数字</p><a class="tool-back" href="#tools-title">回到目录 <span aria-hidden="true">↑</span></a></div>
+          <div class="tool-body">
+            <label class="pg-field pg-field--narrow"><span>类型</span>
+              <select class="pg-input" data-conv-type>
+                <option value="length">长度</option>
+                <option value="weight">重量</option>
+                <option value="temp">温度</option>
+                <option value="area">面积</option>
+              </select>
+            </label>
+            <div class="conv-line">
+              <label class="pg-field"><span>数值</span><input class="pg-input" type="number" inputmode="decimal" value="1" step="any" data-conv-value></label>
+              <label class="pg-field"><span>从</span><select class="pg-input" data-conv-from></select></label>
+              <button class="conv-swap" type="button" data-conv-swap aria-label="交换两个单位"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></button>
+              <label class="pg-field"><span>到</span><select class="pg-input" data-conv-to></select></label>
+            </div>
+            <div class="tool-result" data-empty data-conv-result>
+              <div>
+                <span class="tool-result-label" id="conv-out-label">换算结果</span>
+                <output aria-live="polite" aria-labelledby="conv-out-label" data-conv-out>—</output>
+                <small data-conv-detail>&nbsp;</small>
+              </div>
+              <button class="pg-btn pg-btn--small pg-copy" type="button" data-copy-from="[data-conv-out]" disabled><svg class="pg-clip" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="pg-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4 4 10-10"/></svg><span class="pg-swap"><span>复制</span><span aria-hidden="true">已复制</span></span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 颜色 -->
+        <section class="tool" id="color" aria-labelledby="color-title">
+          <div class="tool-head"><span class="pg-num">05</span><h2 id="color-title">颜色取值</h2><p>点色块选色，也可直接输入 HEX</p><a class="tool-back" href="#tools-title">回到目录 <span aria-hidden="true">↑</span></a></div>
+          <div class="tool-body color-layout">
+            <label class="color-swatch" data-color-swatch><input type="color" data-color-picker aria-label="选择颜色"><span>点此选色</span></label>
+            <div>
+              <label class="pg-field pg-field--narrow"><span>HEX</span><input class="pg-input pg-mono" type="text" maxlength="7" spellcheck="false" autocomplete="off" data-color-hex aria-describedby="color-hint"></label>
+              <p class="tool-note" id="color-hint">支持三位或六位，例如 #b45 或 #b4513a</p>
+              <ul class="color-values">
+                <li><span class="pg-label">HEX</span><code data-color-out="hex">—</code><button class="pg-btn pg-btn--small pg-copy" type="button" data-copy-from='[data-color-out="hex"]' aria-label="复制 HEX"><svg class="pg-clip" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="pg-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4 4 10-10"/></svg><span class="pg-swap"><span>复制</span><span aria-hidden="true">已复制</span></span></button></li>
+                <li><span class="pg-label">RGB</span><code data-color-out="rgb">—</code><button class="pg-btn pg-btn--small pg-copy" type="button" data-copy-from='[data-color-out="rgb"]' aria-label="复制 RGB"><svg class="pg-clip" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="pg-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4 4 10-10"/></svg><span class="pg-swap"><span>复制</span><span aria-hidden="true">已复制</span></span></button></li>
+                <li><span class="pg-label">HSL</span><code data-color-out="hsl">—</code><button class="pg-btn pg-btn--small pg-copy" type="button" data-copy-from='[data-color-out="hsl"]' aria-label="复制 HSL"><svg class="pg-clip" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="pg-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4 4 10-10"/></svg><span class="pg-swap"><span>复制</span><span aria-hidden="true">已复制</span></span></button></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 JSON -->
+        <section class="tool" id="json" aria-labelledby="json-title">
+          <div class="tool-head"><span class="pg-num">06</span><h2 id="json-title">JSON 格式化</h2><p>只在本页解析，不上传</p><a class="tool-back" href="#tools-title">回到目录 <span aria-hidden="true">↑</span></a></div>
+          <div class="tool-body">
+            <label class="pg-field"><span>输入</span><textarea class="pg-input" spellcheck="false" placeholder='{"key": "value"}' data-json-in></textarea></label>
+            <div class="pg-actions">
+              <button class="pg-btn pg-btn--solid pg-btn--small" type="button" data-json="pretty">美化</button>
+              <button class="pg-btn pg-btn--small" type="button" data-json="compact">压缩</button>
+              <button class="pg-btn pg-btn--small pg-copy" type="button" data-copy-from="[data-json-out]" disabled><svg class="pg-clip" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="pg-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4 4 10-10"/></svg><span class="pg-swap"><span>复制结果</span><span aria-hidden="true">已复制</span></span></button>
+            </div>
+            <p class="tool-error" role="alert" data-json-error hidden></p>
+            <pre class="json-out" aria-live="polite" data-json-out data-empty>结果会显示在这里</pre>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-sec" aria-labelledby="toolhub-title">
+    <a class="toolhub" href="https://toolhub.axtrivc.com" rel="noopener">
+      <span class="pg-kicker">站外 · ToolHub</span>
+      <strong id="toolhub-title">更多在线工具在 ToolHub</strong>
+      <p>计算器、单位与格式转换、开发和文本工具，免费使用，无需注册，同样在浏览器里运行。界面为英文。</p>
+      <span class="toolhub-go">toolhub.axtrivc.com <span class="pg-arrow" aria-hidden="true">→</span></span>
+    </a>
+  </section>
+</div>
+<script src="/tools/tools.js" defer></script>
