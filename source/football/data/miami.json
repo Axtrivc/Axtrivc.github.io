@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-18T00:40:27+08:00",
+ "updated": "2026-12-18T02:38:35+08:00",
  "slug": "miami",
  "id": "20232",
  "name": "迈阿密国际",
@@ -1235,54 +1235,54 @@
  ],
  "news": [
   {
-   "title": "Lionel Messi had every reason to slump in 2026. Instead, he had another MVP year",
+   "title": "莱昂内尔·梅西 (Lionel Messi) 有充分理由在 2026 年表现低迷。相反，他又获得了 MVP 年",
    "title_en": "Lionel Messi had every reason to slump in 2026. Instead, he had another MVP year",
-   "summary": "After the death of his father, a midseason World Cup and several coaching changes, Lionel Messi's MVP season demonstrates just how special he is.",
+   "summary": "在父亲去世、赛季中期世界杯和几次教练变动之后，莱昂内尔·梅西的 MVP 赛季证明了他有多么特别。",
    "link": "https://www.espn.com/soccer/story/_/id/50789675/lionel-messi-mls-mvp",
    "image": "https://a.espncdn.com/photo/2026/1215/r1760331_1296x729_16-9.jpg",
    "published": "2026-12-15T16:29:21Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
-   "title": "Messi sends 'big hug and thank you' after winning record 3rd straight MVP award",
+   "title": "梅西连续第三次获得 MVP 奖后送上“大大的拥抱和感谢”",
    "title_en": "Messi sends 'big hug and thank you' after winning record 3rd straight MVP award",
-   "summary": "Inter Miami CF star Lionel Messi was named MLS MVP for 2026 on Tuesday, becoming the first player in league history to win the award in three consecutive seasons.",
+   "summary": "周二，迈阿密国际队球星莱昂内尔·梅西被评为 2026 年美国职业足球大联盟 MVP，成为联盟历史上第一位连续三个赛季获得该奖项的球员。",
    "link": "https://www.espn.com/soccer/story/_/id/50783420/inter-miami-lionel-messi-mls-mvp",
    "image": "https://a.espncdn.com/photo/2026/1019/r1733003_1296x729_16-9.jpg",
    "published": "2026-12-15T16:53:18Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
-   "title": "Every eliminated MLS team: What worked and what didn't in 2026, what needs improving in 2027?",
+   "title": "每支被淘汰的 MLS 球队：2026 年哪些有效，哪些无效，2027 年哪些需要改进？",
    "title_en": "Every eliminated MLS team: What worked and what didn't in 2026, what needs improving in 2027?",
-   "summary": "After every team in MLS is eliminated from postseason contention, ESPN details the best and worst of their seasons, and their priorities for 2027.",
+   "summary": "在 MLS 的每支球队被淘汰出季后赛后，ESPN 详细介绍了他们赛季中最好和最差的表现，以及他们 2027 年的优先事项。",
    "link": "https://www.espn.com/soccer/story/_/id/50388883/every-eliminated-mls-team-worked-didnt-2026-needs-improving-2027",
    "image": "https://a.espncdn.com/photo/2026/1207/r1756895_2_1296x729_16-9.jpg",
    "published": "2026-12-13T12:39:44Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
-   "title": "Inter Miami still in negotiations with Luis Suárez over new deal for 2027",
+   "title": "迈阿密国际仍在与路易斯·苏亚雷斯就 2027 年新合同进行谈判",
    "title_en": "Inter Miami still in negotiations with Luis Suárez over new deal for 2027",
-   "summary": "Inter Miami CF remains in negotiations with Luis Suarez over a contract extension after his current deal expired following the end of the 2026 MLS playoffs.",
+   "summary": "路易斯·苏亚雷斯目前的合同在 2026 年美国职业足球大联盟季后赛结束后到期，国际迈阿密俱乐部仍在与路易斯·苏亚雷斯就续约问题进行谈判。",
    "link": "https://www.espn.com/soccer/story/_/id/50746442/inter-miami-negotiations-luis-suarez-new-contract",
    "image": "https://a.espncdn.com/photo/2025/0624/r1510550_1296x729_16-9.jpg",
    "published": "2026-12-11T01:03:50Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
-   "title": "Messi meets Harry Potter, makes surprise appearance in new HBO series trailer",
+   "title": "梅西遇见哈利·波特，惊喜出现在新的 HBO 系列预告片中",
    "title_en": "Messi meets Harry Potter, makes surprise appearance in new HBO series trailer",
-   "summary": "Inter Miami and former Argentina star Lionel Messi has entered the world of Harry Potter.",
+   "summary": "国际迈阿密和前阿根廷球星莱昂内尔·梅西已经进入哈利·波特的世界。",
    "link": "https://www.espn.com/soccer/story/_/id/50732137/messi-harry-potter-hbo-new-series-inter-miami",
    "image": "https://a.espncdn.com/photo/2026/1209/r1757706_1296x729_16-9.jpg",
    "published": "2026-12-09T16:17:29Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   }
  ],
  "sources": {
