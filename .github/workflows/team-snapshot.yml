@@ -1,0 +1,75 @@
+name: Team Snapshot
+
+# 9 支关注球队的同源快照（source/football/data/*.json）。北京时间 06–24 点每 3 小时一次：
+# 06:41 09:41 12:41 15:41 18:41 21:41 00:41（UTC 22 1 4 7 10 13 16 点）。
+# 快照提交带 [skip ci]，不触发 deploy.yml；本任务自己构建并部署一次，和其他 Pages 任务共用 pages 并发组排队。
+on:
+  schedule:
+    - cron: '41 22,1,4,7,10,13,16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  queue: max
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts-py/requirements.txt
+      - name: 安装数据依赖
+        run: pip install -r scripts-py/requirements.txt
+      - name: 拉取球队快照
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+        run: python scripts-py/team_snapshot.py
+      - name: 提交快照
+        id: publish
+        run: |
+          git add -- source/football/data source/football/assets/crests
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git config user.name 'github-actions[bot]'
+          git commit -m "chore(football): 更新球队快照 [skip ci]"
+          bash scripts-ci/push-daily.sh
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.publish.outputs.changed == 'true' || github.run_attempt > 1
+        with:
+          node-version: '20'
+          cache: npm
+      - name: 构建博客
+        if: steps.publish.outputs.changed == 'true' || github.run_attempt > 1
+        env:
+          GISCUS_GUESTBOOK_ID: ${{ vars.GISCUS_GUESTBOOK_ID }}
+        run: |
+          npm ci
+          python -m pip install -r scripts-py/requirements-fonts.txt
+          python scripts-py/subset_fonts.py
+          npx hexo clean && npx hexo generate
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.publish.outputs.changed == 'true' || github.run_attempt > 1
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        if: steps.publish.outputs.changed == 'true' || github.run_attempt > 1
+        id: deploy

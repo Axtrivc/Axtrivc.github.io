@@ -1,0 +1,17 @@
+{
+  "name": "axtrivc-daily-dispatch",
+  "private": true,
+  "description": "按计划触发 GitHub Actions 的足球日报与 GitHub 日报（GitHub schedule 作兜底）",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "check": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail axtrivc-daily-dispatch"
+  },
+  "devDependencies": {
+    "wrangler": "4.175.0"
+  }
+}

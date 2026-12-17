@@ -1,20 +1,75 @@
-<% const issue = magazine_football(page); %>
-<section class="page-frame football-archive">
-  <header class="section-rule"><h1>足球日报</h1><a href="/football.xml" class="mono">订阅日报</a></header>
-  <nav class="month-list" aria-label="日报月份">
-    <% issue.months.forEach(month => { %><a class="category-pill" href="<%= month.href %>" <% if(month.label === issue.label) { %>aria-current="page"<% } %>><%= month.label %></a><% }); %>
-  </nav>
-  <section class="archive-days" aria-label="本月日报">
-    <% issue.days.forEach(day => { %><div class="football-day">
-      <h2 class="mono"><%= day.label %></h2>
-      <% day.editions.forEach(edition => { %><a href="<%= edition.href %>"><span class="category-pill"><%= edition.name %></span><span><span <% if (edition.english) { %>lang="en"<% } %>><%= edition.title %></span><% if (edition.english) { %> <span class="archive-language mono" aria-label="英文标题">英</span><% } %></span></a><% }); %>
-    </div><% }); %>
-    <% if (!issue.days.length) { %><p>等待第一期日报。</p><% } %>
-  </section>
-  <section class="followed" aria-labelledby="followed-title">
-    <h2 id="followed-title">关注球队</h2>
-    <div class="team-chips">
-      <% issue.teams.forEach(team => { %><a href="/football/teams/<%= team[1] %>.html"><img alt="<%= team[2] %>" src="/football/assets/logos/<%= team[0] %>.png" width="22" height="22" loading="lazy"><%= team[2] %></a><% }); %>
+<% const issue = magazine_football(page);
+   const hub = !page.reportMonth;
+   const snapshot = football_teams();
+   const rows = new Map(((snapshot && snapshot.teams) || []).map(row => [row.slug, row]));
+   const when = iso => { const d = new Date(iso); if (isNaN(d)) return null;
+     const p = Object.fromEntries(new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).map(x => [x.type, x.value]));
+     return { md: p.month + '.' + p.day, hm: p.hour + ':' + p.minute }; };
+   const soonest = [...rows.values()].filter(r => r.next && r.next.kickoff).sort((a, b) => new Date(a.next.kickoff) - new Date(b.next.kickoff))[0];
+   const marks = { W: ['w', '胜'], D: ['d', '平'], L: ['l', '负'] }; %>
+<section class="page-frame fb" aria-labelledby="fb-title">
+  <header class="fb-mast">
+    <p class="fb-kicker"><span class="fb-kicker-k">足球</span><span><%= hub ? '早晚两份日报 · 关注 9 队' : '逐月归档 · ' + issue.year + ' 年 ' + Number(issue.month) + ' 月' %></span></p>
+    <div class="fb-title-row">
+      <h1 id="fb-title"><%= hub ? '足球' : '足球日报 · ' + issue.label %></h1>
+      <a class="fb-feed" href="/football.xml">订阅日报</a>
     </div>
+    <div class="fb-figures">
+      <div><b><%= issue.monthCount %></b><span><%= hub ? '本月期数' : '本月期数' %><small><%= issue.label %></small></span></div>
+      <div><b><%= issue.total %></b><span>累计期数<small>早报 + 晚报</small></span></div>
+      <% if (hub && issue.front && issue.front.matches != null) { %><div><b><%= issue.front.matches %></b><span>今日比赛<small><%= issue.front.date %> <%= issue.front.edition %></small></span></div><% } else { %><div><b>9</b><span>关注球队<small>俱乐部 8 · 国家队 1</small></span></div><% } %>
+      <% if (soonest) { const t = when(soonest.next.kickoff); %><div><b><%= t ? t.md : '–' %></b><span>关注队下一场<small><%= t ? t.hm : '' %> <%= (issue.teams.find(x => x[1] === soonest.slug) || [])[2] || soonest.name %> <%= soonest.next.home ? '主' : '客' %> <%= soonest.next.opponent %></small></span></div><% } %>
+    </div>
+  </header>
+
+  <% if (hub && issue.front) { const f = issue.front, lead = f.lead; %>
+  <section class="fb-sec fb-front" aria-labelledby="fb-latest">
+    <div class="fb-head"><h2 id="fb-latest">最新一期</h2><span class="fb-head-k"><%= f.date %> <%= f.weekday %> · <%= f.edition %></span></div>
+    <a class="fb-lead" href="<%= f.href %>">
+      <% if (lead) { %>
+      <span class="fb-board<%= lead.chinese ? '' : ' is-en' %>">
+        <span class="fb-side"><% if (lead.home_id) { %><img src="/football/assets/<%= ['83','164','382','360','359','132','160','2572','20232'].includes(String(lead.home_id)) ? 'logos/' + lead.home_id + '.png' : 'crests/' + lead.home_id + '.webp' %>" alt="" width="40" height="40" loading="lazy"><% } %><b <% if (!lead.chinese) { %>lang="en"<% } %>><%= lead.home %></b></span>
+        <span class="fb-score"><%= lead.status === 'up' ? (when(lead.kickoff) || {}).hm || 'VS' : String(lead.score || '').replace('-', '–') %></span>
+        <span class="fb-side is-away"><% if (lead.away_id) { %><img src="/football/assets/<%= ['83','164','382','360','359','132','160','2572','20232'].includes(String(lead.away_id)) ? 'logos/' + lead.away_id + '.png' : 'crests/' + lead.away_id + '.webp' %>" alt="" width="40" height="40" loading="lazy"><% } %><b <% if (!lead.chinese) { %>lang="en"<% } %>><%= lead.away %></b></span>
+      </span>
+      <% if (lead.competition) { %><span class="fb-comp"><%= lead.competition %><%= lead.status === 'ft' ? ' · 完场' : lead.status === 'live' ? ' · 进行中' : '' %></span><% } %>
+      <% } %>
+      <span class="fb-headline"><span class="fb-headline-k">头条</span><b <% if (f.english) { %>lang="en"<% } %>><%= f.title %></b><% if (f.english) { %><span class="fb-en" aria-label="英文原题">英</span><% } %></span>
+    </a>
+    <div class="fb-actions">
+      <% f.editions.forEach((edition, index) => { %><a class="fb-button<%= index ? '' : ' is-primary' %>" href="<%= edition.href %>">读<%= edition.name %></a><% }); %>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (hub) { %>
+  <section class="fb-sec" aria-labelledby="fb-follow">
+    <div class="fb-head"><h2 id="fb-follow">关注</h2><span class="fb-head-k"><% if (snapshot) { const t = when(snapshot.updated); %>数据截至 <%= t ? t.md + ' ' + t.hm : '' %> · ESPN<% } else { %>点进球队看实时数据<% } %></span></div>
+    <ul class="fb-follow">
+      <% issue.teams.forEach(([id, slug, name]) => { const row = rows.get(slug); const next = row && row.next; const t = next && when(next.kickoff); %>
+      <li><a href="/football/teams/<%= slug %>.html">
+        <img class="fb-crest" src="/football/assets/logos/<%= id %>.png" alt="" width="34" height="34" loading="lazy">
+        <span class="fb-club"><b><%= name %></b><small><%= row ? row.league + (row.rank ? ' · 第 ' + row.rank + (row.played ? ' · ' + row.points + ' 分' : '') : '') : '查看球队页' %></small></span>
+        <span class="fb-form" aria-label="近五场 <%= row ? row.form : '' %>"><% (row && row.form ? row.form.split('') : []).forEach(r => { const m = marks[r] || marks.D; %><i class="<%= m[0] %>"><%= m[1] %></i><% }); %></span>
+        <span class="fb-next"><% if (next) { %><time datetime="<%= next.kickoff %>"><%= t ? t.md + ' ' + t.hm : '' %></time><span><em><%= next.home ? '主' : '客' %></em><%= next.opponent %></span><% } else { %><span class="fb-quiet">暂无赛程</span><% } %></span>
+      </a></li>
+      <% }); %>
+    </ul>
+  </section>
+  <% } %>
+
+  <section class="fb-sec" aria-labelledby="fb-archive">
+    <div class="fb-head"><h2 id="fb-archive"><%= hub ? '归档' : issue.year + ' 年 ' + Number(issue.month) + ' 月' %></h2><span class="fb-head-k"><%= issue.days.length %> 天 · <%= issue.monthCount %> 期</span></div>
+    <nav class="fb-months" aria-label="日报月份">
+      <ol><% issue.months.forEach(month => { %><li><a href="<%= month.href %>" <% if (month.current) { %>aria-current="page"<% } %>><span><%= month.year %></span><b><%= month.short %></b><small><%= month.count %> 期</small></a></li><% }); %></ol>
+    </nav>
+    <ol class="fb-days">
+      <% issue.days.forEach(day => { %><li>
+        <span class="fb-date"><b><%= day.label %></b><small><%= day.weekday %></small></span>
+        <a class="fb-title" href="<%= day.href %>"><span <% if (day.english) { %>lang="en"<% } %>><%= day.title %></span><% if (day.english) { %><span class="fb-en" aria-label="英文原题">英</span><% } %></a>
+        <span class="fb-eds"><% day.editions.forEach(edition => { %><a href="<%= edition.href %>" title="<%= edition.name %> · <%= edition.title %>"><%= edition.name %></a><% }); %></span>
+      </li><% }); %>
+    </ol>
+    <% if (!issue.days.length) { %><p class="fb-quiet">等待第一期日报。</p><% } %>
   </section>
 </section>
