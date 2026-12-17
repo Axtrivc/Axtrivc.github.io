@@ -89,6 +89,8 @@ jobs:
         if: steps.publish.outputs.changed == 'true' || github.run_attempt > 1
         env:
           GISCUS_GUESTBOOK_ID: ${{ vars.GISCUS_GUESTBOOK_ID }}
+          # 首页「在做 · ToolHub」读 Axtrivc/toolhub 最近一次提交；带令牌避开匿名 API 的速率限制
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           npm ci
           python -m pip install -r scripts-py/requirements-fonts.txt
