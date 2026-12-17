@@ -1,4 +1,68 @@
 /* 西语课文（_posts/espanol-*）与学习中心共用的样式。
-   工作流 C 维护；只用 tokens.css 的语义令牌。 */
+   工作流 C 维护；只用 tokens.css 的语义令牌。学习中心自己的版式在 /espanol/course.css。 */
 
+/* ───────── 朗读按钮与语速（共用） ───────── */
+.es-say { display: inline-grid; flex: none; place-items: center; width: 28px; height: 28px; margin: -4px 0 -4px 2px; padding: 0; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--accent-fg); vertical-align: middle; transition: background-color var(--dur-1) var(--ease-out), scale var(--dur-1) var(--ease-out); }
+.es-say svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.es-say:hover { background: var(--bg-hover); }
+.es-say:active { scale: .92; }
+.es-say[data-speaking] { background: var(--accent-soft); }
+.es-say[data-speaking] svg path + path { animation: es-wave 900ms var(--ease-in-out) infinite; }
+@keyframes es-wave { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .es-say[data-speaking] svg path + path { animation: none; } }
+@media (pointer: coarse) { .es-say { width: var(--tap); height: var(--tap); margin: -12px -6px -12px -4px; } }
+[data-es-speech="off"] :is(.es-say, [data-es-rate]) { display: none !important; }
+
+.es-rate { display: inline-flex; align-items: center; gap: 0; padding: 2px; border: var(--line-w) solid var(--line); border-radius: var(--r-pill); }
+.es-rate-label { padding: 0 var(--sp-2) 0 var(--sp-2); color: var(--fg-3); font-size: var(--fs-xs); }
+.es-rate button { min-width: 34px; height: 28px; padding: 0 var(--sp-2); border: 0; border-radius: var(--r-pill); background: transparent; color: var(--fg-2); font-size: var(--fs-xs); transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); }
+.es-rate button:hover { color: var(--fg); }
+.es-rate button[aria-pressed="true"] { background: var(--bg-inverse); color: var(--fg-inverse); }
+@media (pointer: coarse) { .es-rate button { min-width: 40px; height: 36px; } }
+
+/* ───────── 课文页 ───────── */
 [data-speech-rate]:hover { border-color: var(--accent); }
+
+/* 顶部「本课对应学习中心」 */
+.prose .lesson-unit { margin: 0 0 var(--sp-6); }
+.prose .lesson-unit a { display: grid; gap: 2px; padding: var(--sp-3) 0; border-top: var(--line-w-strong) solid var(--line-strong); border-bottom: var(--line-w) solid var(--line); text-decoration: none; }
+.lesson-unit-k { color: var(--accent-fg); font: 400 var(--fs-2xs)/1.6 var(--mono); letter-spacing: var(--track-eyebrow); }
+.lesson-unit-t { color: var(--fg); font: 500 var(--fs-md)/1.55 var(--sans); transition: color var(--dur-1) var(--ease-out); }
+.lesson-unit-t::after { content: " →"; color: var(--accent-fg); }
+.prose .lesson-unit a:hover .lesson-unit-t { color: var(--accent-fg); }
+
+/* 对话的中文译文 */
+.prose .lesson-zh { display: inline-block; margin-top: 2px; color: var(--fg-2); font-size: var(--fs-sm); }
+
+/* 随堂练习：答案默认收起 */
+.prose .lesson-answer { margin: var(--sp-2) 0 var(--sp-5); padding-left: var(--sp-3); border-left: 2px solid var(--line); }
+.prose .lesson-answer summary { width: max-content; color: var(--accent-fg); font-size: var(--fs-sm); cursor: pointer; }
+.prose .lesson-answer summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.prose .lesson-answer[open] { border-left-color: var(--accent-line); }
+.prose .lesson-answer > :not(summary) { margin: var(--sp-2) 0 0; }
+.prose .lesson-answer[open] > :not(summary) { animation: lesson-rise var(--dur-3) var(--ease-out) both; }
+@keyframes lesson-rise { from { opacity: 0; translate: 0 var(--rise); } }
+
+/* 表格里可点读的例词 */
+.es-word { padding: 0; border: 0; background: transparent; color: var(--accent-fg); text-align: left; text-decoration: underline dotted var(--accent-line) 1px; text-underline-offset: 4px; transition: color var(--dur-1) var(--ease-out); }
+.es-word:hover { text-decoration-style: solid; }
+.es-word[data-speaking] { background: var(--accent-soft); }
+
+/* 朗读工具：桌面在右栏；窄屏由 lesson.js 移到导语下方，显示为一行 */
+.lesson-tools { color: var(--fg-3); }
+/* magazine.css 给 .lesson-tools button 加了外边距和内边距（旧的单颗语速按钮用），分段控件里要清掉 */
+.lesson-tools .es-rate button { margin: 0; padding: 0 var(--sp-2); }
+.lesson-tools.is-ready .es-rate { margin-top: var(--sp-3); }
+@media (max-width: 1199px) {
+  .post-head .lesson-tools { position: static; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); width: auto; max-height: none; margin: var(--sp-4) 0 var(--sp-6); overflow: visible; order: 0; }
+  /* 紧随其后的手机目录 .toc-compact 带 -16px 上边距，靠这里的下边距抵消，避免压住语速控件 */
+  .post-head .lesson-tools.is-ready .es-rate { margin: 0; }
+  /* 没有脚本时朗读工具无用，不占标题上方的位置 */
+  .post-grid > .lesson-tools { order: 0; }
+  .post-grid > .lesson-tools:not(.is-ready) { display: none; }
+}
+@media (max-width: 767px) {
+  /* 页面末尾给音乐浮钮和安全区留位置，最后一张表不被压住 */
+  .post-grid:has([data-spanish-lesson]) { padding-bottom: calc(var(--sp-9) + env(safe-area-inset-bottom)); }
+  [data-spanish-lesson] .table-scroll { margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
+}

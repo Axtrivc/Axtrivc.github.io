@@ -310,42 +310,6 @@
     update();
   }
 
-  const lesson = document.querySelector('[data-spanish-lesson]');
-  if (lesson && 'speechSynthesis' in window) {
-    let slow = false;
-    const rate = document.querySelector('[data-speech-rate]');
-    rate.addEventListener('click', () => {
-      slow = !slow;
-      rate.textContent = slow ? '语速 · 慢' : '语速 · 常';
-      rate.setAttribute('aria-pressed', String(slow));
-    });
-    lesson.querySelectorAll('table').forEach(table => {
-      const headers = [...table.querySelectorAll('thead th')];
-      const column = headers.findIndex(header => /例词/.test(header.textContent));
-      if (column < 0) return;
-      table.classList.add('pronunciation-table');
-      table.querySelectorAll('tbody tr').forEach(row => {
-        const cell = row.cells[column];
-        if (!cell) return;
-        const word = cell.textContent.trim().split(/[（(]/)[0].trim();
-        if (!word || !/^[\p{Script=Latin}\s'’-]+$/u.test(word)) return;
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'say-word';
-        button.setAttribute('aria-label', '播放发音 ' + word);
-        button.append(...cell.childNodes);
-        cell.append(button);
-        button.addEventListener('click', () => {
-          const speech = new SpeechSynthesisUtterance(word);
-          speech.lang = 'es-ES';
-          speech.rate = slow ? 0.72 : 1;
-          speechSynthesis.cancel();
-          speechSynthesis.speak(speech);
-        });
-      });
-    });
-  }
-
   function play(container, id, label, height, type = 'playlist') {
     if (!/^[A-Za-z0-9]{22}$/.test(id)) return;
     const player = document.createElement('iframe');
