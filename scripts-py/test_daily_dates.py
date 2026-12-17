@@ -98,6 +98,87 @@ class FootballReportDateTests(unittest.TestCase):
                 football.POSTS_DIR = old_posts
             self.assertEqual(path.read_text(encoding="utf-8"), "keep-existing-report")
 
+    def _match(self, eid, home, away, hs, as_, status="closed", start="2026-11-28T12:00:00Z", comp="esp.copa_del_rey"):
+        return {
+            "id": eid, "status": status, "start_time": start,
+            "competition": {"id": comp, "name": comp},
+            "competitors": [
+                {"team": {"id": home[0], "name": home[1], "short_name": home[1], "abbreviation": home[1][:3].upper()},
+                 "qualifier": "home", "score": hs},
+                {"team": {"id": away[0], "name": away[1], "short_name": away[1], "abbreviation": away[1][:3].upper()},
+                 "qualifier": "away", "score": as_},
+            ],
+            "scores": {"home": hs, "away": as_},
+        }
+
+    _SUMMARY = {
+        "goals": {"home": [], "away": [("Jesus", "7'", ""), ("Adeyemi", "12'", "")]},
+        "reds": {"home": [], "away": [("Cancelo", "66'")]},
+        "events": [
+            {"side": "away", "minute": "7'", "base": 7, "extra": 0, "player": "Gabriel Jesus",
+             "assist": "João Cancelo", "kind": "goal", "mark": ""},
+            {"side": "home", "minute": "45'+3'", "base": 45, "extra": 3, "player": "Yussif Saidu",
+             "assist": "", "kind": "yellow", "mark": ""},
+            {"side": "away", "minute": "66'", "base": 66, "extra": 0, "player": "João Cancelo",
+             "assist": "", "kind": "red", "mark": ""},
+        ],
+        "stats": {"possessionPct": {"home": "34.3", "away": "65.7"},
+                  "totalShots": {"home": "14", "away": "9"}},
+        "formation": {"home": "4-4-2", "away": "4-3-3"},
+        "status": "STATUS_FULL_TIME", "round": "32 强", "venue": "Ibercaja Estadio", "shootout": {},
+    }
+
+    def test_lead_prefers_followed_finished_match(self):
+        big = self._match("1", ("11", "Aston Villa"), ("12", "Chelsea"), 2, 2, comp="premier-league")
+        mine = self._match("2", ("91", "Zaragoza"), ("83", "Barcelona"), 0, 3)
+        self.assertEqual(football.pick_lead_match([big, mine])["id"], "2")
+        other = self._match("3", ("2", "Leeds"), ("3", "Wolves"), 1, 0, comp="eng.league_cup")
+        self.assertEqual(football.pick_lead_match([other, big])["id"], "1")
+        upcoming = self._match("4", ("2", "Leeds"), ("83", "Barcelona"), None, None, status="not_started")
+        self.assertEqual(football.pick_lead_match([], [upcoming])["id"], "4")
+        self.assertIsNone(football.pick_lead_match([], []))
+
+    def test_lead_block_renders_timeline_and_stats(self):
+        match = self._match("401938080", ("91", "Zaragoza"), ("83", "Barcelona"), 0, 3)
+        with mock.patch.object(football, "get_match_summary", return_value=self._SUMMARY):
+            html = football.fd_lead_match(match, report_date=date(2026, 11, 28))
+        self.assertIn('class="fd-front is-ft is-mine"', html)
+        self.assertIn('data-fd-to="3"', html)
+        self.assertIn("fd-tl-ev is-goal a", html)
+        self.assertIn("fd-tl-ev is-red a", html)
+        self.assertIn('--v:34.3%', html)
+        self.assertIn("4-3-3", html)
+        self.assertIn("半场 0–1", html)
+        self.assertIn("助攻 Cancelo", html)
+
+    def test_upcoming_lead_shows_kickoff_without_summary(self):
+        match = self._match("9", ("2", "Leeds"), ("83", "Barcelona"), None, None,
+                            status="not_started", start="2099-01-01T12:00:00Z")
+        with mock.patch.object(football, "get_match_summary", side_effect=AssertionError("未赛不取 summary")):
+            html = football.fd_lead_match(match)
+        self.assertIn("fd-big is-time", html)
+        self.assertIn("20:00", html)
+        self.assertNotIn("fd-tl", html)
+
+    def test_report_has_lead_and_motion_script(self):
+        target = date(2026, 11, 28)
+        match = self._match("401938080", ("91", "Zaragoza"), ("83", "Barcelona"), 0, 3,
+                            start="2026-11-28T03:00:00Z")
+        now = datetime(2026, 11, 28, 20, 0, tzinfo=football.BJ)
+        with mock.patch.object(football, "get_daily_matches", return_value=[match]), \
+             mock.patch.object(football, "now_bj", return_value=now), \
+             mock.patch.object(football, "get_extra_league_events", return_value=[]), \
+             mock.patch.object(football, "get_team_events", return_value=[]), \
+             mock.patch.object(football, "get_standings", return_value={}), \
+             mock.patch.object(football, "get_match_summary", return_value=self._SUMMARY), \
+             mock.patch.object(football, "collect_news", return_value=(None, [], [], [], [])):
+            md = football.generate_report("evening", target_date=target)
+        self.assertIn('<section class="fd-front is-ft is-mine"', md)
+        # 头版场次不在比分表里重复
+        self.assertEqual(md.count("gameId/401938080"), 1)
+        self.assertIn('<script src="/js/football-daily.js" defer></script>', md)
+        self.assertIn('class="fd-clubs"', md)
+
     def test_espn_api_url_validation(self):
         football.validate_espn_api_url("https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard")
         with self.assertRaises(ValueError):

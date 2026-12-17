@@ -32,6 +32,7 @@ Hexo 7 + `themes/dusk`，部署到 GitHub Pages，域名 https://axtrivc.com。
 ## 日报与球队
 
 - **v1 仅保留在 `_reference/football-daily-v1.js`**，移回 `scripts/` 会在构建时覆盖 v2。v2 为 `scripts-py/football_daily_v2.py`，支持 `--date`、`--archive-only` 与 `--preview`。归档入口由生成器维护，Hexo 读各期 front matter 按月生成页面。归档用当日早报比较晚报头条，遇到重复展示晚报中的下一条独立标题；未翻译的英文标题显示「英」。
+- v8 版式样式在 `magazine.css` 的 `.fd` 段，头版取当期关注队已赛，否则取最大的一场。微交互在 `source/js/football-daily.js`，由日报正文引用，只加类名，减少动态效果与无脚本时内容完整显示。预览可用 `--lead-event <ESPN id>` 指定头版比赛。
 - `tools/cf-dispatch-worker/` 含 Worker 与部署步骤，GitHub schedule 作兜底。Worker 使用计划触发时间确定北京刊期。生成器遇同日期同一期已存在就跳过，晚报优先选择与早报不同的头条。GitHub 日报汇总北京时间前一日，可用 `GH_ACTIVITY_TOKEN` 纳入其有权读取的私有仓库。
 - 足球赛程沿用 sports_skills、ESPN 与联赛白名单，关注队的杯赛始终保留。未赛判定同时检查状态和未来开球时间。赛程按北京时间分桶，沙特联、中超和关注球队赛程作覆盖补充。
 - 关注队本地徽标和详情页保持现有 9 个 slug。其余队徽用 ESPN CDN 与 no-referrer。**保留 `.fm-container img{margin:0}`**。新版不使用 Butterfly lazyload 重写，发布页图片用浏览器原生 lazy，hero still 优先加载。
