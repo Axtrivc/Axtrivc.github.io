@@ -1,9 +1,8 @@
 ---
-title: GitHub 日报 · 2026年8月8日 星期六
+title: GitHub 日报 · 8月8日
 date: 2026-08-08 23:59:00
-excerpt: 2026年8月8日 共 16 次提交,涉及 4 个仓库:Axtrivc.github.io、black-camel、calc-axtrivc、toolhub(自动汇总)
-description: 2026年8月8日 共 16 次提交,涉及 4 个仓库:Axtrivc.github.io、black-camel、calc-axtrivc、toolhub(自动汇总)
-cover_color: '#0D1117'
+excerpt: 2026年8月8日 共 16 次提交,涉及 4 个仓库:Axtrivc.github.io、black-camel、calc-axtrivc、toolhub
+description: 2026年8月8日 共 16 次提交,涉及 4 个仓库:Axtrivc.github.io、black-camel、calc-axtrivc、toolhub
 tags:
   - GitHub
   - 开发日志

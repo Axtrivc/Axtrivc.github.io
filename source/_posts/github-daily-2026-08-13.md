@@ -1,9 +1,8 @@
 ---
-title: GitHub 日报 · 2026年8月13日 星期四
+title: GitHub 日报 · 8月13日
 date: 2026-08-13 23:59:00
-excerpt: 2026年8月13日 共 8 次提交,涉及 1 个仓库:toolhub(自动汇总)
-description: 2026年8月13日 共 8 次提交,涉及 1 个仓库:toolhub(自动汇总)
-cover_color: '#0D1117'
+excerpt: 2026年8月13日 共 8 次提交,涉及 1 个仓库:toolhub
+description: 2026年8月13日 共 8 次提交,涉及 1 个仓库:toolhub
 tags:
   - GitHub
   - 开发日志

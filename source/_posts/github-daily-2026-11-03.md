@@ -1,9 +1,8 @@
 ---
-title: GitHub 日报 · 2026年11月3日 星期二
+title: GitHub 日报 · 11月3日
 date: 2026-11-03 23:59:00
-excerpt: 2026年11月3日 共 10 次提交,涉及 1 个仓库:Run(自动汇总)
-description: 2026年11月3日 共 10 次提交,涉及 1 个仓库:Run(自动汇总)
-cover_color: '#0D1117'
+excerpt: 2026年11月3日 共 10 次提交,涉及 1 个仓库:Run
+description: 2026年11月3日 共 10 次提交,涉及 1 个仓库:Run
 tags:
   - GitHub
   - 开发日志

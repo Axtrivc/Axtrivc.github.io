@@ -1,9 +1,8 @@
 ---
-title: GitHub 日报 · 2026年12月4日 星期五
+title: GitHub 日报 · 12月4日
 date: 2026-12-04 23:59:00
-excerpt: 2026年12月4日 共 1 次提交,涉及 1 个仓库:Axtrivc.github.io(自动汇总)
-description: 2026年12月4日 共 1 次提交,涉及 1 个仓库:Axtrivc.github.io(自动汇总)
-cover_color: '#0D1117'
+excerpt: 2026年12月4日 共 1 次提交,涉及 1 个仓库:Axtrivc.github.io
+description: 2026年12月4日 共 1 次提交,涉及 1 个仓库:Axtrivc.github.io
 tags:
   - GitHub
   - 开发日志

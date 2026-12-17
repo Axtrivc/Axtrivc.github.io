@@ -1,9 +1,8 @@
 ---
-title: GitHub 日报 · 2026年10月24日 星期六
+title: GitHub 日报 · 10月24日
 date: 2026-10-24 23:59:00
-excerpt: 2026年10月24日 共 5 次提交,涉及 2 个仓库:toolhub、calc-axtrivc(自动汇总)
-description: 2026年10月24日 共 5 次提交,涉及 2 个仓库:toolhub、calc-axtrivc(自动汇总)
-cover_color: '#0D1117'
+excerpt: 2026年10月24日 共 5 次提交,涉及 2 个仓库:toolhub、calc-axtrivc
+description: 2026年10月24日 共 5 次提交,涉及 2 个仓库:toolhub、calc-axtrivc
 tags:
   - GitHub
   - 开发日志

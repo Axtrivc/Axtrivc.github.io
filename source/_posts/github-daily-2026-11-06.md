@@ -1,9 +1,8 @@
 ---
-title: GitHub 日报 · 2026年11月6日 星期五
+title: GitHub 日报 · 11月6日
 date: 2026-11-06 23:59:00
-excerpt: 2026年11月6日 共 3 次提交,涉及 2 个仓库:handwriting-layout-app、toolhub(自动汇总)
-description: 2026年11月6日 共 3 次提交,涉及 2 个仓库:handwriting-layout-app、toolhub(自动汇总)
-cover_color: '#0D1117'
+excerpt: 2026年11月6日 共 3 次提交,涉及 2 个仓库:handwriting-layout-app、toolhub
+description: 2026年11月6日 共 3 次提交,涉及 2 个仓库:handwriting-layout-app、toolhub
 tags:
   - GitHub
   - 开发日志

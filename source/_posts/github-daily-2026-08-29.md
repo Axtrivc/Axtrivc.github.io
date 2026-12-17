@@ -1,9 +1,8 @@
 ---
-title: GitHub 日报 · 2026年8月29日 星期六
+title: GitHub 日报 · 8月29日
 date: 2026-08-29 23:59:00
-excerpt: 2026年8月29日 共 4 次提交,涉及 3 个仓库:Axtrivc.github.io、calc-axtrivc、toolhub(自动汇总)
-description: 2026年8月29日 共 4 次提交,涉及 3 个仓库:Axtrivc.github.io、calc-axtrivc、toolhub(自动汇总)
-cover_color: '#0D1117'
+excerpt: 2026年8月29日 共 4 次提交,涉及 3 个仓库:Axtrivc.github.io、calc-axtrivc、toolhub
+description: 2026年8月29日 共 4 次提交,涉及 3 个仓库:Axtrivc.github.io、calc-axtrivc、toolhub
 tags:
   - GitHub
   - 开发日志

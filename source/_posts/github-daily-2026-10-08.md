@@ -1,9 +1,8 @@
 ---
-title: GitHub 日报 · 2026年10月8日 星期四
+title: GitHub 日报 · 10月8日
 date: 2026-10-08 23:59:00
-excerpt: 2026年10月8日 共 6 次提交,涉及 1 个仓库:black-camel(自动汇总)
-description: 2026年10月8日 共 6 次提交,涉及 1 个仓库:black-camel(自动汇总)
-cover_color: '#0D1117'
+excerpt: 2026年10月8日 共 6 次提交,涉及 1 个仓库:black-camel
+description: 2026年10月8日 共 6 次提交,涉及 1 个仓库:black-camel
 tags:
   - GitHub
   - 开发日志

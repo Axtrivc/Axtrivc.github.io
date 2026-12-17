@@ -1,9 +1,8 @@
 ---
-title: GitHub 日报 · 2026年11月20日 星期五
+title: GitHub 日报 · 11月20日
 date: 2026-11-20 23:59:00
-excerpt: 2026年11月20日 共 2 次提交,涉及 1 个仓库:toolhub(自动汇总)
-description: 2026年11月20日 共 2 次提交,涉及 1 个仓库:toolhub(自动汇总)
-cover_color: '#0D1117'
+excerpt: 2026年11月20日 共 2 次提交,涉及 1 个仓库:toolhub
+description: 2026年11月20日 共 2 次提交,涉及 1 个仓库:toolhub
 tags:
   - GitHub
   - 开发日志

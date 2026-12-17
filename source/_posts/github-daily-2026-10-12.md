@@ -1,9 +1,8 @@
 ---
-title: GitHub 日报 · 2026年10月12日 星期一
+title: GitHub 日报 · 10月12日
 date: 2026-10-12 23:59:00
-excerpt: 2026年10月12日 共 2 次提交,涉及 1 个仓库:toolhub(自动汇总)
-description: 2026年10月12日 共 2 次提交,涉及 1 个仓库:toolhub(自动汇总)
-cover_color: '#0D1117'
+excerpt: 2026年10月12日 共 2 次提交,涉及 1 个仓库:toolhub
+description: 2026年10月12日 共 2 次提交,涉及 1 个仓库:toolhub
 tags:
   - GitHub
   - 开发日志

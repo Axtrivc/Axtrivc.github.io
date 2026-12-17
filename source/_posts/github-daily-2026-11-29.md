@@ -1,9 +1,8 @@
 ---
-title: GitHub 日报 · 2026年11月29日 星期日
+title: GitHub 日报 · 11月29日
 date: 2026-11-29 23:59:00
-excerpt: 2026年11月29日 共 13 次提交,涉及 3 个仓库:Axtrivc.github.io、toolhub、whatif(自动汇总)
-description: 2026年11月29日 共 13 次提交,涉及 3 个仓库:Axtrivc.github.io、toolhub、whatif(自动汇总)
-cover_color: '#0D1117'
+excerpt: 2026年11月29日 共 13 次提交,涉及 3 个仓库:Axtrivc.github.io、toolhub、whatif
+description: 2026年11月29日 共 13 次提交,涉及 3 个仓库:Axtrivc.github.io、toolhub、whatif
 tags:
   - GitHub
   - 开发日志
