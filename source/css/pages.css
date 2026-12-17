@@ -363,7 +363,8 @@ textarea.pg-input { height: auto; min-height: 140px; padding: 10px 12px; resize:
 .about-list { margin: 0; padding: 0; list-style: none; }
 .about-list li { border-bottom: var(--line-w) solid var(--line); }
 .about-list a, .about-list .about-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: baseline; min-height: var(--tap); padding: var(--sp-3) 0; }
-.about-list .pg-num { color: var(--fg-3); }
+.about-list .pg-num { grid-column: 1; grid-row: 1; color: var(--fg-3); }
+.about-list strong { grid-column: 2; grid-row: 1; }
 .about-list strong { font: 600 var(--fs-md)/1.5 var(--serif); transition: color var(--dur-1) var(--ease-out); }
 .about-list span { grid-column: 2; color: var(--fg-2); font-size: var(--fs-sm); }
 .about-list .pg-arrow { grid-column: 3; grid-row: 1; color: var(--fg-3); transition: translate var(--dur-2) var(--ease-out), color var(--dur-1) var(--ease-out); }
@@ -373,6 +374,12 @@ textarea.pg-input { height: auto; min-height: 140px; padding: 10px 12px; resize:
 .about-stack div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: var(--line-w) solid var(--line); }
 .about-stack dt { color: var(--fg-3); font: 400 var(--fs-xs)/1.9 var(--mono); }
 .about-stack dd { font-size: var(--fs-sm); line-height: var(--lh-ui); }
+
+/* 1229×691 这类矮视口：头版缩到 300，首屏能看到播放按钮 */
+@media (min-width: 901px) and (max-height: 760px) {
+  .music-stage { grid-template-columns: 300px minmax(0, 1fr); }
+  .music-stage-body { height: 300px; }
+}
 
 /* ---------- 窄屏 ---------- */
 @media (max-width: 900px) {
@@ -397,7 +404,7 @@ textarea.pg-input { height: auto; min-height: 140px; padding: 10px 12px; resize:
   .tools-js .tool-back { display: inline-flex; margin-left: auto; min-height: var(--tap); align-items: center; }
   .tools-hint { display: none; }
   .gpa-table col.gpa-c-name { width: 38%; }
-  .gpa-table .gpa-point { display: none; }
+  .gpa-table .gpa-point, .gpa-table th:nth-child(4) { display: none; }
   .cd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cd-grid div:nth-child(3) { padding-left: 0; border-left: 0; }
   .cd-grid div:nth-child(n + 3) { border-top: var(--line-w) solid var(--line); }
