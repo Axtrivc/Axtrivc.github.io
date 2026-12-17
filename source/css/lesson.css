@@ -9,6 +9,7 @@
 .es-say[data-speaking] { background: var(--accent-soft); }
 .es-say[data-speaking] svg path + path { animation: es-wave 900ms var(--ease-in-out) infinite; }
 @keyframes es-wave { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .es-say[data-speaking] svg path + path { animation: none; } }
 @media (pointer: coarse) { .es-say { width: var(--tap); height: var(--tap); margin: -12px -6px -12px -4px; } }
 [data-es-speech="off"] :is(.es-say, [data-es-rate]) { display: none !important; }
 
