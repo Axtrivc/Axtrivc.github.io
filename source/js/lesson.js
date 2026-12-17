@@ -333,6 +333,33 @@
       });
       page.setAttribute('data-es-done', done.length >= total ? 'all' : String(done.length));
     };
+    // 每日一词：构建时写的是构建那天的词，这里按访客当天的北京日期换成对应的词（数据随页面附带 15 天）。
+    const daily = page.querySelector('[data-es-daily]');
+    if (daily) {
+      try {
+        const days = JSON.parse(daily.querySelector('[data-es-daily-data]').textContent);
+        const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+        const entry = days[today];
+        const stamp = daily.querySelector('[data-es-daily-day]');
+        if (entry && stamp && stamp.dateTime !== today) {
+          const set = (selector, value) => { const el = daily.querySelector(selector); if (el) el.textContent = value; };
+          set('[data-es-daily-es]', entry.es);
+          set('[data-es-daily-zh]', entry.zh);
+          set('[data-es-daily-ex]', entry.ex);
+          const from = daily.querySelector('[data-es-daily-from]');
+          if (from) { from.textContent = entry.from; from.href = entry.href; }
+          const buttons = daily.querySelectorAll('.es-say');
+          [[buttons[0], entry.say, '朗读'], [buttons[1], entry.sayEx, '朗读例句']].forEach(([button, text, label]) => {
+            if (!button || !text) return;
+            button.dataset.say = text;
+            button.setAttribute('aria-label', label + '：' + text);
+          });
+          stamp.dateTime = today;
+          stamp.textContent = today.slice(5).replace('-', '.');
+        }
+      } catch { /* 数据缺失时保留构建时的词 */ }
+    }
+
     paint(readProgress());
     addEventListener('espanolprogress', event => paint(event.detail));
     addEventListener('storage', event => { if (event.key === KEY || event.key === REVIEW_KEY) paint(readProgress()); });

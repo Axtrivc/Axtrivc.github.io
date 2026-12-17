@@ -47,6 +47,20 @@
 .es-figure.is-link a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .es-figures.is-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: var(--sp-5) 0; border-top-width: var(--line-w); border-top-color: var(--line); }
 
+/* ───────── 每日一词：按北京日期从课程词汇里选一个，朗读沿用课程的 .es-say ───────── */
+.es-daily { margin-top: var(--sp-6); }
+.es-daily-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "word from" "zh from" "ex ex"; align-items: baseline; gap: var(--sp-1) var(--sp-5); padding: var(--sp-4) 0 var(--sp-4); border-bottom: var(--line-w) solid var(--line); }
+.es-daily-word { grid-area: word; display: flex; align-items: center; gap: var(--sp-2); margin: 0; font: 600 var(--fs-3xl)/1.2 var(--sans); letter-spacing: -.01em; }
+.es-daily-zh { grid-area: zh; margin: 0; color: var(--fg-2); font: 400 var(--fs-md)/1.5 var(--sans); }
+.es-daily-ex { grid-area: ex; display: flex; align-items: center; gap: var(--sp-1); margin: var(--sp-2) 0 0; color: var(--fg-2); font: 400 var(--fs-sm)/1.6 var(--sans); font-style: italic; }
+.es-daily-from { grid-area: from; align-self: start; margin: 0; color: var(--fg-3); font: 400 var(--fs-xs)/1.6 var(--sans); white-space: nowrap; }
+.es-daily-from a { color: var(--accent-fg); }
+.es-daily-from a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 767px) {
+  .es-daily-body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "word" "zh" "ex" "from"; }
+  .es-daily-from { margin-top: var(--sp-2); white-space: normal; }
+}
+
 /* ───────── 等级时间轴 ───────── */
 /* 等级条下面紧接 A1 栏目头的 2px 墨线，平时不再画分隔线；吸顶后才补一条 1px 线把它与滚过的内容分开 */
 .es-levels { position: sticky; top: var(--header-h); z-index: 2; margin: var(--sp-6) 0 var(--sp-6); background: var(--bg); border-bottom: var(--line-w) solid transparent; transition: border-color var(--dur-1) var(--ease-out); }

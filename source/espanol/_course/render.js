@@ -69,6 +69,73 @@ function courseIndex(levels) {
   return units;
 }
 
+// ───────────────────────── 每日一词 ─────────────────────────
+// 从课程词汇里按北京日期确定地选一个词：同一天全站同一个词，连续 N 天（N 为词汇数）不重复。
+// 构建时写入当天的词；另附之后 14 天的词，页面打开时按访客当天的北京日期换上，构建隔夜也不会过期。
+const DAY_MS = 86400000;
+const EPOCH = Date.UTC(2026, 0, 1);
+function beijingDay(date = new Date()) {
+  const d = new Date(date.getTime() + 8 * 3600000);
+  return d.toISOString().slice(0, 10);
+}
+function vocabPool(levels) {
+  const seen = new Set();
+  const pool = [];
+  for (const id of LEVEL_IDS) {
+    const level = levels[id];
+    if (!level) continue;
+    level.units.forEach((unit, index) => {
+      for (const word of (unit.learn && unit.learn.vocab) || []) {
+        const key = String(word.es || '').trim().toLowerCase();
+        if (!key || !word.zh || seen.has(key)) continue;
+        seen.add(key);
+        pool.push({ es: word.es, zh: word.zh, ex: word.ex || '', unit: unit.id, level: level.level, number: index + 1, title: unit.title });
+      }
+    });
+  }
+  return pool;
+}
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+function dailyIndex(day, size) {
+  const n = Math.round((Date.parse(day + 'T00:00:00Z') - EPOCH) / DAY_MS);
+  let step = 97;
+  while (gcd(step, size) !== 1) step++;
+  return (((n * step) % size) + size) % size;
+}
+function dailyWord(levels, day) {
+  const pool = vocabPool(levels);
+  return pool.length ? pool[dailyIndex(day, pool.length)] : null;
+}
+function dailyEntry(word, day) {
+  return {
+    day, es: word.es, zh: word.zh, ex: word.ex,
+    say: speakable(word.es), sayEx: word.ex ? speakable(word.ex) : '',
+    href: unitHref(word.unit), from: word.level + ' · ' + pad(word.number) + ' ' + word.title
+  };
+}
+function renderDaily(levels, today = new Date()) {
+  const day = beijingDay(today);
+  const word = dailyWord(levels, day);
+  if (!word) return '';
+  const upcoming = {};
+  for (let i = 0; i < 15; i++) {
+    const next = beijingDay(new Date(today.getTime() + i * DAY_MS));
+    upcoming[next] = dailyEntry(dailyWord(levels, next), next);
+  }
+  const entry = upcoming[day];
+  const json = JSON.stringify(upcoming).replace(/</g, '\\u003c');
+  return '<section class="es-daily" aria-labelledby="es-daily-title" data-es-daily>'
+    + '<header class="es-head"><h2 id="es-daily-title">每日一词</h2><span class="es-head-aside"><time data-es-daily-day datetime="' + day + '">' + day.slice(5).replace('-', '.') + '</time> · 北京时间</span></header>'
+    + '<div class="es-daily-body">'
+    + '<p class="es-daily-word"><span lang="es" data-es-daily-es>' + esc(entry.es) + '</span>' + sayButton(entry.es) + '</p>'
+    + '<p class="es-daily-zh" data-es-daily-zh>' + esc(entry.zh) + '</p>'
+    + (entry.ex ? '<p class="es-daily-ex"><span lang="es" data-es-daily-ex>' + esc(entry.ex) + '</span>' + sayButton(entry.ex, '朗读例句') + '</p>' : '')
+    + '<p class="es-daily-from">出自 <a href="' + attr(entry.href) + '" data-es-daily-from>' + esc(entry.from) + '</a></p>'
+    + '</div>'
+    + '<script type="application/json" data-es-daily-data>' + json + '</script>'
+    + '</section>';
+}
+
 // ───────────────────────── 课程地图 ─────────────────────────
 function renderHub(levels, lessons) {
   const index = courseIndex(levels);
@@ -87,6 +154,8 @@ function renderHub(levels, lessons) {
     + figure('连续学习', '<span data-es-fig="streak">0</span><small> 天</small>')
     + figure('上次学到', '<a href="' + unitHref(index[0].id) + '" data-es-fig="last">从 A1 · 01 开始</a>', 'is-link')
     + '</dl>';
+
+  html += renderDaily(levels);
 
   html += '<nav class="es-levels" aria-label="课程等级"><ol>';
   for (const id of LEVEL_IDS) {
@@ -274,4 +343,4 @@ function renderReview(levels) {
     + '</div>';
 }
 
-module.exports = { LEVEL_IDS, PASS, courseIndex, renderHub, renderUnit, renderReview, levelMeta, speakable, pad };
+module.exports = { LEVEL_IDS, PASS, courseIndex, renderHub, renderUnit, renderReview, renderDaily, dailyWord, vocabPool, beijingDay, levelMeta, speakable, pad };
