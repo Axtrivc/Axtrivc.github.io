@@ -19,7 +19,7 @@ cover:
 ### 关于这个博客
 
 - 框架：[Hexo](https://hexo.io/)
-- 主题：[Butterfly](https://butterfly.js.org/)
+- 主题：自己写的 dusk（起步时用的是 [Butterfly](https://butterfly.js.org/)）
 - 部署：GitHub Pages
 
 一切都是免费的，感谢开源社区。

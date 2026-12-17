@@ -29,6 +29,12 @@
       button.title = '主题：' + labels[choice];
       button.dataset.mode = mode;
     });
+    document.querySelectorAll('[data-theme-set]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.themeSet === choice));
+    });
+    // 地址栏颜色跟随手动主题；没有脚本时由两条带 media 的 meta 跟随系统。
+    const bar = mode === 'dark' ? '#0e1326' : '#f5f0e7';
+    document.querySelectorAll('meta[name="theme-color"]').forEach(meta => { meta.content = bar; });
     window.dispatchEvent(new CustomEvent('themechange', {
       detail: { id: mode, mode, followSystem: choice === 'system' }
     }));
@@ -38,8 +44,10 @@
   apply();
   document.addEventListener('DOMContentLoaded', apply);
   document.addEventListener('click', event => {
-    if (!event.target.closest('[data-theme-button]')) return;
-    choice = modes[(modes.indexOf(choice) + 1) % modes.length];
+    const preset = event.target.closest('[data-theme-set]');
+    if (!preset && !event.target.closest('[data-theme-button]')) return;
+    choice = preset && modes.includes(preset.dataset.themeSet) ? preset.dataset.themeSet
+      : modes[(modes.indexOf(choice) + 1) % modes.length];
     try { localStorage.setItem(key, choice); } catch {}
     apply();
   });

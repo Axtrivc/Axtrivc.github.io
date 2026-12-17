@@ -1,8 +1,13 @@
+// 站内搜索索引 /search.xml（工作流 A 维护）。
+// 每条带 <type>：post 原创、lesson 课文、team 球队、daily 日报。日报只收最近 30 天，
+// 原创和球队页始终全量；整体不超过 400 KB。
 const { escapeHTML, stripHTML, unescapeHTML, url_for } = require('hexo-util');
 const path = require('node:path');
 
 const MAX_BYTES = 400000;
+const DAILY_DAYS = 30;
 const REPORT = /^(?:football-(?:morning|evening)|github-daily|freebie-daily)-\d{4}-\d{2}-\d{2}$/;
+const LESSON = /^espanol-[abc][12]-\d+-/;
 const WRAPPER = ['<?xml version="1.0" encoding="UTF-8"?>\n<search>\n', '</search>\n'];
 const aliases = [
   ['巴萨', '巴塞罗那'],
@@ -18,9 +23,10 @@ function text(html) {
     .replace(/\s+/g, ' ').trim();
 }
 
-function entry(title, content, url) {
+function entry(type, title, content, url, date) {
   const [t, c, u] = [title, content, url].map(escapeHTML);
-  return '<entry><title>' + t + '</title><content>' + c + '</content><url>' + u + '</url></entry>\n';
+  return '<entry><type>' + type + '</type><title>' + t + '</title><content>' + c + '</content><url>' + u + '</url>' +
+    (date ? '<date>' + date + '</date>' : '') + '</entry>\n';
 }
 
 function indexSummary(post) {
@@ -31,14 +37,16 @@ function indexSummary(post) {
 hexo.extend.generator.register('xml', function (locals) {
   const url = pathname => url_for.call(this, pathname);
   const items = locals.posts.sort('-date').toArray();
+  const cutoff = Date.now() - DAILY_DAYS * 86400000;
   const daily = [];
   const entries = [];
   for (const post of items) {
     const slug = post.slug || path.basename(post.source || '', '.md');
+    const date = post.date.format('YYYY-MM-DD');
     if (REPORT.test(slug)) {
-      daily.push(post);
+      if (post.date.valueOf() >= cutoff) daily.push(post);
     } else {
-      entries.push(entry(text(post.title), text(post.content), url(post.path)));
+      entries.push(entry(LESSON.test(slug) ? 'lesson' : 'post', text(post.title), text(post.content), url(post.path), date));
     }
   }
 
@@ -46,7 +54,8 @@ hexo.extend.generator.register('xml', function (locals) {
     if (!page.team) continue;
     const title = text(page.title);
     const names = aliases.filter(group => group.some(alias => title.includes(alias))).flat();
-    entries.push(entry(title + ' · 球队', ['赛程、积分榜、新闻和阵容', ...names].join(' '), url(page.path)));
+    const extra = [page.team.subtitle, ...(page.team.keywords || [])].filter(Boolean);
+    entries.push(entry('team', title, ['赛程、积分榜、新闻和阵容', ...names, ...extra].join(' '), url(page.path)));
   }
 
   let size = Buffer.byteLength(WRAPPER.join('') + entries.join(''));
@@ -54,13 +63,14 @@ hexo.extend.generator.register('xml', function (locals) {
   for (const post of daily) {
     const title = text(post.title);
     const href = url(post.path);
-    let item = entry(title, indexSummary(post), href);
-    if (size + Buffer.byteLength(item) > MAX_BYTES) item = entry(title, '', href);
+    const date = post.date.format('YYYY-MM-DD');
+    let item = entry('daily', title, indexSummary(post), href, date);
+    if (size + Buffer.byteLength(item) > MAX_BYTES) item = entry('daily', title, '', href, date);
     const length = Buffer.byteLength(item);
     if (size + length > MAX_BYTES) break;
     size += length;
     entries.push(item);
   }
-  hexo.log.info('搜索索引 %s B，%d 条', size, entries.length);
+  hexo.log.info('搜索索引 %s B，%d 条（日报只收近 %d 天）', size, entries.length, DAILY_DAYS);
   return { path: this.config.search.path, data: WRAPPER[0] + entries.join('') + WRAPPER[1] };
 });

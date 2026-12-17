@@ -1,1 +1,20 @@
-<section class="page-frame not-found"><img src="/hero/hero-static.webp" alt="暮色中的河谷" loading="lazy"><h1>这一页走丢了</h1><p><a href="/">回首页</a> · <a href="/articles/">看文章</a></p></section>
+<section class="page-frame not-found" data-not-found>
+  <div class="not-found-banner"><img src="/hero/hero-static.webp" alt="暮色中的河谷" width="1600" height="900"></div>
+  <span class="ds-kicker mono">404</span>
+  <h1>这一页走丢了</h1>
+  <p class="page-lede">地址可能改过，或者这一页已经不在了。</p>
+  <section class="not-found-guess" aria-labelledby="guess-title">
+    <div class="ds-head"><h2 id="guess-title">你可能在找</h2></div>
+    <ul class="ds-rows" data-guess-list>
+      <li class="ds-row" data-guess="football"><a href="/football/">足球日报</a><span>早晚两份，关注 9 队</span></li>
+      <li class="ds-row" data-guess="espanol"><a href="/espanol/">西语学习中心</a><span>A1 到 C1 的课程与课文</span></li>
+      <li class="ds-row" data-guess="articles"><a href="/articles/">文章库</a><span>原创随笔与课文</span></li>
+      <li class="ds-row" data-guess="tools"><a href="/tools/">工具</a><span>浏览器本地运行的小工具</span></li>
+      <li class="ds-row" data-guess="home"><a href="/">首页</a><span>今日日报与最近写的</span></li>
+    </ul>
+  </section>
+  <form class="not-found-search" action="/articles/" role="search" data-404-search>
+    <label for="not-found-q" class="ds-kicker">搜索全站</label>
+    <div><input id="not-found-q" class="ds-input" type="search" name="q" placeholder="输入关键词" autocomplete="off"><button class="ds-btn" type="submit">搜索</button></div>
+  </form>
+</section>

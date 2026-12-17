@@ -13,6 +13,7 @@ const clean = source => String(source || '').replace(/<(?:style|script)\b[^>]*>[
 
 hexo.extend.generator.register('sitemap', locals => {
   const columns = ['', 'articles/', 'espanol/', 'football/', 'tools/', 'music/', 'guestbook/'];
+  if (locals.pages.toArray().some(page => page.path === 'about/index.html')) columns.push('about/');
   const teams = fs.readdirSync(path.join(hexo.source_dir, 'football', 'teams'))
     .filter(file => file.endsWith('.html')).map(file => 'football/teams/' + file);
   const articles = locals.posts.toArray().filter(post => !automated.test(post.source || ''));
@@ -27,7 +28,8 @@ hexo.extend.generator.register('sitemap', locals => {
     '\n</urlset>\n' };
 });
 
-function feed(posts, self, title) {
+// 足球 Feed 只给摘要：全文每期 30~60 KB，20 期就超过 1 MB。
+function feed(posts, self, title, full = true) {
   const siteUrl = absolute('');
   return '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">\n' +
@@ -41,8 +43,8 @@ function feed(posts, self, title) {
       return '<entry><id>' + href + '</id><link href="' + href + '"/><title>' +
         xml(post.title) + '</title><published>' + date(post.date) + '</published><updated>' +
         date(post.updated || post.date) + '</updated><summary type="text">' +
-        xml(post.description || post.excerpt) + '</summary><content type="html">' +
-        xml(clean(post.content)) + '</content></entry>';
+        xml(post.description || post.excerpt) + '</summary>' +
+        (full ? '<content type="html">' + xml(clean(post.content)) + '</content>' : '') + '</entry>';
     }).join('\n') + '\n</feed>\n';
 }
 
@@ -52,7 +54,7 @@ hexo.extend.generator.register('atom', locals => {
   const matches = posts.filter(post => football.test(post.source || '')).slice(0, 20);
   return [
     { path: 'atom.xml', data: feed(original, 'atom.xml', hexo.config.title) },
-    { path: 'football.xml', data: feed(matches, 'football.xml', '足球日报') }
+    { path: 'football.xml', data: feed(matches, 'football.xml', '足球日报', false) }
   ];
 });
 

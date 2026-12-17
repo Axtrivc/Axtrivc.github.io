@@ -1,12 +1,46 @@
 <% const library = magazine_library(page); %>
-<section class="page-frame article-list-page">
-  <h1><%= library.title %></h1>
-  <% if (!library.filtered) { %><div class="article-filters">
-    <label>归档 <select data-list-filter="year"><option value="">全部年份</option><% library.years.forEach(year => { %><option><%= year.label %></option><% }); %></select></label>
-    <label>分类 <select data-list-filter="category"><option value="">全部分类</option><% library.categories.forEach(name => { %><option><%= name %></option><% }); %></select></label>
-    <label>标签 <select data-list-filter="tag"><option value="">全部标签</option><% library.tags.forEach(name => { %><option><%= name %></option><% }); %></select></label>
-  </div><% } %>
-  <%- partial('years', { years: library.years }) %>
-  <p data-list-empty hidden>没有符合当前筛选的文章。</p>
-  <% if (page.prev_link || page.next_link) { %><nav class="article-pagination" aria-label="分页"><% if (page.prev_link) { %><a href="<%= url_for(page.prev_link) %>">← 上一页</a><% } %><% if (page.next_link) { %><a href="<%= url_for(page.next_link) %>">下一页 →</a><% } %></nav><% } %>
+<section class="page-frame is-wide library-page">
+  <header class="page-head">
+    <span class="ds-kicker"><%= library.eyebrow %></span>
+    <h1><%= library.title %></h1>
+    <% if (!library.filtered) { %>
+      <p class="page-lede">原创随笔和西语课文。三份日报由脚本每天生成，列在下方「自动栏目」。</p>
+    <% } else { %>
+      <p class="page-lede mono"><%= library.total %> 篇<% if (library.autoOnly) { %> · 自动日报<% } %><% if (library.pages > 1) { %> · 第 <%= library.current %> / <%= library.pages %> 页<% } %></p>
+    <% } %>
+  </header>
+
+  <% if (!library.filtered && library.types.length > 1) { %>
+  <div class="ds-chips" role="group" aria-label="按类型筛选" data-list-chips>
+    <button class="ds-chip" type="button" aria-pressed="true" data-chip=""><span>全部</span><span class="mono"><%= library.count %></span></button>
+    <% library.types.forEach(type => { %><button class="ds-chip" type="button" aria-pressed="false" data-chip="<%= type.id %>"><span><%= type.label %></span><span class="mono"><%= type.count %></span></button><% }); %>
+  </div>
+  <% } %>
+
+  <div class="library-years"><%- partial('years', { years: library.years }) %></div>
+  <p class="ds-empty" data-list-empty hidden>这一类还没有文章。<a href="/articles/">看全部 →</a></p>
+
+  <% if (page.prev_link || page.next_link) { %><nav class="ds-pager" aria-label="分页">
+    <% if (page.prev_link) { %><a href="<%= url_for(page.prev_link) %>">← 上一页</a><% } else { %><span></span><% } %>
+    <span class="mono"><%= library.current %> / <%= library.pages %></span>
+    <% if (page.next_link) { %><a href="<%= url_for(page.next_link) %>">下一页 →</a><% } else { %><span></span><% } %>
+  </nav><% } %>
+
+  <% if (library.auto.length) { %>
+  <section class="library-auto" id="auto" aria-labelledby="auto-title">
+    <div class="ds-head"><h2 id="auto-title">自动栏目</h2><span class="mono">脚本每天生成</span></div>
+    <ul class="ds-rows auto-list">
+      <% library.auto.forEach(item => { %><li class="ds-row auto-row">
+        <a class="auto-name" href="<%= item.href %>"><%= item.name %></a>
+        <span class="auto-desc"><%= item.desc %></span>
+        <a class="auto-latest" href="<%= item.latest.href %>"><span class="ds-kicker">最新</span><time datetime="<%= item.latest.iso %>"><%= item.latest.date %></time><% if (item.latest.edition) { %> <%= item.latest.edition %><% } %></a>
+        <span class="auto-count mono"><%= item.count %> 期</span>
+      </li><% }); %>
+    </ul>
+  </section>
+  <% } %>
+
+  <nav class="library-index" aria-label="分类与标签">
+    <a class="ds-more" href="/categories/">全部分类 →</a><a class="ds-more" href="/tags/">全部标签 →</a>
+  </nav>
 </section>
