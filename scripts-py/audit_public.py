@@ -100,6 +100,9 @@ def main():
     double_escaped = []
     for file in sorted([*all_pages, *root.rglob("*.xml"), *root.rglob("search*.json")]):
         text = SCRIPTS.sub("", file.read_text(encoding="utf-8", errors="replace"))
+        if file.suffix == ".xml":
+            # <content type="html"> 是转义一次的 HTML，里面的 &amp;#x2F; 解码后是合法实体
+            text = re.sub(r"<content\b[^>]*>[\s\S]*?</content>", "", text)
         hits = DOUBLE_ESCAPED.findall(text)
         if hits:
             double_escaped.append((file.relative_to(root).as_posix(), len(hits), hits[0]))
