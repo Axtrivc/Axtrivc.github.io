@@ -1,15 +1,13 @@
 ---
-title: 白嫖日报 · 2026年11月12日 星期四
+title: 白嫖日报 · 11月12日
 date: 2026-11-12 08:00:00
-description: "Dahl Inference 免费 100M Token · Coarena 免费 API · Gemini Decisions API · 土耳其原生节点免费 3 天 · Muse Token 抽奖"
+description: "当天新发现 11 条免费额度与试用，全部列在表中。"
 tags:
   - 白嫖日报
   - 免费试用
 categories:
   - 白嫖日报
 ---
-
-当天新发现的免费额度与试用。规则随时可能变化，领取前以官网为准。
 
 | 名称 | 额度 | 门槛 | 来源 |
 | --- | --- | --- | --- |
@@ -24,3 +22,5 @@ categories:
 | llama-modchip 纯 CPU 跑大模型 | 详见来源 | 未核实 | — |
 | Nex-N2.6 开源权重 + MOSS 限时免费 A… | 详见来源 | 未核实 | — |
 | ARTEX 开源 AI 自主渗透测试系统 | 详见来源 | 未核实 | — |
+
+规则随时可能变化，领取前以官网为准。

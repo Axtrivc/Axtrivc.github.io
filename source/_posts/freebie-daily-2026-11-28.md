@@ -1,15 +1,13 @@
 ---
-title: 白嫖日报 · 2026年11月28日 星期六
+title: 白嫖日报 · 11月28日
 date: 2026-11-28 08:00:00
-description: "Weeny 免费 VPS · SmarToken $1 试用额度 · GitHub Codespaces 免费额度 · VPSWala 免费 VPS · alwaysdata 免费主机"
+description: "当天新发现 29 条免费额度与试用，表中列出 15 条。"
 tags:
   - 白嫖日报
   - 免费试用
 categories:
   - 白嫖日报
 ---
-
-当天新发现的免费额度与试用。规则随时可能变化，领取前以官网为准。
 
 | 名称 | 额度 | 门槛 | 来源 |
 | --- | --- | --- | --- |
@@ -29,4 +27,4 @@ categories:
 | Inception Mercury 100M 免费 T… | 详见来源 | 免绑卡 | — |
 | FXI Studio 免费 65 credits | 65 credits | 免绑卡 | — |
 
-当天共记录 29 条，表中列出 15 条。
+规则随时可能变化，领取前以官网为准。

@@ -1,7 +1,7 @@
 ---
-title: 白嫖日报 · 2026年12月14日 星期一
+title: 白嫖日报 · 12月14日
 date: 2026-12-14 08:00:00
-description: "腾讯 WorkBuddy 召唤轻量云专家领 1 个月服… · smol machines 云端 microVM $1… · Blitz Cloud 免费托管 5 应用/512MB · TiDB Cloud Starter 免费数据库 · DigitalPlat FreeDomain 免费二级…"
+description: "当天新发现 47 条免费额度与试用，表中列出 15 条。"
 tags:
   - 白嫖日报
   - 免费试用
@@ -9,14 +9,12 @@ categories:
   - 白嫖日报
 ---
 
-当天新发现的免费额度与试用。规则随时可能变化，领取前以官网为准。
-
 | 名称 | 额度 | 门槛 | 来源 |
 | --- | --- | --- | --- |
-| 腾讯 WorkBuddy 召唤轻量云专家领 1 个月服… | 1 个月 | 实名认证 | [developer.cloud.tencent.com](<https://developer.cloud.tencent.com/article/2727729>) |
+| 腾讯 WorkBuddy 召唤轻量云专家领 1 个月服… | 1 个月 | 实名认证 | [tencent.com](<https://developer.cloud.tencent.com/article/2727729>) |
 | smol machines 云端 microVM $1… | $100 额度 | 免绑卡 | [smolmachines.com](<https://www.smolmachines.com/pricing>) |
 | Blitz Cloud 免费托管 5 应用/512MB | 512MB | 免绑卡 | [blitz.cloud](<https://blitz.cloud/guides/free-app-hosting/>) |
-| TiDB Cloud Starter 免费数据库 | 详见来源 | 免绑卡 | [docs.tidb.io](<https://docs.tidb.io/tidbcloud/select-cluster-tier/>) |
+| TiDB Cloud Starter 免费数据库 | 详见来源 | 免绑卡 | [tidb.io](<https://docs.tidb.io/tidbcloud/select-cluster-tier/>) |
 | DigitalPlat FreeDomain 免费二级… | 详见来源 | 未核实 | [github.com](<https://github.com/DigitalPlatDev/FreeDomain>) |
 | Voicegain 新账号 $50 语音 API 额度 | $50 | 免绑卡、工作邮箱 | [voicegain.ai](<https://www.voicegain.ai/developers>) |
 | Vaaya 免费 LLM API 每天 20 万 To… | 20 万 Token | 免绑卡 | [vaaya.ai](<https://vaaya.ai/free-llm-api>) |
@@ -29,4 +27,4 @@ categories:
 | Sarvam AI 新号送 ₹100 免费额度 | 详见来源 | 未核实 | [sarvam.ai](<https://www.sarvam.ai/api-pricing>) |
 | HeyGen HyperFrames Studio 免… | 新号 5,000 credits | 未核实 | [hyperframes.studio](<https://hyperframes.studio/features>) |
 
-当天共记录 47 条，表中列出 15 条。
+规则随时可能变化，领取前以官网为准。

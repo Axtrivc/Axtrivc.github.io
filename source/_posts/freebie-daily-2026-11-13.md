@@ -1,15 +1,13 @@
 ---
-title: 白嫖日报 · 2026年11月13日 星期五
+title: 白嫖日报 · 11月13日
 date: 2026-11-13 08:00:00
-description: "Qwen-Image-2.1 本地部署 · MiniMax-H3-Image 量化版本地部署 · Instabox 免费云电脑 · Cloudzyro 免费云主机 · AMD Token Lab 免费 API"
+description: "当天新发现 14 条免费额度与试用，全部列在表中。"
 tags:
   - 白嫖日报
   - 免费试用
 categories:
   - 白嫖日报
 ---
-
-当天新发现的免费额度与试用。规则随时可能变化，领取前以官网为准。
 
 | 名称 | 额度 | 门槛 | 来源 |
 | --- | --- | --- | --- |
@@ -27,3 +25,5 @@ categories:
 | modern-web-guidance 官方免费技能包 | 详见来源 | 未核实 | — |
 | RustDesk 免费开源远程桌面 | 详见来源 | 未核实 | — |
 | Obscura 免费开源无头浏览器 | 详见来源 | 未核实 | — |
+
+规则随时可能变化，领取前以官网为准。

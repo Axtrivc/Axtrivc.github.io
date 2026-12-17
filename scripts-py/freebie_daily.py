@@ -42,7 +42,7 @@ ICONS = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\uFE0F]")
 LIMIT = 15
 MAX_BODY = 4000  # 正文字数上限：15 行表格加导语，远低于旧版 2–3 万字的长文
 HEADER = ["| 名称 | 额度 | 门槛 | 来源 |", "| --- | --- | --- | --- |"]
-INTRO = "当天新发现的免费额度与试用。规则随时可能变化，领取前以官网为准。"
+NOTE = "规则随时可能变化，领取前以官网为准。"
 TABLE_ROW = re.compile(r"^\|(?!\s*-{3})(?!\s*名称\s*\|).*\|\s*$", re.M)
 
 
@@ -67,8 +67,10 @@ def public_url(raw):
 
 
 def domain(link):
-    host = urlsplit(link).netloc.lower()
-    return host[4:] if host.startswith("www.") else host
+    """链接文字只留主域名（help.aliyun.com → aliyun.com），窄列里不至于断成两行。"""
+    labels = urlsplit(link).netloc.lower().split(":")[0].split(".")
+    keep = 3 if len(labels) >= 3 and labels[-2] in {"com", "net", "org", "edu", "gov", "co", "ac"} else 2
+    return ".".join(labels[-keep:])
 
 
 def row(name, quota, terms, link):
@@ -78,19 +80,29 @@ def row(name, quota, terms, link):
     return f"| {name} | {quota} | {terms} | {source} |"
 
 
+def short_title(head_lines):
+    """「白嫖日报 · 2026年12月16日 星期三」改成「白嫖日报 · 12月16日」，手机一行放得下。"""
+    out = []
+    for line in head_lines:
+        if line.startswith("title:"):
+            day = re.search(r"(\d{4})[-年](\d{1,2})[-月](\d{1,2})", line)
+            if day:
+                line = f"title: 白嫖日报 · {int(day.group(2))}月{int(day.group(3))}日"
+        out.append(line)
+    return out
+
+
 def render(head_lines, entries, total=None):
     """entries 为 (名称, 额度, 门槛, 链接)，已过隐私筛选；最多 LIMIT 行。"""
     entries = entries[:LIMIT]
     if not entries:
         raise ValueError("没有可公开发布的条目")
     total = len(entries) if total is None else total
-    names = [shortened(entry[0], 28) for entry in entries]
-    head = [line for line in head_lines if not line.startswith("description:")]
-    head.insert(2 if len(head) >= 2 else len(head), "description: " + json.dumps(" · ".join(names[:5]), ensure_ascii=False))
-    lines = ["---", *head, "---", "", INTRO, "", *HEADER, *(row(*entry) for entry in entries), ""]
-    if total > len(entries):
-        lines += [f"当天共记录 {total} 条，表中列出 {len(entries)} 条。", ""]
-    return "\n".join(lines)
+    listed = f"表中列出 {len(entries)} 条" if total > len(entries) else "全部列在表中"
+    summary = f"当天新发现 {total} 条免费额度与试用，{listed}。"
+    head = [line for line in short_title(head_lines) if not line.startswith("description:")]
+    head.insert(2 if len(head) >= 2 else len(head), "description: " + json.dumps(summary, ensure_ascii=False))
+    return "\n".join(["---", *head, "---", "", *HEADER, *(row(*entry) for entry in entries), "", NOTE, ""])
 
 
 def make_report(records, day):

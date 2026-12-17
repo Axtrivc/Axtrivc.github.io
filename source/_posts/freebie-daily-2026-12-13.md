@@ -1,15 +1,13 @@
 ---
-title: 白嫖日报 · 2026年12月13日 星期日
+title: 白嫖日报 · 12月13日
 date: 2026-12-13 08:00:00
-description: "NexaCloud 免费容器托管 · Engrama AI 剪辑注册送 500 积分 · Mirelo Audio-to-MIDI 免费版每月… · Alchemy 免费档每月 30M Compute U… · AnyAPI 免费档每天 10 万 AnyTokens"
+description: "当天新发现 28 条免费额度与试用，表中列出 15 条。"
 tags:
   - 白嫖日报
   - 免费试用
 categories:
   - 白嫖日报
 ---
-
-当天新发现的免费额度与试用。规则随时可能变化，领取前以官网为准。
 
 | 名称 | 额度 | 门槛 | 来源 |
 | --- | --- | --- | --- |
@@ -29,4 +27,4 @@ categories:
 | LightCanvas 免费生图 API 每天 10 张 | 详见来源 | 免绑卡 | — |
 | n8n Cloud 14 天免费试用 | 1000 次执行 | 免绑卡 | — |
 
-当天共记录 28 条，表中列出 15 条。
+规则随时可能变化，领取前以官网为准。

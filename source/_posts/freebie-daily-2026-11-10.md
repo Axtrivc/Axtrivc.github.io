@@ -1,15 +1,13 @@
 ---
-title: 白嫖日报 · 2026年11月10日 星期二
+title: 白嫖日报 · 11月10日
 date: 2026-11-10 08:00:00
-description: "modelscope-gpu-guide · Uppcoder 免费容器 · Railway 免费 VM · free-hosting.org 免费虚拟主机 · Agent Router 免费 GPT 中转站"
+description: "当天新发现 11 条免费额度与试用，全部列在表中。"
 tags:
   - 白嫖日报
   - 免费试用
 categories:
   - 白嫖日报
 ---
-
-当天新发现的免费额度与试用。规则随时可能变化，领取前以官网为准。
 
 | 名称 | 额度 | 门槛 | 来源 |
 | --- | --- | --- | --- |
@@ -24,3 +22,5 @@ categories:
 | Scrapling 免费开源爬虫框架 | 详见来源 | 未核实 | — |
 | AntiFox AI 自主渗透测试平台 | 详见来源 | 未核实 | — |
 | GestaltX 国行 iPhone 解 eSIM 限制 | 详见来源 | 未核实 | — |
+
+规则随时可能变化，领取前以官网为准。

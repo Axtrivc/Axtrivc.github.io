@@ -1,15 +1,13 @@
 ---
-title: 白嫖日报 · 2026年11月24日 星期二
+title: 白嫖日报 · 11月24日
 date: 2026-11-24 08:00:00
-description: "FreeDns (freedns.my) 免费域名 · Swarms Cloud 黑五 $15 免费额度 · HPC-AI Model APIs $2 免费额度 · CubePath 开源项目赞助计划 · L53 .ggff.net 免费域名 2 年"
+description: "当天新发现 25 条免费额度与试用，表中列出 15 条。"
 tags:
   - 白嫖日报
   - 免费试用
 categories:
   - 白嫖日报
 ---
-
-当天新发现的免费额度与试用。规则随时可能变化，领取前以官网为准。
 
 | 名称 | 额度 | 门槛 | 来源 |
 | --- | --- | --- | --- |
@@ -29,4 +27,4 @@ categories:
 | 智谱 BigModel CogView/CogVide… | 详见来源 | 未核实 | — |
 | 智谱 ZCode 每日 3 亿 GLM-5.3-Fla… | 详见来源 | 未核实 | — |
 
-当天共记录 25 条，表中列出 15 条。
+规则随时可能变化，领取前以官网为准。

@@ -36,7 +36,8 @@ class FreebieNormalizeTests(unittest.TestCase):
         rows = freebie.TABLE_ROW.findall(out.split("\n---\n", 1)[1])
         self.assertEqual(len(rows), 15)
         self.assertIn("| 名称 | 额度 | 门槛 | 来源 |", out)
-        self.assertIn("当天共记录 43 条，表中列出 15 条。", out)
+        self.assertIn('description: "当天新发现 43 条免费额度与试用，表中列出 15 条。"', out)
+        self.assertIn("title: 白嫖日报 · 12月16日", out)
         self.assertNotIn("###", out)
         self.assertNotRegex(out, freebie.ICONS)
         self.assertNotIn("@someone", out)
@@ -45,7 +46,7 @@ class FreebieNormalizeTests(unittest.TestCase):
     def test_row_fields_are_extracted(self):
         out = freebie.normalize(muse(1))
         self.assertIn("| 服务01 免费 $1 额度 | $1 额度 | 免绑卡 | [example1.com](<https://example1.com/pricing>) |", out)
-        self.assertNotIn("当天共记录", out)
+        self.assertIn("全部列在表中", out)
 
     def test_parenthetical_without_amount_goes_to_terms(self):
         text = HEAD + "\n### OpenVPS $100 VPS 额度（须先绑卡）\n\n说明。\n\n🔍 跟进中 · [官网](https://openvps.dev)\n"
@@ -94,7 +95,9 @@ class FreebieNormalizeTests(unittest.TestCase):
                     "url": f"https://s{i}.example.com/x?ref=me"} for i in range(30)]
         out = freebie.make_report(records, date(2026, 12, 17))
         self.assertEqual(len(freebie.TABLE_ROW.findall(out)), 15)
-        self.assertIn("[s0.example.com](<https://s0.example.com/x>)", out)
+        self.assertIn("[example.com](<https://s0.example.com/x>)", out)
+        self.assertEqual(freebie.domain("https://help.aliyun.com/x"), "aliyun.com")
+        self.assertEqual(freebie.domain("https://www.qoder.com.cn/a"), "qoder.com.cn")
         self.assertEqual(freebie.problems(out), [])
 
 
