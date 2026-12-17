@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-17T16:30:55+08:00",
+ "updated": "2026-12-18T00:40:27+08:00",
  "slug": "mancity",
  "id": "382",
  "name": "曼城",
@@ -127,6 +127,348 @@
    },
    "venue": "Elland Road",
    "link": "https://www.espn.com/soccer/match/_/gameId/401879171/manchester-city-leeds-united"
+  }
+ ],
+ "calendar": [
+  {
+   "id": "401879199",
+   "date": "2026-12-19T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "306",
+    "name": "赫尔城",
+    "name_en": "Hull",
+    "abbr": "HUL"
+   },
+   "venue": "Etihad Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879199/hull-city-manchester-city"
+  },
+  {
+   "id": "401878732",
+   "date": "2026-12-26T20:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "361",
+    "name": "纽卡斯尔",
+    "name_en": "Newcastle",
+    "abbr": "NEW"
+   },
+   "venue": "St. James' Park",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878732/manchester-city-newcastle-united"
+  },
+  {
+   "id": "401879192",
+   "date": "2026-12-29T20:15Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "368",
+    "name": "埃弗顿",
+    "name_en": "Everton",
+    "abbr": "EVE"
+   },
+   "venue": "Hill Dickinson Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879192/manchester-city-everton"
+  },
+  {
+   "id": "401879180",
+   "date": "2027-01-03T16:30Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "367",
+    "name": "热刺",
+    "name_en": "Spurs",
+    "abbr": "TOT"
+   },
+   "venue": "Etihad Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879180/tottenham-hotspur-manchester-city"
+  },
+  {
+   "id": "401879171",
+   "date": "2027-01-06T20:15Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "357",
+    "name": "利兹联",
+    "name_en": "Leeds",
+    "abbr": "LEE"
+   },
+   "venue": "Elland Road",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879171/manchester-city-leeds-united"
+  },
+  {
+   "id": "401938981",
+   "date": "2027-01-09T20:00Z",
+   "comp": "eng.fa",
+   "comp_zh": "足总杯",
+   "round": "第三轮",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "324",
+    "name": "Exeter",
+    "name_en": "Exeter",
+    "abbr": "EXE"
+   },
+   "venue": "St James Park",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401938981/manchester-city-exeter-city"
+  },
+  {
+   "id": "401878722",
+   "date": "2027-01-16T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "393",
+    "name": "诺丁汉森林",
+    "name_en": "Nottm Forest",
+    "abbr": "NFO"
+   },
+   "venue": "Etihad Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878722/nottingham-forest-manchester-city"
+  },
+  {
+   "id": "401915274",
+   "date": "2027-01-20T20:00Z",
+   "comp": "uefa.champions",
+   "comp_zh": "欧冠",
+   "round": "联赛阶段",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "175",
+    "name": "朗斯",
+    "name_en": "Lens",
+    "abbr": "RCL"
+   },
+   "venue": "Stade Bollaert-Delelis",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401915274/manchester-city-lens"
+  },
+  {
+   "id": "401879164",
+   "date": "2027-01-23T20:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "331",
+    "name": "布莱顿",
+    "name_en": "Brighton",
+    "abbr": "BHA"
+   },
+   "venue": "American Express Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879164/manchester-city-brighton-hove-albion"
+  },
+  {
+   "id": "401915352",
+   "date": "2027-01-27T20:00Z",
+   "comp": "uefa.champions",
+   "comp_zh": "欧冠",
+   "round": "联赛阶段",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "2250",
+    "name": "葡萄牙体育",
+    "name_en": "Sporting",
+    "abbr": "SCP"
+   },
+   "venue": "Etihad Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401915352/sporting-cp-manchester-city"
+  },
+  {
+   "id": "401879154",
+   "date": "2027-01-31T16:30Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "359",
+    "name": "阿森纳",
+    "name_en": "Arsenal",
+    "abbr": "ARS"
+   },
+   "venue": "Etihad Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879154/arsenal-manchester-city"
+  },
+  {
+   "id": "401879150",
+   "date": "2027-02-06T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "370",
+    "name": "富勒姆",
+    "name_en": "Fulham",
+    "abbr": "FUL"
+   },
+   "venue": "Craven Cottage",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879150/manchester-city-fulham"
+  },
+  {
+   "id": "401879140",
+   "date": "2027-02-10T20:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "367",
+    "name": "热刺",
+    "name_en": "Spurs",
+    "abbr": "TOT"
+   },
+   "venue": "Tottenham Hotspur Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879140/manchester-city-tottenham-hotspur"
+  },
+  {
+   "id": "401879135",
+   "date": "2027-02-20T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "361",
+    "name": "纽卡斯尔",
+    "name_en": "Newcastle",
+    "abbr": "NEW"
+   },
+   "venue": "Etihad Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879135/newcastle-united-manchester-city"
+  },
+  {
+   "id": "401878698",
+   "date": "2027-02-27T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "306",
+    "name": "赫尔城",
+    "name_en": "Hull",
+    "abbr": "HUL"
+   },
+   "venue": "The MKM Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878698/manchester-city-hull-city"
+  },
+  {
+   "id": "401879124",
+   "date": "2027-03-03T20:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "368",
+    "name": "埃弗顿",
+    "name_en": "Everton",
+    "abbr": "EVE"
+   },
+   "venue": "Etihad Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879124/everton-manchester-city"
+  },
+  {
+   "id": "401878692",
+   "date": "2027-03-13T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "388",
+    "name": "考文垂",
+    "name_en": "Coventry",
+    "abbr": "COV"
+   },
+   "venue": "Coventry Building Society Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878692/manchester-city-coventry-city"
+  },
+  {
+   "id": "401879108",
+   "date": "2027-03-20T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "360",
+    "name": "曼联",
+    "name_en": "Man Utd",
+    "abbr": "MAN"
+   },
+   "venue": "Etihad Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879108/manchester-united-manchester-city"
+  },
+  {
+   "id": "401879106",
+   "date": "2027-04-10T14:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "349",
+    "name": "伯恩茅斯",
+    "name_en": "Bournemouth",
+    "abbr": "BOU"
+   },
+   "venue": "Vitality Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879106/manchester-city-afc-bournemouth"
+  },
+  {
+   "id": "401879095",
+   "date": "2027-04-17T14:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "384",
+    "name": "水晶宫",
+    "name_en": "C Palace",
+    "abbr": "CRY"
+   },
+   "venue": "Etihad Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879095/crystal-palace-manchester-city"
   }
  ],
  "recent": [
@@ -538,6 +880,7 @@
    }
   ],
   "year": 2026,
+  "source": "https://site.web.api.espn.com/apis/v2/sports/soccer/eng.1/standings?season=2026",
   "label": "2026-27"
  },
  "squad": [
@@ -940,50 +1283,68 @@
  ],
  "news": [
   {
-   "title": "Carabao Cup semifinal draw: When is it, how to watch?",
+   "title": "埃尔林·哈兰德打扮成圣诞老人，挖苦曼联的困境",
+   "title_en": "Erling Haaland takes dig at Man United struggles -- while dressed as Santa Claus",
+   "summary": "曼城前锋埃尔林·哈兰德装扮成圣诞老人，融入了节日气氛，并忍不住对曼联进行了厚颜无耻的挖苦。",
+   "link": "https://www.espn.com/soccer/story/_/id/50807896/erling-haaland-man-united-santa-claus-man-city",
+   "image": "https://a.espncdn.com/photo/2026/1217/r1761083_1296x729_16-9.jpg",
+   "published": "2026-12-17T10:25:34Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "评选足球界最丑的圣诞毛衣：阿森纳、利物浦、曼联等",
+   "title_en": "Rating soccer's ugliest Christmas sweaters: Arsenal, Liverpool, Man United, more",
+   "summary": "这是一年中最美好的时光！我们仔细研究了足球俱乐部为球迷在假期穿着的最时尚、最花哨的毛衣。",
+   "link": "https://www.espn.com/soccer/story/_/id/50622089/rating-ugly-christmas-sweaters-knitwear-2026",
+   "image": "https://a.espncdn.com/photo/2026/1201/r1753922_1296x729_16-9.jpg",
+   "published": "2026-12-17T13:19:44Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "卡拉宝杯半决赛抽签：什么时候进行，如何观看？",
    "title_en": "Carabao Cup semifinal draw: When is it, how to watch?",
-   "summary": "The 2026-27 Carabao Cup semifinal draw is right around the corner.",
+   "summary": "2026-27赛季卡拉宝杯半决赛抽签即将到来。",
    "link": "https://www.espn.com/soccer/story/_/id/50797142/2026-27-carabao-cup-semifinal-draw-schedule",
    "image": "https://a.espncdn.com/photo/2026/1216/r1760614_1296x729_16-9.jpg",
    "published": "2026-12-17T07:51:49Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   },
   {
-   "title": "Man City financial breaches timeline: When were club accused, charged, guilty?",
+   "title": "曼城财务违规时间表：俱乐部何时被指控、指控、有罪？",
    "title_en": "Man City financial breaches timeline: When were club accused, charged, guilty?",
-   "summary": "ESPN breaks down the full timeline -- and how it got to this  of how Manchester City came to be found guilty.",
+   "summary": "ESPN 详细分析了整个时间线，以及曼城是如何被判有罪的。",
    "link": "https://www.espn.com/soccer/story/_/id/50713707/man-city-premier-league-line",
    "image": "https://a.espncdn.com/photo/2026/0930/r1723813_1296x729_16-9.jpg",
    "published": "2026-12-17T07:32:33Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   },
   {
-   "title": "Enzo Maresca: Rayan Aït-Nouri may seek January exit but hasn't asked to leave yet",
+   "title": "恩佐·马雷斯卡：拉扬·艾特·努里可能寻求一月退出，但尚未要求离开",
    "title_en": "Enzo Maresca: Rayan Aït-Nouri may seek January exit but hasn't asked to leave yet",
-   "summary": "Enzo Maresca has left the door open for Rayan Aït-Nouri to leave Manchester City in January, but said the full-back has not yet asked for a move away.",
+   "summary": "恩佐·马雷斯卡为拉扬·艾特·努里在一月份离开曼城敞开了大门，但他表示这名边后卫尚未要求离开。",
    "link": "https://www.espn.com/soccer/story/_/id/50796799/rayan-ait-nouri-man-city-exit",
    "image": "https://a.espncdn.com/photo/2026/1105/r1741753_1296x729_16-9.jpg",
    "published": "2026-12-16T09:22:41Z",
-   "source": "ESPN"
-  },
-  {
-   "title": "Onuoha hits back at Evra claim, denies QPR threw game that handed City 2012 title",
-   "title_en": "Onuoha hits back at Evra claim, denies QPR threw game that handed City 2012 title",
-   "summary": "Nedum Onuoha hit back at claims by Patrice Evra that QPR threw the game that handed City the Premier League title on the final day of the 2011-12 season.",
-   "link": "https://www.espn.com/soccer/story/_/id/50796556/man-city-man-united-nedum-onuoha-patrice-evra",
-   "image": "https://a.espncdn.com/photo/2026/1216/r1760608_1296x729_16-9.jpg",
-   "published": "2026-12-16T19:18:05Z",
-   "source": "ESPN"
-  },
-  {
-   "title": "Enzo Maresca sends message to Rayan Cherki after starring role in Man City rout",
-   "title_en": "Enzo Maresca sends message to Rayan Cherki after starring role in Man City rout",
-   "summary": "Manchester City manager Enzo Maresca said he wants to see more of the Rayan Cherki who inspired his side to a 5-0 rout of Bradford in the Carabao Cup.",
-   "link": "https://www.espn.com/soccer/story/_/id/50793269/man-city-enzo-maresca-rayan-cherki-bradford-carabao-cup",
-   "image": "https://a.espncdn.com/photo/2026/1215/r1760520_1296x729_16-9.jpg",
-   "published": "2026-12-15T23:55:14Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   }
  ],
+ "sources": {
+  "schedule": [
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/382/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/382/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/382/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/382/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/teams/382/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/teams/382/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/teams/382/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/teams/382/schedule?fixture=true"
+  ],
+  "standings": "https://site.web.api.espn.com/apis/v2/sports/soccer/eng.1/standings?season=2026"
+ },
  "errors": []
 }

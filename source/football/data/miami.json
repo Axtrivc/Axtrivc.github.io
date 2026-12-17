@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-17T16:30:55+08:00",
+ "updated": "2026-12-18T00:40:27+08:00",
  "slug": "miami",
  "id": "20232",
  "name": "迈阿密国际",
@@ -127,6 +127,297 @@
    },
    "venue": "",
    "link": "https://www.espn.com/soccer/match/_/gameId/401932498/red-bull-new-york-inter-miami-cf"
+  }
+ ],
+ "calendar": [
+  {
+   "id": "401932555",
+   "date": "2027-02-20T01:00Z",
+   "comp": "usa.1",
+   "comp_zh": "美职联",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "18267",
+    "name": "辛辛那提",
+    "name_en": "Cincinnati",
+    "abbr": "CIN"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401932555/fc-cincinnati-inter-miami-cf"
+  },
+  {
+   "id": "401932532",
+   "date": "2027-02-27T23:00Z",
+   "comp": "usa.1",
+   "comp_zh": "美职联",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "18418",
+    "name": "亚特兰大联",
+    "name_en": "Atlanta",
+    "abbr": "ATL"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401932532/inter-miami-cf-atlanta-united-fc"
+  },
+  {
+   "id": "401932525",
+   "date": "2027-03-04T00:00Z",
+   "comp": "usa.1",
+   "comp_zh": "美职联",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "17606",
+    "name": "纽约城",
+    "name_en": "NYCFC",
+    "abbr": "NYC"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401932525/inter-miami-cf-new-york-city-fc"
+  },
+  {
+   "id": "401932513",
+   "date": "2027-03-06T23:00Z",
+   "comp": "usa.1",
+   "comp_zh": "美职联",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "18986",
+    "name": "纳什维尔",
+    "name_en": "Nashville",
+    "abbr": "NSH"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401932513/nashville-sc-inter-miami-cf"
+  },
+  {
+   "id": "401932498",
+   "date": "2027-03-14T00:00Z",
+   "comp": "usa.1",
+   "comp_zh": "美职联",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "190",
+    "name": "纽约红牛",
+    "name_en": "Red Bull NY",
+    "abbr": "RBNY"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401932498/red-bull-new-york-inter-miami-cf"
+  },
+  {
+   "id": "401932484",
+   "date": "2027-03-20T19:00Z",
+   "comp": "usa.1",
+   "comp_zh": "美职联",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "182",
+    "name": "芝加哥火焰",
+    "name_en": "Chicago",
+    "abbr": "CHI"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401932484/inter-miami-cf-chicago-fire-fc"
+  },
+  {
+   "id": "401932469",
+   "date": "2027-03-27T21:00Z",
+   "comp": "usa.1",
+   "comp_zh": "美职联",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "189",
+    "name": "新英格兰革命",
+    "name_en": "New England",
+    "abbr": "NE"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401932469/inter-miami-cf-new-england-revolution"
+  },
+  {
+   "id": "401932456",
+   "date": "2027-04-01T00:00Z",
+   "comp": "usa.1",
+   "comp_zh": "美职联",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "193",
+    "name": "华盛顿联",
+    "name_en": "D.C. United",
+    "abbr": "DC"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401932456/dc-united-inter-miami-cf"
+  },
+  {
+   "id": "401932423",
+   "date": "2027-04-10T23:00Z",
+   "comp": "usa.1",
+   "comp_zh": "美职联",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "21300",
+    "name": "夏洛特",
+    "name_en": "Charlotte",
+    "abbr": "CLT"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401932423/charlotte-fc-inter-miami-cf"
+  },
+  {
+   "id": "401932414",
+   "date": "2027-04-17T21:00Z",
+   "comp": "usa.1",
+   "comp_zh": "美职联",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "12011",
+    "name": "奥兰多城",
+    "name_en": "Orlando",
+    "abbr": "ORL"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401932414/inter-miami-cf-orlando-city-sc"
+  },
+  {
+   "id": "401932401",
+   "date": "2027-04-21T23:00Z",
+   "comp": "usa.1",
+   "comp_zh": "美职联",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "183",
+    "name": "哥伦布机员",
+    "name_en": "Columbus",
+    "abbr": "CLB"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401932401/inter-miami-cf-columbus-crew"
+  },
+  {
+   "id": "401932385",
+   "date": "2027-04-24T23:00Z",
+   "comp": "usa.1",
+   "comp_zh": "美职联",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "10739",
+    "name": "费城联合",
+    "name_en": "Philadelphia",
+    "abbr": "PHI"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401932385/philadelphia-union-inter-miami-cf"
+  },
+  {
+   "id": "401932368",
+   "date": "2027-05-02T00:00Z",
+   "comp": "usa.1",
+   "comp_zh": "美职联",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "9720",
+    "name": "蒙特利尔",
+    "name_en": "CF Montréal",
+    "abbr": "MTL"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401932368/cf-montreal-inter-miami-cf"
+  },
+  {
+   "id": "401932354",
+   "date": "2027-05-08T21:00Z",
+   "comp": "usa.1",
+   "comp_zh": "美职联",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "7318",
+    "name": "多伦多FC",
+    "name_en": "Toronto",
+    "abbr": "TOR"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401932354/inter-miami-cf-toronto-fc"
+  },
+  {
+   "id": "401941611",
+   "date": "2027-08-04T18:00Z",
+   "comp": "concacaf.leagues.cup",
+   "comp_zh": "联赛杯",
+   "round": "联赛阶段",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "10125",
+    "name": "Tijuana",
+    "name_en": "Tijuana",
+    "abbr": "TIJ"
+   },
+   "venue": "Nu Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401941611/tijuana-inter-miami-cf"
+  },
+  {
+   "id": "401941649",
+   "date": "2027-08-07T18:00Z",
+   "comp": "concacaf.leagues.cup",
+   "comp_zh": "联赛杯",
+   "round": "联赛阶段",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "223",
+    "name": "Toluca",
+    "name_en": "Toluca",
+    "abbr": "TOL"
+   },
+   "venue": "Nu Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401941649/toluca-inter-miami-cf"
+  },
+  {
+   "id": "401941635",
+   "date": "2027-08-11T18:00Z",
+   "comp": "concacaf.leagues.cup",
+   "comp_zh": "联赛杯",
+   "round": "联赛阶段",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "17851",
+    "name": "Juárez",
+    "name_en": "Juárez",
+    "abbr": "JUA"
+   },
+   "venue": "Nu Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401941635/fc-juarez-inter-miami-cf"
   }
  ],
  "recent": [
@@ -463,6 +754,7 @@
    }
   ],
   "year": 2026,
+  "source": "https://site.web.api.espn.com/apis/v2/sports/soccer/usa.1/standings?season=2026",
   "label": "2026"
  },
  "squad": [
@@ -610,6 +902,19 @@
    "injured": false
   },
   {
+   "id": "199032",
+   "name": "Santiago Morales",
+   "short": "S. Morales",
+   "jersey": "20",
+   "pos": "D",
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "yellow": 1,
+   "red": 1,
+   "injured": false
+  },
+  {
    "id": "401415",
    "name": "Daniel Sumalla",
    "short": "D. Sumalla",
@@ -750,19 +1055,6 @@
    "assists": 0,
    "yellow": 0,
    "red": 0,
-   "injured": false
-  },
-  {
-   "id": "199032",
-   "name": "Santiago Morales",
-   "short": "S. Morales",
-   "jersey": "20",
-   "pos": "M",
-   "apps": 3,
-   "goals": 0,
-   "assists": 0,
-   "yellow": 1,
-   "red": 1,
    "injured": false
   },
   {
@@ -949,7 +1241,8 @@
    "link": "https://www.espn.com/soccer/story/_/id/50789675/lionel-messi-mls-mvp",
    "image": "https://a.espncdn.com/photo/2026/1215/r1760331_1296x729_16-9.jpg",
    "published": "2026-12-15T16:29:21Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": true
   },
   {
    "title": "Messi sends 'big hug and thank you' after winning record 3rd straight MVP award",
@@ -958,7 +1251,8 @@
    "link": "https://www.espn.com/soccer/story/_/id/50783420/inter-miami-lionel-messi-mls-mvp",
    "image": "https://a.espncdn.com/photo/2026/1019/r1733003_1296x729_16-9.jpg",
    "published": "2026-12-15T16:53:18Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": true
   },
   {
    "title": "Every eliminated MLS team: What worked and what didn't in 2026, what needs improving in 2027?",
@@ -967,7 +1261,8 @@
    "link": "https://www.espn.com/soccer/story/_/id/50388883/every-eliminated-mls-team-worked-didnt-2026-needs-improving-2027",
    "image": "https://a.espncdn.com/photo/2026/1207/r1756895_2_1296x729_16-9.jpg",
    "published": "2026-12-13T12:39:44Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": true
   },
   {
    "title": "Inter Miami still in negotiations with Luis Suárez over new deal for 2027",
@@ -976,7 +1271,8 @@
    "link": "https://www.espn.com/soccer/story/_/id/50746442/inter-miami-negotiations-luis-suarez-new-contract",
    "image": "https://a.espncdn.com/photo/2025/0624/r1510550_1296x729_16-9.jpg",
    "published": "2026-12-11T01:03:50Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": true
   },
   {
    "title": "Messi meets Harry Potter, makes surprise appearance in new HBO series trailer",
@@ -985,8 +1281,20 @@
    "link": "https://www.espn.com/soccer/story/_/id/50732137/messi-harry-potter-hbo-new-series-inter-miami",
    "image": "https://a.espncdn.com/photo/2026/1209/r1757706_1296x729_16-9.jpg",
    "published": "2026-12-09T16:17:29Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": true
   }
  ],
+ "sources": {
+  "schedule": [
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/20232/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/20232/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/concacaf.champions/teams/20232/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/concacaf.champions/teams/20232/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/concacaf.leagues.cup/teams/20232/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/concacaf.leagues.cup/teams/20232/schedule?fixture=true"
+  ],
+  "standings": "https://site.web.api.espn.com/apis/v2/sports/soccer/usa.1/standings?season=2026"
+ },
  "errors": []
 }

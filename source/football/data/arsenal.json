@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-17T16:30:55+08:00",
+ "updated": "2026-12-18T00:40:27+08:00",
  "slug": "arsenal",
  "id": "359",
  "name": "阿森纳",
@@ -127,6 +127,348 @@
    },
    "venue": "Emirates Stadium",
    "link": "https://www.espn.com/soccer/match/_/gameId/401879177/brentford-arsenal"
+  }
+ ],
+ "calendar": [
+  {
+   "id": "401879204",
+   "date": "2026-12-20T16:30Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "360",
+    "name": "曼联",
+    "name_en": "Man Utd",
+    "abbr": "MAN"
+   },
+   "venue": "Emirates Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879204/manchester-united-arsenal"
+  },
+  {
+   "id": "401878735",
+   "date": "2026-12-27T19:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "384",
+    "name": "水晶宫",
+    "name_en": "C Palace",
+    "abbr": "CRY"
+   },
+   "venue": "Selhurst Park",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878735/arsenal-crystal-palace"
+  },
+  {
+   "id": "401879191",
+   "date": "2026-12-30T19:30Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "370",
+    "name": "富勒姆",
+    "name_en": "Fulham",
+    "abbr": "FUL"
+   },
+   "venue": "Craven Cottage",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879191/arsenal-fulham"
+  },
+  {
+   "id": "401879185",
+   "date": "2027-01-02T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "373",
+    "name": "伊普斯维奇",
+    "name_en": "Ipswich",
+    "abbr": "IPS"
+   },
+   "venue": "Emirates Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879185/ipswich-town-arsenal"
+  },
+  {
+   "id": "401879177",
+   "date": "2027-01-05T19:30Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "337",
+    "name": "布伦特福德",
+    "name_en": "Brentford",
+    "abbr": "BRE"
+   },
+   "venue": "Emirates Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879177/brentford-arsenal"
+  },
+  {
+   "id": "401939126",
+   "date": "2027-01-08T19:45Z",
+   "comp": "eng.fa",
+   "comp_zh": "足总杯",
+   "round": "第三轮",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "387",
+    "name": "Bradford",
+    "name_en": "Bradford",
+    "abbr": "BRA"
+   },
+   "venue": "Valley Parade",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401939126/arsenal-bradford-city"
+  },
+  {
+   "id": "401878723",
+   "date": "2027-01-16T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "306",
+    "name": "赫尔城",
+    "name_en": "Hull",
+    "abbr": "HUL"
+   },
+   "venue": "The MKM Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878723/arsenal-hull-city"
+  },
+  {
+   "id": "401915275",
+   "date": "2027-01-20T20:00Z",
+   "comp": "uefa.champions",
+   "comp_zh": "欧冠",
+   "round": "联赛阶段",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "244",
+    "name": "皇家贝蒂斯",
+    "name_en": "Betis",
+    "abbr": "BET"
+   },
+   "venue": "Estadio La Cartuja",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401915275/arsenal-real-betis"
+  },
+  {
+   "id": "401878720",
+   "date": "2027-01-23T17:30Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "361",
+    "name": "纽卡斯尔",
+    "name_en": "Newcastle",
+    "abbr": "NEW"
+   },
+   "venue": "Emirates Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878720/newcastle-united-arsenal"
+  },
+  {
+   "id": "401915346",
+   "date": "2027-01-27T20:00Z",
+   "comp": "uefa.champions",
+   "comp_zh": "欧冠",
+   "round": "联赛阶段",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "21922",
+    "name": "萨巴赫",
+    "name_en": "Sabah",
+    "abbr": "SAB"
+   },
+   "venue": "Emirates Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401915346/sabah-fk-arsenal"
+  },
+  {
+   "id": "401879154",
+   "date": "2027-01-31T16:30Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "382",
+    "name": "曼城",
+    "name_en": "Man City",
+    "abbr": "MNC"
+   },
+   "venue": "Etihad Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879154/arsenal-manchester-city"
+  },
+  {
+   "id": "401878712",
+   "date": "2027-02-06T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "364",
+    "name": "利物浦",
+    "name_en": "Liverpool",
+    "abbr": "LIV"
+   },
+   "venue": "Emirates Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878712/liverpool-arsenal"
+  },
+  {
+   "id": "401878706",
+   "date": "2027-02-10T20:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "373",
+    "name": "伊普斯维奇",
+    "name_en": "Ipswich",
+    "abbr": "IPS"
+   },
+   "venue": "Portman Road",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878706/arsenal-ipswich-town"
+  },
+  {
+   "id": "401878705",
+   "date": "2027-02-20T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "370",
+    "name": "富勒姆",
+    "name_en": "Fulham",
+    "abbr": "FUL"
+   },
+   "venue": "Emirates Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878705/fulham-arsenal"
+  },
+  {
+   "id": "401878697",
+   "date": "2027-02-27T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "360",
+    "name": "曼联",
+    "name_en": "Man Utd",
+    "abbr": "MAN"
+   },
+   "venue": "Old Trafford",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878697/arsenal-manchester-united"
+  },
+  {
+   "id": "401878696",
+   "date": "2027-03-03T20:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "384",
+    "name": "水晶宫",
+    "name_en": "C Palace",
+    "abbr": "CRY"
+   },
+   "venue": "Emirates Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878696/crystal-palace-arsenal"
+  },
+  {
+   "id": "401878693",
+   "date": "2027-03-13T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "363",
+    "name": "切尔西",
+    "name_en": "Chelsea",
+    "abbr": "CHE"
+   },
+   "venue": "Stamford Bridge",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878693/arsenal-chelsea"
+  },
+  {
+   "id": "401879115",
+   "date": "2027-03-20T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "366",
+    "name": "桑德兰",
+    "name_en": "Sunderland",
+    "abbr": "SUN"
+   },
+   "venue": "Emirates Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879115/sunderland-arsenal"
+  },
+  {
+   "id": "401879103",
+   "date": "2027-04-10T14:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "388",
+    "name": "考文垂",
+    "name_en": "Coventry",
+    "abbr": "COV"
+   },
+   "venue": "Coventry Building Society Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879103/arsenal-coventry-city"
+  },
+  {
+   "id": "401878686",
+   "date": "2027-04-17T14:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "362",
+    "name": "阿斯顿维拉",
+    "name_en": "Aston Villa",
+    "abbr": "AVL"
+   },
+   "venue": "Emirates Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878686/aston-villa-arsenal"
   }
  ],
  "recent": [
@@ -538,6 +880,7 @@
    }
   ],
   "year": 2026,
+  "source": "https://site.web.api.espn.com/apis/v2/sports/soccer/eng.1/standings?season=2026",
   "label": "2026-27"
  },
  "squad": [
@@ -1005,50 +1348,68 @@
  ],
  "news": [
   {
-   "title": "Jurriën Timber signs new Arsenal contract through to 2031",
+   "title": "Viktor Gyökeres 被评为瑞典 2026 年最佳球员并荣获金球奖",
+   "title_en": "Viktor Gyökeres named Sweden's best player of 2026, wins Golden Ball",
+   "summary": "阿森纳队的维克托·杰克雷斯荣获瑞典 2026 年金球奖，该奖项授予该国年度最佳球员。",
+   "link": "https://www.espn.com/soccer/story/_/id/50808160/viktor-gyokeres-sweden-arsenal-golden-ball-2026",
+   "image": "https://a.espncdn.com/photo/2026/1217/r1761091_1296x729_16-9.jpg",
+   "published": "2026-12-17T10:58:19Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "马修斯·库尼亚：曼联“完全有能力”在酋长球场击败阿森纳",
+   "title_en": "Matheus Cunha: Man United 'completely capable' of beating Arsenal at Emirates",
+   "summary": "曼联前锋马修斯·库尼亚坚称毛里西奥·波切蒂诺的球队可以周日在酋长球场击败卫冕冠军和英超领头羊阿森纳。",
+   "link": "https://www.espn.com/soccer/story/_/id/50807815/man-united-arsenal-matheus-cunha-premier-league",
+   "image": "https://a.espncdn.com/photo/2026/1217/r1761080_1296x729_16-9.jpg",
+   "published": "2026-12-17T12:09:13Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "评选足球界最丑的圣诞毛衣：阿森纳、利物浦、曼联等",
+   "title_en": "Rating soccer's ugliest Christmas sweaters: Arsenal, Liverpool, Man United, more",
+   "summary": "这是一年中最美好的时光！我们仔细研究了足球俱乐部为球迷在假期穿着的最时尚、最花哨的毛衣。",
+   "link": "https://www.espn.com/soccer/story/_/id/50622089/rating-ugly-christmas-sweaters-knitwear-2026",
+   "image": "https://a.espncdn.com/photo/2026/1201/r1753922_1296x729_16-9.jpg",
+   "published": "2026-12-17T13:19:44Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "Jurriën Timber 与阿森纳续约至 2031 年",
    "title_en": "Jurriën Timber signs new Arsenal contract through to 2031",
-   "summary": "Arsenal defender Jurriën Timber has signed a new five-year contract with the Premier League champions.",
+   "summary": "阿森纳后卫尤里恩·廷伯与英超冠军球队签订了一份为期五年的新合同。",
    "link": "https://www.espn.com/soccer/story/_/id/50797212/jurrien-timber-arsenal-new-contract-arteta",
    "image": "https://a.espncdn.com/photo/2026/1216/r1760619_1296x729_16-9.jpg",
    "published": "2026-12-16T10:40:58Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   },
   {
-   "title": "Refs' chief: Officials who denied City penalty at Arsenal 'know they were wrong'",
+   "title": "裁判长：拒绝曼城对阵阿森纳点球的官员“知道他们错了”",
    "title_en": "Refs' chief: Officials who denied City penalty at Arsenal 'know they were wrong'",
-   "summary": "The Premier League's referees' chief Howard Webb said the officials who failed to award Manchester City a penalty against Arsenal \"know they were wrong.\"",
+   "summary": "英超裁判长霍华德·韦伯表示，曼城对阵阿森纳时未能判罚点球的裁判“知道他们错了”。",
    "link": "https://www.espn.com/soccer/story/_/id/50790432/arsenal-man-city-penalty-howard-webb-error-premier-league",
    "image": "https://a.espncdn.com/photo/2026/1215/r1760369_1296x729_16-9.jpg",
    "published": "2026-12-15T23:20:54Z",
-   "source": "ESPN"
-  },
-  {
-   "title": "Transfer rumors, news: Arsenal join Man United in race for USMNT's Freeman",
-   "title_en": "Transfer rumors, news: Arsenal join Man United in race for USMNT's Freeman",
-   "summary": "Arsenal are keeping close tabs on U.S. international Alex Freeman. Transfer Talk has the latest.",
-   "link": "https://www.espn.com/soccer/story/_/id/50787460/transfer-rumors-news-bayern-arsenal-havertz-kane",
-   "image": "https://a.espncdn.com/photo/2026/1215/r1760474_1296x729_16-9.jpg",
-   "published": "2026-12-15T21:45:22Z",
-   "source": "ESPN"
-  },
-  {
-   "title": "Keller: USMNT's Adams needs to forget about his performance vs. Arsenal",
-   "title_en": "Keller: USMNT's Adams needs to forget about his performance vs. Arsenal",
-   "summary": "ESPN's Kasey Keller reacts to Tyler Adams' performance for Bournemouth against Arsenal in the Premier League",
-   "link": "https://www.espn.com/video/clip/_/id/50787634/usmnt-adams-needs-forget-performance-vs-arsenal",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1215/dm_261215_COM_SOC_Analysis_Keller3A_USMNTE28099s_Adams_needs_to_forget_about_his_performance_vs_Arsenal_GLOBAL_20/dm_261215_COM_SOC_Analysis_Keller3A_USMNTE28099s_Adams_needs_to_forget_about_his_performance_vs_Arsenal_GLOBAL_20.jpg",
-   "published": "2026-12-15T09:21:31Z",
-   "source": "ESPN"
-  },
-  {
-   "title": "Martin Ødegaard: Arsenal 'needed' big win after recent disappointing run",
-   "title_en": "Martin Ødegaard: Arsenal 'needed' big win after recent disappointing run",
-   "summary": "Martin Ødegaard said Arsenal needed their second-half display in Sunday's 4-1 win over Bournemouth to blow away the dust of their recent poor run.",
-   "link": "https://www.espn.com/soccer/story/_/id/50779573/arsenal-martin-odegaard-premier-league-title-race",
-   "image": "https://a.espncdn.com/photo/2026/1214/r1759886_1296x729_16-9.jpg",
-   "published": "2026-12-14T13:55:54Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   }
  ],
+ "sources": {
+  "schedule": [
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/359/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/359/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/359/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/359/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/teams/359/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/teams/359/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/teams/359/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/teams/359/schedule?fixture=true"
+  ],
+  "standings": "https://site.web.api.espn.com/apis/v2/sports/soccer/eng.1/standings?season=2026"
+ },
  "errors": []
 }

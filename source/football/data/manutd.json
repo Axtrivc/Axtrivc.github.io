@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-17T16:30:55+08:00",
+ "updated": "2026-12-18T00:40:27+08:00",
  "slug": "manutd",
  "id": "360",
  "name": "曼联",
@@ -127,6 +127,348 @@
    },
    "venue": "Old Trafford",
    "link": "https://www.espn.com/soccer/match/_/gameId/401879170/newcastle-united-manchester-united"
+  }
+ ],
+ "calendar": [
+  {
+   "id": "401879204",
+   "date": "2026-12-20T16:30Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "359",
+    "name": "阿森纳",
+    "name_en": "Arsenal",
+    "abbr": "ARS"
+   },
+   "venue": "Emirates Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879204/manchester-united-arsenal"
+  },
+  {
+   "id": "401879195",
+   "date": "2026-12-27T16:30Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "393",
+    "name": "诺丁汉森林",
+    "name_en": "Nottm Forest",
+    "abbr": "NFO"
+   },
+   "venue": "Old Trafford",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879195/nottingham-forest-manchester-united"
+  },
+  {
+   "id": "401879188",
+   "date": "2026-12-30T19:30Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "366",
+    "name": "桑德兰",
+    "name_en": "Sunderland",
+    "abbr": "SUN"
+   },
+   "venue": "Old Trafford",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879188/sunderland-manchester-united"
+  },
+  {
+   "id": "401878728",
+   "date": "2027-01-02T12:30Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "331",
+    "name": "布莱顿",
+    "name_en": "Brighton",
+    "abbr": "BHA"
+   },
+   "venue": "American Express Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878728/manchester-united-brighton-hove-albion"
+  },
+  {
+   "id": "401879170",
+   "date": "2027-01-07T20:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "361",
+    "name": "纽卡斯尔",
+    "name_en": "Newcastle",
+    "abbr": "NEW"
+   },
+   "venue": "Old Trafford",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879170/newcastle-united-manchester-united"
+  },
+  {
+   "id": "401938986",
+   "date": "2027-01-10T16:30Z",
+   "comp": "eng.fa",
+   "comp_zh": "足总杯",
+   "round": "第三轮",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "363",
+    "name": "切尔西",
+    "name_en": "Chelsea",
+    "abbr": "CHE"
+   },
+   "venue": "Stamford Bridge",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401938986/manchester-united-chelsea"
+  },
+  {
+   "id": "401878725",
+   "date": "2027-01-16T17:30Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "362",
+    "name": "阿斯顿维拉",
+    "name_en": "Aston Villa",
+    "abbr": "AVL"
+   },
+   "venue": "Villa Park",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878725/manchester-united-aston-villa"
+  },
+  {
+   "id": "401878718",
+   "date": "2027-01-24T16:30Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "364",
+    "name": "利物浦",
+    "name_en": "Liverpool",
+    "abbr": "LIV"
+   },
+   "venue": "Old Trafford",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878718/liverpool-manchester-united"
+  },
+  {
+   "id": "401878715",
+   "date": "2027-02-01T20:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "337",
+    "name": "布伦特福德",
+    "name_en": "Brentford",
+    "abbr": "BRE"
+   },
+   "venue": "Gtech Community Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878715/manchester-united-brentford"
+  },
+  {
+   "id": "401879148",
+   "date": "2027-02-06T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "363",
+    "name": "切尔西",
+    "name_en": "Chelsea",
+    "abbr": "CHE"
+   },
+   "venue": "Old Trafford",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879148/chelsea-manchester-united"
+  },
+  {
+   "id": "401879142",
+   "date": "2027-02-10T20:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "331",
+    "name": "布莱顿",
+    "name_en": "Brighton",
+    "abbr": "BHA"
+   },
+   "venue": "Old Trafford",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879142/brighton-hove-albion-manchester-united"
+  },
+  {
+   "id": "401879134",
+   "date": "2027-02-20T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "393",
+    "name": "诺丁汉森林",
+    "name_en": "Nottm Forest",
+    "abbr": "NFO"
+   },
+   "venue": "The City Ground",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879134/manchester-united-nottingham-forest"
+  },
+  {
+   "id": "401878697",
+   "date": "2027-02-27T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "359",
+    "name": "阿森纳",
+    "name_en": "Arsenal",
+    "abbr": "ARS"
+   },
+   "venue": "Old Trafford",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878697/arsenal-manchester-united"
+  },
+  {
+   "id": "401879122",
+   "date": "2027-03-03T20:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "366",
+    "name": "桑德兰",
+    "name_en": "Sunderland",
+    "abbr": "SUN"
+   },
+   "venue": "Stadium of Light",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879122/manchester-united-sunderland"
+  },
+  {
+   "id": "401879118",
+   "date": "2027-03-13T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "368",
+    "name": "埃弗顿",
+    "name_en": "Everton",
+    "abbr": "EVE"
+   },
+   "venue": "Old Trafford",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879118/everton-manchester-united"
+  },
+  {
+   "id": "401879108",
+   "date": "2027-03-20T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "382",
+    "name": "曼城",
+    "name_en": "Man City",
+    "abbr": "MNC"
+   },
+   "venue": "Etihad Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879108/manchester-united-manchester-city"
+  },
+  {
+   "id": "401879100",
+   "date": "2027-04-10T14:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "306",
+    "name": "赫尔城",
+    "name_en": "Hull",
+    "abbr": "HUL"
+   },
+   "venue": "Old Trafford",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879100/hull-city-manchester-united"
+  },
+  {
+   "id": "401879096",
+   "date": "2027-04-17T14:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "373",
+    "name": "伊普斯维奇",
+    "name_en": "Ipswich",
+    "abbr": "IPS"
+   },
+   "venue": "Portman Road",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879096/manchester-united-ipswich-town"
+  },
+  {
+   "id": "401879091",
+   "date": "2027-04-24T14:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "384",
+    "name": "水晶宫",
+    "name_en": "C Palace",
+    "abbr": "CRY"
+   },
+   "venue": "Old Trafford",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879091/crystal-palace-manchester-united"
+  },
+  {
+   "id": "401878675",
+   "date": "2027-05-01T14:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "388",
+    "name": "考文垂",
+    "name_en": "Coventry",
+    "abbr": "COV"
+   },
+   "venue": "Coventry Building Society Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401878675/manchester-united-coventry-city"
   }
  ],
  "recent": [
@@ -538,6 +880,7 @@
    }
   ],
   "year": 2026,
+  "source": "https://site.web.api.espn.com/apis/v2/sports/soccer/eng.1/standings?season=2026",
   "label": "2026-27"
  },
  "squad": [
@@ -1031,50 +1374,66 @@
  ],
  "news": [
   {
-   "title": "Barcelona's Balde on links to a Premier League move: 'Whatever happens, happens'",
-   "title_en": "Barcelona's Balde on links to a Premier League move: 'Whatever happens, happens'",
-   "summary": "Barcelona defender Alejandro Balde has said \"whatever happens, happens\" amid links with a January move to the Premier League.",
-   "link": "https://www.espn.com/soccer/story/_/id/50798237/barcelona-alejandro-balde-transfer-rumours-news",
-   "image": "https://a.espncdn.com/photo/2026/1216/r1760669_1296x729_16-9.jpg",
-   "published": "2026-12-16T13:47:32Z",
-   "source": "ESPN"
+   "title": "保罗·斯科尔斯支持韦恩·鲁尼抨击表现不佳的曼联球员",
+   "title_en": "Paul Scholes backs Wayne Rooney on blasting underperforming Man United players",
+   "summary": "保罗·斯科尔斯表示，曼联的几名球员“已经远远超过了自己的最佳状态”，但他相信毛里西奥·波切蒂诺的压力之下的球队将有足够的能力避免英超联赛降级。",
+   "link": "https://www.espn.com/soccer/story/_/id/50809148/paul-scholes-rooney-man-united-fernandes-shaw-rashford",
+   "image": "https://a.espncdn.com/photo/2026/1217/r1761159_1296x729_16-9.jpg",
+   "published": "2026-12-17T14:44:55Z",
+   "source": "ESPN",
+   "english": false
   },
   {
-   "title": "Onuoha hits back at Evra claim, denies QPR threw game that handed City 2012 title",
-   "title_en": "Onuoha hits back at Evra claim, denies QPR threw game that handed City 2012 title",
-   "summary": "Nedum Onuoha hit back at claims by Patrice Evra that QPR threw the game that handed City the Premier League title on the final day of the 2011-12 season.",
-   "link": "https://www.espn.com/soccer/story/_/id/50796556/man-city-man-united-nedum-onuoha-patrice-evra",
-   "image": "https://a.espncdn.com/photo/2026/1216/r1760608_1296x729_16-9.jpg",
-   "published": "2026-12-16T19:18:05Z",
-   "source": "ESPN"
+   "title": "杰梅因·迪福反思曼联失败的举动：“我希望它发生”",
+   "title_en": "Jermain Defoe reflects on failed Man United move: 'I wanted it to happen'",
+   "summary": "前托特纳姆热刺和西汉姆联前锋杰梅因·迪福透露，加盟曼联是他职业生涯中为数不多的想要实现但从未实现的事情之一。",
+   "link": "https://www.espn.com/soccer/story/_/id/50808567/jermain-defoe-man-united-west-ham-tottenham-england",
+   "image": "https://a.espncdn.com/photo/2026/1217/r1761097_4_1296x729_16-9.jpg",
+   "published": "2026-12-17T13:01:22Z",
+   "source": "ESPN",
+   "english": false
   },
   {
-   "title": "How bad are Man United? The damning stats after Crystal Palace defeat",
-   "title_en": "How bad are Man United? The damning stats after Crystal Palace defeat",
-   "summary": "The damning stats after Manchester United's defeat at Crystal Palace.",
-   "link": "https://www.espn.com/soccer/story/_/id/50772793/man-united-stats-crystal-palace-premier-league",
-   "image": "https://a.espncdn.com/photo/2026/1213/r1759653_594x334_16-9.jpg",
-   "published": "2026-12-16T07:19:23Z",
-   "source": "ESPN"
+   "title": "转会传闻、新闻：曼联关注多特蒙德后卫尼科·施洛特贝克",
+   "title_en": "Transfer rumors, news: Man United eye Dortmund defender Nico Schlotterbeck",
+   "summary": "多特蒙德队中后卫尼科·施洛特贝克受到了曼联的关注。 Transfer Talk 有最新的。",
+   "link": "https://www.espn.com/soccer/story/_/id/50807551/transfer-rumors-news-man-united-schlotterbeck-dortmund",
+   "image": "https://a.espncdn.com/photo/2026/0613/r1672541_1296x729_16-9.jpg",
+   "published": "2026-12-17T11:06:18Z",
+   "source": "ESPN",
+   "english": false
   },
   {
-   "title": "Transfer rumors, news: Arsenal join Man United in race for USMNT's Freeman",
-   "title_en": "Transfer rumors, news: Arsenal join Man United in race for USMNT's Freeman",
-   "summary": "Arsenal are keeping close tabs on U.S. international Alex Freeman. Transfer Talk has the latest.",
-   "link": "https://www.espn.com/soccer/story/_/id/50787460/transfer-rumors-news-bayern-arsenal-havertz-kane",
-   "image": "https://a.espncdn.com/photo/2026/1215/r1760474_1296x729_16-9.jpg",
-   "published": "2026-12-15T21:45:22Z",
-   "source": "ESPN"
+   "title": "马修斯·库尼亚：曼联“完全有能力”在酋长球场击败阿森纳",
+   "title_en": "Matheus Cunha: Man United 'completely capable' of beating Arsenal at Emirates",
+   "summary": "曼联前锋马修斯·库尼亚坚称毛里西奥·波切蒂诺的球队可以周日在酋长球场击败卫冕冠军和英超领头羊阿森纳。",
+   "link": "https://www.espn.com/soccer/story/_/id/50807815/man-united-arsenal-matheus-cunha-premier-league",
+   "image": "https://a.espncdn.com/photo/2026/1217/r1761080_1296x729_16-9.jpg",
+   "published": "2026-12-17T12:09:13Z",
+   "source": "ESPN",
+   "english": false
   },
   {
-   "title": "What next for the Glazers at Man United? Will they sell amid relegation battle or wait until February?",
-   "title_en": "What next for the Glazers at Man United? Will they sell amid relegation battle or wait until February?",
-   "summary": "Would the Glazer family sell Manchester United amid their battle against Premier League relegation? And why is Feb. 20 such an important date?",
-   "link": "https://www.espn.com/soccer/story/_/id/50788899/glazers-manchester-united-ratcliffe-sell-relegation",
-   "image": "https://a.espncdn.com/photo/2026/1215/r1760301_1296x729_16-9.jpg",
-   "published": "2026-12-15T15:44:02Z",
-   "source": "ESPN"
+   "title": "评选足球界最丑的圣诞毛衣：阿森纳、利物浦、曼联等",
+   "title_en": "Rating soccer's ugliest Christmas sweaters: Arsenal, Liverpool, Man United, more",
+   "summary": "这是一年中最美好的时光！我们仔细研究了足球俱乐部为球迷在假期穿着的最时尚、最花哨的毛衣。",
+   "link": "https://www.espn.com/soccer/story/_/id/50622089/rating-ugly-christmas-sweaters-knitwear-2026",
+   "image": "https://a.espncdn.com/photo/2026/1201/r1753922_1296x729_16-9.jpg",
+   "published": "2026-12-17T13:19:44Z",
+   "source": "ESPN",
+   "english": false
   }
  ],
+ "sources": {
+  "schedule": [
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/360/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/360/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/teams/360/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/teams/360/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/teams/360/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/teams/360/schedule?fixture=true"
+  ],
+  "standings": "https://site.web.api.espn.com/apis/v2/sports/soccer/eng.1/standings?season=2026"
+ },
  "errors": []
 }

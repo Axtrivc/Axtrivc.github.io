@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-17T16:30:55+08:00",
+ "updated": "2026-12-18T00:40:27+08:00",
  "slug": "como",
  "id": "2572",
  "name": "科莫",
@@ -127,6 +127,348 @@
    },
    "venue": "Unipol Domus",
    "link": "https://www.espn.com/soccer/match/_/gameId/401874846/como-cagliari"
+  }
+ ],
+ "calendar": [
+  {
+   "id": "401875044",
+   "date": "2026-12-19T17:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "103",
+    "name": "AC米兰",
+    "name_en": "Milan",
+    "abbr": "MIL"
+   },
+   "venue": "San Siro",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401875044/como-ac-milan"
+  },
+  {
+   "id": "401874830",
+   "date": "2027-01-03T14:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "113",
+    "name": "莱切",
+    "name_en": "Lecce",
+    "abbr": "LEC"
+   },
+   "venue": "Giuseppe Sinigaglia",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401874830/lecce-como"
+  },
+  {
+   "id": "401874843",
+   "date": "2027-01-06T17:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "105",
+    "name": "亚特兰大",
+    "name_en": "Atalanta",
+    "abbr": "ATA"
+   },
+   "venue": "New Balance Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401874843/como-atalanta"
+  },
+  {
+   "id": "401874805",
+   "date": "2027-01-10T11:30Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "112",
+    "name": "拉齐奥",
+    "name_en": "Lazio",
+    "abbr": "LAZ"
+   },
+   "venue": "Giuseppe Sinigaglia",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401874805/lazio-como"
+  },
+  {
+   "id": "401874846",
+   "date": "2027-01-16T14:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "2925",
+    "name": "卡利亚里",
+    "name_en": "Cagliari",
+    "abbr": "CAG"
+   },
+   "venue": "Unipol Domus",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401874846/como-cagliari"
+  },
+  {
+   "id": "401874804",
+   "date": "2027-01-24T14:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "114",
+    "name": "那不勒斯",
+    "name_en": "Napoli",
+    "abbr": "NAP"
+   },
+   "venue": "Giuseppe Sinigaglia",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401874804/napoli-como"
+  },
+  {
+   "id": "401874806",
+   "date": "2027-01-31T20:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "3997",
+    "name": "萨索洛",
+    "name_en": "Sassuolo",
+    "abbr": "SAS"
+   },
+   "venue": "Mapei Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401874806/como-sassuolo"
+  },
+  {
+   "id": "401875037",
+   "date": "2027-02-07T20:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "4007",
+    "name": "蒙扎",
+    "name_en": "Monza",
+    "abbr": "MON"
+   },
+   "venue": "Giuseppe Sinigaglia",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401875037/monza-como"
+  },
+  {
+   "id": "401875116",
+   "date": "2027-02-14T20:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "107",
+    "name": "博洛尼亚",
+    "name_en": "Bologna",
+    "abbr": "BOL"
+   },
+   "venue": "Renato Dall'Ara",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401875116/como-bologna"
+  },
+  {
+   "id": "401875143",
+   "date": "2027-02-21T20:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "239",
+    "name": "都灵",
+    "name_en": "Torino",
+    "abbr": "TOR"
+   },
+   "venue": "Giuseppe Sinigaglia",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401875143/torino-como"
+  },
+  {
+   "id": "401875077",
+   "date": "2027-02-28T20:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "103",
+    "name": "AC米兰",
+    "name_en": "Milan",
+    "abbr": "MIL"
+   },
+   "venue": "Giuseppe Sinigaglia",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401875077/ac-milan-como"
+  },
+  {
+   "id": "401875026",
+   "date": "2027-03-07T20:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "113",
+    "name": "莱切",
+    "name_en": "Lecce",
+    "abbr": "LEC"
+   },
+   "venue": "Via Del Mare",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401875026/como-lecce"
+  },
+  {
+   "id": "401875039",
+   "date": "2027-03-14T18:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "118",
+    "name": "乌迪内斯",
+    "name_en": "Udinese",
+    "abbr": "UDI"
+   },
+   "venue": "Giuseppe Sinigaglia",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401875039/udinese-como"
+  },
+  {
+   "id": "401875083",
+   "date": "2027-03-21T18:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "111",
+    "name": "尤文图斯",
+    "name_en": "Juventus",
+    "abbr": "JUV"
+   },
+   "venue": "Allianz Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401875083/como-juventus"
+  },
+  {
+   "id": "401875065",
+   "date": "2027-04-04T18:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "109",
+    "name": "佛罗伦萨",
+    "name_en": "Fiorentina",
+    "abbr": "FIO"
+   },
+   "venue": "Giuseppe Sinigaglia",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401875065/fiorentina-como"
+  },
+  {
+   "id": "401875111",
+   "date": "2027-04-11T18:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "115",
+    "name": "帕尔马",
+    "name_en": "Parma",
+    "abbr": "PAR"
+   },
+   "venue": "Ennio Tardini",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401875111/como-parma"
+  },
+  {
+   "id": "401875098",
+   "date": "2027-04-18T18:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "4057",
+    "name": "弗罗西诺内",
+    "name_en": "Frosinone",
+    "abbr": "FRO"
+   },
+   "venue": "Giuseppe Sinigaglia",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401875098/frosinone-como"
+  },
+  {
+   "id": "401874873",
+   "date": "2027-04-25T18:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "112",
+    "name": "拉齐奥",
+    "name_en": "Lazio",
+    "abbr": "LAZ"
+   },
+   "venue": "Olimpico",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401874873/como-lazio"
+  },
+  {
+   "id": "401875128",
+   "date": "2027-05-02T18:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "110",
+    "name": "国际米兰",
+    "name_en": "Inter Milan",
+    "abbr": "INT"
+   },
+   "venue": "Giuseppe Sinigaglia",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401875128/internazionale-como"
+  },
+  {
+   "id": "401875138",
+   "date": "2027-05-09T18:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "17530",
+    "name": "威尼斯",
+    "name_en": "Venezia",
+    "abbr": "VEN"
+   },
+   "venue": "Stadio Pier Luigi Penzo",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401875138/como-venezia"
   }
  ],
  "recent": [
@@ -538,6 +880,7 @@
    }
   ],
   "year": 2026,
+  "source": "https://site.web.api.espn.com/apis/v2/sports/soccer/ita.1/standings?season=2026",
   "label": "2026-27"
  },
  "squad": [
@@ -1031,50 +1374,64 @@
  ],
  "news": [
   {
-   "title": "Como president: Nico Paz's future depends on Real Madrid",
+   "title": "科莫主席：尼科·帕斯的未来取决于皇马",
    "title_en": "Como president: Nico Paz's future depends on Real Madrid",
-   "summary": "Como president Mirwan Suwarso has addressed Nico Paz's future, as he said the playmaker's next move will ultimately depend on Real Madrid.",
+   "summary": "科莫主席米尔万·苏瓦索谈到了尼科·帕斯的未来，他表示这位组织核心的下一步行动最终将取决于皇家马德里。",
    "link": "https://www.espn.com/soccer/story/_/id/50797663/nico-paz-como-real-madrid-argentina-transfer-news",
    "image": "https://a.espncdn.com/photo/2026/1216/r1760620_1296x729_16-9.jpg",
    "published": "2026-12-16T11:23:29Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   },
   {
-   "title": "Transfer rumors, news: Chelsea eye Como's Ramón to strengthen back line",
+   "title": "转会传闻、新闻：切尔西关注科莫的拉蒙以加强后防线",
    "title_en": "Transfer rumors, news: Chelsea eye Como's Ramón to strengthen back line",
-   "summary": "Chelsea have sights on Como's Jacobo Ramón to strengthen their back line. Transfer Talk has the latest.",
+   "summary": "切尔西希望引进科莫的雅各布·拉蒙来加强他们的后防线。 Transfer Talk 有最新的。",
    "link": "https://www.espn.com/soccer/story/_/id/50768278/transfer-rumors-news-manchester-united-verbruggen-brighton-lammens",
    "image": "https://a.espncdn.com/photo/2026/1105/r1741400_1296x729_16-9.jpg",
    "published": "2026-12-13T19:58:40Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   },
   {
-   "title": "How teams can qualify for 2026-27 Champions League knockout rounds",
+   "title": "球队如何获得 2026-27 赛季欧冠淘汰赛资格",
    "title_en": "How teams can qualify for 2026-27 Champions League knockout rounds",
-   "summary": "With just two matchweeks of the league phase left, the Champions League knockout rounds are starting to take shape. Here's what every team needs to qualify.",
+   "summary": "联赛阶段仅剩两周比赛周，冠军联赛淘汰赛已开始形成。这是每支球队晋级所需的条件。",
    "link": "https://www.espn.com/soccer/story/_/id/50722930/2026-27-champions-league-knockout-rounds-qualifying-teams",
    "image": "https://a.espncdn.com/photo/2026/1209/r1757918_1296x729_16-9.jpg",
    "published": "2026-12-10T01:26:35Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   },
   {
-   "title": "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina",
+   "title": "转会传闻、新闻：曼联、切尔西热衷于科莫的马丁·巴图里纳",
    "title_en": "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina",
-   "summary": "Two Premier League giants are looking to boost their midfield by signing Como's Martin Baturina. Transfer Talk has the latest.",
+   "summary": "两家英超豪门希望通过签下科莫的马丁·巴图里纳来增强他们的中场实力。 Transfer Talk 有最新的。",
    "link": "https://www.espn.com/soccer/story/_/id/50720518/transfer-rumors-news-vinicius-junior-real-madrid-arsenal",
    "image": "https://a.espncdn.com/photo/2026/1208/r1757474_1296x729_16-9.jpg",
    "published": "2026-12-09T02:11:32Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   },
   {
-   "title": "Cesc Fàbregas credits Arsenal for 'sticking with' Mikel Arteta",
+   "title": "法布雷加斯称赞阿森纳“坚持”米克尔·阿尔特塔",
    "title_en": "Cesc Fàbregas credits Arsenal for 'sticking with' Mikel Arteta",
-   "summary": "Former Arsenal midfielder Cesc Fàbregas credited the club for \"sticking with\" Mikel Arteta before he led them to the Premier League title.",
+   "summary": "前阿森纳中场球员塞斯克·法布雷加斯称赞俱乐部在米克尔·阿尔特塔带领球队夺得英超冠军之前“坚持”了他。",
    "link": "https://www.espn.com/soccer/story/_/id/50720976/cesc-fabregas-arteta-arsenal-spain-premier-league",
    "image": "https://a.espncdn.com/photo/2026/1208/r1757176_1296x729_16-9.jpg",
    "published": "2026-12-08T18:11:42Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   }
  ],
+ "sources": {
+  "schedule": [
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/teams/2572/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/teams/2572/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.coppa_italia/teams/2572/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.coppa_italia/teams/2572/schedule?fixture=true"
+  ],
+  "standings": "https://site.web.api.espn.com/apis/v2/sports/soccer/ita.1/standings?season=2026"
+ },
  "errors": []
 }

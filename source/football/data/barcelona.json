@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-17T16:30:55+08:00",
+ "updated": "2026-12-18T00:40:27+08:00",
  "slug": "barcelona",
  "id": "83",
  "name": "巴塞罗那",
@@ -127,6 +127,348 @@
    },
    "venue": "Estádio José Alvalade",
    "link": "https://www.espn.com/soccer/match/_/gameId/401915356/barcelona-sporting-cp"
+  }
+ ],
+ "calendar": [
+  {
+   "id": "401882762",
+   "date": "2026-12-19T20:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "89",
+    "name": "皇家社会",
+    "name_en": "Real Sociedad",
+    "abbr": "RSO"
+   },
+   "venue": "Spotify Camp Nou",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882762/real-sociedad-barcelona"
+  },
+  {
+   "id": "401882754",
+   "date": "2027-01-02T20:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "88",
+    "name": "西班牙人",
+    "name_en": "Espanyol",
+    "abbr": "ESP"
+   },
+   "venue": "RCDE Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882754/barcelona-espanyol"
+  },
+  {
+   "id": "401882740",
+   "date": "2027-01-10T20:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "97",
+    "name": "奥萨苏纳",
+    "name_en": "Osasuna",
+    "abbr": "OSA"
+   },
+   "venue": "El Sadar",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882740/barcelona-osasuna"
+  },
+  {
+   "id": "401882733",
+   "date": "2027-01-17T20:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "3751",
+    "name": "埃尔切",
+    "name_en": "Elche",
+    "abbr": "ELC"
+   },
+   "venue": "Spotify Camp Nou",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882733/elche-barcelona"
+  },
+  {
+   "id": "401915356",
+   "date": "2027-01-20T20:00Z",
+   "comp": "uefa.champions",
+   "comp_zh": "欧冠",
+   "round": "联赛阶段",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "2250",
+    "name": "葡萄牙体育",
+    "name_en": "Sporting",
+    "abbr": "SCP"
+   },
+   "venue": "Estádio José Alvalade",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401915356/barcelona-sporting-cp"
+  },
+  {
+   "id": "401882726",
+   "date": "2027-01-24T20:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "96",
+    "name": "阿拉维斯",
+    "name_en": "Alavés",
+    "abbr": "ALA"
+   },
+   "venue": "Mendizorrotza",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882726/barcelona-alaves"
+  },
+  {
+   "id": "401915264",
+   "date": "2027-01-27T20:00Z",
+   "comp": "uefa.champions",
+   "comp_zh": "欧冠",
+   "round": "联赛阶段",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "2572",
+    "name": "科莫",
+    "name_en": "Como",
+    "abbr": "COMO"
+   },
+   "venue": "Spotify Camp Nou",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401915264/como-barcelona"
+  },
+  {
+   "id": "401882713",
+   "date": "2027-01-31T20:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "94",
+    "name": "瓦伦西亚",
+    "name_en": "Valencia",
+    "abbr": "VAL"
+   },
+   "venue": "Spotify Camp Nou",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882713/valencia-barcelona"
+  },
+  {
+   "id": "401892163",
+   "date": "2027-02-02T19:00Z",
+   "comp": "esp.super_cup",
+   "comp_zh": "西超杯",
+   "round": "半决赛",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "1068",
+    "name": "马德里竞技",
+    "name_en": "Atlético",
+    "abbr": "ATM"
+   },
+   "venue": "Şükrü Saracoğlu Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401892163/atletico-madrid-barcelona"
+  },
+  {
+   "id": "401882687",
+   "date": "2027-02-14T20:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "102",
+    "name": "比利亚雷亚尔",
+    "name_en": "Villarreal",
+    "abbr": "VIL"
+   },
+   "venue": "Estadio de la Cerámica",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882687/barcelona-villarreal"
+  },
+  {
+   "id": "401882681",
+   "date": "2027-02-21T20:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "1538",
+    "name": "莱万特",
+    "name_en": "Levante",
+    "abbr": "LEV"
+   },
+   "venue": "Spotify Camp Nou",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882681/levante-barcelona"
+  },
+  {
+   "id": "401882676",
+   "date": "2027-02-28T20:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "93",
+    "name": "毕尔巴鄂竞技",
+    "name_en": "Athletic",
+    "abbr": "ATH"
+   },
+   "venue": "San Mamés",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882676/barcelona-athletic-club"
+  },
+  {
+   "id": "401882661",
+   "date": "2027-03-07T20:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "244",
+    "name": "皇家贝蒂斯",
+    "name_en": "Betis",
+    "abbr": "BET"
+   },
+   "venue": "Spotify Camp Nou",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882661/real-betis-barcelona"
+  },
+  {
+   "id": "401882652",
+   "date": "2027-03-14T18:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "90",
+    "name": "拉科鲁尼亚",
+    "name_en": "Deportivo",
+    "abbr": "DEP"
+   },
+   "venue": "Spotify Camp Nou",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882652/deportivo-barcelona"
+  },
+  {
+   "id": "401882641",
+   "date": "2027-03-21T18:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "101",
+    "name": "巴列卡诺",
+    "name_en": "Rayo",
+    "abbr": "RAY"
+   },
+   "venue": "Estadio de Vallecas",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882641/barcelona-rayo-vallecano"
+  },
+  {
+   "id": "401882632",
+   "date": "2027-04-04T18:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "243",
+    "name": "塞维利亚",
+    "name_en": "Sevilla",
+    "abbr": "SEV"
+   },
+   "venue": "Spotify Camp Nou",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882632/sevilla-barcelona"
+  },
+  {
+   "id": "401882621",
+   "date": "2027-04-11T18:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "87",
+    "name": "桑坦德竞技",
+    "name_en": "Racing",
+    "abbr": "RAC"
+   },
+   "venue": "El Sardineros",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882621/barcelona-racing-santander"
+  },
+  {
+   "id": "401882611",
+   "date": "2027-04-18T18:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "88",
+    "name": "西班牙人",
+    "name_en": "Espanyol",
+    "abbr": "ESP"
+   },
+   "venue": "Spotify Camp Nou",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882611/espanyol-barcelona"
+  },
+  {
+   "id": "401882605",
+   "date": "2027-04-21T18:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "85",
+    "name": "塞尔塔",
+    "name_en": "Celta Vigo",
+    "abbr": "CEL"
+   },
+   "venue": "Balaidos",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882605/barcelona-celta-vigo"
+  },
+  {
+   "id": "401882591",
+   "date": "2027-05-02T18:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "97",
+    "name": "奥萨苏纳",
+    "name_en": "Osasuna",
+    "abbr": "OSA"
+   },
+   "venue": "Spotify Camp Nou",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882591/osasuna-barcelona"
   }
  ],
  "recent": [
@@ -538,6 +880,7 @@
    }
   ],
   "year": 2026,
+  "source": "https://site.web.api.espn.com/apis/v2/sports/soccer/esp.1/standings?season=2026",
   "label": "2026-27"
  },
  "squad": [
@@ -1031,50 +1374,68 @@
  ],
  "news": [
   {
-   "title": "Barcelona's Balde on links to a Premier League move: 'Whatever happens, happens'",
+   "title": "评选足球界最丑的圣诞毛衣：阿森纳、利物浦、曼联等",
+   "title_en": "Rating soccer's ugliest Christmas sweaters: Arsenal, Liverpool, Man United, more",
+   "summary": "这是一年中最美好的时光！我们仔细研究了足球俱乐部为球迷在假期穿着的最时尚、最花哨的毛衣。",
+   "link": "https://www.espn.com/soccer/story/_/id/50622089/rating-ugly-christmas-sweaters-knitwear-2026",
+   "image": "https://a.espncdn.com/photo/2026/1201/r1753922_1296x729_16-9.jpg",
+   "published": "2026-12-17T13:19:44Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "巴塞罗那的巴尔德谈到转会英超：“无论发生什么，都会发生”",
    "title_en": "Barcelona's Balde on links to a Premier League move: 'Whatever happens, happens'",
-   "summary": "Barcelona defender Alejandro Balde has said \"whatever happens, happens\" amid links with a January move to the Premier League.",
+   "summary": "巴塞罗那后卫亚历杭德罗·巴尔德表示，“无论发生什么，都会发生”，一月份转会至英超联赛。",
    "link": "https://www.espn.com/soccer/story/_/id/50798237/barcelona-alejandro-balde-transfer-rumours-news",
    "image": "https://a.espncdn.com/photo/2026/1216/r1760669_1296x729_16-9.jpg",
    "published": "2026-12-16T13:47:32Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   },
   {
-   "title": "Gabriel Jesus' biggest problem is Raphinha - Barcelona boss Flick",
+   "title": "加布里埃尔·热苏斯最大的问题是拉菲尼亚——巴塞罗那主教练弗利克",
    "title_en": "Gabriel Jesus' biggest problem is Raphinha - Barcelona boss Flick",
-   "summary": "Hansi Flick said Gabriel Jesus' biggest problem is Raphinha after the former Arsenal striker took his goal tally for the season to nine with a brace in Barcelona's 3-0 Copa del Rey win over third tier Real Zaragoza on Tuesday.",
+   "summary": "汉西·弗里克表示，加布里埃尔·热苏斯最大的问题是拉芬哈，这位前阿森纳前锋在周二巴塞罗那3-0战胜第三梯队皇家萨拉戈萨的比赛中梅开二度，将本赛季的进球数增加到了9个。",
    "link": "https://www.espn.com/soccer/story/_/id/50797849/gabriel-jesus-barcelona-raphinha-hansi-flick",
    "image": "https://a.espncdn.com/photo/2026/1216/r1760630_1296x729_16-9.jpg",
    "published": "2026-12-16T12:28:17Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   },
   {
-   "title": "Players 'OK' as Barcelona bus vandalized before Copa del Rey win",
+   "title": "国王杯夺冠前巴塞罗那巴士遭到破坏，球员们“没事”",
    "title_en": "Players 'OK' as Barcelona bus vandalized before Copa del Rey win",
-   "summary": "The windows of Barcelona's team bus were smashed by Real Zaragoza fans as the LaLiga leaders arrived for Tuesday's 3-0 Copa del Rey win at the Ibercaja Estadio.",
+   "summary": "当西甲领头羊抵达伊贝尔卡哈球场参加周二 3-0 战胜国王杯的比赛时，巴塞罗那队巴士的车窗被皇家萨拉戈萨球迷砸碎。",
    "link": "https://www.espn.com/soccer/story/_/id/50792711/players-ok-barcelona-bus-vandalized-copa-del-rey",
    "image": "https://a.espncdn.com/photo/2026/1215/r1760493_1296x729_16-9.jpg",
    "published": "2026-12-15T23:33:49Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   },
   {
-   "title": "Barcelona's Cancelo apologizes after red card for mocking ref with glasses gesture",
+   "title": "巴塞罗那坎塞洛因用眼镜手势嘲笑裁判而被红牌道歉",
    "title_en": "Barcelona's Cancelo apologizes after red card for mocking ref with glasses gesture",
-   "summary": "Barcelona's João Cancelo apologized to coach Hansi Flick after being sent off for making a glasses gesture to mock a decision made by the referee.",
+   "summary": "巴塞罗那队球员若奥·坎塞洛因做出眼镜手势嘲笑裁判的决定而被罚下场，他向主教练汉西·弗里克道歉。",
    "link": "https://www.espn.com/soccer/story/_/id/50792852/barcelona-joao-calncelo-red-card-real-zaragoza-referee",
    "image": "https://a.espncdn.com/photo/2026/1215/r1760502_1296x729_16-9.jpg",
    "published": "2026-12-15T23:10:19Z",
-   "source": "ESPN"
-  },
-  {
-   "title": "Kirkland: Barcelona can't ask for anything more from Gabriel Jesus",
-   "title_en": "Kirkland: Barcelona can't ask for anything more from Gabriel Jesus",
-   "summary": "Alex Kirkland reacts to Gabriel Jesus' brace in Barcelona's 3-0 win over Real Zaragoza in the Copa del Rey.",
-   "link": "https://www.espn.com/video/clip/_/id/50792713/barcelona-ask-anything-more-gabriel-jesus",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1215/dm_261215_COM_SOC_Analysis_Kirkland_Barcelona_cant_ask_for_anything_more_from_Gabriel_Jesus_20261215_GLO/dm_261215_COM_SOC_Analysis_Kirkland_Barcelona_cant_ask_for_anything_more_from_Gabriel_Jesus_20261215_GLO.jpg",
-   "published": "2026-12-15T22:31:51Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   }
  ],
+ "sources": {
+  "schedule": [
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/83/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/83/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/83/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/83/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/teams/83/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/teams/83/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.super_cup/teams/83/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.super_cup/teams/83/schedule?fixture=true"
+  ],
+  "standings": "https://site.web.api.espn.com/apis/v2/sports/soccer/esp.1/standings?season=2026"
+ },
  "errors": []
 }

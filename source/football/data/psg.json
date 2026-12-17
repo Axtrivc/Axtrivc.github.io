@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-17T16:30:55+08:00",
+ "updated": "2026-12-18T00:40:27+08:00",
  "slug": "psg",
  "id": "160",
  "name": "巴黎圣日耳曼",
@@ -129,6 +129,348 @@
    "link": "https://www.espn.com/soccer/match/_/gameId/401876344/aj-auxerre-paris-saint-germain"
   }
  ],
+ "calendar": [
+  {
+   "id": "401937577",
+   "date": "2026-12-19T20:00Z",
+   "comp": "fra.coupe_de_france",
+   "comp_zh": "法国杯",
+   "round": "64 强",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "134087",
+    "name": "St-Pierre",
+    "name_en": "St-Pierre",
+    "abbr": "MIL"
+   },
+   "venue": "Stade Francis-Le Blé",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401937577/paris-saint-germain-saint-pierre-milizac"
+  },
+  {
+   "id": "401876359",
+   "date": "2027-01-03T19:45Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "175",
+    "name": "朗斯",
+    "name_en": "Lens",
+    "abbr": "RCL"
+   },
+   "venue": "Stade Bollaert-Delelis",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876359/paris-saint-germain-lens"
+  },
+  {
+   "id": "401876358",
+   "date": "2027-01-16T16:15Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "7868",
+    "name": "昂热",
+    "name_en": "Angers",
+    "abbr": "ANG"
+   },
+   "venue": "Stade Raymond Kopa",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876358/paris-saint-germain-angers"
+  },
+  {
+   "id": "401915273",
+   "date": "2027-01-20T20:00Z",
+   "comp": "uefa.champions",
+   "comp_zh": "欧冠",
+   "round": "联赛阶段",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "2572",
+    "name": "科莫",
+    "name_en": "Como",
+    "abbr": "COMO"
+   },
+   "venue": "Giuseppe Sinigaglia",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401915273/paris-saint-germain-como"
+  },
+  {
+   "id": "401876344",
+   "date": "2027-01-23T19:45Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "172",
+    "name": "欧塞尔",
+    "name_en": "Auxerre",
+    "abbr": "AUX"
+   },
+   "venue": "Parc des Princes",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876344/aj-auxerre-paris-saint-germain"
+  },
+  {
+   "id": "401915267",
+   "date": "2027-01-27T20:00Z",
+   "comp": "uefa.champions",
+   "comp_zh": "欧冠",
+   "round": "联赛阶段",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "432",
+    "name": "加拉塔萨雷",
+    "name_en": "Galatasaray",
+    "abbr": "GAL"
+   },
+   "venue": "Parc des Princes",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401915267/galatasaray-paris-saint-germain"
+  },
+  {
+   "id": "401876335",
+   "date": "2027-01-30T16:15Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "174",
+    "name": "摩纳哥",
+    "name_en": "Monaco",
+    "abbr": "MON"
+   },
+   "venue": "Stade Louis II",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876335/paris-saint-germain-as-monaco"
+  },
+  {
+   "id": "401876323",
+   "date": "2027-02-07T19:45Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "176",
+    "name": "马赛",
+    "name_en": "Marseille",
+    "abbr": "OLM"
+   },
+   "venue": "Parc des Princes",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876323/marseille-paris-saint-germain"
+  },
+  {
+   "id": "401876320",
+   "date": "2027-02-13T20:00Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "2697",
+    "name": "勒芒",
+    "name_en": "Le Mans",
+    "abbr": "MNS"
+   },
+   "venue": "Stade Marie-Marvingt",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876320/paris-saint-germain-le-mans"
+  },
+  {
+   "id": "401876307",
+   "date": "2027-02-20T20:00Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "6997",
+    "name": "布雷斯特",
+    "name_en": "Brest",
+    "abbr": "BRE"
+   },
+   "venue": "Parc des Princes",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876307/brest-paris-saint-germain"
+  },
+  {
+   "id": "401876296",
+   "date": "2027-02-28T19:45Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "175",
+    "name": "朗斯",
+    "name_en": "Lens",
+    "abbr": "RCL"
+   },
+   "venue": "Parc des Princes",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876296/lens-paris-saint-germain"
+  },
+  {
+   "id": "401876289",
+   "date": "2027-03-06T20:00Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "169",
+    "name": "雷恩",
+    "name_en": "Rennes",
+    "abbr": "REN"
+   },
+   "venue": "Parc des Princes",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876289/stade-rennais-paris-saint-germain"
+  },
+  {
+   "id": "401876286",
+   "date": "2027-03-13T20:00Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "172",
+    "name": "欧塞尔",
+    "name_en": "Auxerre",
+    "abbr": "AUX"
+   },
+   "venue": "Stade de l'Abbé-Deschamps",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876286/paris-saint-germain-aj-auxerre"
+  },
+  {
+   "id": "401876273",
+   "date": "2027-03-20T18:00Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "180",
+    "name": "斯特拉斯堡",
+    "name_en": "Strasbourg",
+    "abbr": "STR"
+   },
+   "venue": "Parc des Princes",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876273/strasbourg-paris-saint-germain"
+  },
+  {
+   "id": "401876261",
+   "date": "2027-04-03T18:00Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "6851",
+    "name": "巴黎FC",
+    "name_en": "Paris FC",
+    "abbr": "PAR"
+   },
+   "venue": "Stade Jean Bouin",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876261/paris-saint-germain-paris-fc"
+  },
+  {
+   "id": "401876252",
+   "date": "2027-04-10T18:00Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "3236",
+    "name": "勒阿弗尔",
+    "name_en": "Le Havre AC",
+    "abbr": "HAC"
+   },
+   "venue": "Parc des Princes",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876252/le-havre-ac-paris-saint-germain"
+  },
+  {
+   "id": "401876244",
+   "date": "2027-04-17T18:00Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "166",
+    "name": "里尔",
+    "name_en": "Lille",
+    "abbr": "LILL"
+   },
+   "venue": "Parc des Princes",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876244/lille-paris-saint-germain"
+  },
+  {
+   "id": "401876239",
+   "date": "2027-04-24T18:00Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "273",
+    "name": "洛里昂",
+    "name_en": "Lorient",
+    "abbr": "LOR"
+   },
+   "venue": "Stade du Moustoir - Yves Allainmat",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876239/paris-saint-germain-lorient"
+  },
+  {
+   "id": "401876228",
+   "date": "2027-05-01T18:00Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "7868",
+    "name": "昂热",
+    "name_en": "Angers",
+    "abbr": "ANG"
+   },
+   "venue": "Parc des Princes",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876228/angers-paris-saint-germain"
+  },
+  {
+   "id": "401876215",
+   "date": "2027-05-09T18:45Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "167",
+    "name": "里昂",
+    "name_en": "Lyon",
+    "abbr": "LYON"
+   },
+   "venue": "Groupama Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876215/paris-saint-germain-lyon"
+  }
+ ],
  "recent": [
   {
    "id": "401931554",
@@ -140,7 +482,7 @@
    "home": true,
    "opp": {
     "id": "7084",
-    "name": "M Sundowns",
+    "name": "马梅洛迪日落",
     "name_en": "M Sundowns",
     "abbr": "MSU"
    },
@@ -508,6 +850,7 @@
    }
   ],
   "year": 2026,
+  "source": "https://site.web.api.espn.com/apis/v2/sports/soccer/fra.1/standings?season=2026",
   "label": "2026-27"
  },
  "squad": [
@@ -923,13 +1266,24 @@
  ],
  "news": [
   {
+   "title": "评选足球界最丑的圣诞毛衣：阿森纳、利物浦、曼联等",
+   "title_en": "Rating soccer's ugliest Christmas sweaters: Arsenal, Liverpool, Man United, more",
+   "summary": "这是一年中最美好的时光！我们仔细研究了足球俱乐部为球迷在假期穿着的最时尚、最花哨的毛衣。",
+   "link": "https://www.espn.com/soccer/story/_/id/50622089/rating-ugly-christmas-sweaters-knitwear-2026",
+   "image": "https://a.espncdn.com/photo/2026/1201/r1753922_1296x729_16-9.jpg",
+   "published": "2026-12-17T13:19:44Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "Paris Saint Germain vs. Mamelodi Sundowns - PSG win Intercontinental Cup despite strong Downs defence, as it happened",
    "title_en": "Paris Saint Germain vs. Mamelodi Sundowns - PSG win Intercontinental Cup despite strong Downs defence, as it happened",
    "summary": "Goals from Ferran Torres and Quentin Ndjantou handed Paris Saint-Germain a 2-0 win over Mamelodi Sundowns in the FIFA Intercontinental Cup final in Al-Rayyan, Qatar.",
    "link": "https://www.espn.com/espn/story/_/id/50796767/paris-saint-germain-vs-mamelodi-sundowns-psg-win-intercontinental-cup-strong-downs-defence-happened",
    "image": "https://a.espncdn.com/photo/2026/1216/r1760780_1296x729_16-9.jpg",
    "published": "2026-12-16T18:13:40Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": true
   },
   {
    "title": "World Cup hero Torres leads PSG past Sundowns to win Intercontinental Cup",
@@ -938,7 +1292,8 @@
    "link": "https://www.espn.com/soccer/story/_/id/50800613/2026-intercontinental-cup-final-psg-mamelodi-sundowns",
    "image": "https://a.espncdn.com/photo/2026/1216/r1760847_1296x729_16-9.jpg",
    "published": "2026-12-16T20:08:12Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": true
   },
   {
    "title": "Paris Saint-Germain vs. Mamelodi Sundowns - Kick-off time, how to watch FIFA Intercontinental Cup final",
@@ -947,7 +1302,8 @@
    "link": "https://www.espn.com/espn/story/_/id/50787280/paris-saint-germain-vs-mamelodi-sundowns-kick-how-watch-fifa-intercontinental-cup-final",
    "image": "https://a.espncdn.com/photo/2026/1215/r1760230_1296x729_16-9.png",
    "published": "2026-12-16T15:09:50Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": true
   },
   {
    "title": "Intercontinental Cup: Luis Enrique sends PSG warning over 'surprise' finalists",
@@ -956,17 +1312,26 @@
    "link": "https://www.espn.com/soccer/story/_/id/50791035/intercontinental-cup-final-2026-psg-mamelodi-sundowns",
    "image": "https://a.espncdn.com/photo/2026/1215/r1760410_1296x729_16-9.jpg",
    "published": "2026-12-15T19:22:13Z",
-   "source": "ESPN"
-  },
-  {
-   "title": "Barcelona rejected €250m Lamine Yamal bid, tried to sign Erling Haaland - Laporta",
-   "title_en": "Barcelona rejected €250m Lamine Yamal bid, tried to sign Erling Haaland - Laporta",
-   "summary": "Barcelona president Joan Laporta has said he rejected a €250 million bid from Paris Saint-Germain for Lamine Yamal and revealed how Barcelona lost out to Manchester City in the race to sign Erling Haaland.",
-   "link": "https://www.espn.com/soccer/story/_/id/50778783/joan-laporta-lamine-yamal-erling-haaland-barcelona",
-   "image": "https://a.espncdn.com/photo/2026/1214/r1759845_1296x729_16-9.jpg",
-   "published": "2026-12-14T11:08:06Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": true
   }
  ],
+ "sources": {
+  "schedule": [
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/160/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/160/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/160/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/160/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.coupe_de_france/teams/160/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.coupe_de_france/teams/160/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.super_cup/teams/160/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.super_cup/teams/160/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.super_cup/teams/160/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.super_cup/teams/160/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.intercontinental_cup/teams/160/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.intercontinental_cup/teams/160/schedule?fixture=true"
+  ],
+  "standings": "https://site.web.api.espn.com/apis/v2/sports/soccer/fra.1/standings?season=2026"
+ },
  "errors": []
 }

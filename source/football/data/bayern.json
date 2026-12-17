@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-17T16:30:55+08:00",
+ "updated": "2026-12-18T00:40:27+08:00",
  "slug": "bayern",
  "id": "132",
  "name": "拜仁慕尼黑",
@@ -127,6 +127,348 @@
    },
    "venue": "Old Trafford",
    "link": "https://www.espn.com/soccer/match/_/gameId/401915357/bayern-munich-manchester-united"
+  }
+ ],
+ "calendar": [
+  {
+   "id": "401884700",
+   "date": "2026-12-18T19:30Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "137",
+    "name": "不来梅",
+    "name_en": "Bremen",
+    "abbr": "SVW"
+   },
+   "venue": "Allianz Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884700/werder-bremen-bayern-munich"
+  },
+  {
+   "id": "401884687",
+   "date": "2027-01-09T17:30Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "268",
+    "name": "门兴",
+    "name_en": "Gladbach",
+    "abbr": "BMG"
+   },
+   "venue": "BORUSSIA-PARK",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884687/bayern-munich-borussia-monchengladbach"
+  },
+  {
+   "id": "401884682",
+   "date": "2027-01-13T19:30Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "131",
+    "name": "勒沃库森",
+    "name_en": "Leverkusen",
+    "abbr": "B04"
+   },
+   "venue": "Allianz Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884682/bayer-leverkusen-bayern-munich"
+  },
+  {
+   "id": "401884669",
+   "date": "2027-01-16T17:30Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "125",
+    "name": "法兰克福",
+    "name_en": "Frankfurt",
+    "abbr": "SGE"
+   },
+   "venue": "Deutsche Bank Park",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884669/bayern-munich-eintracht-frankfurt"
+  },
+  {
+   "id": "401915357",
+   "date": "2027-01-20T20:00Z",
+   "comp": "uefa.champions",
+   "comp_zh": "欧冠",
+   "round": "联赛阶段",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "360",
+    "name": "曼联",
+    "name_en": "Man Utd",
+    "abbr": "MAN"
+   },
+   "venue": "Old Trafford",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401915357/bayern-munich-manchester-united"
+  },
+  {
+   "id": "401884664",
+   "date": "2027-01-23T14:30Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "134",
+    "name": "斯图加特",
+    "name_en": "Stuttgart",
+    "abbr": "VFB"
+   },
+   "venue": "MHPArena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884664/bayern-munich-vfb-stuttgart"
+  },
+  {
+   "id": "401915348",
+   "date": "2027-01-27T20:00Z",
+   "comp": "uefa.champions",
+   "comp_zh": "欧冠",
+   "round": "联赛阶段",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "244",
+    "name": "皇家贝蒂斯",
+    "name_en": "Betis",
+    "abbr": "BET"
+   },
+   "venue": "Allianz Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401915348/real-betis-bayern-munich"
+  },
+  {
+   "id": "401884655",
+   "date": "2027-01-30T20:00Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "133",
+    "name": "沙尔克04",
+    "name_en": "Schalke",
+    "abbr": "S04"
+   },
+   "venue": "Allianz Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884655/schalke-04-bayern-munich"
+  },
+  {
+   "id": "401942285",
+   "date": "2027-02-03T19:45Z",
+   "comp": "ger.dfb_pokal",
+   "comp_zh": "德国杯",
+   "round": "1/4 决赛",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "3841",
+    "name": "奥格斯堡",
+    "name_en": "Augsburg",
+    "abbr": "FCA"
+   },
+   "venue": "WWK Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401942285/bayern-munich-fc-augsburg"
+  },
+  {
+   "id": "401884646",
+   "date": "2027-02-06T20:00Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "10388",
+    "name": "埃尔弗斯贝格",
+    "name_en": "Elversberg",
+    "abbr": "ELV"
+   },
+   "venue": "Allianz Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884646/sv-elversberg-bayern-munich"
+  },
+  {
+   "id": "401884631",
+   "date": "2027-02-13T20:00Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "598",
+    "name": "柏林联合",
+    "name_en": "Union Berlin",
+    "abbr": "FCU"
+   },
+   "venue": "Stadion An der Alten Försterei",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884631/bayern-munich-1-fc-union-berlin"
+  },
+  {
+   "id": "401884628",
+   "date": "2027-02-20T20:00Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "3841",
+    "name": "奥格斯堡",
+    "name_en": "Augsburg",
+    "abbr": "FCA"
+   },
+   "venue": "Allianz Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884628/fc-augsburg-bayern-munich"
+  },
+  {
+   "id": "401884618",
+   "date": "2027-02-27T20:00Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "11420",
+    "name": "莱比锡",
+    "name_en": "RB Leipzig",
+    "abbr": "RBL"
+   },
+   "venue": "Red Bull Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884618/bayern-munich-rb-leipzig"
+  },
+  {
+   "id": "401884610",
+   "date": "2027-03-03T20:00Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "126",
+    "name": "弗赖堡",
+    "name_en": "Freiburg",
+    "abbr": "SCF"
+   },
+   "venue": "Allianz Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884610/sc-freiburg-bayern-munich"
+  },
+  {
+   "id": "401884601",
+   "date": "2027-03-06T20:00Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "124",
+    "name": "多特蒙德",
+    "name_en": "Dortmund",
+    "abbr": "DOR"
+   },
+   "venue": "Signal Iduna Park",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884601/bayern-munich-borussia-dortmund"
+  },
+  {
+   "id": "401884592",
+   "date": "2027-03-13T20:00Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "2950",
+    "name": "美因茨",
+    "name_en": "Mainz",
+    "abbr": "M05"
+   },
+   "venue": "Allianz Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884592/mainz-bayern-munich"
+  },
+  {
+   "id": "401884576",
+   "date": "2027-03-20T18:00Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "122",
+    "name": "科隆",
+    "name_en": "Cologne",
+    "abbr": "KOE"
+   },
+   "venue": "RheinEnergieStadion",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884576/bayern-munich-fc-cologne"
+  },
+  {
+   "id": "401884574",
+   "date": "2027-04-03T18:00Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "127",
+    "name": "汉堡",
+    "name_en": "Hamburg",
+    "abbr": "HSV"
+   },
+   "venue": "Allianz Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884574/hamburg-sv-bayern-munich"
+  },
+  {
+   "id": "401884557",
+   "date": "2027-04-10T18:00Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "3307",
+    "name": "帕德博恩",
+    "name_en": "Paderborn",
+    "abbr": "SCP"
+   },
+   "venue": "Home Deluxe Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884557/bayern-munich-sc-paderborn-07"
+  },
+  {
+   "id": "401884556",
+   "date": "2027-04-17T18:00Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "7911",
+    "name": "霍芬海姆",
+    "name_en": "Hoffenheim",
+    "abbr": "TSG"
+   },
+   "venue": "Allianz Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884556/tsg-hoffenheim-bayern-munich"
   }
  ],
  "recent": [
@@ -508,6 +850,7 @@
    }
   ],
   "year": 2026,
+  "source": "https://site.web.api.espn.com/apis/v2/sports/soccer/ger.1/standings?season=2026",
   "label": "2026-27"
  },
  "squad": [
@@ -949,50 +1292,68 @@
  ],
  "news": [
   {
-   "title": "Harry Kane targets Champions League, Nations League glory after incredible 12 months",
+   "title": "ESPN球探中心：拜仁慕尼黑可以签下谁来替代受伤的哈里·凯恩？",
+   "title_en": "ESPN ScoutCenter: Who could Bayern Munich sign to replace the injured Harry Kane?",
+   "summary": "拜仁慕尼黑在没有明星前锋哈里·凯恩的情况下陷入困境，但谁能在短期和长期内取代他呢？",
+   "link": "https://www.espn.com/soccer/story/_/id/50796781/scoutcenter-bayern-striker-transfer-options-harry-kane",
+   "image": "https://a.espncdn.com/photo/2026/1216/r1760654_1296x729_16-9.jpg",
+   "published": "2026-12-17T11:04:35Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "评选足球界最丑的圣诞毛衣：阿森纳、利物浦、曼联等",
+   "title_en": "Rating soccer's ugliest Christmas sweaters: Arsenal, Liverpool, Man United, more",
+   "summary": "这是一年中最美好的时光！我们仔细研究了足球俱乐部为球迷在假期穿着的最时尚、最花哨的毛衣。",
+   "link": "https://www.espn.com/soccer/story/_/id/50622089/rating-ugly-christmas-sweaters-knitwear-2026",
+   "image": "https://a.espncdn.com/photo/2026/1201/r1753922_1296x729_16-9.jpg",
+   "published": "2026-12-17T13:19:44Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "哈里·凯恩在经历了令人难以置信的 12 个月后，目标是欧冠和国家联赛的荣耀",
    "title_en": "Harry Kane targets Champions League, Nations League glory after incredible 12 months",
-   "summary": "Harry Kane has targeted Champions League and Nations League glory as the freshly-crowned BBC Sports Personality of the Year seeks to surpass the best 12 months of his career.",
+   "summary": "新加冕的 BBC 年度体育人物哈里·凯恩 (Harry Kane) 的目标是夺得冠军联赛和国家联赛的荣耀，他力求超越职业生涯中最好的 12 个月。",
    "link": "https://www.espn.com/soccer/story/_/id/50779589/harry-kane-champions-league-nations-league-glory",
    "image": "https://a.espncdn.com/photo/2026/1213/r1759461_1296x729_16-9.jpg",
    "published": "2026-12-14T13:41:43Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   },
   {
-   "title": "Vincent Kompany on Bayern Munich's shocking slump: 'No excuse'",
+   "title": "文森特·孔帕尼谈拜仁慕尼黑令人震惊的低迷：“没有借口”",
    "title_en": "Vincent Kompany on Bayern Munich's shocking slump: 'No excuse'",
-   "summary": "Bayern Munich are in crisis and looks a shadow of the team that won a Bundesliga and German Cup double while reaching the Champions League semis last season.",
+   "summary": "拜仁慕尼黑正处于危机之中，看起来与上赛季打进欧冠半决赛的同时赢得德甲和德国杯双冠王的球队相去甚远。",
    "link": "https://www.espn.com/soccer/story/_/id/50778976/vincent-kompany-bayern-munich-shocking-slump-no-excuse",
    "image": "https://a.espncdn.com/photo/2026/1210/r1758413_1296x729_16-9.jpg",
    "published": "2026-12-14T12:15:18Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   },
   {
-   "title": "Harry Kane wins 2026 BBC Sports Personality of the Year after historic 12 months",
+   "title": "哈里·凯恩 (Harry Kane) 在历史性的 12 个月后荣获 2026 年 BBC 年度体育人物",
    "title_en": "Harry Kane wins 2026 BBC Sports Personality of the Year after historic 12 months",
-   "summary": "Harry Kane has been named the BBC Sports Personality of the Year for 2026 after a stunning 12 months.",
+   "summary": "哈里·凯恩 (Harry Kane) 在经历了令人惊叹的 12 个月后，被评为 2026 年 BBC 年度体育人物。",
    "link": "https://www.espn.com/soccer/story/_/id/50770391/harry-kane-bbc-spoty-2026",
    "image": "https://a.espncdn.com/photo/2026/1213/r1759510_1296x729_16-9.jpg",
    "published": "2026-12-13T19:54:40Z",
-   "source": "ESPN"
-  },
-  {
-   "title": "Harry Kane: I hit Lionel Messi and Cristiano Ronaldo's level thanks to José Mourinho",
-   "title_en": "Harry Kane: I hit Lionel Messi and Cristiano Ronaldo's level thanks to José Mourinho",
-   "summary": "Harry Kane has credited José Mourinho with helping him reach the level of Lionel Messi and Cristiano Ronaldo after a record-breaking, Ballon d'Or-winning year.",
-   "link": "https://www.espn.com/soccer/story/_/id/50761712/harry-kane-jose-mourinho-messi-ronaldo",
-   "image": "https://a.espncdn.com/photo/2026/1212/r1759072_1296x729_16-9.jpg",
-   "published": "2026-12-12T22:08:31Z",
-   "source": "ESPN"
-  },
-  {
-   "title": "Harry Kane sets sights on Euro 2028 glory with England as he plots injury comeback",
-   "title_en": "Harry Kane sets sights on Euro 2028 glory with England as he plots injury comeback",
-   "summary": "England captain Harry Kane remains determined to have another stellar year with club and country when he is fully recovered from ankle surgery.",
-   "link": "https://www.espn.com/soccer/story/_/id/50760016/harry-kane-bbc-spoty-euro-2028-england-bayern-munich",
-   "image": "https://a.espncdn.com/photo/2026/1112/r1745005_1296x729_16-9.jpg",
-   "published": "2026-12-12T13:38:04Z",
-   "source": "ESPN"
+   "source": "ESPN",
+   "english": false
   }
  ],
+ "sources": {
+  "schedule": [
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/teams/132/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/teams/132/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/132/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/132/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.dfb_pokal/teams/132/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.dfb_pokal/teams/132/schedule?fixture=true",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.super_cup/teams/132/schedule?season=2026",
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.super_cup/teams/132/schedule?fixture=true"
+  ],
+  "standings": "https://site.web.api.espn.com/apis/v2/sports/soccer/ger.1/standings?season=2026"
+ },
  "errors": []
 }
