@@ -49,9 +49,12 @@
 
 /* 朗读工具：桌面在右栏；窄屏由 lesson.js 移到导语下方，显示为一行 */
 .lesson-tools { color: var(--fg-3); }
+/* magazine.css 给 .lesson-tools button 加了外边距和内边距（旧的单颗语速按钮用），分段控件里要清掉 */
+.lesson-tools .es-rate button { margin: 0; padding: 0 var(--sp-2); }
 .lesson-tools.is-ready .es-rate { margin-top: var(--sp-3); }
 @media (max-width: 1199px) {
-  .post-head .lesson-tools { position: static; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); width: auto; max-height: none; margin: var(--sp-4) 0 0; overflow: visible; order: 0; }
+  .post-head .lesson-tools { position: static; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); width: auto; max-height: none; margin: var(--sp-4) 0 var(--sp-6); overflow: visible; order: 0; }
+  /* 紧随其后的手机目录 .toc-compact 带 -16px 上边距，靠这里的下边距抵消，避免压住语速控件 */
   .post-head .lesson-tools.is-ready .es-rate { margin: 0; }
   /* 没有脚本时朗读工具无用，不占标题上方的位置 */
   .post-grid > .lesson-tools { order: 0; }

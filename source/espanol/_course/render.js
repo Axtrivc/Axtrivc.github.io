@@ -33,6 +33,8 @@ function speakable(text) {
 }
 const hasLatin = text => /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ¿¡]/.test(text);
 
+// 没有脚本时朗读按钮、语速、骨架屏都没有用，直接隐藏（内容本身仍完整可读）。
+const NOSCRIPT = '<noscript><style>.es-say, .es-tools, .es-skeleton, .es-review-help { display: none !important; }</style></noscript>';
 const ICON_SAY = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.8v12.4l-4.8-3.7H4z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>';
 const ICON_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -161,7 +163,7 @@ function renderUnit(level, unit, position, neighbours, lesson) {
   if (unit.quiz?.length) sections.push(['quiz', '测验', unit.quiz.length + ' 题 · 答对 ' + Math.ceil(unit.quiz.length * PASS) + ' 题记为已学', renderQuiz(unit)]);
 
   const toc = sections.map(([key, name]) => '<li><a href="#u-' + key + '" data-es-toc="' + key + '">' + esc(name.split(' · ')[0]) + '</a></li>').join('');
-  let html = '<div class="es-unit" data-es-page="unit" data-es-unit="' + unit.id + '" data-es-level="' + level.level.toLowerCase() + '">';
+  let html = NOSCRIPT + '<div class="es-unit" data-es-page="unit" data-es-unit="' + unit.id + '" data-es-level="' + level.level.toLowerCase() + '">';
   html += '<header class="es-unit-head">'
     + '<p class="es-kicker"><a href="/espanol/">西语</a><a href="/espanol/#level-' + level.level.toLowerCase() + '">' + esc(level.level + ' ' + level.title) + '</a><span>第 ' + pad(position) + ' 单元 / 共 ' + level.units.length + '</span></p>'
     + '<h1>' + esc(unit.title) + '</h1>'
@@ -256,14 +258,14 @@ function renderQuiz(unit) {
 // ───────────────────────── 复习页 ─────────────────────────
 function renderReview(levels) {
   const total = courseIndex(levels).length;
-  return '<div class="es-page es-review" data-es-page="review">'
+  return NOSCRIPT + '<div class="es-page es-review" data-es-page="review">'
     + '<header class="es-masthead">'
     + '<p class="es-kicker"><a href="/espanol/">西语</a><span>复习</span></p>'
     + '<h1>复习</h1>'
     + '<p class="es-lede">间隔重复：想得起来的词隔得越来越久再出现，想不起来的词明天再来。通过任一单元测验后，这个单元的词汇就会加入这里。</p>'
     + '</header>'
     + '<div class="es-review-stage" data-es-review aria-live="polite">'
-    + '<noscript><p class="es-empty">复习需要启用 JavaScript。所有词汇也可以在 <a href="/espanol/">' + total + ' 个单元页</a> 里直接阅读。</p></noscript>'
+    + '<noscript><div class="es-empty"><p>复习需要启用 JavaScript。</p><p>所有词汇也可以在<a href="/espanol/">课程地图</a>的 ' + total + ' 个单元页里直接阅读。</p></div></noscript>'
     + '<p class="es-empty es-skeleton" aria-hidden="true"><span></span><span></span><span></span></p>'
     + '</div>'
     + '<aside class="es-review-help"><h2 class="es-sub">键盘</h2><ul>'

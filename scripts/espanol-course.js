@@ -73,3 +73,7 @@ hexo.extend.helper.register('espanol_unit', page => {
   const item = render.courseIndex(loadLevels()).find(unit => unit.id === page.unit);
   return item ? Object.assign({ href: '/espanol/' + item.id + '/' }, item) : null;
 });
+
+// 给 sitemap（scripts/editorial-feeds.js，工作流 A）用：40 个可索引的单元页路径，不含 noindex 的复习页。
+// 生成器里读 `locals.espanol_units || []`，每项形如 'espanol/a1-01/'。
+hexo.locals.set('espanol_units', () => render.courseIndex(loadLevels()).map(unit => 'espanol/' + unit.id + '/'));
