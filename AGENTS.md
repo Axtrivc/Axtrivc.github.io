@@ -41,10 +41,13 @@ Hexo 7 + `themes/dusk`，部署到 GitHub Pages，域名 https://axtrivc.cv。To
 
 - **v1 仅保留在 `_reference/football-daily-v1.js`**，移回 `scripts/` 会在构建时覆盖 v2。v2 为 `scripts-py/football_daily_v2.py`，支持 `--date`、`--archive-only` 与 `--preview`。归档入口由生成器维护，Hexo 读各期 front matter 按月生成页面。归档用当日早报比较晚报头条，遇到重复展示晚报中的下一条独立标题；未翻译的英文标题显示「英」。
 - v8 版式样式在 `magazine.css` 的 `.fd` 段，头版取当期关注队已赛，否则取最大的一场。微交互在 `source/js/football-daily.js`，由日报正文引用，只加类名，减少动态效果与无脚本时内容完整显示。预览可用 `--lead-event <ESPN id>` 指定头版比赛。头版的 ESPN 赛后图与视频缩略图和新闻图一样存进 `source/football/assets/news`，视频只外链 ESPN。新闻标题、视频标题等外来文字用 `--sans`，宋体只给生成器里的固定栏目字与拉丁队名（`subset_fonts.py` 收录这两类）。
-- `tools/cf-dispatch-worker/` 含 Worker 与部署步骤，GitHub schedule 作兜底。Worker 使用计划触发时间确定北京刊期。生成器遇同日期同一期已存在就跳过，晚报优先选择与早报不同的头条。GitHub 日报汇总北京时间前一日，可用 `GH_ACTIVITY_TOKEN` 纳入其有权读取的私有仓库。
+- `tools/cf-dispatch-worker/` 是 Cloudflare Cron Worker（准点 `workflow_dispatch` 足球早晚报与 GitHub 日报），含部署步骤，**尚未部署**，目前只靠 GitHub schedule。球队快照不经 Worker。Worker 使用计划触发时间确定北京刊期。生成器遇同日期同一期已存在就跳过，晚报优先选择与早报不同的头条。GitHub 日报汇总北京时间前一日，可用 `GH_ACTIVITY_TOKEN` 纳入其有权读取的私有仓库。
 - 足球赛程沿用 sports_skills、ESPN 与联赛白名单，关注队的杯赛始终保留。未赛判定同时检查状态和未来开球时间。赛程按北京时间分桶，沙特联、中超和关注球队赛程作覆盖补充。
 - 关注队本地徽标和详情页保持现有 9 个 slug。其余队徽用 ESPN CDN 与 no-referrer。**保留 `.fm-container img{margin:0}`**。新版不使用 Butterfly lazyload 重写，发布页图片用浏览器原生 lazy，hero still 优先加载。
+- 生成器在日报 front matter 写首页与归档用的字段：`digest_title_zh`（头条中文译题）、`digest_lead`（头版比赛：主客队中文名、比分、状态 ft/live/up、开球时间、赛事、是否关注队）、`digest_next`（每支关注队最近一场未赛）。首页今日卡和 `/football/` 只读这些字段，不解析正文。
+- 旧日报正文只读不改写。归档要显示的旧头条中文译题存在 `source/_data/football_titles_zh.json`（按原题指纹），由 `python scripts-py/football_titles_zh.py` 补译（`--limit`、`--dry-run`），指纹规则与 `scripts/football-archive.js` 的 `headlineKey()` 一致。
 - 新闻可用 Actions secret `DEEPL_API_KEY` 批量翻译，失败以「英」标注原题。新日报的 Sky/BBC 图下载为同源 WebP 缩略图。无图时显示占位。
-- 球队页用北京日期计算赛季，欧洲联赛 7 月 1 日起算，MLS 和国家队采用自然年。九个球队页共用 team.ejs；展示赛季与 ESPN 请求由同一次 currentSeason() 结果计算。8 秒超时，2.5 秒后重试一次，5 分钟自动刷新。可选 TODO：每 6 小时预取 9 队的赛程与榜单到同源 JSON，以改善直连 ESPN 的稳定性。
+- 球队页用北京日期计算赛季，欧洲联赛 7 月 1 日起算，MLS 和国家队采用自然年。九个球队页共用 team.ejs；展示赛季与 ESPN 请求由同一次 currentSeason() 结果计算。8 秒超时，2.5 秒后重试一次，5 分钟自动刷新。球队页先读同源快照 `source/football/data/<slug>.json` 与汇总 `teams.json`，再按需直连 ESPN 刷新。
+- 快照由 `.github/workflows/team-snapshot.yml` 运行 `scripts-py/team_snapshot.py` 生成：北京时间 06–24 点每 3 小时一次（`41 22,1,4,7,10,13,16 * * *` UTC），提交带 `[skip ci]`，自己构建部署，与其他 Pages 任务共用 `pages` 并发组。对手队徽缓存为 `source/football/assets/crests/<ESPN id>.webp`（64px），下载失败的 id 记在 `crests/missing.json`，不再重试，页面回退 ESPN CDN。
 - `python scripts-py/freebie_daily.py --input <JSON 文件>` 生成限制 15 条的四列表格；`--normalize [文件…]` 把 Muse 的自由格式日报改写成同样的表格（不给文件时处理全部，已规整的跳过，CI 构建前自动运行）；`--clean-history` 批量清理隐私内容；`--check` 检查所有白嫖日报是否符合约定，不符合时返回非零。
 - GitHub 日报排除机器人和自动任务提交。只汇报了自动提交的旧日报保留文件和地址，但在 front matter 写 `noindex: true`，不进 sitemap 和 Feed。旧文公开版本的清理不改写 Git 提交历史。

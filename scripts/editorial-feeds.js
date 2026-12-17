@@ -16,7 +16,8 @@ const decode = text => text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (all, code)
 const XML_CHARS = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' };
 const escapeXML = text => text.replace(/[&<>"']/g, c => XML_CHARS[c]);
 const xml = value => escapeXML(decode(String(value || '')));
-const xmlHTML = value => escapeXML(String(value || ''));
+// Hexo 的 escapeHTML 把 / 写成 &#x2F;（标题锚点 title 等），进 Feed 前还原成 /，避免载荷里出现 &amp;#x2F;。
+const xmlHTML = value => escapeXML(String(value || '').replace(/&#x2F;/gi, '/'));
 const date = time => time?.toISOString();
 const absolute = uri => new URL(url_for.call(hexo, uri).replace(/index\.html$/, ''), site).href;
 const dateOrder = (a, b) => b.date.valueOf() - a.date.valueOf();

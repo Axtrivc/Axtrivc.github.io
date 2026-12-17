@@ -464,7 +464,7 @@ hexo.extend.helper.register('magazine_article', page => {
   return {
     title: lesson ? title(page.title).split(/[：:]/).at(-1) : title(page.title),
     kicker: lesson ? '西语 · ' + lesson.level + ' · 第 ' + lesson.padded + ' 课' : title(names(page)[0] || '文章'),
-    description, iso, date: page.date.format('YYYY.MM.DD'), series: lesson, daily, football, content,
+    description, iso, date: page.date.format('YYYY.MM.DD'), series: lesson, daily, report, football, content,
     seriesTotal: lesson ? units.levels[lesson.level] || 0 : 0,
     unit: unit ? { id: unit, label: unit.toUpperCase().replace('-', ' · ') } : null,
     chars, minutes: Math.max(1, Math.ceil(plain.length / 380)),

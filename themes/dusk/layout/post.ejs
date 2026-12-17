@@ -4,7 +4,7 @@ const directory = toc(article.content, { list_number: false, max_depth: 3 });
 const unit = article.series ? espanol_unit(page) : null;
 const pad = n => String(n).padStart(2, '0');
 const kicker = unit ? '西语 · ' + unit.level + ' · 第 ' + pad(unit.number) + ' 单元' : article.kicker; %>
-<div class="post-grid<%= article.football ? ' football-post' : '' %><%= article.daily ? ' daily-post' : '' %>">
+<div class="post-grid<%= article.football ? ' football-post' : '' %><%= article.daily ? ' daily-post' : '' %>"<% if (article.report) { %> data-report="<%= article.report %>"<% } %>>
   <% if (directory && !article.football) { %><nav class="post-toc" aria-label="目录"><div class="ds-kicker">目录</div><%- directory %></nav><% } %>
   <article class="post-copy">
     <header class="post-head">

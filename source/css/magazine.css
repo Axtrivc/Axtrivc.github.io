@@ -594,6 +594,9 @@ dialog::backdrop { background: var(--scrim); }
 .prose .table-scroll[data-more-left] { mask-image: linear-gradient(90deg, transparent, #000 var(--fade)); }
 .prose .table-scroll[data-more-left][data-more-right] { mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
 .prose .table-scroll:focus-visible { outline-offset: 4px; }
+/* 白嫖日报四列表：来源列（主域名）不折行；窄屏整表给出最小宽度，交给 .table-scroll 横向滚动 */
+[data-report="freebie-daily"] .prose td:last-child { white-space: nowrap; }
+@media (max-width: 767px) { [data-report="freebie-daily"] .prose table { min-width: 600px; } }
 [data-spanish-lesson] .pronunciation-table td:nth-child(2) { color: var(--accent-fg); font: 14px/1.55 var(--mono); }
 .say-word { border: 0; background: transparent; color: var(--accent-fg); text-align: left; padding: 0; text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 3px; }
 
