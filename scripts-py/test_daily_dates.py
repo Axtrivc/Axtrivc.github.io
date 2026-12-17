@@ -142,6 +142,17 @@ class FootballReportDateTests(unittest.TestCase):
         self.assertEqual(football.pick_lead_match([], [upcoming])["id"], "4")
         self.assertIsNone(football.pick_lead_match([], []))
 
+    def test_lead_skips_minor_league_when_better_exists(self):
+        saudi = self._match("5", ("21827", "Al Fayha"), ("817", "Al Nassr"), 2, 4, comp="saudi-pro-league")
+        league = self._match("6", ("11", "Aston Villa"), ("12", "Chelsea"), None, None,
+                             comp="premier-league", status="not_started")
+        self.assertEqual(football.pick_lead_match([saudi], [league])["id"], "6")
+        mine = self._match("7", ("359", "Arsenal"), ("360", "Man United"), None, None, status="not_started")
+        self.assertEqual(football.pick_lead_match([saudi], [league, mine])["id"], "7")
+        serie = self._match("8", ("1", "Atalanta"), ("2", "Genoa"), 3, 0, comp="serie-a")
+        self.assertEqual(football.pick_lead_match([saudi, serie], [mine])["id"], "8")
+        self.assertEqual(football.pick_lead_match([saudi], [])["id"], "5")
+
     def test_lead_block_renders_timeline_and_stats(self):
         match = self._match("401938080", ("91", "Zaragoza"), ("83", "Barcelona"), 0, 3)
         with mock.patch.object(football, "get_match_summary", return_value=self._SUMMARY):

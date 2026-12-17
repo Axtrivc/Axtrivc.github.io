@@ -1102,25 +1102,36 @@ def _comp_canon(m):
     return CID_CANON.get(cid, cid)
 
 
+# 主流赛事门槛：五大联赛、欧冠、欧联、世界杯、欧洲杯、欧国联。沙特联、中超、美职联与友谊赛有更好的场次时不上头版。
+MAJOR_WEIGHT = 6
+
+
 def pick_lead_match(finished, upcoming=()):
-    """头版: 关注队当期已赛 (最近一场) > 最大的一场已赛 > 关注队下一场 > 最大的一场待赛。"""
+    """头版: 关注队已赛 (最近一场) > 主流赛事已赛 > 关注队待赛 > 主流赛事待赛 > 其余已赛 > 其余待赛。"""
     def goals(m):
         try:
             return sum(int(x) for x in _score_pair(m))
         except (TypeError, ValueError):
             return 0
+    weight = lambda m: LEAD_WEIGHT.get(_comp_canon(m), 0)  # noqa: E731
     finished = [m for m in finished if len(m.get('competitors', [])) >= 2]
     upcoming = [m for m in upcoming if len(m.get('competitors', [])) >= 2]
     mine = [m for m in finished if involves_followed(m)]
     if mine:
         return max(mine, key=lambda m: m.get('start_time', ''))
-    if finished:
-        return max(finished, key=lambda m: (LEAD_WEIGHT.get(_comp_canon(m), 0), goals(m), m.get('start_time', '')))
+    major = [m for m in finished if weight(m) >= MAJOR_WEIGHT]
+    if major:
+        return max(major, key=lambda m: (weight(m), goals(m), m.get('start_time', '')))
     mine = [m for m in upcoming if involves_followed(m)]
     if mine:
         return min(mine, key=lambda m: m.get('start_time', ''))
+    major = [m for m in upcoming if weight(m) >= MAJOR_WEIGHT]
+    if major:
+        return max(major, key=lambda m: (weight(m), m.get('start_time', '')))
+    if finished:
+        return max(finished, key=lambda m: (weight(m), goals(m), m.get('start_time', '')))
     if upcoming:
-        return max(upcoming, key=lambda m: (LEAD_WEIGHT.get(_comp_canon(m), 0), m.get('start_time', '')))
+        return max(upcoming, key=lambda m: (weight(m), m.get('start_time', '')))
     return None
 
 
