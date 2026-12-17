@@ -445,7 +445,8 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
 .fd-figures > div { padding: 10px 16px 9px 0; display: flex; align-items: baseline; gap: 10px; min-width: 0; }
 .fd-figures > div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
 .fd-figures b { flex: none; font: 600 24px/1.15 var(--serif); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.fd-figures span { font-size: 12px; color: var(--ink-2); }
+.fd-figures span { min-width: 0; font-size: 12px; line-height: 1.35; color: var(--ink-2); }
+.fd-figures span small { display: block; font-size: 11px; color: var(--quiet-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fd-dateline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px !important; font: 400 11.5px/1.5 var(--mono); color: var(--quiet-text); }
 
 /* 栏目头: 色条 + 宋体窄标题 + 等宽角标 */
@@ -462,13 +463,15 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
 .fd-pill.is-ft.is-strong { background: var(--ink); color: var(--paper); }
 .fd-pill.is-up { border: 1px solid var(--rule); color: var(--ink-2); padding: 1px 7px; }
 .fd-pill.is-up small { font-size: 9.5px; color: var(--quiet-text); }
+/* 跨日待赛: 日期叠在开球时间上方, 不挤占队名列 */
+.fd-pill.is-up:has(small) { flex-direction: column; gap: 0; padding-block: 2px; border-radius: 6px; line-height: 1.2; }
 .fd-pill.is-live { background: var(--fd-live); color: #fff; font-weight: 400; }
 .fd-pill.is-live i { position: relative; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .fd-pill.is-live i::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 1px solid currentColor; opacity: 0; }
 
 /* 队徽 */
 .fd-crest { position: relative; flex: none; width: 22px; height: 22px; display: inline-grid; place-items: center; }
-.fd-crest > span { position: absolute; inset: 0; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; font: 400 8px/1 var(--mono); color: var(--ink-3); }
+.fd-crest > span { position: absolute; inset: 0; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; font: 400 8px/1 var(--mono); color: var(--quiet-text); }
 .fd-crest:has(img) > span { border-color: transparent; color: transparent; }
 .fd-crest img { position: relative; width: 100%; height: 100%; object-fit: contain; background: var(--paper); }
 .fd-crest.lg { width: 30px; height: 30px; }
@@ -477,13 +480,15 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
 
 /* 头版 */
 .fd-front { margin: 0 0 52px; padding-top: 12px; border-top: 2px solid var(--ink); }
-.fd-eyebrow { display: flex; align-items: center; gap: 12px; }
+.fd-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.fd-eyebrow b { min-width: 0; }
 .fd-eyebrow b { font: 600 14px/1.3 var(--sans); letter-spacing: .02em; }
 .fd-eyebrow .fd-pill { margin-left: auto; }
 .fd-board { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 24px; padding: 30px 0 18px; }
 .fd-side { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; text-align: center; color: var(--ink-2); }
 .fd-side .fd-crest { margin-bottom: 4px; }
-.fd-side-name { font: 600 clamp(22px, 2.6vw, 30px)/1.12 var(--serif); letter-spacing: -.035em; overflow-wrap: anywhere; }
+.fd-side-name { max-width: 100%; font: 600 clamp(22px, 2.6vw, 30px)/1.12 var(--serif); letter-spacing: -.035em; overflow-wrap: break-word; hyphens: auto; text-wrap: balance; }
+.fd-side-name.is-long { font-size: clamp(18px, 2vw, 24px); line-height: 1.18; }
 .fd-side.is-win, .fd-front.is-up .fd-side, .fd-front.is-live .fd-side { color: var(--ink); }
 .fd-side-tag { font: 400 10.5px/1 var(--mono); letter-spacing: .12em; color: var(--quiet-text); }
 .fd-scorers { max-width: 260px; font: 400 12px/1.7 var(--mono); color: var(--ink-2); }
@@ -498,8 +503,33 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
 .prose .fd a.fd-more { color: var(--accent-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .fd-front-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; padding-top: 20px; }
 .fd-front-col { min-width: 0; }
-.prose .fd .fd-sub { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font: 400 11px/1.4 var(--mono); letter-spacing: .14em; color: var(--ink-2); }
+.prose .fd .fd-sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; font: 400 11px/1.4 var(--mono); letter-spacing: .14em; color: var(--ink-2); }
 .fd-sub::before { content: ""; width: 3px; height: 11px; background: var(--accent); }
+.fd-clips-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.fd-clips-head > span { font: 400 10.5px/1.4 var(--mono); letter-spacing: .04em; color: var(--quiet-text); }
+.prose .fd a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; border-radius: 4px; }
+
+/* 赛后头图与视频集锦: 图片同源缩略图, 视频只外链 ESPN */
+.fd-photo { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 0 24px; align-items: end; margin: 22px 0 0; }
+.fd-photo-media { display: block; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 8px; background: var(--paper-2); }
+.prose .fd-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fd-photo figcaption { display: flex; flex-direction: column; gap: 6px; padding: 12px 0 2px; border-top: 2px solid var(--ink); font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.fd-credit { font: 400 10.5px/1.5 var(--mono); color: var(--quiet-text); white-space: nowrap; }
+.fd-clips { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.fd-clips ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.fd-clip { display: flex; flex-direction: column; gap: 8px; }
+.fd-clip-media { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 6px; background: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
+.prose .fd-clip-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .5s var(--fd-ease); }
+.fd-play { position: absolute; left: 8px; bottom: 8px; width: 28px; height: 28px; border-radius: 50%; background: rgb(0 0 0 / .62); box-shadow: 0 0 0 1px rgb(255 255 255 / .35); }
+.fd-play::before { content: ""; position: absolute; left: 11px; top: 8px; border-style: solid; border-width: 6px 0 6px 9px; border-color: transparent transparent transparent #fff; }
+.fd-clip-media time { position: absolute; right: 6px; bottom: 6px; padding: 1px 5px; border-radius: 3px; background: rgb(0 0 0 / .68); color: #fff; font: 400 10.5px/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+.fd-clip-title { font: 600 13px/1.45 var(--sans); color: var(--ink); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fd-clip:hover .fd-clip-media img { scale: 1.04; }
+.fd-clip:hover .fd-clip-title { text-decoration: underline 1px; text-underline-offset: 3px; }
+.prose .fd a.fd-ev-clip { display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; font: 400 10.5px/1.5 var(--mono); color: var(--accent-text); }
+.fd-ev-side.h .fd-ev-clip { align-self: flex-end; }
+.fd-ev-clip i { width: 0; height: 0; border-style: solid; border-width: 4px 0 4px 6px; border-color: transparent transparent transparent currentColor; }
+.prose .fd a.fd-ev-clip:hover { text-decoration: underline 1px; text-underline-offset: 3px; }
 
 /* 时间轴 */
 .fd-tl { position: relative; margin: 0 0 18px; padding-left: 40px; }
@@ -540,6 +570,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--deep) 64%, transparent);
 .fd-ev-body b { font: 600 14.5px/1.35 var(--serif); letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere; }
 .fd-ev-body small { font-size: 11.5px; line-height: 1.5; color: var(--quiet-text); }
 .fd-ev-body .fd-ev-kind { color: var(--ink-2); }
+.fd-ev-team { display: none; margin-right: 8px; font-family: var(--mono); color: var(--quiet-text); }
 .fd-events li.is-red .fd-ev-kind { color: var(--fd-live); }
 
 /* 技术统计 */
@@ -584,7 +615,7 @@ a.fd-row-line:hover { background: var(--fd-soft); }
 .fd-team.is-win .nm { font-weight: 600; }
 .fd-row.is-mine .fd-team .nm { color: var(--ink); }
 .fd-sc { text-align: center; font: 400 17px/1.2 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.fd-sc i { font-style: normal; padding: 0 5px; color: var(--ink-3); }
+.fd-sc i { font-style: normal; padding: 0 5px; color: var(--quiet-text); }
 .fd-row.is-up .fd-sc i { font-size: 11px; letter-spacing: .1em; }
 .fd-row.is-live .fd-sc { color: var(--fd-live); }
 .fd-row-goals { display: grid; grid-template-columns: 64px minmax(0, 1fr) 68px minmax(0, 1fr); gap: 12px; padding: 0 8px 8px 6px; margin-top: -3px; font: 400 11.5px/1.55 var(--mono); color: var(--quiet-text); }
@@ -607,15 +638,17 @@ a.fd-row-line:hover { background: var(--fd-soft); }
 .fd-card.sm .fd-card-media img { aspect-ratio: 4 / 3; }
 .fd-card.sm.is-noimg a { grid-template-columns: minmax(0, 1fr); }
 .fd-card-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.fd-card-title { font: 600 18px/1.35 var(--serif); letter-spacing: -.02em; color: var(--ink); overflow-wrap: anywhere; text-decoration: underline 1px transparent; text-underline-offset: 4px; transition: text-decoration-color .3s ease; }
+.fd-card-title { font: 700 18px/1.4 var(--sans); letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere; text-decoration: underline 1px transparent; text-underline-offset: 4px; transition: text-decoration-color .3s ease; }
 .fd-card.lg .fd-card-body { gap: 10px; }
-.fd-card.lg .fd-card-title { font-size: clamp(24px, 2.8vw, 32px); line-height: 1.2; letter-spacing: -.035em; text-underline-offset: 6px; }
+.fd-card.lg .fd-card-title { font-size: clamp(24px, 2.8vw, 32px); line-height: 1.25; letter-spacing: -.02em; text-underline-offset: 6px; }
 .fd-card.lg.is-noimg a { display: flex; padding: 28px 28px 24px; background: var(--paper-2); border-radius: 8px; justify-content: flex-end; min-height: 280px; }
 .fd-card.lg.is-noimg .fd-card-title { font-size: clamp(30px, 3.8vw, 44px); line-height: 1.14; max-width: 24em; }
 .fd-card .fd-k::before { content: ""; display: inline-block; width: 3px; height: 9px; margin-right: 6px; background: var(--accent); vertical-align: -1px; }
 .fd-card.sm.is-noimg .fd-card-title { font-size: 20px; }
-.fd-card p { font-size: 13.5px; line-height: 1.65; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.fd-card.sm p { -webkit-line-clamp: 2; }
+.fd-card.lg.is-long .fd-card-title { font-size: clamp(21px, 2.2vw, 26px); line-height: 1.35; }
+.fd-card.lg.is-noimg.is-long .fd-card-title { font-size: clamp(24px, 2.8vw, 32px); }
+.fd-card .fd-sum { font-size: 13.5px; line-height: 1.65; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.fd-card.sm .fd-sum { -webkit-line-clamp: 2; }
 .fd-card a:hover { translate: 0 -2px; }
 .fd-card a:hover .fd-card-title, .fd-story:hover .fd-story-title { text-decoration-color: currentColor; }
 .fd-card a:hover .fd-card-media img { scale: 1.025; }
@@ -628,8 +661,8 @@ a.fd-row-line:hover { background: var(--fd-soft); }
 .fd-story { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; padding: 13px 0; }
 .fd-idx { font: 400 12px/1.9 var(--mono); color: var(--quiet-text); font-variant-numeric: tabular-nums; }
 .fd-story-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.fd-story-title { display: block; font: 600 15.5px/1.45 var(--serif); letter-spacing: -.015em; color: var(--ink); overflow-wrap: anywhere; text-decoration: underline 1px transparent; text-underline-offset: 4px; transition: text-decoration-color .3s ease; }
-.fd-story-body p { font-size: 13px; line-height: 1.6; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.fd-story-title { display: block; font: 700 15.5px/1.5 var(--sans); letter-spacing: 0; color: var(--ink); overflow-wrap: anywhere; text-decoration: underline 1px transparent; text-underline-offset: 4px; transition: text-decoration-color .3s ease; }
+.fd-story-body .fd-sum { font-size: 13px; line-height: 1.6; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* 关注球队 */
 .fd-clubs li { border-bottom: 1px solid var(--rule); }
@@ -642,7 +675,7 @@ a.fd-club:hover { background: var(--fd-soft); }
 .fd-rank, .fd-pts { display: flex; flex-direction: column; line-height: 1.2; }
 .fd-rank b, .fd-pts b { font: 400 18px/1.2 var(--mono); font-variant-numeric: tabular-nums; }
 .fd-rank small, .fd-pts small { font-size: 10.5px; color: var(--quiet-text); white-space: nowrap; }
-.fd-rank.is-empty b, .fd-pts.is-empty b { color: var(--ink-3); }
+.fd-rank.is-empty b, .fd-pts.is-empty b { color: var(--quiet-text); }
 .fd-form { display: flex; gap: 4px; }
 .fd-form i { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; font: normal 400 10px/1 var(--sans); border: 1px solid var(--rule); color: var(--ink-2); }
 .fd-form i.w { background: var(--ink); border-color: var(--ink); color: var(--paper); }
@@ -681,7 +714,7 @@ a.fd-club:hover { background: var(--fd-soft); }
 @media (prefers-reduced-motion: reduce) {
   .fd *, .fd *::before, .fd *::after { animation: none !important; transition: none !important; }
   .fd-card a:hover { translate: none; }
-  .fd-card a:hover .fd-card-media img { scale: none; }
+  .fd-card a:hover .fd-card-media img, .fd-clip:hover .fd-clip-media img { scale: none; }
 }
 @media print { .fd-motion [data-fd-reveal] { opacity: 1 !important; translate: none !important; } }
 
@@ -690,6 +723,9 @@ a.fd-club:hover { background: var(--fd-soft); }
 }
 @media (max-width: 760px) {
   .fd-front-body { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .fd-clips ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+  .fd-photo { grid-template-columns: minmax(0, 1fr); }
+  .fd-photo figcaption { flex-flow: row wrap; align-items: baseline; gap: 2px 12px; padding-top: 9px; border-top: 0; font-size: 12.5px; }
   .fd-news-grid { grid-template-columns: minmax(0, 1fr); }
   .fd-card.lg { padding-bottom: 18px; margin-bottom: 16px; }
   .fd-card.lg a { grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -709,6 +745,10 @@ a.fd-club:hover { background: var(--fd-soft); }
   .fd-crest.xl > span { font-size: 10px; }
   .fd-side { gap: 6px; }
   .fd-side-name { font-size: 18px; }
+  .fd-side-name.is-long { font-size: 13.5px; letter-spacing: -.025em; }
+  /* 长队名时让出比分宽度, 队名整词换行 */
+  .fd-board:has(.is-long) { gap: 8px; }
+  .fd-board:has(.is-long) .fd-big:not(.is-time) { font-size: 46px; }
   .fd-scorers { font-size: 10.5px; }
   .fd-big { font-size: 58px; padding-top: 2px; }
   .fd-big.is-time { font-size: 36px; }
@@ -736,6 +776,17 @@ a.fd-club:hover { background: var(--fd-soft); }
   .fd-next { grid-column: 3 / 5; }
   .fd-next { align-items: flex-end; text-align: right; }
   .fd-srow { grid-template-columns: 40px minmax(0, 1fr) 40px minmax(0, 1fr) 40px; gap: 6px; }
+  .fd-events::before { left: 26px; }
+  .fd-events li { grid-template-columns: 52px minmax(0, 1fr); }
+  .fd-events time { grid-column: 1; grid-row: 1; }
+  .fd-ev-side { grid-column: 2; grid-row: 1; }
+  .fd-ev-side:empty { display: none; }
+  .fd-ev-side.h, .fd-ev-side.a { text-align: left; padding: 0 0 0 8px; }
+  .fd-ev-side.h .fd-ev-clip { align-self: flex-start; }
+  .fd-ev-team { display: inline; }
   .fd-srow.is-text b { font-size: 11.5px; }
   .fd-srow.is-text { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+}
+@media (max-width: 400px) {
+  .fd-side-name.is-long { font-size: 12px; letter-spacing: -.03em; }
 }
