@@ -373,8 +373,7 @@ hexo.extend.helper.register('magazine_shell', () => {
     { name: '西语', href: '/espanol/', id: 'espanol', desc: units.total ? 'A1 到 C1 · ' + units.total + ' 单元' : 'A1 到 C1' },
     { name: '足球', href: '/football/', id: 'football', desc: '早晚两份 · 关注 9 队' },
     { name: '工具', href: '/tools/', id: 'tools', desc: '浏览器本地运行的小工具' },
-    { name: '音乐', href: '/music/', id: 'music', desc: playlists ? playlists + ' 个 Spotify 歌单' : 'Spotify 歌单' },
-    { name: '留言', href: '/guestbook/', id: 'guestbook', desc: '用 GitHub 登录即可留言' }
+    { name: '音乐', href: '/music/', id: 'music', desc: playlists ? playlists + ' 个 Spotify 歌单' : 'Spotify 歌单' }
   ];
   if (about) nav.push({ name: '关于', href: '/about/', id: 'about', desc: '这个站和我', secondary: true });
   return { nav, about, built: stamp(new Date()), builtIso: new Date().toISOString(), toolhub: TOOLHUB.url };
@@ -481,7 +480,7 @@ hexo.extend.helper.register('magazine_section', page => {
   const report = kind(page);
   if (report.startsWith('football-') || source.startsWith('football/')) return 'football';
   if (report) return 'auto';            // GitHub 与白嫖日报：文章库的「自动栏目」，不高亮「文章」
-  const match = /^(tools|music|guestbook|about)\//.exec(source)?.[1];
+  const match = /^(tools|music|about)\//.exec(source)?.[1];
   if (match) return match;
   if (page.magazineHome || page.path === '404.html') return '';
   return 'articles';

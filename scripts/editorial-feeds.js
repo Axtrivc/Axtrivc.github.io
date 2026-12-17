@@ -12,7 +12,7 @@ const dateOrder = (a, b) => b.date.valueOf() - a.date.valueOf();
 const clean = source => String(source || '').replace(/<(?:style|script)\b[^>]*>[\s\S]*?<\/(?:style|script)>/gi, '');
 
 hexo.extend.generator.register('sitemap', locals => {
-  const columns = ['', 'articles/', 'espanol/', 'football/', 'tools/', 'music/', 'guestbook/'];
+  const columns = ['', 'articles/', 'espanol/', 'football/', 'tools/', 'music/'];
   if (locals.pages.toArray().some(page => page.path === 'about/index.html')) columns.push('about/');
   const teams = fs.readdirSync(path.join(hexo.source_dir, 'football', 'teams'))
     .filter(file => file.endsWith('.html')).map(file => 'football/teams/' + file);

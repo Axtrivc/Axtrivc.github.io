@@ -611,12 +611,17 @@ dialog::backdrop { background: var(--scrim); }
 .comment-skeleton i:nth-child(1) { width: 100%; height: 72px; border-radius: var(--r-sm); }
 .comment-skeleton i:nth-child(2) { width: 62%; }
 .comment-skeleton i:nth-child(3) { width: 38%; }
-.post-comments:has([data-comment-status][hidden]):not(:has(iframe)) .comment-skeleton { display: grid; }
+.post-comments:not([data-state]):has([data-comment-status][hidden]):not(:has(iframe)) .comment-skeleton,
+.post-comments[data-state="loading"] .comment-skeleton { display: grid; }
+.post-comments[data-state="loading"] .comment-skeleton i { animation: skeleton-pulse 1.6s var(--ease-out) infinite alternate; }
+.post-comments[data-state="ready"] .comment-skeleton { display: none; }
+@keyframes skeleton-pulse { from { opacity: 1; } to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .post-comments .comment-skeleton i { animation: none; } }
 .comment-status { color: var(--fg-2); font-size: var(--fs-sm); }
 .comment-status a { color: var(--accent-fg); }
 .comment-failed { display: none; }
-.post-comments[data-failed] .comment-failed { display: inline; }
-.post-comments[data-failed] .comment-idle { display: none; }
+.post-comments[data-failed] .comment-failed, .post-comments[data-state="error"] .comment-failed { display: inline; }
+.post-comments[data-failed] .comment-idle, .post-comments[data-state="error"] .comment-idle { display: none; }
 
 /* 回到顶部：只在有侧栏留白的宽屏出现 */
 .back-to-top {
@@ -629,7 +634,7 @@ dialog::backdrop { background: var(--scrim); }
 
 /* ---------- 404 ---------- */
 .not-found { display: grid; gap: var(--sp-3); }
-.not-found-banner { overflow: hidden; aspect-ratio: 16 / 5; border-radius: var(--r-sm); background: var(--night); margin-bottom: var(--sp-4); }
+.not-found-banner { overflow: hidden; aspect-ratio: 16 / 5; max-height: clamp(140px, 28vh, 300px); border-radius: var(--r-sm); background: var(--night); margin-bottom: var(--sp-4); }
 .not-found-banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
 .not-found h1 { font-size: var(--fs-display); line-height: 1.2; letter-spacing: var(--track-tight); }
 .not-found-guess { margin-top: var(--sp-6); }
