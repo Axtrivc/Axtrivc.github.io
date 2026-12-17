@@ -103,13 +103,13 @@ FOLLOWED_TEAMS = {
               'espn': [('fifa.world', '2026'), ('uefa.nations', '2026'), ('fifa.friendly', '2026')]},
     '382':   {'name': '曼城',        'slug': 'mancity',   'color': '#6CABDD', 'color2': '#1C2C5B',
               'espn': [('eng.1', '2025'), ('eng.1', '2026'), ('uefa.champions', '2025'), ('uefa.champions', '2026'),
-                       ('eng.fa', '2025'), ('eng.fa', '2026')]},
+                       ('eng.fa', '2025'), ('eng.fa', '2026'), ('eng.league_cup', '2026')]},
     '360':   {'name': '曼联',        'slug': 'manutd',    'color': '#DA291C', 'color2': '#7A0D06',
               'espn': [('eng.1', '2025'), ('eng.1', '2026'),
-                       ('eng.fa', '2025'), ('eng.fa', '2026')]},
+                       ('eng.fa', '2025'), ('eng.fa', '2026'), ('eng.league_cup', '2026')]},
     '359':   {'name': '阿森纳',      'slug': 'arsenal',   'color': '#EF0107', 'color2': '#8F0000',
               'espn': [('eng.1', '2025'), ('eng.1', '2026'), ('uefa.champions', '2025'), ('uefa.champions', '2026'),
-                       ('eng.fa', '2025'), ('eng.fa', '2026')]},
+                       ('eng.fa', '2025'), ('eng.fa', '2026'), ('eng.league_cup', '2026')]},
     '132':   {'name': '拜仁慕尼黑',  'slug': 'bayern',    'color': '#DC052D', 'color2': '#7A0219',
               'espn': [('ger.1', '2025'), ('ger.1', '2026'), ('uefa.champions', '2025'), ('uefa.champions', '2026'),
                        ('ger.dfb_pokal', '2025'), ('ger.dfb_pokal', '2026')]},
@@ -122,6 +122,20 @@ FOLLOWED_TEAMS = {
     '20232': {'name': '迈阿密国际',  'slug': 'miami',     'color': '#E77FAE', 'color2': '#8A2B56',
               'espn': [('usa.1', '2026'), ('usa.1', '2025')]},
 }
+
+# 关注球队新闻关键词 (英文标题匹配, 词边界)
+TEAM_KEYWORDS = {
+    '83': r'barcelona|barca|barça|flick',
+    '164': r'spain|la roja|de la fuente',
+    '382': r'man city|manchester city|guardiola',
+    '360': r'man utd|man united|manchester united|old trafford',
+    '359': r'arsenal|arteta|gunners',
+    '132': r'bayern|kompany',
+    '160': r'psg|paris saint-germain|paris st-germain|luis enrique',
+    '2572': r'\bcomo\b|fabregas|fàbregas',
+    '20232': r'inter miami|messi',
+}
+_FOLLOWED_RE = re.compile(r'\b(?:' + '|'.join(TEAM_KEYWORDS.values()) + r')\b', re.IGNORECASE)
 
 # 赛事 id -> (中文名, ESPN 联赛徽标 id 或 None); 徽标 id 均已实测
 COMP_MAP = {
@@ -161,6 +175,8 @@ COMP_MAP = {
     'ita.coppa_italia':         ('意大利杯', None),
     'club-world-cup':           ('世俱杯', None),
     'conference-league':        ('欧协联', None),
+    'uefa.europa.conf':         ('欧协联', None),
+    'eng.league_cup':           ('联赛杯', None),
 }
 
 # 主流赛事白名单 — 小众联赛 (巴甲/阿甲/英冠等) 一律不进日报
@@ -169,7 +185,9 @@ MAIN_COMPS = frozenset((
     'bundesliga', 'ger.1', 'ligue-1', 'fra.1',
     'mls', 'usa.1', 'saudi-pro-league', 'chinese-super-league',
     'champions-league', 'uefa.champions', 'uefa.champions-league',
-    'europa-league', 'uefa.europa',
+    'europa-league', 'uefa.europa', 'uefa.europa.conf',
+    'eng.league_cup', 'eng.fa', 'esp.copa_del_rey', 'ita.coppa_italia',
+    'ger.dfb_pokal', 'fra.coupe_de_france',
     'world-cup', 'fifa.world', 'european-championship', 'uefa.euro',
     'uefa.nations', 'international-friendly', 'fifa.friendly',
 ))
@@ -178,7 +196,9 @@ MAIN_COMPS = frozenset((
 COMP_ORDER = [
     'premier-league', 'la-liga', 'serie-a', 'bundesliga', 'ligue-1',
     'saudi-pro-league', 'chinese-super-league', 'mls',
-    'champions-league', 'europa-league',
+    'champions-league', 'europa-league', 'uefa.europa.conf',
+    'eng.league_cup', 'eng.fa', 'esp.copa_del_rey', 'ita.coppa_italia',
+    'ger.dfb_pokal', 'fra.coupe_de_france',
     'world-cup', 'european-championship', 'uefa.nations', 'international-friendly',
 ]
 
@@ -195,6 +215,16 @@ CID_CANON = {
 EXTRA_LEAGUES = [
     ('ksa.1', 'saudi-pro-league', '沙特联'),
     ('chn.1', 'chinese-super-league', '中超'),
+    # 杯赛与欧战: sports_skills daily 不含, 漏掉联赛杯八强这类焦点战
+    ('uefa.champions', 'uefa.champions', '欧冠'),
+    ('uefa.europa', 'uefa.europa', '欧联'),
+    ('uefa.europa.conf', 'uefa.europa.conf', '欧协联'),
+    ('eng.league_cup', 'eng.league_cup', '联赛杯'),
+    ('eng.fa', 'eng.fa', '足总杯'),
+    ('esp.copa_del_rey', 'esp.copa_del_rey', '国王杯'),
+    ('ita.coppa_italia', 'ita.coppa_italia', '意大利杯'),
+    ('ger.dfb_pokal', 'ger.dfb_pokal', '德国杯'),
+    ('fra.coupe_de_france', 'fra.coupe_de_france', '法国杯'),
 ]
 ESPN_UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
            '(KHTML, like Gecko) Chrome/126.0 Safari/537.36')
@@ -562,26 +592,37 @@ def normalize_espn_event(e, comp_id, comp_name):
         'scores': scores,
     }
 
+def espn_season(league, today=None):
+    """ESPN 赛季参数: 欧洲俱乐部赛事 7 月 1 日起算 (2026-27 赛季 = 2026), MLS 与国家队用自然年。"""
+    today = today or now_bj().date()
+    if league.startswith(('usa.', 'fifa.', 'uefa.nations', 'uefa.euro')):
+        return today.year
+    return today.year if today.month >= 7 else today.year - 1
+
 def get_team_events(team_id):
     """球队赛程直采 ESPN site API (sports_skills get_team_schedule 数据陈旧已弃用)。
-    按 FOLLOWED_TEAMS[tid]['espn'] 的 (联赛, 赛季) 组合合并去重。"""
+    schedule 默认只返回已赛场次, 未赛要另拉 fixture=true; 赛季按日期计算, 不写死年份。
+    取本赛季与上赛季的已赛 (新赛季初也能凑满近 5 场) + 本赛季的未赛。"""
     info = FOLLOWED_TEAMS.get(str(team_id)) or {}
+    leagues = list(dict.fromkeys(league for league, _ in info.get('espn', [])))
     out, seen = [], set()
-    for league, season in info.get('espn', []):
-        url = (f'https://site.api.espn.com/apis/site/v2/sports/soccer/{league}'
-               f'/teams/{team_id}/schedule?season={season}')
-        data = _espn_get(url)
-        for e in (data or {}).get('events') or []:
-            try:
-                lg = e.get('league') or {}
-                cid = lg.get('slug') or league
-                cname = lg.get('name') or league
-                m = normalize_espn_event(e, cid, cname)
-                if m['id'] and m['id'] not in seen:
-                    seen.add(m['id'])
-                    out.append(m)
-            except Exception as ex:
-                print(f'   ⚠️ 球队 {team_id} 单条赛程解析失败, 已跳过: {ex}')
+    for league in leagues:
+        season = espn_season(league)
+        base = (f'https://site.api.espn.com/apis/site/v2/sports/soccer/{league}'
+                f'/teams/{team_id}/schedule')
+        for query in (f'season={season}', f'season={season - 1}', f'season={season}&fixture=true'):
+            data = _espn_get(f'{base}?{query}')
+            for e in (data or {}).get('events') or []:
+                try:
+                    lg = e.get('league') or {}
+                    cid = lg.get('slug') or league
+                    cname = lg.get('name') or league
+                    m = normalize_espn_event(e, cid, cname)
+                    if m['id'] and m['id'] not in seen:
+                        seen.add(m['id'])
+                        out.append(m)
+                except Exception as ex:
+                    print(f'   ⚠️ 球队 {team_id} 单条赛程解析失败, 已跳过: {ex}')
     return out
 
 def get_extra_league_events(bj_dates):
@@ -703,6 +744,16 @@ _TRANSFER_PATTERN = _re.compile(
     r'medical|free agent|contract|exit\b|move\b|snap up|join(s|ed)?\b|转会|签约|加盟|官宣',
     _re.IGNORECASE)
 
+_LIVE_PATTERN = _re.compile(r'\bLIVE!|\blive\b:|^[\w .\'-]{2,30} latest:|\bas it happened\b', _re.IGNORECASE)
+
+def is_live_blog(item):
+    """直播贴/滚动更新页: 读到时早已过时, 不做头条"""
+    link = (item.get('link') or '').lower()
+    return bool(_LIVE_PATTERN.search(item.get('title') or '')) or '/live/' in link or '/live-blog/' in link
+
+def is_followed_news(item):
+    return bool(_FOLLOWED_RE.search(item.get('title') or ''))
+
 def is_transfer_news(item):
     return bool(_TRANSFER_PATTERN.search(item.get('title', '') or ''))
 
@@ -774,13 +825,14 @@ def source_avatar(source):
     s = (source or '?').strip()
     letter = esc(s[0].upper()) if s else '?'
     color = SOURCE_COLORS.get(s, '#667085')
-    return f'<span class="fm-ava" style="background:{color}">{letter}</span>'
+    return f'<span class="fm-ava" aria-hidden="true" style="background:{color}">{letter}</span>'
 
 def news_meta_html(item):
     """来源头像 + 来源名 + 相对时间"""
     _, source = split_news_title(item)
     dt = parse_pub_date(item)
-    ago = time_ago(dt)
+    # 绝对时间: 相对时间在构建时算定, 隔天再读就失真
+    ago = f'{dt.month:02d}.{dt.day:02d} {dt.strftime("%H:%M")}' if dt else ''
     bits = [source_avatar(source)]
     if source:
         bits.append(f'<span>{esc(source)}</span>')
@@ -875,7 +927,7 @@ def news_picture(item, hero=False):
     title = item.get('title') or ''
     label = '配图暂不可用' if hero else (item.get('source') or '?')[:1]
     cls = 'fm-heroimg' if hero else 'fm-thumb'
-    fallback = f'<span class="fm-thumb-fb"{" hidden" if picture else ""}>{esc(label)}</span>'
+    fallback = f'<span class="fm-thumb-fb" aria-hidden="true"{" hidden" if picture else ""}>{esc(label)}</span>'
     if not picture:
         return fallback
     return (f'<span class="fm-news-picture"><img class="{cls}" src="{esc(picture)}" '
@@ -952,7 +1004,7 @@ def fm_team_card(tid, info, events):
         ha_html = f'<span class="ha">{ha}</span>' if ha else ''
         next_html = f'{ha_html}<span>{esc(opp)}</span><span>{esc(bj_full_cn(nxt.get("start_time")))}</span>'
     else:
-        next_html = '<span>休赛期 · 赛程待定</span>'
+        next_html = '<span>暂无已公布的赛程</span>'
 
     form_row = f'<div class="fm-form">{form_html}</div>' if form_html else ''
     return (f'<a class="fm-team" href="/football/teams/{info["slug"]}.html" '
@@ -972,13 +1024,13 @@ def fm_hero(edition_cn, chips, report_date=None):
             f'<div class="fm-date">{bj_date_cn(report_date)} · 抓取于 {now_bj().strftime("%H:%M")} (GMT+8)</div>'
             f'<div class="fm-chips">{chips_html}</div></div>')
 
-def fm_footer():
-    return (f'<div class="fm-foot">「足球日报」自动生成 · FotMob 风格版<br>'
-            f'数据来源 ESPN · Sky Sports · BBC Sport · Google News · '
-            f'{now_bj().strftime("%Y-%m-%d %H:%M")} GMT+8</div>')
+def fm_footer(sources=()):
+    names = ['ESPN'] + [name for name in dict.fromkeys(sources) if name and name != 'ESPN']
+    return (f'<div class="fm-foot">数据来源 {esc(" · ".join(names))}<br>'
+            f'生成于 {now_bj().strftime("%Y-%m-%d %H:%M")} 北京时间</div>')
 
 # ==================== 新闻聚合 ====================
-def collect_news():
+def collect_news(recent_keys=frozenset(), recent_links=frozenset()):
     """拉取全部新闻源, 返回 (hero_item, headline_rows, transfers, feed), 均已去重过滤。
 
     v6.1 配图优先分配: Sky RSS 全量带图, 按转会/非转会预切分后分板块分配,
@@ -1003,14 +1055,33 @@ def collect_news():
     text_pool = dedup_news(text_news)
     used = set()
 
-    # ---- hero (头条大图): 优先 Sky 非转会头条, 回落 Sky 转会头条, 再回落文字源 ----
+    # 排序: 直播贴沉底, 上一期出现过的沉底; 稳定排序保留来源原有的时间顺序
+    def rank(n):
+        return (is_live_blog(n), (n.get('link') or '') in recent_links)
+    sky_gen.sort(key=rank)
+    sky_tr.sort(key=rank)
+    text_pool.sort(key=rank)
+
+    # ---- hero (头条大图): 关注球队优先; 不用直播贴, 不重复最近几期的头条 ----
     hero_item = None
-    hero_pool = (sky_gen + sky_tr) or text_pool
+    hero_pool = [n for n in (sky_gen + sky_tr + text_pool)
+                 if not is_live_blog(n) and norm_title(n['title']) not in recent_keys]
+    hero_pool.sort(key=lambda n: (not is_followed_news(n), not n.get('image')))
     for n in hero_pool:
         if norm_title(n['title']) not in used:
             hero_item = n
             used.add(norm_title(n['title']))
             break
+
+    # ---- 我的球队 (至多 4 条): 关注球队相关, 不分来源 ----
+    mine = []
+    for n in (sky_gen + sky_tr + text_pool):
+        if len(mine) >= 4:
+            break
+        k = norm_title(n['title'])
+        if k and k not in used and is_followed_news(n) and not is_live_blog(n):
+            used.add(k)
+            mine.append(n)
 
     # ---- 时下人气 (6 条): 优先 Sky 非转会带图, 不足补 BBC/ESPN ----
     headline_rows = []
@@ -1045,7 +1116,7 @@ def collect_news():
             used.add(k)
             feed.append(n)
 
-    return hero_item, headline_rows, transfers, feed
+    return hero_item, mine, headline_rows, transfers, feed
 
 # ==================== 日报生成 ====================
 def make_subtitle(news_items, max_len=90):
@@ -1068,6 +1139,37 @@ def make_subtitle(news_items, max_len=90):
         s = cut.rstrip() + '…'
     # front matter 用双引号包裹, 这里去掉会破坏 YAML 的字符
     return s.replace('\\', '/').replace('"', "'")
+def _issue_files_before(target_date, edition, limit=3):
+    """按刊期倒序列出本期之前的日报文件 (同日早报算晚报的上一期)。"""
+    order = []
+    day = target_date
+    if edition == 'evening':
+        order.append(POSTS_DIR / f'football-morning-{day.isoformat()}.md')
+    for _ in range(limit):
+        day = day - timedelta(days=1)
+        order.append(POSTS_DIR / f'football-evening-{day.isoformat()}.md')
+        order.append(POSTS_DIR / f'football-morning-{day.isoformat()}.md')
+    return [path for path in order if path.is_file()][:limit]
+
+def previous_issue_news(target_date, edition):
+    """最近三期的头条指纹与新闻链接: 头条不连用, 旧闻排到后面。"""
+    keys, links = set(), set()
+    for index, path in enumerate(_issue_files_before(target_date, edition)):
+        text = path.read_text(encoding='utf-8')
+        match = re.search(r'^digest_title_key: "([^"]+)"', text, flags=re.M)
+        if match:
+            keys.add(match[1])
+        if index == 0:
+            links.update(_html.unescape(link) for link in re.findall(r'href="(https?://[^"]+)"', text))
+    return keys, links
+
+def previous_issue_match_ids(target_date):
+    """前一天晚报里已经出现的 ESPN 比赛 id。"""
+    path = POSTS_DIR / f'football-evening-{(target_date - timedelta(days=1)).isoformat()}.md'
+    if not path.is_file():
+        return set()
+    return set(re.findall(r'gameId/(\d+)', path.read_text(encoding='utf-8')))
+
 def generate_report(edition, target_date=None):
     """edition: 'morning' | 'evening' — 同一 FotMob 模版, 比赛板块侧重不同。
     target_date 由 main 统一解析, 保证跨午夜补跑时所有日期字段同源。"""
@@ -1130,12 +1232,18 @@ def generate_report(edition, target_date=None):
 
     # 昨夜今晨: 近 20 小时内已结束的比赛, 关注队优先, 最多 12 场
     cutoff = now_bj() - timedelta(hours=20)
+    # 早报不再重复前一天晚报已经报过的比分
+    reported = set()
+    if edition == 'morning':
+        reported = previous_issue_match_ids(target_date)
     recent_closed = sorted(
-        [e for e in raw if is_closed(e) and (parse_dt(e.get('start_time')) or now_bj()) >= cutoff],
+        [e for e in raw if is_closed(e) and (parse_dt(e.get('start_time')) or now_bj()) >= cutoff
+         and str(e.get('id') or '') not in reported],
         key=lambda x: (not involves_followed(x), x.get('start_time', '')))[:12]
 
     # ---- 2. 新闻数据 ----
-    hero_item, headline_rows, transfers, feed = collect_news()
+    recent_keys, recent_links = previous_issue_news(target_date, edition)
+    hero_item, mine, headline_rows, transfers, feed = collect_news(recent_keys, recent_links)
     # 保留原题指纹，翻译后的早晚报仍能识别同一条新闻。
     morning_path = POSTS_DIR / f'football-morning-{today_str}.md'
     if edition == 'evening' and hero_item and morning_path.is_file():
@@ -1150,7 +1258,7 @@ def generate_report(edition, target_date=None):
                     break
 
     title_key = norm_title(hero_item.get('title')) if hero_item else ''
-    news = ([hero_item] if hero_item else []) + headline_rows + transfers + feed
+    news = ([hero_item] if hero_item else []) + mine + headline_rows + transfers + feed
     translate_news(news)
     if not os.environ.get('DISABLE_NEWS_IMAGES'):
         news_thumbnails(news, POSTS_DIR.parent / 'football/assets/news')
@@ -1163,7 +1271,7 @@ def generate_report(edition, target_date=None):
 
     # ---- 3. Hero chips ----
     n_matches = len(ev_today)
-    n_news = (1 if hero_item else 0) + len(headline_rows) + len(transfers) + len(feed)
+    n_news = (1 if hero_item else 0) + len(mine) + len(headline_rows) + len(transfers) + len(feed)
     chips = []
     if edition == 'morning' and n_matches:
         chips.append(f'⚽ 今日比赛 {n_matches} 场')
@@ -1255,6 +1363,8 @@ categories:
     # 头条
     if hero_item:
         html_parts.append(fm_news_hero(hero_item))
+    if mine:
+        html_parts.append(fm_section('我的球队', ''.join(fm_news_row(n) for n in mine), len(mine)))
     if headline_rows:
         html_parts.append(fm_section('时下人气', ''.join(fm_news_row(n) for n in headline_rows), len(headline_rows)))
 
@@ -1271,7 +1381,7 @@ categories:
     if feed:
         html_parts.append(fm_section('足坛动态', ''.join(fm_news_row(n) for n in feed), len(feed)))
 
-    html_parts.append(fm_footer())
+    html_parts.append(fm_footer(n.get('source') for n in news))
     html_parts.append('</div>')
     return '\n'.join(html_parts)
 
