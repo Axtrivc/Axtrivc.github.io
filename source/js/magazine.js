@@ -310,6 +310,88 @@
     update();
   }
 
+  // 复制：[data-copy="#id"] 复制该输入框的值（订阅赛程），文章代码块的按钮复制代码本身。
+  // 按钮默认 hidden，没有脚本或没有剪贴板时不出现。
+  const canCopy = !!(navigator.clipboard && window.isSecureContext);
+  const copyText = async (text, button, done = '已复制') => {
+    const label = button.dataset.label || button.textContent;
+    button.dataset.label = label;
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = done;
+      button.setAttribute('data-copied', '');
+    } catch {
+      button.textContent = '复制失败';
+    }
+    clearTimeout(button._copyTimer);
+    button._copyTimer = setTimeout(() => { button.textContent = label; button.removeAttribute('data-copied'); }, 1800);
+  };
+  document.querySelectorAll('[data-copy]').forEach(button => {
+    const field = document.querySelector(button.dataset.copy);
+    if (!field) return;
+    if (canCopy) button.hidden = false;
+    button.addEventListener('click', () => copyText(field.value || field.textContent, button));
+    field.addEventListener('focus', () => field.select?.());
+  });
+
+  const prose = document.querySelector('#article-container');
+  if (prose && !prose.closest('.football-post')) {
+    // 代码块：右上角「复制」，行号栏不进剪贴板
+    if (canCopy) {
+      prose.querySelectorAll('figure.highlight, pre').forEach(block => {
+        if (block.tagName === 'PRE' && block.closest('figure.highlight')) return;
+        const source = block.querySelector('td.code pre') || block.querySelector('pre') || block;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'code-copy';
+        button.textContent = '复制';
+        button.setAttribute('aria-label', '复制代码');
+        button.addEventListener('click', () => copyText(source.innerText.replace(/\n$/, ''), button));
+        const holder = block.tagName === 'PRE' ? Object.assign(document.createElement('div'), { className: 'code-block' }) : block;
+        if (holder !== block) { block.before(holder); holder.append(block); }
+        holder.classList.add('has-copy');
+        holder.append(button);
+      });
+    }
+
+    // 图片：点开看大图。原生 <dialog>，Esc、点击任意处或关闭按钮收起；减少动态效果时不做过渡。
+    const images = [...prose.querySelectorAll('img')].filter(img => !img.closest('a, button, picture[data-no-zoom]') && !img.hasAttribute('data-no-zoom'));
+    if (images.length && typeof HTMLDialogElement === 'function') {
+      const viewer = document.createElement('dialog');
+      viewer.className = 'img-zoom';
+      viewer.setAttribute('aria-label', '查看大图');
+      viewer.innerHTML = '<button type="button" class="img-zoom-close" aria-label="关闭大图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button><img alt=""><p class="img-zoom-cap"></p>';
+      document.body.append(viewer);
+      const big = viewer.querySelector('img'), cap = viewer.querySelector('.img-zoom-cap');
+      let opener = null;
+      const close = () => { if (viewer.open) viewer.close(); };
+      viewer.addEventListener('click', close);
+      viewer.addEventListener('close', () => { big.removeAttribute('src'); opener?.focus({ preventScroll: true }); });
+      images.forEach(img => {
+        img.classList.add('is-zoomable');
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', '查看大图' + (img.alt ? '：' + img.alt : ''));
+        const open = () => {
+          opener = img;
+          big.src = img.currentSrc || img.src;
+          big.alt = img.alt || '';
+          cap.textContent = img.alt || '';
+          cap.hidden = !img.alt;
+          // 放大到视口能容纳的尺寸，最多原图的两倍，避免小图糊成一片
+          const nw = img.naturalWidth || img.width, nh = img.naturalHeight || img.height;
+          const scale = Math.min((innerWidth - 48) / nw, (innerHeight - 140) / nh, 2);
+          big.style.width = Math.round(nw * scale) + 'px';
+          viewer.showModal();
+        };
+        img.addEventListener('click', open);
+        img.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
+        });
+      });
+    }
+  }
+
   function play(container, id, label, height, type = 'playlist') {
     if (!/^[A-Za-z0-9]{22}$/.test(id)) return;
     const player = document.createElement('iframe');

@@ -578,6 +578,33 @@ dialog::backdrop { background: var(--scrim); }
 .prose pre { overflow: auto; padding: 16px; background: var(--bg-sunk); border-radius: var(--r-sm); line-height: 1.6; font-size: var(--fs-sm); }
 .prose code { font-family: var(--mono); font-size: .9em; }
 .prose :not(pre) > code { padding: 1px 5px; border-radius: var(--r-xs); background: var(--bg-sunk); }
+/* 代码块：highlight.js 的行号表格去掉正文表格样式；复制按钮由脚本添加 */
+.prose figure.highlight { position: relative; margin: 8px 0 28px; overflow: hidden; background: var(--bg-sunk); border-radius: var(--r-sm); font-size: var(--fs-sm); }
+.prose figure.highlight table { display: block; width: 100%; margin: 0; overflow-x: auto; border-collapse: collapse; font-size: inherit; }
+.prose figure.highlight td { padding: 0; border: 0; vertical-align: top; }
+.prose figure.highlight pre { margin: 0; padding: 16px; overflow: visible; background: none; border-radius: 0; }
+.prose figure.highlight .gutter pre { padding-right: 12px; color: var(--fg-3); text-align: right; user-select: none; }
+.prose figure.highlight figcaption { padding: 8px 16px 0; font: 400 var(--fs-2xs)/1.4 var(--mono); color: var(--fg-3); }
+.prose .code-block { position: relative; margin: 0 0 20px; }
+.prose .code-block > pre { margin: 0; }
+.prose .has-copy > pre, .prose figure.highlight.has-copy .code pre { padding-right: 64px; }
+.code-copy { position: absolute; top: 8px; right: 8px; height: 26px; padding: 0 10px; border: var(--line-w) solid var(--line); border-radius: var(--r-pill); background: var(--bg-raised); color: var(--fg-2); font: 400 var(--fs-2xs)/1 var(--mono); letter-spacing: .04em; cursor: pointer; opacity: .72; transition: opacity var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out); }
+.has-copy:hover .code-copy, .code-copy:focus-visible { opacity: 1; }
+.code-copy:hover { background: var(--bg-hover); color: var(--fg); }
+.code-copy[data-copied] { border-color: var(--accent-line); color: var(--accent-fg); opacity: 1; }
+@media (hover: none) { .code-copy { opacity: 1; } }
+/* 图片放大：脚本给可放大的图加 .is-zoomable；无脚本时就是普通图片 */
+.prose img.is-zoomable { cursor: zoom-in; }
+.prose img.is-zoomable:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+dialog.img-zoom { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: var(--sp-6) var(--gutter); border: 0; background: transparent; color: var(--fg); cursor: zoom-out; }
+dialog.img-zoom[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-3); }
+dialog.img-zoom::backdrop { background: var(--scrim); }
+dialog.img-zoom img { max-width: 100%; max-height: calc(100dvh - 120px); height: auto; object-fit: contain; border-radius: var(--r-sm); background: var(--bg); box-shadow: var(--shadow-pop); }
+dialog.img-zoom[open] img { animation: img-zoom-in var(--dur-3) var(--ease-out); }
+@keyframes img-zoom-in { from { opacity: 0; scale: .96; } }
+.img-zoom-cap { max-width: 46em; margin: 0; padding: 6px 14px; border-radius: var(--r-md); background: var(--bg-raised); font: 400 var(--fs-sm)/1.6 var(--sans); color: var(--fg); text-align: center; }
+.img-zoom-close { position: fixed; top: var(--sp-4); right: var(--sp-4); display: grid; place-items: center; width: var(--tap); height: var(--tap); border: 0; border-radius: var(--r-pill); background: var(--bg-raised); color: var(--fg); cursor: pointer; }
+.img-zoom-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 /* 原创文章：H2 用 v8 栏目头，H3 前加强调竖条；日报正文自带版式，不套用 */
 .post-copy .prose { counter-reset: post-heading; }
 .post-grid:not(.daily-post) .prose > h2 {

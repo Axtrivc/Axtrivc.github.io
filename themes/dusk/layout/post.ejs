@@ -1,5 +1,7 @@
 <% const article = magazine_article(page);
-const directory = toc(article.content, { list_number: false, max_depth: 3 });
+// 目录只给有 3 个及以上 h2 的文章：桌面在左侧跟随，手机收进可折叠的 <details>。
+const h2Count = (String(article.content).match(/<h2[\s>]/g) || []).length;
+const directory = h2Count >= 3 ? toc(article.content, { list_number: false, max_depth: 3 }) : '';
 // 课文所属单元及其在等级中的位置都从课程数据读（scripts/espanol-course.js），不在模板里写死。
 const unit = article.series ? espanol_unit(page) : null;
 const pad = n => String(n).padStart(2, '0');
