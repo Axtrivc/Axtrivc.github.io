@@ -18,7 +18,7 @@
       <div><b><%= issue.monthCount %></b><span><%= hub ? '本月期数' : '本月期数' %><small><%= issue.label %></small></span></div>
       <div><b><%= issue.total %></b><span>累计期数<small>早报 + 晚报</small></span></div>
       <% if (hub && issue.front && issue.front.matches != null) { %><div><b><%= issue.front.matches %></b><span>今日比赛<small><%= issue.front.date %> <%= issue.front.edition %></small></span></div><% } else { %><div><b>9</b><span>关注球队<small>俱乐部 8 · 国家队 1</small></span></div><% } %>
-      <% if (soonest) { const t = when(soonest.next.kickoff); %><div><b><%= t ? t.md : '–' %></b><span>关注队下一场<small><%= soonest.name %> <%= soonest.next.home ? '主' : '客' %> <%= soonest.next.opponent %> · <%= t ? t.hm : '' %></small></span></div><% } %>
+      <% if (soonest) { const t = when(soonest.next.kickoff); %><div><b><%= t ? t.md : '–' %></b><span>关注队下一场<small><%= t ? t.hm : '' %> <%= (issue.teams.find(x => x[1] === soonest.slug) || [])[2] || soonest.name %> <%= soonest.next.home ? '主' : '客' %> <%= soonest.next.opponent %></small></span></div><% } %>
     </div>
   </header>
 

@@ -9,9 +9,16 @@ const kind = post => reportPath.exec(post.source || post.path || '')?.[1] || '';
 const byDate = (a, b) => b.date.valueOf() - a.date.valueOf();
 const currentPosts = () => hexo.locals.get('posts').toArray().sort(byDate);
 // 旧日报正文里的标题被转义过两次（&amp;#x27;），解到不再变化为止，输出时模板再统一转义一次
+const codePoint = n => (n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : '');
 function decode(value) {
   let text = String(value || ''), previous;
-  do { previous = text; text = unescapeHTML(text); } while (text !== previous);
+  do {
+    previous = text;
+    text = unescapeHTML(text)
+      .replace(/&#x([0-9a-f]{1,6});/gi, (m, hex) => codePoint(parseInt(hex, 16)))
+      .replace(/&#(\d{1,7});/g, (m, dec) => codePoint(Number(dec)))
+      .replace(/&nbsp;/g, ' ');
+  } while (text !== previous);
   return text;
 }
 const text = html => decode(stripHTML(decode(html))).replace(/\s+/g, ' ').trim();
