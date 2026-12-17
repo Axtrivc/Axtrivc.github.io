@@ -248,9 +248,10 @@ html body:has(.wc-container) { margin: 0; background: var(--bg); color: var(--fg
 /* 足球日报 v8 · 硬新闻版 (.fd): 栏目色条眉标、紧凑胶囊、密排标题栈; 颜色取主题变量, 直播红只给直播与红牌 */
 .post-grid.football-post:has(.fd) { grid-template-columns: minmax(0, 1fr) minmax(0, 920px) minmax(0, 1fr); }
 .post-copy:has(.fd) .prose h2::before { content: none; }
-.fd { --fd-live: #c31833; --fd-yellow: #c8981c; --fd-soft: color-mix(in srgb, var(--ink) 4%, transparent); --fd-ease: cubic-bezier(.2, .7, .2, 1); }
-:root[data-theme-mode="dark"] .fd { --fd-live: #ff5f72; --fd-yellow: #e3bb4f; --fd-soft: color-mix(in srgb, var(--ink) 6%, transparent); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme-mode]) .fd { --fd-live: #ff5f72; --fd-yellow: #e3bb4f; --fd-soft: color-mix(in srgb, var(--ink) 6%, transparent); } }
+/* 私有变量一律从令牌派生：直播红纸面上是色面令牌，夜色里改用更亮的文字令牌（原值不在令牌表里，取最接近的 --signal-live-fg） */
+.fd { --fd-live: var(--signal-live); --fd-yellow: var(--signal-caution); --fd-soft: color-mix(in srgb, var(--fg) 4%, transparent); --fd-ease: var(--ease-out); }
+:root[data-theme-mode="dark"] .fd { --fd-live: var(--signal-live-fg); --fd-soft: color-mix(in srgb, var(--fg) 6%, transparent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme-mode]) .fd { --fd-live: var(--signal-live-fg); --fd-soft: color-mix(in srgb, var(--fg) 6%, transparent); } }
 .prose .fd { font-family: var(--sans); font-size: 15px; line-height: 1.6; color: var(--ink); }
 .prose .fd :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
 .prose .fd a { color: inherit; text-decoration: none; }
@@ -286,7 +287,7 @@ html body:has(.wc-container) { margin: 0; background: var(--bg); color: var(--fg
 .fd-pill.is-up small { font-size: 9.5px; color: var(--quiet-text); }
 /* 跨日待赛: 日期叠在开球时间上方, 不挤占队名列 */
 .fd-pill.is-up:has(small) { flex-direction: column; gap: 0; padding-block: 2px; border-radius: 6px; line-height: 1.2; }
-.fd-pill.is-live { background: var(--fd-live); color: #fff; font-weight: 400; }
+.fd-pill.is-live { background: var(--fd-live); color: white; font-weight: 400; }
 .fd-pill.is-live i { position: relative; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .fd-pill.is-live i::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 1px solid currentColor; opacity: 0; }
 
@@ -342,8 +343,8 @@ html body:has(.wc-container) { margin: 0; background: var(--bg); color: var(--fg
 .fd-clip-media { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 6px; background: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
 .prose .fd-clip-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .5s var(--fd-ease); }
 .fd-play { position: absolute; left: 8px; bottom: 8px; width: 28px; height: 28px; border-radius: 50%; background: rgb(0 0 0 / .62); box-shadow: 0 0 0 1px rgb(255 255 255 / .35); }
-.fd-play::before { content: ""; position: absolute; left: 11px; top: 8px; border-style: solid; border-width: 6px 0 6px 9px; border-color: transparent transparent transparent #fff; }
-.fd-clip-media time { position: absolute; right: 6px; bottom: 6px; padding: 1px 5px; border-radius: 3px; background: rgb(0 0 0 / .68); color: #fff; font: 400 10.5px/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+.fd-play::before { content: ""; position: absolute; left: 11px; top: 8px; border-style: solid; border-width: 6px 0 6px 9px; border-color: transparent transparent transparent white; }
+.fd-clip-media time { position: absolute; right: 6px; bottom: 6px; padding: 1px 5px; border-radius: 3px; background: rgb(0 0 0 / .68); color: white; font: 400 10.5px/1.5 var(--mono); font-variant-numeric: tabular-nums; }
 .fd-clip-title { font: 600 13px/1.45 var(--sans); color: var(--ink); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .fd-clip:hover .fd-clip-media img { scale: 1.04; }
 .fd-clip:hover .fd-clip-title { text-decoration: underline 1px; text-underline-offset: 3px; }
@@ -513,10 +514,10 @@ a.fd-club:hover { background: var(--fd-soft); }
 .fd-foot { margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--rule); font: 400 11px/1.9 var(--mono); color: var(--quiet-text); }
 
 /* 微交互: 仅在脚本加上 .fd-motion 时生效; 入场只用 translate 与 opacity */
-.fd-motion [data-fd-reveal] { transition: opacity .7s var(--fd-ease), translate .7s var(--fd-ease); }
-.fd-motion [data-fd-reveal].fd-pending { opacity: 0; translate: 0 18px; }
-.fd-motion .fd-enter :is(.fd-row, .fd-card, .fd-stories > li, .fd-clubs > li) { animation: fd-rise .55s var(--fd-ease) both; animation-delay: calc(var(--i, 0) * 45ms + 120ms); }
-.fd-motion .fd-num.is-rolling { mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.fd-motion [data-fd-reveal] { transition: opacity var(--dur-4) var(--fd-ease), translate var(--dur-4) var(--fd-ease); }
+.fd-motion [data-fd-reveal].fd-pending { opacity: 0; translate: 0 calc(var(--rise) * 2); }
+.fd-motion .fd-enter :is(.fd-row, .fd-card, .fd-stories > li, .fd-clubs > li) { animation: fd-rise var(--dur-3) var(--fd-ease) both; animation-delay: calc(min(var(--i, 0), 8) * var(--stagger) + var(--dur-1)); }
+.fd-motion .fd-num.is-rolling { mask-image: linear-gradient(transparent, black 18%, black 82%, transparent); }
 .fd-motion .fd-tl-line i { transition: translate 1s var(--fd-ease); }
 .fd-motion [data-fd-reveal]:not(.is-drawn) .fd-tl-line i { translate: -101% 0; }
 .fd-motion .fd-tl-ev { transition: opacity .35s ease, translate .45s cubic-bezier(.25, 1.35, .45, 1); transition-delay: calc(var(--i, 0) * 70ms + 300ms); }
@@ -530,7 +531,7 @@ a.fd-club:hover { background: var(--fd-soft); }
 .fd-motion [data-fd-reveal]:not(.is-drawn) :is(.fd-poss-bar i.a, .fd-sbar.a i) { translate: -101% 0; }
 .fd-motion [data-fd-reveal]:not(.is-drawn) .fd-poss-bar i.a { translate: 101% 0; }
 .fd-motion .fd-pill.is-live i::after { animation: fd-pulse 1.8s ease-out infinite; }
-@keyframes fd-rise { from { opacity: 0; translate: 0 8px; } }
+@keyframes fd-rise { from { opacity: 0; translate: 0 var(--rise); } }
 @keyframes fd-pulse { 0% { opacity: .9; scale: .6; } 100% { opacity: 0; scale: 1.7; } }
 @media (prefers-reduced-motion: reduce) {
   .fd *, .fd *::before, .fd *::after { animation: none !important; transition: none !important; }
