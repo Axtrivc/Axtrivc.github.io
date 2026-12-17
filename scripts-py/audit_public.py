@@ -16,6 +16,13 @@ HOSTS = {"axtrivc.cv", "www.axtrivc.cv", "axtrivc.github.io", "www.axtrivc.githu
 SCRIPTS = re.compile(r"<script\b[^>]*>[\s\S]*?</script\s*>", re.I)
 MUSIC_BUTTON = re.compile(r"(<button\b[^>]*\bdata-mini-player\b[^>]*>)♪(</button>)", re.I)
 ICONS = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50]")
+# 转义两次的实体：页面上会露出 &#x27; 之类的字面量
+DOUBLE_ESCAPED = re.compile(r"&amp;(?:#x?[0-9a-fA-F]+|amp|quot|lt|gt|apos|nbsp);")
+NOINDEX = re.compile(r"<meta\s+name=[\"']robots[\"']\s+content=[\"'][^\"']*noindex", re.I)
+# 日报类文章：不进 sitemap，页面 noindex
+AUTOMATED = re.compile(r"/\d{4}/\d{2}/\d{2}/(?:football-(?:morning|evening|daily)|github-daily|freebie-daily)[^/]*/")
+SITEMAP_EXCLUDED = re.compile(r"/(?:tags|categories|archives|page|guestbook|admin|posts)/|/404\.html$|/dev/")
+FOOTBALL_FEED_MAX = 200 * 1024
 
 class Page(HTMLParser):
     def __init__(self):
@@ -89,6 +96,42 @@ def main():
             target = local_file(root, url)
             if target is None or not target.is_file():
                 broken.setdefault(unquote(parts.path), relative)
+    # 输出里不能有转义两次的实体（HTML、Feed、搜索索引）
+    double_escaped = []
+    for file in sorted([*all_pages, *root.rglob("*.xml"), *root.rglob("search*.json")]):
+        text = SCRIPTS.sub("", file.read_text(encoding="utf-8", errors="replace"))
+        hits = DOUBLE_ESCAPED.findall(text)
+        if hits:
+            double_escaped.append((file.relative_to(root).as_posix(), len(hits), hits[0]))
+    # sitemap 只收原创、栏目首页与球队页，并且都不能是 noindex
+    sitemap_scope = []
+    for url in locations:
+        path = urlsplit(url).path
+        if AUTOMATED.search(path) or SITEMAP_EXCLUDED.search(path):
+            sitemap_scope.append((url, "excluded type"))
+            continue
+        target = local_file(root, url)
+        if target and target.is_file() and NOINDEX.search(target.read_text(encoding="utf-8")):
+            sitemap_scope.append((url, "page is noindex"))
+    # 必须 noindex 的页面：标签与分类分页、/archives/、日报
+    must_noindex = []
+    for file in all_pages:
+        relative = file.relative_to(root).as_posix()
+        needs = (re.match(r"(?:tags|categories)/.+/page/\d+/", relative) or relative.startswith("archives/")
+                 or AUTOMATED.search("/" + relative))
+        if needs and not NOINDEX.search(file.read_text(encoding="utf-8")):
+            must_noindex.append(relative)
+    # football.xml 只放摘要
+    feed_issues = []
+    feed = root / "football.xml"
+    if not feed.is_file():
+        feed_issues.append("football.xml missing")
+    else:
+        size = feed.stat().st_size
+        if size > FOOTBALL_FEED_MAX:
+            feed_issues.append(f"football.xml {size} bytes > {FOOTBALL_FEED_MAX}")
+        if re.search(r"<content\b", feed.read_text(encoding="utf-8")):
+            feed_issues.append("football.xml carries <content> (full text)")
     print(f"Sitemap {len(locations)} URLs, HTML {len(all_pages)} pages, internal 404 {len(broken)}, H1 mismatch {len(wrong_h1)}, pages missing image alt {len(missing_alt)}")
     print(f"HTML emoji outside scripts and the music button: {sum(len(icons) for _, icons in pages_with_icons)} in {len(pages_with_icons)} pages")
     for href, origin in sorted(broken.items())[:30]:
@@ -100,7 +143,18 @@ def main():
     for path, icons in pages_with_icons[:8]:
         codes = " ".join(f"U+{ord(icon):04X}" for icon in sorted(set(icons)))
         print(f"EMOJI {path}: {codes}")
-    return int(bool(broken or (args.strict and (wrong_h1 or missing_alt or pages_with_icons))))
+    print(f"Double-escaped entities: {sum(n for _, n, _ in double_escaped)} in {len(double_escaped)} files; "
+          f"sitemap out of scope {len(sitemap_scope)}; pages missing noindex {len(must_noindex)}; football.xml issues {len(feed_issues)}")
+    for path, count, sample in double_escaped[:8]:
+        print(f"ENTITY x{count} {path}: {sample}")
+    for url, why in sitemap_scope[:8]:
+        print(f"SITEMAP {why}: {url}")
+    for path in must_noindex[:8]:
+        print(f"NOINDEX missing {path}")
+    for issue in feed_issues:
+        print(f"FEED {issue}")
+    seo = double_escaped or sitemap_scope or must_noindex or feed_issues
+    return int(bool(broken or (args.strict and (wrong_h1 or missing_alt or pages_with_icons or seo))))
 
 
 if __name__ == "__main__":
