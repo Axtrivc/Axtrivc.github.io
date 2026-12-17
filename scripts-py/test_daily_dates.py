@@ -42,11 +42,14 @@ class FootballReportDateTests(unittest.TestCase):
         with mock.patch.object(football, "get_daily_matches", return_value=[]), \
              mock.patch.object(football, "get_extra_league_events", return_value=[]), \
              mock.patch.object(football, "get_team_events", return_value=[]), \
-             mock.patch.object(football, "collect_news", return_value=(None, [], [], [])):
+             mock.patch.object(football, "get_standings", return_value={}), \
+             mock.patch.object(football, "collect_news", return_value=(None, [], [], [], [])):
             md = football.generate_report("evening", target_date=target)
 
         self.assertIn("title: 足球晚报", md)
         self.assertIn("2026年11月28日 星期六", md)
+        self.assertIn('<div class="fd">', md)
+        self.assertNotIn("<style>", md)
         self.assertIn("date: 2026-11-28 20:00:00", md)
         self.assertNotIn("date: 2026-11-29 20:00:00", md)
 

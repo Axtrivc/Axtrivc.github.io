@@ -1,5 +1,13 @@
 """
-football_daily_v2.py — 足球日报 v6 · FotMob 版 (2026-07-23)
+football_daily_v2.py — 足球日报 v7 · 报纸版 (2026-12-17)
+
+v7 调整:
+- 版式改为与博客 dusk 主题一致的报纸版 (参照 awesome-design-md 的 Claude 设计规范):
+  宋体标题、等宽比分与时间、细线分隔, 不再内联 FotMob 样式;
+  样式在 source/css/magazine.css 的 .fd 段, 跟随主题与夜间模式
+- 已赛场次补进球者与分钟、红牌 (ESPN summary); 关注队比赛加控球/射门/射正/角球/阵型
+- 关注球队改为一行一队: 联赛排名与积分、近五场、下一场
+
 
 v6 调整:
 - 联赛白名单: 只展示 英超/西甲/意甲/德甲/法甲/沙特联/中超/美职联 + 欧冠/欧联
@@ -244,90 +252,6 @@ NON_FOOTBALL_HINTS = [
     'ufc', 'wwe', 'fury', 'usyk', 'commonwealth',
 ]
 
-# 新闻来源头像配色 (浅色底)
-SOURCE_COLORS = {
-    'BBC Sport': '#B80000', 'BBC': '#B80000',
-    'Sky Sports': '#0B62D6', 'Sky': '#0B62D6',
-    'ESPN FC': '#DA0202', 'ESPN': '#DA0202',
-    'Goal.com': '#00A651', 'Goal': '#00A651',
-    'NBC Sports': '#7C3AED',
-    'The Athletic': '#B45309',
-    'SI': '#1D4ED8',
-}
-
-# ==================== 视觉样式 (FotMob 浅色卡片风) ====================
-# 作用域限定在 .fm-container 内, 不污染博客全局
-# 注意: Butterfly 的 .container img 会给文章内所有 img 注入 display:block + margin:0 auto 20px,
-# 特异性与 .fm-* 类打平, 靠文档顺序 (本文 style 块在 body 更靠后) 压制 — .fm-container img{margin:0}
-# 是必须存在的防线, 删掉会导致联赛徽标居中/队徽错位/缩略图偏上
-FM_CSS = """.fm-container{--fm-bg:#F3F5F7;--fm-card:#FFFFFF;--fm-text:#101828;--fm-sub:#667085;--fm-line:#EEF2F5;--fm-green:#00A651;--fm-green-d:#00843D;--fm-red:#E5484D;max-width:720px;margin:0 auto;background:var(--fm-bg);border-radius:20px;padding:14px 14px 6px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;color:var(--fm-text);font-size:14px;line-height:1.5;box-shadow:0 10px 34px rgba(16,24,40,.10)}
-.fm-container a{text-decoration:none;color:inherit}
-.fm-container a:hover{text-decoration:none}
-.fm-container img{margin:0}
-.fm-card{background:var(--fm-card);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.05)}
-.fm-hero{padding:20px 18px 16px}
-.fm-kicker{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--fm-green)}
-.fm-pulse{width:9px;height:9px;border-radius:50%;background:var(--fm-green);box-shadow:0 0 0 4px rgba(0,166,81,.14)}
-.fm-hero h1{margin:8px 0 4px;font-size:25px;font-weight:800;letter-spacing:.01em;color:var(--fm-text)}
-.fm-date{font-size:12.5px;color:var(--fm-sub)}
-.fm-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.fm-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#F2F4F7;font-size:12px;font-weight:600;color:#344054}
-.fm-sec-title{display:flex;align-items:center;gap:9px;padding:15px 16px 10px;font-size:16px;font-weight:800}
-.fm-sec-title::before{content:'';width:8px;height:8px;border-radius:3px;background:var(--fm-green)}
-.fm-count{margin-left:auto;font-size:11px;font-weight:700;color:var(--fm-sub);background:#F2F4F7;border-radius:999px;padding:2px 10px}
-.fm-league{display:flex;align-items:center;gap:10px;padding:16px 16px 6px;font-size:14.5px;font-weight:800;color:var(--fm-text);letter-spacing:.02em}
-.fm-league img{width:24px;height:24px;object-fit:contain}
-.fm-league .fm-lgline{flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,#E4E7EC,transparent)}
-.fm-m{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);align-items:center;padding:11px 16px;border-top:1px solid var(--fm-line)}
-.fm-t{display:flex;align-items:center;gap:10px;min-width:0;font-size:14px;font-weight:600}
-.fm-t.r{flex-direction:row-reverse;text-align:right}
-.fm-t .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fm-logo{position:relative;width:30px;height:30px;flex-shrink:0;display:inline-block}
-.fm-logo .fm-fp{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#475467;background:#F2F4F7;border:1px solid #E4E7EC}
-.fm-logo img{position:relative;width:30px;height:30px;object-fit:contain;display:block}
-.fm-c{display:flex;flex-direction:column;align-items:center;gap:2px}
-.fm-score{font-weight:800;font-size:16px;color:var(--fm-text);white-space:nowrap}
-.fm-time{font-size:13px;font-weight:600;color:var(--fm-sub);white-space:nowrap}
-.fm-livepill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--fm-green);color:#fff;font-size:12px;font-weight:800;animation:fmpulse 2s infinite}
-@keyframes fmpulse{0%,100%{opacity:1}50%{opacity:.75}}
-.fm-mdate{font-size:10px;color:var(--fm-sub);white-space:nowrap}
-.fm-empty{padding:14px 16px;color:var(--fm-sub);font-size:13px}
-.fm-heroimg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#EAECF0}
-.fm-nbody{padding:13px 16px 15px}
-.fm-t1{font-size:16.5px;font-weight:800;line-height:1.42}
-.fm-t1 a:hover{color:var(--fm-green)}
-.fm-meta{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:11.5px;color:var(--fm-sub)}
-.fm-ava{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;flex-shrink:0}
-.fm-nrow{display:flex;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--fm-line)}
-.fm-thumb{width:84px;height:84px;border-radius:12px;object-fit:cover;flex-shrink:0;background:#EAECF0;display:block}
-.fm-thumb-fb{width:84px;height:84px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff}
-.fm-nbody2{min-width:0;flex:1}
-.fm-t2{font-size:14px;font-weight:700;line-height:1.4;color:var(--fm-text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.fm-nrow:hover .fm-t2{color:var(--fm-green)}
-.fm-teams{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:2px 16px 16px}
-.fm-team{border-radius:16px;padding:13px 12px 11px;color:#fff;position:relative;overflow:hidden;min-height:142px;display:flex;flex-direction:column;text-decoration:none;cursor:pointer;box-shadow:0 2px 8px rgba(16,24,40,.10);transition:transform .18s ease,box-shadow .18s ease}
-.fm-container a.fm-team,.fm-container a.fm-team:hover{color:#fff}
-.fm-team:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(16,24,40,.24);text-decoration:none;color:#fff}
-.fm-team::before{content:'';position:absolute;top:-20%;left:-70%;width:45%;height:140%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.30),transparent);transform:skewX(-20deg);transition:left .55s ease;pointer-events:none;z-index:1}
-.fm-team:hover::before{left:135%}
-.fm-team::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 120% at 100% 0%,rgba(255,255,255,.18),transparent 55%);pointer-events:none}
-.fm-team .top{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
-.fm-team img{width:44px;height:44px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 10px rgba(0,0,0,.28))}
-.fm-team .nm{font-size:15.5px;font-weight:800;letter-spacing:.01em;line-height:1.25;min-width:0}
-.fm-team .nx{position:relative;z-index:2;margin-top:auto;padding-top:8px;font-size:11.5px;opacity:.95;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.fm-team .ha{font-size:10px;font-weight:800;background:rgba(255,255,255,.22);border-radius:6px;padding:1px 6px;flex-shrink:0}
-.fm-team .cta{position:relative;z-index:2;margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.24);font-size:11px;font-weight:700;opacity:.95;display:flex;align-items:center;justify-content:space-between;letter-spacing:.02em}
-.fm-team .cta .arr{transition:transform .18s;font-size:13px}
-.fm-team:hover .cta .arr{transform:translateX(3px)}
-.fm-form{display:flex;gap:4px;position:relative;z-index:2;margin-top:8px}
-.fm-fb2{width:17px;height:17px;border-radius:50%;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#fff}
-.fm-fb2.w{background:#12B76A}
-.fm-fb2.d{background:rgba(255,255,255,.35)}
-.fm-fb2.l{background:rgba(0,0,0,.30)}
-@media(max-width:640px){.fm-teams{grid-template-columns:1fr 1fr}.fm-team .nm{font-size:14px}}
-.fm-foot{text-align:center;color:var(--fm-sub);font-size:11px;line-height:1.9;padding:12px 16px 20px}
-@media(max-width:560px){.fm-m{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr)}.fm-hero h1{font-size:21px}.fm-thumb,.fm-thumb-fb{width:70px;height:70px}}"""
-
 # ==================== 工具函数 ====================
 def esc(s):
     return _html.escape(str(s or ''), quote=True)
@@ -507,7 +431,7 @@ def validate_espn_api_url(url):
     import urllib.parse
     parsed = urllib.parse.urlparse(url)
     host = (parsed.hostname or '').lower().rstrip('.')
-    if parsed.scheme not in ('http', 'https') or host != 'site.api.espn.com':
+    if parsed.scheme not in ('http', 'https') or host not in ('site.api.espn.com', 'site.web.api.espn.com'):
         raise ValueError('拒绝非 ESPN API 请求地址')
     if parsed.username or parsed.password:
         raise ValueError('ESPN API URL 不得内嵌凭据')
@@ -800,15 +724,15 @@ def team_logo(tid):
     return f'{directory}/{tid}.png'
 
 
-def logo_html(team_id, abbr='', size=26):
-    """队徽: ESPN CDN 图, 加载失败时露出底下的缩写圆形占位徽章"""
-    code = (abbr or '?').strip().upper()[:3] or '?'
-    fb = f'<span class="fm-fp">{esc(code)}</span>'
+def crest(team_id, abbr='', cls='fd-crest'):
+    """队徽: 加载失败时露出缩写占位, 不留破图。"""
+    code = esc((abbr or '?').strip().upper()[:3] or '?')
+    img = ''
     if team_id:
-        return (f'<span class="fm-logo">{fb}'
-                f'<img src="{team_logo(team_id)}" referrerpolicy="no-referrer" alt="{esc(abbr)}" '
-                f'loading="eager" onerror="this.remove()"></span>')
-    return f'<span class="fm-logo">{fb}</span>'
+        img = (f'<img src="{team_logo(team_id)}" referrerpolicy="no-referrer" alt="" '
+               f'loading="lazy" onerror="this.remove()">')
+    return f'<span class="{cls}" aria-hidden="true"><span>{code}</span>{img}</span>'
+
 
 def comp_display(m):
     """赛事显示名 + 联赛徽标 id (可能为 None)"""
@@ -820,29 +744,128 @@ def comp_display(m):
         return cn, lid
     return name, None
 
-def source_avatar(source):
-    """新闻来源圆形字母头像"""
-    s = (source or '?').strip()
-    letter = esc(s[0].upper()) if s else '?'
-    color = SOURCE_COLORS.get(s, '#667085')
-    return f'<span class="fm-ava" aria-hidden="true" style="background:{color}">{letter}</span>'
 
 def news_meta_html(item):
-    """来源头像 + 来源名 + 相对时间"""
+    """来源 + 绝对时间 (相对时间在构建时算定, 隔天再读就失真)"""
     _, source = split_news_title(item)
     dt = parse_pub_date(item)
-    # 绝对时间: 相对时间在构建时算定, 隔天再读就失真
-    ago = f'{dt.month:02d}.{dt.day:02d} {dt.strftime("%H:%M")}' if dt else ''
-    bits = [source_avatar(source)]
+    bits = []
     if source:
         bits.append(f'<span>{esc(source)}</span>')
-    if ago:
-        bits.append(f'<span>· {ago}</span>')
-    return f'<div class="fm-meta">{"".join(bits)}</div>'
+    if dt:
+        bits.append(f'<time>{dt.month:02d}.{dt.day:02d} {dt.strftime("%H:%M")}</time>')
+    if item.get('english'):
+        bits.append('<span class="fd-en">英文原文</span>')
+    return f'<div class="fd-meta">{"".join(bits)}</div>'
+
+
+# ==================== 比赛详情 (ESPN summary) ====================
+_SUMMARY_CACHE = {}
+
+
+def short_player(name):
+    """球员名缩成姓: 'Víctor Muñoz' -> 'Muñoz'; 单名原样。"""
+    parts = (name or '').split()
+    if len(parts) <= 1:
+        return name or ''
+    particles = {'de', 'da', 'van', 'von', 'der', 'del', 'dos', 'di', 'la', 'le', 'mac', 'ten'}
+    out = [parts[-1]]
+    for p in reversed(parts[:-1]):
+        if p.lower() in particles:
+            out.insert(0, p)
+        else:
+            break
+    return ' '.join(out)
+
+
+def get_match_summary(eid):
+    """进球者 / 红牌 / 技术统计 / 阵型。接口失败时返回 None, 比赛行照常渲染。"""
+    eid = str(eid or '')
+    if not eid.isdigit():
+        return None
+    if eid in _SUMMARY_CACHE:
+        return _SUMMARY_CACHE[eid]
+    data = _espn_get(f'https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event={eid}')
+    if not data:
+        _SUMMARY_CACHE[eid] = None
+        return None
+    side = {}
+    try:
+        for c in data['header']['competitions'][0]['competitors']:
+            side[str(c['team']['id'])] = c.get('homeAway')
+    except (KeyError, IndexError, TypeError):
+        pass
+    out = {'goals': {'home': [], 'away': []}, 'reds': {'home': [], 'away': []},
+           'stats': {}, 'formation': {}}
+    for k in data.get('keyEvents') or []:
+        kind = str((k.get('type') or {}).get('type') or '')
+        team = side.get(str((k.get('team') or {}).get('id') or ''))
+        people = [p.get('athlete', {}).get('displayName', '') for p in k.get('participants') or []]
+        minute = (k.get('clock') or {}).get('displayValue') or ''
+        if not team or not people or k.get('shootout'):
+            continue
+        if k.get('scoringPlay'):
+            mark = '点' if 'penalty' in kind else '乌' if 'own' in kind else ''
+            out['goals'][team].append((short_player(people[0]), minute, mark))
+        elif kind == 'red-card' or 'second-yellow' in kind:
+            out['reds'][team].append((short_player(people[0]), minute))
+    wanted = ('possessionPct', 'totalShots', 'shotsOnTarget', 'wonCorners')
+    for t in (data.get('boxscore') or {}).get('teams') or []:
+        ha = t.get('homeAway') or side.get(str((t.get('team') or {}).get('id') or ''))
+        for s in t.get('statistics') or []:
+            if s.get('name') in wanted and ha:
+                out['stats'].setdefault(s['name'], {})[ha] = s.get('displayValue')
+    for r in data.get('rosters') or []:
+        if r.get('homeAway') and r.get('formation'):
+            out['formation'][r['homeAway']] = r['formation']
+    _SUMMARY_CACHE[eid] = out
+    return out
+
+
+def scorer_text(goals):
+    """同一球员多球合并: Muñoz 40' 50'"""
+    order, minutes = [], {}
+    for name, minute, mark in goals:
+        if name not in minutes:
+            order.append(name)
+            minutes[name] = []
+        minutes[name].append(minute + (f'({mark})' if mark else ''))
+    return ' · '.join(f'{esc(n)} {" ".join(esc(x) for x in minutes[n])}' for n in order)
+
+
+def match_detail_html(m, with_stats=False):
+    s = get_match_summary(m.get('id'))
+    if not s:
+        return ''
+    rows = []
+    h, a = scorer_text(s['goals']['home']), scorer_text(s['goals']['away'])
+    if h or a:
+        rows.append(f'<div class="fd-goals"><span>{h}</span><span>{a}</span></div>')
+    reds = [f'{esc(n)} {esc(x)}' for side in ('home', 'away') for n, x in s['reds'][side]]
+    if reds:
+        rows.append(f'<div class="fd-reds">红牌 {" · ".join(reds)}</div>')
+    if with_stats and s['stats']:
+        labels = (('possessionPct', '控球'), ('totalShots', '射门'), ('shotsOnTarget', '射正'), ('wonCorners', '角球'))
+        cells = []
+        for key, label in labels:
+            v = s['stats'].get(key) or {}
+            if v.get('home') is None or v.get('away') is None:
+                continue
+            hv, av = v['home'], v['away']
+            if key == 'possessionPct':
+                hv, av = f'{float(hv):.0f}%', f'{float(av):.0f}%'
+            cells.append(f'<span><b>{esc(hv)}</b><i>{label}</i><b>{esc(av)}</b></span>')
+        f = s['formation']
+        if f.get('home') and f.get('away'):
+            cells.append(f'<span><b>{esc(f["home"])}</b><i>阵型</i><b>{esc(f["away"])}</b></span>')
+        if cells:
+            rows.append(f'<div class="fd-stats">{"".join(cells)}</div>')
+    return ''.join(rows)
+
 
 # ==================== 渲染: 比赛 ====================
-def fm_match_row(m, report_date=None):
-    """FotMob 比赛行: 主队名+队徽 | 中央比分/时间 | 队徽+客队名"""
+def fd_match_row(m, report_date=None):
+    """一行一场: 主队 | 比分或开球时间 | 客队; 已赛场次下挂进球者, 关注队加技术统计。"""
     reference_date = bj_date_str(target_date=report_date)
     comps = m.get('competitors', [])
     if len(comps) < 2:
@@ -850,148 +873,158 @@ def fm_match_row(m, report_date=None):
     ht, at = comps[0].get('team') or {}, comps[1].get('team') or {}
     hn = esc(ht.get('short_name') or ht.get('name') or '?')
     an = esc(at.get('short_name') or at.get('name') or '?')
-    h_logo = logo_html(ht.get('id'), ht.get('abbreviation', ''))
-    a_logo = logo_html(at.get('id'), at.get('abbreviation', ''))
-
     scores = m.get('scores') or {}
     hs, as_ = scores.get('home'), scores.get('away')
     if hs is None:
         hs = comps[0].get('score')
     if as_ is None:
         as_ = comps[1].get('score')
-
     eid = m.get('id', '')
-    link = f'https://www.espn.com/soccer/match/_/gameId/{eid}' if eid else '#'
+    link = f'https://www.espn.com/soccer/match/_/gameId/{eid}' if eid else ''
 
-    sub = ''
+    state, note, detail = 'up', '', ''
     if is_closed(m):
-        # 比分缺失时回落 "-", 避免渲染 "None - None"
-        hs_d = hs if hs is not None else '-'
-        as_d = as_ if as_ is not None else '-'
-        center = f'<a href="{link}" class="fm-score">{hs_d} - {as_d}</a>'
-        if match_bj_date(m) != reference_date:
-            sub = f'<span class="fm-mdate">{esc(match_bj_date(m)[5:].replace("-", "/"))}</span>'
-    elif is_live(m):
-        if hs is None or as_ is None:
-            # 数据源遗留的假 not_started (无比分): 降级为开球时间, 不渲染 "None - None LIVE"
-            center = f'<span class="fm-time">{bj_time_str(m.get("start_time"))}</span>'
-        else:
-            center = f'<a href="{link}" class="fm-livepill">{hs} - {as_} LIVE</a>'
+        state = 'ft'
+        center = f'<span>{hs if hs is not None else "-"}<i>:</i>{as_ if as_ is not None else "-"}</span>'
+        d = match_bj_date(m)
+        note = d[5:].replace('-', '.') if d and d != reference_date else '完场'
+        detail = match_detail_html(m, with_stats=involves_followed(m))
+        try:
+            hw, aw = int(hs), int(as_)
+        except (TypeError, ValueError):
+            hw = aw = 0
+    elif is_live(m) and hs is not None and as_ is not None:
+        state, center, note = 'live', f'<span>{hs}<i>:</i>{as_}</span>', '进行中'
+        hw = aw = 0
     else:
-        center = f'<span class="fm-time">{bj_time_str(m.get("start_time"))}</span>'
+        center = f"<span>{esc(bj_time_str(m.get('start_time')))}</span>"
         d = match_bj_date(m)
         if d and d != reference_date:
-            dt = parse_dt(m.get('start_time'))
-            sub = f'<span class="fm-mdate">{dt.month}/{dt.day}</span>' if dt else ''
-    return (f'<div class="fm-m">'
-            f'<div class="fm-t">{h_logo}<span class="nm">{hn}</span></div>'
-            f'<div class="fm-c">{center}{sub}</div>'
-            f'<div class="fm-t r"><span class="nm">{an}</span>{a_logo}</div></div>')
+            note = d[5:].replace('-', '.')
+        hw = aw = 0
+    mine = ' is-mine' if involves_followed(m) else ''
+    win_h = ' is-win' if state == 'ft' and hw > aw else ''
+    win_a = ' is-win' if state == 'ft' and aw > hw else ''
+    tag = 'a' if link else 'div'
+    href = f' href="{link}"' if link else ''
+    return (f'<li class="fd-match is-{state}{mine}"><{tag} class="fd-line"{href}>'
+            f'<span class="fd-team h{win_h}"><span class="nm">{hn}</span>{crest(ht.get("id"), ht.get("abbreviation"))}</span>'
+            f'<span class="fd-score">{center}<small>{esc(note)}</small></span>'
+            f'<span class="fd-team a{win_a}">{crest(at.get("id"), at.get("abbreviation"))}<span class="nm">{an}</span></span>'
+            f'</{tag}>{detail}</li>')
 
-def fm_match_block(events, limit=14, report_date=None):
-    """按赛事分组的比赛列表 HTML — 按中文名合并别名组 (如 uefa.champions/champions-league),
-    组序固定为 COMP_ORDER 白名单优先级; report_date 统一跨午夜补跑的刊期。"""
+
+def fd_match_block(events, limit=14, report_date=None):
+    """按赛事分组, 组序按 COMP_ORDER; 中文名做组键以合并别名。"""
     groups = {}
     for e in events[:limit]:
-        comp = e.get('competition') or {}
-        cid = comp.get('id') or ''
-        cn, lid = comp_display(e)
-        key = cn  # 中文显示名为组键, 自动合并别名
-        if key not in groups:
-            groups[key] = {'lid': lid, 'cid': cid, 'evs': []}
-        groups[key]['evs'].append(e)
-        if groups[key]['lid'] is None and lid:
-            groups[key]['lid'] = lid
+        cid = (e.get('competition') or {}).get('id') or ''
+        cn, _ = comp_display(e)
+        groups.setdefault(cn, {'cid': cid, 'evs': []})['evs'].append(e)
 
     def _sort_key(k):
         cid = CID_CANON.get(groups[k]['cid'], groups[k]['cid'])
         return COMP_ORDER.index(cid) if cid in COMP_ORDER else len(COMP_ORDER)
 
     out = []
-    for key in sorted(groups.keys(), key=_sort_key):
-        g = groups[key]
-        logo = (f'<img src="{ESPN_LEAGUE_LOGO}/{g["lid"]}.png" alt="" loading="eager" '
-                f'onerror="this.remove()">') if g['lid'] else ''
-        out.append(f'<div class="fm-league">{logo}<span>{esc(key)}</span>'
-                   f'<span class="fm-lgline"></span></div>')
-        out.extend(fm_match_row(e, report_date=report_date) for e in g['evs'])
+    for key in sorted(groups, key=_sort_key):
+        rows = ''.join(fd_match_row(e, report_date=report_date) for e in groups[key]['evs'])
+        out.append(f'<div class="fd-comp"><h3>{esc(key)}</h3><ul>{rows}</ul></div>')
     return ''.join(out)
 
-def fm_section(title, inner, count=0):
-    chip = f'<span class="fm-count">{count}</span>' if count else ''
-    return f'<div class="fm-card"><div class="fm-sec-title">{esc(title)}{chip}</div>{inner}</div>'
+
+def fd_section(title, inner, count=0, kicker=''):
+    n = f'<span class="fd-n">{count:02d}</span>' if count else ''
+    k = f'<span class="fd-k">{esc(kicker)}</span>' if kicker else ''
+    return (f'<section class="fd-sec"><header class="fd-head">{k}<h2>{esc(title)}</h2>{n}</header>'
+            f'{inner}</section>')
+
 
 # ==================== 渲染: 新闻 ====================
 def news_picture(item, hero=False):
     picture = item.get('image') or ''
-    title = item.get('title') or ''
-    label = '配图暂不可用' if hero else (item.get('source') or '?')[:1]
-    cls = 'fm-heroimg' if hero else 'fm-thumb'
-    fallback = f'<span class="fm-thumb-fb" aria-hidden="true"{" hidden" if picture else ""}>{esc(label)}</span>'
     if not picture:
-        return fallback
-    return (f'<span class="fm-news-picture"><img class="{cls}" src="{esc(picture)}" '
-            f'alt="{esc(title)}" loading="eager" referrerpolicy="no-referrer" '
-            f'onerror="this.hidden=true; this.nextElementSibling.hidden=false">{fallback}</span>')
+        return ''
+    cls = 'fd-heroimg' if hero else 'fd-thumb'
+    return (f'<img class="{cls}" src="{esc(picture)}" alt="" loading="lazy" '
+            f'referrerpolicy="no-referrer" onerror="this.remove()">')
 
 
-def fm_news_hero(item):
+def fd_news_hero(item):
     title = item.get('title', '')
-    summary = f'<p class="fm-news-summary">{esc(item["summary"])}</p>' if item.get('summary') else ''
-    language = '<span class="fm-lang">英</span>' if item.get('english') else ''
-    return (f'<div class="fm-card">{news_picture(item, hero=True)}'
-            f'<div class="fm-nbody"><div class="fm-t1"><a href="{esc(item.get("link", "#"))}">'
-            f'{esc(title)}</a>{language}</div>{summary}{news_meta_html(item)}</div></div>')
+    summary = f'<p>{esc(item["summary"])}</p>' if item.get('summary') else ''
+    link = esc(item.get('link', '#'))
+    return (f'<article class="fd-lead"><a href="{link}">{news_picture(item, hero=True)}'
+            f'<span class="fd-k">头条</span><h2>{esc(title)}</h2></a>{summary}{news_meta_html(item)}</article>')
 
 
-def fm_news_row(item):
+def fd_news_row(item):
     title = item.get('title', '')
-    summary = f'<p class="fm-news-summary">{esc(item["summary"])}</p>' if item.get('summary') else ''
-    language = '<span class="fm-lang">英</span>' if item.get('english') else ''
-    return (f'<a class="fm-nrow" href="{esc(item.get("link", "#"))}">{news_picture(item)}'
-            f'<div class="fm-nbody2"><div class="fm-t2">{esc(title)}{language}</div>'
-            f'{summary}{news_meta_html(item)}</div></a>')
+    summary = f'<p>{esc(item["summary"])}</p>' if item.get('summary') else ''
+    return (f'<li><a class="fd-story" href="{esc(item.get("link", "#"))}">'
+            f'<span class="fd-story-body"><span class="fd-story-title">{esc(title)}</span>{summary}'
+            f'{news_meta_html(item)}</span>{news_picture(item)}</a></li>')
+
+
+def fd_news_list(items):
+    return f'<ul class="fd-stories">{"".join(fd_news_row(n) for n in items)}</ul>'
 
 
 # ==================== 渲染: 关注球队 ====================
-def _form_badges(tid, closed_events, limit=5):
-    """近 N 场胜/平/负圆点 (最新在右; 只统计 150 天内的比赛)"""
+_STANDINGS_CACHE = {}
+LEAGUE_CN = {'esp.1': '西甲', 'eng.1': '英超', 'ger.1': '德甲', 'fra.1': '法甲', 'ita.1': '意甲', 'usa.1': '美职联'}
+
+
+def get_standings(league):
+    """联赛积分榜 -> {team_id: (排名, 积分, 场次)}; 杯赛与国家队没有。"""
+    if league in _STANDINGS_CACHE:
+        return _STANDINGS_CACHE[league]
+    table = {}
+    data = _espn_get(f'https://site.web.api.espn.com/apis/v2/sports/soccer/{league}/standings')
+    for child in (data or {}).get('children') or ([data] if data else []):
+        for e in ((child or {}).get('standings') or {}).get('entries') or []:
+            stats = {s.get('name'): s.get('displayValue') for s in e.get('stats') or []}
+            tid = str((e.get('team') or {}).get('id') or '')
+            if tid and stats.get('rank'):
+                table[tid] = (stats.get('rank'), stats.get('points'), stats.get('gamesPlayed'))
+    _STANDINGS_CACHE[league] = table
+    return table
+
+
+def team_standing(tid, info):
+    for league in dict.fromkeys(lg for lg, _ in info.get('espn', [])):
+        if league in LEAGUE_CN:
+            row = get_standings(league).get(str(tid))
+            if row and row[2] not in (None, '0'):
+                return f'{LEAGUE_CN[league]}第 {row[0]} · {row[1]} 分'
+    return ''
+
+
+def _form(tid, closed_events, limit=5):
+    """近 5 场 (旧→新), 只统计 150 天内。"""
     cutoff = now_bj() - timedelta(days=150)
-    recent = []
-    for m in closed_events:
-        dt = parse_dt(m.get('start_time'))
-        if dt and dt >= cutoff:
-            recent.append(m)
-    recent.sort(key=lambda x: x.get('start_time', ''), reverse=True)
-    badges = []
+    recent = sorted([m for m in closed_events if (parse_dt(m.get('start_time')) or cutoff) > cutoff],
+                    key=lambda x: x.get('start_time', ''), reverse=True)
+    marks = []
     for m in recent[:limit]:
-        mine, other = None, None
+        mine = other = None
         for c in m.get('competitors', []):
             if str(safe(c, 'team', 'id', default='')) == str(tid):
                 mine = c
             else:
                 other = c
-        if mine is None or other is None:
-            continue
         try:
-            ms, os_ = int(mine.get('score', 0) or 0), int(other.get('score', 0) or 0)
-        except (TypeError, ValueError):
+            ms, os_ = int(mine.get('score')), int(other.get('score'))
+        except (AttributeError, TypeError, ValueError):
             continue
-        if ms > os_:
-            badges.append('<span class="fm-fb2 w">胜</span>')
-        elif ms == os_:
-            badges.append('<span class="fm-fb2 d">平</span>')
-        else:
-            badges.append('<span class="fm-fb2 l">负</span>')
-    badges.reverse()
-    return ''.join(badges)
+        marks.append(('w', '胜') if ms > os_ else ('d', '平') if ms == os_ else ('l', '负'))
+    marks.reverse()
+    return ''.join(f'<i class="{c}">{t}</i>' for c, t in marks)
 
-def fm_team_card(tid, info, events):
-    """FotMob 关注队卡: 队色底 + 大队徽 + 队名 + 近 5 场战绩 + 下一场"""
+
+def fd_team_row(tid, info, events):
     future = sorted([m for m in events if is_future(m)], key=lambda x: x.get('start_time', ''))
     closed = [m for m in events if is_closed(m)]
-    form_html = _form_badges(tid, closed)
-
     if future:
         nxt = future[0]
         opp, ha = '?', ''
@@ -1001,33 +1034,34 @@ def fm_team_card(tid, info, events):
             else:
                 t = c.get('team') or {}
                 opp = t.get('short_name') or t.get('name') or '?'
-        ha_html = f'<span class="ha">{ha}</span>' if ha else ''
-        next_html = f'{ha_html}<span>{esc(opp)}</span><span>{esc(bj_full_cn(nxt.get("start_time")))}</span>'
+        dt = parse_dt(nxt.get('start_time'))
+        when = dt.strftime('%m.%d %H:%M') if dt else ''
+        cn, _ = comp_display(nxt)
+        next_html = (f'<time>{when}</time><span>{esc(ha)} · {esc(opp)}</span>'
+                     f'<small>{esc(cn)}</small>')
     else:
-        next_html = '<span>暂无已公布的赛程</span>'
+        next_html = '<span class="fd-quiet">暂无已公布的赛程</span>'
+    standing = team_standing(tid, info)
+    return (f'<li><a class="fd-club" href="/football/teams/{info["slug"]}.html">'
+            f'{crest(tid, info["name"][:2], cls="fd-crest lg")}'
+            f'<span class="fd-club-name"><b>{esc(info["name"])}</b><small>{esc(standing)}</small></span>'
+            f'<span class="fd-form" aria-label="近五场">{_form(tid, closed)}</span>'
+            f'<span class="fd-next">{next_html}</span></a></li>')
 
-    form_row = f'<div class="fm-form">{form_html}</div>' if form_html else ''
-    return (f'<a class="fm-team" href="/football/teams/{info["slug"]}.html" '
-            f'style="background:linear-gradient(135deg,{info["color"]} 0%,{info["color2"]} 100%)">'
-            f'<div class="top"><img src="{team_logo(tid)}" referrerpolicy="no-referrer" alt="{esc(info["name"])}" '
-            f'loading="eager" onerror="this.remove()">'
-            f'<div class="nm">{esc(info["name"])}</div></div>{form_row}'
-            f'<div class="nx">{next_html}</div>'
-            f'<div class="cta"><span>球队详情 · 实时数据</span><span class="arr">›</span></div></a>')
 
-# ==================== 渲染: Hero / 页脚 ====================
-def fm_hero(edition_cn, chips, report_date=None):
-    chips_html = ''.join(f'<span class="fm-chip">{c}</span>' for c in chips if c)
-    return (f'<div class="fm-card fm-hero">'
-            f'<div class="fm-kicker"><span class="fm-pulse"></span><span>足球日报 · {edition_cn}</span></div>'
-            f'<h1>⚽ 足球{edition_cn}</h1>'
-            f'<div class="fm-date">{bj_date_cn(report_date)} · 抓取于 {now_bj().strftime("%H:%M")} (GMT+8)</div>'
-            f'<div class="fm-chips">{chips_html}</div></div>')
+# ==================== 渲染: 报头 / 页脚 ====================
+def fd_masthead(edition_cn, stats, report_date=None):
+    """文章页头已有标题与日期, 这里只放一排数字。"""
+    figures = ''.join(f'<div><b>{esc(str(v))}</b><span>{esc(k)}</span></div>' for k, v in stats if str(v) != '')
+    return (f'<header class="fd-mast"><div class="fd-figures">{figures}</div>'
+            f'<p class="fd-dateline">数据抓取于 {now_bj().strftime("%H:%M")} 北京时间 · 比分与赛程来自 ESPN</p></header>')
+
 
 def fm_footer(sources=()):
     names = ['ESPN'] + [name for name in dict.fromkeys(sources) if name and name != 'ESPN']
-    return (f'<div class="fm-foot">数据来源 {esc(" · ".join(names))}<br>'
-            f'生成于 {now_bj().strftime("%Y-%m-%d %H:%M")} 北京时间</div>')
+    return (f'<footer class="fd-foot">数据来源 {esc(" · ".join(names))}'
+            f'<br>生成于 {now_bj().strftime("%Y-%m-%d %H:%M")} 北京时间</footer>')
+
 
 # ==================== 新闻聚合 ====================
 def collect_news(recent_keys=frozenset(), recent_links=frozenset()):
@@ -1171,7 +1205,7 @@ def previous_issue_match_ids(target_date):
     return set(re.findall(r'gameId/(\d+)', path.read_text(encoding='utf-8')))
 
 def generate_report(edition, target_date=None):
-    """edition: 'morning' | 'evening' — 同一 FotMob 模版, 比赛板块侧重不同。
+    """edition: 'morning' | 'evening' — 同一模版, 比赛板块侧重不同。
     target_date 由 main 统一解析, 保证跨午夜补跑时所有日期字段同源。"""
     target_date = target_date or resolve_report_date(edition)
     today_cn = bj_date_cn(target_date)
@@ -1267,17 +1301,17 @@ def generate_report(edition, target_date=None):
 
     # 副标题: 自动提炼当天头条 (头条大图 + 时下人气前几条), 无新闻时回落固定文案
     news_tops = ([hero_item] if hero_item else []) + headline_rows
-    subtitle = make_subtitle(news_tops) or '足坛新闻 + 转会动态 + 赛程速览 (FotMob 风)'
+    subtitle = make_subtitle(news_tops) or '足坛新闻 + 转会动态 + 赛程速览'
 
-    # ---- 3. Hero chips ----
+    # ---- 3. 报头数字 ----
     n_matches = len(ev_today)
     n_news = (1 if hero_item else 0) + len(mine) + len(headline_rows) + len(transfers) + len(feed)
-    chips = []
-    if edition == 'morning' and n_matches:
-        chips.append(f'⚽ 今日比赛 {n_matches} 场')
-    elif edition == 'evening' and today_closed:
-        chips.append(f'⚽ 今日已赛 {len(today_closed)} 场')
-    chips.append(f'🗞️ 足坛新闻 {n_news} 条')
+    figures = []
+    if edition == 'morning':
+        figures.append(('今日比赛', n_matches))
+    else:
+        figures.append(('今日已赛', len(today_closed)))
+    figures.append(('足坛新闻', n_news))
     # 关注队最近的一场未赛 -> 距开赛天数
     nxt_all = []
     for tid, tev in team_events.items():
@@ -1287,14 +1321,12 @@ def generate_report(edition, target_date=None):
     if nxt_all:
         dt0, tid0 = min(nxt_all, key=lambda x: x[0])
         days = (dt0.date() - now_bj().date()).days
-        if days > 0:
-            chips.append(f'🗓️ 距{FOLLOWED_TEAMS[tid0]["name"]}下一场 {days} 天')
-    # 转会窗 chip 按季节显示 (夏窗 6-8 月, 冬窗 1 月), 非窗口期不展示
-    _month = target_date.month
-    if _month in (6, 7, 8):
-        chips.append('🪟 夏季转会窗进行中')
-    elif _month == 1:
-        chips.append('🪟 冬季转会窗进行中')
+        figures.append((f'距{FOLLOWED_TEAMS[tid0]["name"]}下一场', f'{days} 天' if days > 0 else '今天'))
+    # 转会窗按季节显示 (夏窗 6-8 月, 冬窗 1 月)
+    if target_date.month in (6, 7, 8):
+        figures.append(('转会窗', '夏窗'))
+    elif target_date.month == 1:
+        figures.append(('转会窗', '冬窗'))
 
     scores = []
     for match in (today_closed or recent_closed):
@@ -1326,7 +1358,7 @@ digest_title_english: {yamlf(bool(hero_item and hero_item.get("english")))}
 digest_match_count: {n_matches}
 digest_news_count: {n_news}
 digest_scores: {yamlf(scores)}
-cover_color: '#F3F5F7'
+cover_color: '#f5f0e7'
 tags:
   - 足球
   - {edition_cn}
@@ -1335,51 +1367,44 @@ tags:
 categories:
   - 足球日报
 ---
-<style>{FM_CSS}</style>
-<div class="fm-container">""")
+<div class="fd">""")
 
-    html_parts.append(fm_hero(edition_cn, chips, report_date=target_date))
+    html_parts.append(fd_masthead(edition_cn, figures, report_date=target_date))
 
-    # 比赛板块 (fm_match_block 默认截断 14 行, 角标场次数同步截断)
+    # 比赛板块 (fd_match_block 默认截断 14 行, 角标场次数同步截断)
+    def matches(title, evs, limit=14, kicker='Fixtures'):
+        html_parts.append(fd_section(title, fd_match_block(evs, limit=limit, report_date=target_date),
+                                     min(len(evs), limit), kicker))
     if edition == 'morning':
         if recent_closed:
-            html_parts.append(fm_section('昨夜今晨', fm_match_block(recent_closed, report_date=target_date), min(len(recent_closed), 14)))
+            matches('昨夜今晨', recent_closed, kicker='Results')
         if today_live or today_up:
-            evs = today_live + today_up
-            html_parts.append(fm_section('今日比赛', fm_match_block(evs, report_date=target_date), min(len(evs), 14)))
+            matches('今日比赛', today_live + today_up)
         # 今日无未赛时预告明晨赛事 (美洲赛事集中在北京时间清晨)
         if not (today_live or today_up) and tmrw_up:
-            html_parts.append(fm_section('明晨预告', fm_match_block(tmrw_up[:10], report_date=target_date), len(tmrw_up[:10])))
+            matches('明晨预告', tmrw_up, limit=10)
     else:
         if today_closed or today_live:
-            evs = today_live + today_closed
-            html_parts.append(fm_section('今日战报', fm_match_block(evs, report_date=target_date), min(len(evs), 14)))
-        upcoming = today_up + tmrw_up
-        if upcoming:
-            html_parts.append(fm_section('待赛', fm_match_block(upcoming, report_date=target_date), min(len(upcoming), 14)))
+            matches('今日战报', today_live + today_closed, kicker='Results')
+        if today_up or tmrw_up:
+            matches('待赛', today_up + tmrw_up)
     if not (recent_closed or today_closed or today_live or today_up or tmrw_up):
-        html_parts.append('<div class="fm-card"><div class="fm-empty">🏖️ 休赛期 — 今日无主流赛事, 足坛动态详见下方新闻。</div></div>')
+        html_parts.append('<p class="fd-empty">今日没有主流赛事，足坛动态见下方新闻。</p>')
 
-    # 头条
     if hero_item:
-        html_parts.append(fm_news_hero(hero_item))
+        html_parts.append(fd_news_hero(hero_item))
     if mine:
-        html_parts.append(fm_section('我的球队', ''.join(fm_news_row(n) for n in mine), len(mine)))
+        html_parts.append(fd_section('球队新闻', fd_news_list(mine), len(mine), 'My Clubs'))
+
+    clubs = ''.join(fd_team_row(tid, info, team_events.get(tid, [])) for tid, info in FOLLOWED_TEAMS.items())
+    html_parts.append(fd_section('关注球队', f'<ul class="fd-clubs">{clubs}</ul>', 0, 'Following'))
+
     if headline_rows:
-        html_parts.append(fm_section('时下人气', ''.join(fm_news_row(n) for n in headline_rows), len(headline_rows)))
-
-    # 转会窗
+        html_parts.append(fd_section('时下人气', fd_news_list(headline_rows), len(headline_rows), 'Trending'))
     if transfers:
-        html_parts.append(fm_section('转会窗', ''.join(fm_news_row(n) for n in transfers), len(transfers)))
-
-    # 关注球队
-    team_cards = ''.join(fm_team_card(tid, info, team_events.get(tid, []))
-                         for tid, info in FOLLOWED_TEAMS.items())
-    html_parts.append(fm_section('我的关注', f'<div class="fm-teams">{team_cards}</div>'))
-
-    # 足坛动态
+        html_parts.append(fd_section('转会窗', fd_news_list(transfers), len(transfers), 'Transfers'))
     if feed:
-        html_parts.append(fm_section('足坛动态', ''.join(fm_news_row(n) for n in feed), len(feed)))
+        html_parts.append(fd_section('足坛动态', fd_news_list(feed), len(feed), 'Around the Game'))
 
     html_parts.append(fm_footer(n.get('source') for n in news))
     html_parts.append('</div>')
@@ -1415,7 +1440,7 @@ def main():
         except Exception:
             pass
 
-    parser = argparse.ArgumentParser(description='足球日报 v6 · FotMob 版')
+    parser = argparse.ArgumentParser(description='足球日报 v7')
     parser.add_argument('edition', nargs='?', choices=['morning', 'evening'], help='早报或晚报')
     parser.add_argument('--preview', action='store_true', help='只写到 D:/WorkBuddy-Outputs 备份')
     parser.add_argument('--archive-only', action='store_true', help='只重新生成 /football/ 归档页, 不拉取数据')
@@ -1441,7 +1466,7 @@ def main():
     filename = f'football-{edition}-{today_str}.md'
     filepath = POSTS_DIR / filename
 
-    print(f'=== ⚽ 足球日报 v6 · FotMob 版 · {edition} ===')
+    print(f'=== ⚽ 足球日报 v7 · {edition} ===')
     print(f'实际北京时间: {bj_date_cn()} {now_bj().strftime("%H:%M")}')
     print(f'目标刊期(北京): {bj_date_cn(target_date)}')
     print(f'输出目录: {POSTS_DIR}')
