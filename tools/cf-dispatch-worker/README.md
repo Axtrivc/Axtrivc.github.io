@@ -17,7 +17,7 @@ Worker 用 Cron 的计划触发时间（`scheduledTime`）推算北京刊期，�
 1. **建 GitHub 令牌**：GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token。
    - Repository access：Only select repositories → `Axtrivc/Axtrivc.github.io`
    - Permissions → Repository permissions → **Actions: Read and write**（其余保持 No access）
-   - 有效期按需选，到期前回到第 4 步重写 secret 即可。
+   - 有效期按需选，到期前回到第 5 步重写 secret 即可。
 2. **确认工作流在 main 上**：`football-daily.yml` 与 `github-daily.yml` 都已推送到 `main`，且都带 `workflow_dispatch` 输入（`edition`、`date`）。
 3. **安装并登录**（在仓库根目录执行）：
    ```sh
@@ -40,8 +40,8 @@ Worker 用 Cron 的计划触发时间（`scheduledTime`）推算北京刊期，�
    secret 写入即生效，不需要再发布一次。
 6. **核对**：
    - Cloudflare 控制台 → Workers & Pages → `axtrivc-daily-dispatch` → Settings → Triggers，三条 Cron 与上表一致。
-   - 同一页面的 Cron Triggers 可以手动「Trigger」一次；或 `npm run tail` 看日志，成功时打印 `Dispatched football-daily.yml 2026-… morning`。
-   - GitHub → Actions，确认出现一次由 `workflow_dispatch` 发起的运行。
+   - 下一个触发时间前执行 `npm run tail` 盯日志，成功时打印 `Dispatched football-daily.yml <日期> morning`（或 evening）。
+   - 同时在 GitHub → Actions 确认出现一次由 `workflow_dispatch` 发起的运行。
 
 `wrangler.toml` 设了 `workers_dev = false`、`preview_urls = false`：Worker 只有计划触发，没有公开网址。
 
