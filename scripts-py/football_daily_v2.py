@@ -8,6 +8,8 @@ v8 调整:
 - 要闻一大两小 (无图时排字版), 其余新闻密排; 关注球队一行一队: 排名、积分、近五场、下一场
 - 微交互在 source/js/football-daily.js, 只加类名; 减少动态效果与无脚本时内容完整显示
 - --lead-event <ESPN id> 仅用于预览指定头版比赛
+- 头版附 ESPN 赛后头图与视频集锦 (缩略图落地为同源 WebP, 视频只外链), 进球/红牌挂对应视频
+- ESPN 详情 (summary/积分榜) 10 秒超时, 连续失败 3 次即停, 只影响装饰内容, 不阻塞发布
 
 v7 调整:
 - 版式改为与博客 dusk 主题一致的报纸版 (参照 awesome-design-md 的 Claude 设计规范):
@@ -64,9 +66,10 @@ import argparse
 import subprocess
 import socket
 import tempfile
+import unicodedata
 from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
-from football_news import news_thumbnails, translate_news
+from football_news import allowed_image, news_thumbnails, translate_news
 
 # feedparser 走 urllib, 默认无 socket 超时 — 慢/半开 RSS 源会挂死整个日报作业。
 # _espn_get/call_skill 已各自限流 (20s/45s), 这里全局兜底覆盖 RSS 路径。
@@ -265,6 +268,13 @@ NON_FOOTBALL_HINTS = [
 def esc(s):
     return _html.escape(str(s or ''), quote=True)
 
+def safe_url(url, fallback=''):
+    """外部链接与图片只接受 http(s) 或站内绝对路径, 挡住 javascript: 等协议。"""
+    url = str(url or '').strip()
+    if re.match(r'https?://[^\s/]', url, flags=re.I) or (url.startswith('/') and not url.startswith('//')):
+        return url
+    return fallback
+
 def now_bj():
     return datetime.now(BJ)
 
@@ -331,32 +341,10 @@ def parse_pub_date(item):
             return None
     return None
 
-def time_ago(dt):
-    """北京 datetime -> 'x分钟前 / x小时前 / x天前 / M月d日'"""
-    if not dt:
-        return ''
-    secs = (now_bj() - dt).total_seconds()
-    if secs < 0:
-        return dt.strftime('%m月%d日').lstrip('0').replace('月0', '月')
-    if secs < 3600:
-        return f'{max(1, int(secs // 60))}分钟前'
-    if secs < 86400:
-        return f'{int(secs // 3600)}小时前'
-    if secs < 5 * 86400:
-        return f'{int(secs // 86400)}天前'
-    return f'{dt.month}月{dt.day}日'
-
 def bj_time_str(utc_str):
     dt = parse_dt(utc_str)
     return dt.strftime('%H:%M') if dt else '?'
 
-def bj_full_cn(utc_str):
-    """UTC ISO -> '7月25日 周六 03:00' (北京时间)"""
-    dt = parse_dt(utc_str)
-    if not dt:
-        return '?'
-    wd = ['一', '二', '三', '四', '五', '六', '日'][dt.weekday()]
-    return f'{dt.month}月{dt.day}日 周{wd} {dt.strftime("%H:%M")}'
 
 # ==================== 比赛状态判定 ====================
 CLOSED_STATUSES = {'closed', 'finished', 'final', 'status_final', 'full-time', 'ft'}
@@ -446,16 +434,33 @@ def validate_espn_api_url(url):
         raise ValueError('ESPN API URL 不得内嵌凭据')
 
 
-def _espn_get(url):
+def _espn_get(url, timeout=20):
     """ESPN site API GET -> dict (失败返回 None); 必须带浏览器 UA。"""
     import urllib.request
     validate_espn_api_url(url)
     try:
         req = urllib.request.Request(url, headers={'User-Agent': ESPN_UA})
-        with urllib.request.urlopen(req, timeout=20) as r:
-            return json.loads(r.read().decode('utf-8', 'replace'))
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = json.loads(r.read().decode('utf-8', 'replace'))
+            return data if isinstance(data, dict) else None
     except Exception:
         return None
+
+
+# 单场 summary 与积分榜只用于装饰: 短超时, 连续失败 3 次后本次运行不再请求, 不拖住发布
+EXTRA_TIMEOUT = 10
+EXTRA_FAIL_LIMIT = 3
+_extra_state = {'fails': 0}
+
+
+def _espn_extra(url):
+    if _extra_state['fails'] >= EXTRA_FAIL_LIMIT:
+        return None
+    data = _espn_get(url, timeout=EXTRA_TIMEOUT)
+    _extra_state['fails'] = 0 if data else _extra_state['fails'] + 1
+    if _extra_state['fails'] == EXTRA_FAIL_LIMIT:
+        print('   ⚠️ ESPN 详情接口连续失败, 本期不再拉取进球者、统计与积分榜')
+    return data
 
 def _espn_score(v):
     """score 字段兼容: {$ref,value,displayValue} / 数字字符串 / 数字 / None"""
@@ -765,7 +770,7 @@ def news_meta_html(item):
         bits.append(f'<time>{dt.month:02d}.{dt.day:02d} {dt.strftime("%H:%M")}</time>')
     if item.get('english'):
         bits.append('<span class="fd-en">英文原文</span>')
-    return f'<div class="fd-meta">{"".join(bits)}</div>'
+    return f'<span class="fd-meta">{"".join(bits)}</span>'
 
 
 # ==================== 比赛详情 (ESPN summary) ====================
@@ -814,40 +819,49 @@ def round_cn(season_name):
 
 
 def get_match_summary(eid):
-    """进球者 / 红黄牌 / 技术统计 / 阵型 / 场馆。接口失败时返回 None, 比赛行照常渲染。"""
+    """进球者 / 红黄牌 / 技术统计 / 阵型 / 场馆 / 图片与视频。接口失败或结构异常时返回 None, 比赛行照常渲染。"""
     eid = str(eid or '')
     if not eid.isdigit():
         return None
     if eid in _SUMMARY_CACHE:
         return _SUMMARY_CACHE[eid]
-    data = _espn_get(f'https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event={eid}')
-    if not data:
-        _SUMMARY_CACHE[eid] = None
-        return None
+    data = _espn_extra(f'https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event={eid}')
+    out = None
+    if data:
+        try:
+            out = parse_summary(data)
+        except Exception as ex:  # ESPN 偶发脏数据: 只丢掉这一场的详情
+            print(f'   ⚠️ 比赛 {eid} 详情解析失败, 已跳过: {type(ex).__name__}')
+    _SUMMARY_CACHE[eid] = out
+    return out
+
+
+def parse_summary(data):
     side = {}
     header = (data.get('header') or {})
     comp0 = ((header.get('competitions') or [{}])[0]) or {}
     shootout = {}
-    try:
-        for c in comp0.get('competitors') or []:
+    for c in comp0.get('competitors') or []:
+        try:
             side[str(c['team']['id'])] = c.get('homeAway')
-            if c.get('shootoutScore') is not None:
-                shootout[c.get('homeAway')] = c.get('shootoutScore')
-    except (KeyError, IndexError, TypeError):
-        pass
+        except (KeyError, TypeError):
+            continue
+        if c.get('shootoutScore') is not None:
+            shootout[c.get('homeAway')] = c.get('shootoutScore')
     status_type = (comp0.get('status') or {}).get('type') or {}
     out = {'goals': {'home': [], 'away': []}, 'reds': {'home': [], 'away': []},
            'events': [], 'stats': {}, 'formation': {},
            'status': str(status_type.get('name') or ''),
            'round': round_cn((header.get('season') or {}).get('name')),
            'venue': ((data.get('gameInfo') or {}).get('venue') or {}).get('fullName') or '',
-           'shootout': shootout if len(shootout) == 2 else {}}
+           'shootout': shootout if len(shootout) == 2 else {},
+           'photo': summary_photo(data), 'clips': summary_clips(data)}
     for k in data.get('keyEvents') or []:
         kind = str((k.get('type') or {}).get('type') or '')
         team = side.get(str((k.get('team') or {}).get('id') or ''))
-        people = [p.get('athlete', {}).get('displayName', '') for p in k.get('participants') or []]
-        minute = (k.get('clock') or {}).get('displayValue') or ''
-        if not team or not people or k.get('shootout'):
+        people = [(p.get('athlete') or {}).get('displayName', '') for p in k.get('participants') or []]
+        minute = str((k.get('clock') or {}).get('displayValue') or '')
+        if team not in ('home', 'away') or not people or not people[0] or k.get('shootout'):
             continue
         base, extra = _minute_value(minute)
         event = {'side': team, 'minute': minute, 'base': base, 'extra': extra,
@@ -867,14 +881,123 @@ def get_match_summary(eid):
     wanted = ('possessionPct', 'totalShots', 'shotsOnTarget', 'wonCorners', 'foulsCommitted', 'saves')
     for t in (data.get('boxscore') or {}).get('teams') or []:
         ha = t.get('homeAway') or side.get(str((t.get('team') or {}).get('id') or ''))
-        for s in t.get('statistics') or []:
-            if s.get('name') in wanted and ha:
-                out['stats'].setdefault(s['name'], {})[ha] = s.get('displayValue')
+        for st in t.get('statistics') or []:
+            if st.get('name') in wanted and ha:
+                out['stats'].setdefault(st['name'], {})[ha] = st.get('displayValue')
     for r in data.get('rosters') or []:
         if r.get('homeAway') and r.get('formation'):
             out['formation'][r['homeAway']] = r['formation']
-    _SUMMARY_CACHE[eid] = out
     return out
+
+
+# ==================== 比赛图片与视频 (ESPN summary) ====================
+ESPN_VIDEO_HOSTS = ('www.espn.com', 'espn.com')
+
+
+def _https_host(url, hosts):
+    from urllib.parse import urlsplit
+    parsed = urlsplit(str(url or ''))
+    return parsed.scheme == 'https' and (parsed.hostname or '') in hosts and not parsed.username
+
+
+def summary_photo(data):
+    """赛后头图 (横幅 16:9), 没有就返回 None。"""
+    for img in (data.get('article') or {}).get('images') or []:
+        url = str(img.get('url') or '')
+        try:
+            wide = int(img.get('width') or 0) > int(img.get('height') or 0)
+        except (TypeError, ValueError):
+            wide = False
+        if wide and allowed_image(url):
+            return {'image': url, 'title': str(img.get('caption') or img.get('alt') or '').strip(),
+                    'credit': str(img.get('credit') or '').strip()}
+    return None
+
+
+def summary_clips(data):
+    """ESPN 视频: 只取外链与缩略图, 不嵌入播放。按 id 排序即按发布时间。"""
+    clips = []
+    for v in data.get('videos') or []:
+        href = ((v.get('links') or {}).get('web') or {}).get('href') or ''
+        thumb = str(v.get('thumbnail') or '')
+        title = re.sub(r'\s+', ' ', str(v.get('headline') or '')).strip()
+        if not title or not _https_host(href, ESPN_VIDEO_HOSTS):
+            continue
+        try:
+            duration = max(0, int(v.get('duration') or 0))
+        except (TypeError, ValueError):
+            duration = 0
+        try:
+            vid = int(v.get('id') or 0)
+        except (TypeError, ValueError):
+            vid = 0
+        clips.append({'id': vid, 'raw': title, 'title': title, 'href': href, 'duration': duration,
+                      'image': thumb if allowed_image(thumb) else ''})
+    return sorted(clips, key=lambda c: c['id'])
+
+
+def _fold(text):
+    text = unicodedata.normalize('NFKD', str(text or ''))
+    return ''.join(ch for ch in text if not unicodedata.combining(ch)).lower()
+
+
+_CLIP_GOAL = re.compile(r'goal|scor|net|finish|header|strike|penalty|spot|equali[sz]|winner|brace|hat-trick'
+                        r'|slots|fires|curls|volley|tap|double|lead')
+_CLIP_RED = re.compile(r'\bred\b|sent off|sending off|dismiss')
+_CLIP_NOT_GOAL = re.compile(r'save|stop|denie|miss|chance|\bred\b|disallow|offside|ruled out|highlights')
+
+
+def clip_kind(title):
+    t = _fold(title)
+    if _CLIP_RED.search(t) and 'save' not in t:
+        return 'red'
+    if _CLIP_GOAL.search(t) and not _CLIP_NOT_GOAL.search(t):
+        return 'goal'
+    if 'highlights' in t:
+        return 'highlights'
+    return ''
+
+
+def assign_clips(events, clips):
+    """把进球/红牌视频挂到对应事件: 标题含球员姓, 类型一致; 同一球员多球按时间先后对应。"""
+    used, out = set(), {}
+    ordered = sorted(range(len(events)), key=lambda i: ((events[i].get('base') or 0), events[i].get('extra') or 0))
+    for i in ordered:
+        e = events[i]
+        if e.get('kind') not in ('goal', 'red'):
+            continue
+        surname = _fold(short_player(e.get('player')))
+        if len(surname) < 2:
+            continue
+        pattern = re.compile(r'(?<![a-z])' + re.escape(surname) + r'(?![a-z])')
+        for n, c in enumerate(clips):
+            if n not in used and clip_kind(c.get('raw') or c.get('title')) == e['kind'] and pattern.search(_fold(c.get('raw'))):
+                used.add(n)
+                out[i] = c
+                break
+    return out
+
+
+def clip_duration(seconds):
+    seconds = int(seconds or 0)
+    return f'{seconds // 60}:{seconds % 60:02d}' if seconds > 0 else ''
+
+
+def lead_media(s, download=True):
+    """头版图片与视频: 标题翻译, 缩略图与新闻图一样落地为同源 WebP; 失败时保留原题、去掉图。"""
+    if not s:
+        return
+    items = ([s['photo']] if s.get('photo') else []) + list(s.get('clips') or [])
+    if not items:
+        return
+    translate_news([i for i in items if i.get('title')])
+    if download and not os.environ.get('DISABLE_NEWS_IMAGES'):
+        directory = POSTS_DIR.parent / 'football/assets/news'
+        if s.get('photo'):
+            news_thumbnails([s['photo']], directory, size=(1280, 720))
+        news_thumbnails(s.get('clips') or [], directory)
+    if s.get('photo') and not s['photo'].get('image'):
+        s['photo'] = None
 
 
 def event_from_summary(eid):
@@ -942,8 +1065,8 @@ def _team_names(m):
 
 
 def _match_link(m):
-    eid = m.get('id', '')
-    return f'https://www.espn.com/soccer/match/_/gameId/{eid}' if eid else ''
+    eid = str(m.get('id') or '')
+    return f'https://www.espn.com/soccer/match/_/gameId/{eid}' if eid.isdigit() else ''
 
 
 def _date_note(m, reference_date):
@@ -1002,9 +1125,9 @@ def pick_lead_match(finished, upcoming=()):
 
 
 def _event_position(ev, span):
-    base = ev.get('base') or 0
-    # 补时放在半场/终场线之前, 不越过中线
-    pos = min(base, span) + min(ev.get('extra') or 0, 5) * 0.2
+    base, extra = ev.get('base') or 0, min(ev.get('extra') or 0, 4)
+    # 补时 (45'+3', 90'+5') 贴在半场/终场线之前, 不越过中线
+    pos = min(base, span) - (0.8 - extra * 0.2 if extra else 0)
     return max(0.0, min(100.0, pos / span * 100))
 
 
@@ -1031,10 +1154,12 @@ def fd_timeline(s, tags=('主', '客')):
             f'{"".join(marks)}</div><div class="fd-tl-axis">{ticks}</div></figure>')
 
 
-def fd_key_events(s):
-    """竖向关键事件: 进球与红牌, 主队在左、客队在右, 分钟在中轴圆点上。"""
+def fd_key_events(s, tags=('', '')):
+    """竖向关键事件: 进球与红牌, 主队在左、客队在右, 分钟在中轴圆点上; 有对应视频时挂一个外链。"""
     rows = []
-    for e in s.get('events') or []:
+    events = s.get('events') or []
+    clips = assign_clips(events, s.get('clips') or [])
+    for n, e in enumerate(events):
         if e['kind'] not in ('goal', 'red'):
             continue
         what = '进球' if e['kind'] == 'goal' else '红牌'
@@ -1045,15 +1170,25 @@ def fd_key_events(s):
         elif e.get('mark') == '两黄':
             what = '两黄变红'
         assist = f' · 助攻 {esc(short_player(e["assist"]))}' if e.get('assist') else ''
+        tag = tags[0] if e['side'] == 'home' else tags[1]
+        # 窄屏改单列时靠队名缩写区分主客, 宽屏隐藏
+        team = f'<span class="fd-ev-team">{esc(tag)}</span>' if tag else ''
+        clip = clips.get(n)
+        play = ''
+        if clip:
+            length = clip_duration(clip.get('duration'))
+            play = (f'<a class="fd-ev-clip" href="{esc(clip["href"])}" target="_blank" rel="noopener noreferrer" '
+                    f'aria-label="在 ESPN 观看 {esc(e["player"])} {what}视频{(" " + length) if length else ""}">'
+                    f'<i aria-hidden="true"></i>视频{(" " + esc(length)) if length else ""}</a>')
         who = (f'<span class="fd-ev-body"><b>{esc(e["player"])}</b>'
-               f'<small><span class="fd-ev-kind">{what}</span>{assist}</small></span>')
+               f'<small>{team}<span class="fd-ev-kind">{what}</span>{assist}</small>{play}</span>')
         cls = f'is-{e["kind"]} {e["side"][0]}'
         rows.append(f'<li class="{cls}"><span class="fd-ev-side h">{who if e["side"] == "home" else ""}</span>'
                     f'<time>{esc(e["minute"])}</time>'
                     f'<span class="fd-ev-side a">{who if e["side"] == "away" else ""}</span></li>')
     if not rows:
         return ''
-    return f'<ol class="fd-events" aria-label="关键事件">{"".join(rows)}</ol>'
+    return f'<ol class="fd-events" aria-label="关键事件, 主队在左, 客队在右">{"".join(rows)}</ol>'
 
 
 def _num(v):
@@ -1132,42 +1267,50 @@ def fd_lead_match(m, report_date=None):
         center = (f'<span class="fd-big is-time"><span class="fd-num">{esc(bj_time_str(m.get("start_time")))}</span>'
                   f'<small>北京时间开球</small></span>')
     else:
-        center = (f'<span class="fd-big" aria-label="{hw} 比 {aw}">{_score_digits(hw)}'
+        center = (f'<span class="fd-big" role="img" aria-label="比分 {esc(hn)} {hw} 比 {aw} {esc(an)}">{_score_digits(hw)}'
                   f'<i aria-hidden="true">–</i>{_score_digits(aw)}</span>')
     goals_h = scorer_text(s['goals']['home']).replace(' · ', '<br>') if s else ''
     goals_a = scorer_text(s['goals']['away']).replace(' · ', '<br>') if s else ''
 
     def side(team, name, cls, goals, won):
+        # 拉丁队名标 lang 以便浏览器按词断行加连字符, 不在词中硬断
+        lang = '' if re.search(r'[\u3400-\u9fff]', name) else ' lang="en"'
         sc = f'<small class="fd-scorers">{goals}</small>' if goals else ''
         return (f'<span class="fd-side {cls}{" is-win" if won else ""}">'
                 f'{crest(team.get("id"), team.get("abbreviation"), cls="fd-crest xl")}'
-                f'<b class="fd-side-name">{esc(name)}</b><small class="fd-side-tag">{"主场" if cls == "h" else "客场"}</small>{sc}</span>')
+                f'<b class="fd-side-name{" is-long" if len(name) > 12 else ""}"{lang}>{esc(name)}</b><small class="fd-side-tag">{"主场" if cls == "h" else "客场"}</small>{sc}</span>')
 
-    won_h = state == 'ft' and hw is not None and hw > aw
-    won_a = state == 'ft' and hw is not None and aw > hw
+    pens = (s or {}).get('shootout') or {}
+    ph, pa = _num(pens.get('home')), _num(pens.get('away'))
+    won_h = state == 'ft' and hw is not None and (hw > aw or (hw == aw and ph is not None and pa is not None and ph > pa))
+    won_a = state == 'ft' and hw is not None and (aw > hw or (hw == aw and ph is not None and pa is not None and pa > ph))
     meta = []
     dt = parse_dt(m.get('start_time'))
     if dt:
         meta.append(f'{dt.month:02d}.{dt.day:02d} {dt.strftime("%H:%M")} 北京时间')
     if s and s.get('venue'):
         meta.append(esc(s['venue']))
-    if s and s.get('events') and closed:
-        ht_h = sum(1 for e in s['events'] if e['kind'] == 'goal' and e['side'] == 'home' and (e['base'] or 0) <= 45)
-        ht_a = sum(1 for e in s['events'] if e['kind'] == 'goal' and e['side'] == 'away' and (e['base'] or 0) <= 45)
+    goal_events = [e for e in (s or {}).get('events') or [] if e['kind'] == 'goal']
+    # 只有进球事件与终场比分对得上时才推算半场比分, 缺事件时宁可不写
+    if s and closed and hw is not None and len(goal_events) == hw + aw:
+        ht_h = sum(1 for e in goal_events if e['side'] == 'home' and (e['base'] or 0) <= 45)
+        ht_a = sum(1 for e in goal_events if e['side'] == 'away' and (e['base'] or 0) <= 45)
         meta.append(f'半场 {ht_h}–{ht_a}')
     if s and s.get('shootout'):
         meta.append(f'点球 {esc(s["shootout"].get("home"))}–{esc(s["shootout"].get("away"))}')
     link = _match_link(m)
-    more = f'<a class="fd-more" href="{link}">ESPN 比赛详情</a>' if link else ''
+    more = f'<a class="fd-more" href="{esc(link)}">ESPN 比赛详情</a>' if link else ''
     body = ''
     if s:
         tags = ((ht.get('abbreviation') or '主')[:3].upper(), (at.get('abbreviation') or '客')[:3].upper())
-        timeline, key_events, board = fd_timeline(s, tags), fd_key_events(s), fd_stat_board(s)
+        timeline, key_events, board = fd_timeline(s, tags), fd_key_events(s, tags), fd_stat_board(s)
         if timeline or key_events:
             body += f'<div class="fd-front-col"><h3 class="fd-sub">比赛进程</h3>{timeline}{key_events}</div>'
         if board:
             body += f'<div class="fd-front-col"><h3 class="fd-sub">技术统计</h3>{board}</div>'
     body = f'<div class="fd-front-body">{body}</div>' if body else ''
+    photo = fd_match_photo((s or {}).get('photo'), hn, an)
+    clips = fd_clips((s or {}).get('clips') or [])
     mine = ' is-mine' if involves_followed(m) else ''
     note = _date_note(m, reference_date)
     kicker = '头版' + (f' · {note}' if note else '')
@@ -1175,7 +1318,43 @@ def fd_lead_match(m, report_date=None):
             f'<header class="fd-eyebrow"><span class="fd-eyebrow-k">{esc(kicker)}</span>'
             f'<b>{esc(eyebrow)}</b>{pill}</header>'
             f'<div class="fd-board">{side(ht, hn, "h", goals_h, won_h)}{center}{side(at, an, "a", goals_a, won_a)}</div>'
-            f'<p class="fd-board-meta">{" · ".join(meta)}{more}</p>{body}</section>')
+            f'<p class="fd-board-meta">{" · ".join(meta)}{more}</p>{photo}{body}{clips}</section>')
+
+
+def fd_match_photo(photo, home='', away=''):
+    """赛后头图 16:9, 下挂图说与署名; 图片加载失败时整块移除。"""
+    src = safe_url((photo or {}).get('image'))
+    if not src:
+        return ''
+    caption = (photo.get('title') or '').strip()
+    credit = (photo.get('credit') or '').strip()
+    alt = caption or f'{home} 对 {away} 赛后图片'
+    credit_html = f'<span class="fd-credit">图 · {esc(credit)}{" / ESPN" if "espn" not in credit.lower() else ""}</span>' if credit else '<span class="fd-credit">图 · ESPN</span>'
+    return (f'<figure class="fd-photo"><span class="fd-photo-media"><img src="{esc(src)}" alt="{esc(alt)}" width="1024" height="576" '
+            f'loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()"></span>'
+            f'<figcaption>{"<span>" + esc(caption) + "</span>" if caption else ""}{credit_html}</figcaption></figure>')
+
+
+def fd_clips(clips, limit=4):
+    """视频集锦: 全场集锦在前, 再按发布时间放进球视频; 只外链到 ESPN, 不嵌入播放。"""
+    order = {'highlights': 0, 'goal': 1, 'red': 2}
+    picked = sorted((c for c in clips if safe_url(c.get('href'))),
+                    key=lambda c: (order.get(clip_kind(c.get('raw') or c.get('title')), 3), c.get('id') or 0))[:limit]
+    if not picked:
+        return ''
+    cards = []
+    for c in picked:
+        length = clip_duration(c.get('duration'))
+        src = safe_url(c.get('image'))
+        img = (f'<img src="{esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
+               f'onerror="this.remove()">') if src else ''
+        dur = f'<time>{esc(length)}</time>' if length else ''
+        cards.append(f'<li><a class="fd-clip" href="{esc(c["href"])}" target="_blank" rel="noopener noreferrer">'
+                     f'<span class="fd-clip-media">{img}<span class="fd-play" aria-hidden="true"></span>{dur}</span>'
+                     f'<span class="fd-clip-title">{esc(c.get("title"))}</span></a></li>')
+    return (f'<div class="fd-clips"><div class="fd-clips-head"><h3 class="fd-sub">视频集锦</h3>'
+            f'<span>ESPN · 新窗口打开</span></div>'
+            f'<ul>{"".join(cards)}</ul></div>')
 
 
 # ==================== 渲染: 比分表 ====================
@@ -1242,7 +1421,7 @@ def fd_section(title, inner, count=0, kicker=''):
 
 # ==================== 渲染: 新闻 ====================
 def news_picture(item, hero=False):
-    picture = item.get('image') or ''
+    picture = safe_url(item.get('image'))
     if not picture:
         return ''
     cls = 'fd-heroimg' if hero else 'fd-thumb'
@@ -1252,12 +1431,12 @@ def news_picture(item, hero=False):
 
 def _news_card(item, size, kicker=''):
     title = esc(item.get('title', ''))
-    link = esc(item.get('link', '#'))
+    link = esc(safe_url(item.get('link'), '#'))
     pic = news_picture(item, hero=(size == 'lg'))
     k = f'<span class="fd-k">{esc(kicker)}</span>' if kicker else ''
-    summary = f'<p>{esc(item["summary"])}</p>' if item.get('summary') else ''
+    summary = f'<span class="fd-sum">{esc(item["summary"])}</span>' if item.get('summary') else ''
     media = f'<span class="fd-card-media">{pic}</span>' if pic else ''
-    cls = f'fd-card {size}' + ('' if pic else ' is-noimg')
+    cls = f'fd-card {size}' + ('' if pic else ' is-noimg') + (' is-long' if len(item.get('title') or '') > 30 else '')
     return (f'<article class="{cls}"><a href="{link}">{media}<span class="fd-card-body">{k}'
             f'<span class="fd-card-title">{title}</span>{summary}{news_meta_html(item)}</span></a></article>')
 
@@ -1268,16 +1447,12 @@ def fd_news_grid(lead, others):
     return f'<div class="fd-news-grid">{"".join(cards)}</div>'
 
 
-def fd_news_hero(item):
-    return fd_news_grid(item, [])
-
-
 def fd_news_list(items, start=1):
     """密排新闻: 序号 + 标题 + 来源时间, 一行摘要。"""
     rows = []
     for i, item in enumerate(items, start):
-        summary = f'<p>{esc(item["summary"])}</p>' if item.get('summary') else ''
-        rows.append(f'<li><a class="fd-story" href="{esc(item.get("link", "#"))}">'
+        summary = f'<span class="fd-sum">{esc(item["summary"])}</span>' if item.get('summary') else ''
+        rows.append(f'<li><a class="fd-story" href="{esc(safe_url(item.get("link"), "#"))}">'
                     f'<span class="fd-idx">{i:02d}</span><span class="fd-story-body">'
                     f'<span class="fd-story-title">{esc(item.get("title", ""))}</span>{summary}'
                     f'{news_meta_html(item)}</span></a></li>')
@@ -1294,7 +1469,7 @@ def get_standings(league):
     if league in _STANDINGS_CACHE:
         return _STANDINGS_CACHE[league]
     table = {}
-    data = _espn_get(f'https://site.web.api.espn.com/apis/v2/sports/soccer/{league}/standings')
+    data = _espn_extra(f'https://site.web.api.espn.com/apis/v2/sports/soccer/{league}/standings')
     for child in (data or {}).get('children') or ([data] if data else []):
         for e in ((child or {}).get('standings') or {}).get('entries') or []:
             stats = {s.get('name'): s.get('displayValue') for s in e.get('stats') or []}
@@ -1370,7 +1545,7 @@ def fd_team_row(tid, info, events):
     return (f'<li><a class="fd-club" href="/football/teams/{info["slug"]}.html">'
             f'{crest(tid, info["name"][:2], cls="fd-crest lg")}'
             f'<span class="fd-club-name"><b>{esc(info["name"])}</b></span>{table}'
-            f'<span class="fd-form" aria-label="近五场">{form or "<span class=fd-quiet>–</span>"}</span>'
+            f'<span class="fd-form" role="group" aria-label="近五场">{form or "<span class=fd-quiet>–</span>"}</span>'
             f'<span class="fd-next">{next_html}</span></a></li>')
 
 
@@ -1383,13 +1558,19 @@ def fd_clubs(rows):
 # ==================== 渲染: 报头 / 页脚 ====================
 def fd_masthead(edition_cn, stats, report_date=None):
     """文章页头已有标题与日期, 这里放一条数字快讯。"""
-    figures = ''.join(f'<div><b>{esc(str(v))}</b><span>{esc(k)}</span></div>' for k, v in stats if str(v) != '')
+    figures = []
+    for k, v, *note in stats:
+        if str(v) == '':
+            continue
+        sub = f'<small>{esc(note[0])}</small>' if note and note[0] else ''
+        figures.append(f'<div><b>{esc(str(v))}</b><span>{esc(k)}{sub}</span></div>')
+    figures = ''.join(figures)
     return (f'<header class="fd-mast"><div class="fd-figures">{figures}</div>'
             f'<p class="fd-dateline"><span class="fd-eyebrow-k">{esc(edition_cn)}</span>'
             f'数据抓取于 {now_bj().strftime("%H:%M")} 北京时间 · 比分与赛程来自 ESPN</p></header>')
 
 
-def fm_footer(sources=()):
+def fd_footer(sources=()):
     names = ['ESPN'] + [name for name in dict.fromkeys(sources) if name and name != 'ESPN']
     return (f'<footer class="fd-foot">数据来源 {esc(" · ".join(names))}'
             f'<br>生成于 {now_bj().strftime("%Y-%m-%d %H:%M")} 北京时间</footer>')
@@ -1536,6 +1717,18 @@ def previous_issue_match_ids(target_date):
         return set()
     return set(re.findall(r'gameId/(\d+)', path.read_text(encoding='utf-8')))
 
+def morning_lead_id(target_date):
+    """同日早报头版比赛的 ESPN id, 晚报换一场做头版。"""
+    path = POSTS_DIR / f'football-morning-{target_date.isoformat()}.md'
+    if not path.is_file():
+        return ''
+    text = path.read_text(encoding='utf-8')
+    start = text.find('<section class="fd-front')
+    if start < 0:
+        return ''
+    match = re.search(r'gameId/(\d+)', text[start:text.find('</section>', start)])
+    return match[1] if match else ''
+
 def generate_report(edition, target_date=None, lead_event=None):
     """edition: 'morning' | 'evening' — 同一模版, 比赛板块侧重不同。
     target_date 由 main 统一解析, 保证跨午夜补跑时所有日期字段同源。"""
@@ -1588,7 +1781,6 @@ def generate_report(edition, target_date=None, lead_event=None):
 
     # 按北京时间重新分桶 (daily 接口按自身时区给日期, 会串天)
     ev_today = sorted([e for e in raw if match_bj_date(e) == today_str], key=lambda x: x.get('start_time', ''))
-    ev_yday = sorted([e for e in raw if match_bj_date(e) == yday_str], key=lambda x: x.get('start_time', ''))
     ev_tmrw = sorted([e for e in raw if match_bj_date(e) == tmrw_str], key=lambda x: x.get('start_time', ''))
 
     today_closed = [e for e in ev_today if is_closed(e)]
@@ -1613,6 +1805,12 @@ def generate_report(edition, target_date=None, lead_event=None):
     else:
         lead_pool, lead_next = today_live + today_closed, today_up + tmrw_up
     lead_match = event_from_summary(lead_event) if lead_event else None
+    if edition == 'evening' and not lead_match:
+        # 早报已经用过的头版比赛, 晚报有别的场次时让位
+        used = morning_lead_id(target_date)
+        others = [m for m in lead_pool if str(m.get('id') or '') != used]
+        if used and others:
+            lead_pool = others
     lead_match = lead_match or pick_lead_match(lead_pool, lead_next)
     lead_id = str((lead_match or {}).get('id') or '')
     if lead_id:
@@ -1642,6 +1840,9 @@ def generate_report(edition, target_date=None, lead_event=None):
     translate_news(news)
     if not os.environ.get('DISABLE_NEWS_IMAGES'):
         news_thumbnails(news, POSTS_DIR.parent / 'football/assets/news')
+    # 头版赛后图与视频: 与新闻图同样落地为同源缩略图; summary 已缓存, 渲染时直接复用
+    if lead_match and (is_closed(lead_match) or is_live(lead_match)):
+        lead_media(get_match_summary(lead_match.get('id')))
 
 
 
@@ -1667,7 +1868,7 @@ def generate_report(edition, target_date=None, lead_event=None):
     if nxt_all:
         dt0, tid0 = min(nxt_all, key=lambda x: x[0])
         days = (dt0.date() - now_bj().date()).days
-        figures.append((f'距{FOLLOWED_TEAMS[tid0]["name"]}下一场', f'{days} 天' if days > 0 else '今天'))
+        figures.append(('下一场', f'{days} 天' if days > 0 else '今天', FOLLOWED_TEAMS[tid0]['name']))
     # 转会窗按季节显示 (夏窗 6-8 月, 冬窗 1 月)
     if target_date.month in (6, 7, 8):
         figures.append(('转会窗', '夏窗'))
@@ -1758,7 +1959,7 @@ categories:
     if feed:
         html_parts.append(fd_section('足坛动态', fd_news_list(feed), len(feed), 'Around the Game'))
 
-    html_parts.append(fm_footer(n.get('source') for n in news))
+    html_parts.append(fd_footer(n.get('source') for n in news))
     html_parts.append('</div>')
     # 微交互脚本只加类名, 无脚本时内容完整显示
     html_parts.append('<script src="/js/football-daily.js" defer></script>')
@@ -1857,7 +2058,7 @@ def main():
 
         update_archive_index()
 
-    print(f'\n🎉 完成。')
+    print('\n🎉 完成。')
 
 if __name__ == '__main__':
     main()

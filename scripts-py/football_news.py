@@ -92,7 +92,10 @@ def translate_news(items):
 def allowed_image(url):
     parsed = urlsplit(url)
     host = parsed.hostname or ""
-    return parsed.scheme == "https" and (host.endswith(".365dm.com") or host == "ichef.bbci.co.uk")
+    if parsed.scheme != "https" or parsed.username or parsed.password:
+        return False
+    # Sky / BBC 新闻图, ESPN 赛后头图与视频缩略图
+    return (host.endswith(".365dm.com") or host in ("ichef.bbci.co.uk", "a.espncdn.com", "espnmedia-cdn.akamaized.net"))
 
 
 class ImageRedirect(HTTPRedirectHandler):
@@ -102,13 +105,15 @@ class ImageRedirect(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def news_thumbnails(items, directory):
+def news_thumbnails(items, directory, size=(640, 360)):
+    """把外链图转成同源 WebP。size 不同的同一张图分开存, 失败时清空 image。"""
     root = Path(directory)
 
     def download(url):
         if not allowed_image(url):
             return url if urlsplit(url).scheme == "https" else ""
-        stub = sha256(url.encode("utf-8")).hexdigest()[:24] + ".webp"
+        key = url if size == (640, 360) else f"{url}#{size[0]}x{size[1]}"
+        stub = sha256(key.encode("utf-8")).hexdigest()[:24] + ".webp"
         destination = root / stub
         if not destination.is_file():
             try:
@@ -123,7 +128,7 @@ def news_thumbnails(items, directory):
                     return ""
                 with Image.open(BytesIO(data)) as source:
                     image = ImageOps.exif_transpose(source)
-                    image.thumbnail((640, 360), Image.Resampling.LANCZOS)
+                    image.thumbnail(size, Image.Resampling.LANCZOS)
                     image = image.convert("RGB")
                     root.mkdir(parents=True, exist_ok=True)
                     image.save(destination, "WEBP", quality=78)
