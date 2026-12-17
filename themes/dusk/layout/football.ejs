@@ -12,7 +12,7 @@
     <p class="fb-kicker"><span class="fb-kicker-k">足球</span><span><%= hub ? '早晚两份日报 · 关注 9 队' : '逐月归档 · ' + issue.year + ' 年 ' + Number(issue.month) + ' 月' %></span></p>
     <div class="fb-title-row">
       <h1 id="fb-title"><%= hub ? '足球' : '足球日报 · ' + issue.label %></h1>
-      <a class="fb-feed" href="/football.xml">订阅日报</a>
+      <div class="fb-title-tools"><a class="fb-feed" href="/football.xml">订阅日报</a><% if (hub) { %><%- calendar_subscribe('all') %><% } %></div>
     </div>
     <div class="fb-figures">
       <div><b><%= issue.monthCount %></b><span><%= hub ? '本月期数' : '本月期数' %><small><%= issue.label %></small></span></div>
@@ -28,11 +28,11 @@
     <a class="fb-lead" href="<%= f.href %>">
       <% if (lead) { %>
       <span class="fb-board<%= lead.chinese ? '' : ' is-en' %>">
-        <span class="fb-side"><% if (lead.home_id) { %><img src="/football/assets/<%= ['83','164','382','360','359','132','160','2572','20232'].includes(String(lead.home_id)) ? 'logos/' + lead.home_id + '.png' : 'crests/' + lead.home_id + '.webp' %>" alt="" width="40" height="40" loading="lazy"><% } %><b <% if (!lead.chinese) { %>lang="en"<% } %>><%= lead.home %></b></span>
+        <span class="fb-side"><% if (lead.home_crest) { %><img src="<%= lead.home_crest %>" alt="" width="40" height="40" loading="lazy"><% } %><b <% if (!/\p{Script=Han}/u.test(lead.home)) { %>lang="en"<% } %>><%= lead.home %></b></span>
         <span class="fb-score"><%= lead.status === 'up' ? (when(lead.kickoff) || {}).hm || 'VS' : String(lead.score || '').replace('-', '–') %></span>
-        <span class="fb-side is-away"><% if (lead.away_id) { %><img src="/football/assets/<%= ['83','164','382','360','359','132','160','2572','20232'].includes(String(lead.away_id)) ? 'logos/' + lead.away_id + '.png' : 'crests/' + lead.away_id + '.webp' %>" alt="" width="40" height="40" loading="lazy"><% } %><b <% if (!lead.chinese) { %>lang="en"<% } %>><%= lead.away %></b></span>
+        <span class="fb-side is-away"><% if (lead.away_crest) { %><img src="<%= lead.away_crest %>" alt="" width="40" height="40" loading="lazy"><% } %><b <% if (!/\p{Script=Han}/u.test(lead.away)) { %>lang="en"<% } %>><%= lead.away %></b></span>
       </span>
-      <% if (lead.competition) { %><span class="fb-comp"><%= lead.competition %><%= lead.status === 'ft' ? ' · 完场' : lead.status === 'live' ? ' · 进行中' : '' %></span><% } %>
+      <% if (lead.competition) { %><span class="fb-comp"><%= lead.competition %><%= lead.status === 'ft' ? ' · 完场' : lead.status === 'live' ? ' · 进行中' : (when(lead.kickoff) ? ' · ' + when(lead.kickoff).md + ' 开球' : '') %></span><% } %>
       <% } %>
       <span class="fb-headline"><span class="fb-headline-k">头条</span><b <% if (f.english) { %>lang="en"<% } %>><%= f.title %></b><% if (f.english) { %><span class="fb-en" aria-label="英文原题">英</span><% } %></span>
     </a>
