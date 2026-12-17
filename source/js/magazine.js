@@ -263,13 +263,6 @@
     sync();
   }
 
-  // 评论：Giscus 脚本加载失败时（捕获阶段能收到 script 的 error），换成失败文案。
-  document.querySelectorAll('[data-comments]').forEach(section => {
-    section.addEventListener('error', event => {
-      if (event.target.tagName === 'SCRIPT') section.setAttribute('data-failed', '');
-    }, true);
-  });
-
   // 404：按地址里的关键词把最可能的栏目排到第一。
   const guesses = document.querySelector('[data-guess-list]');
   if (guesses) {

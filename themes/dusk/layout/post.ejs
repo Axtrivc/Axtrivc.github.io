@@ -21,11 +21,6 @@ const directory = toc(article.content, { list_number: false, max_depth: 3 }); %>
       <% if (article.prev) { %><a class="is-prev" href="<%= article.prev.href %>"><small class="ds-kicker">← 上一篇 · <time datetime="<%= article.prev.iso %>"><%= article.prev.full %></time></small><span><%= article.prev.title %></span></a><% } else { %><span></span><% } %>
       <% if (article.next) { %><a class="is-next" href="<%= article.next.href %>"><small class="ds-kicker">下一篇 · <time datetime="<%= article.next.iso %>"><%= article.next.full %></time> →</small><span><%= article.next.title %></span></a><% } %>
     </nav><% } %>
-    <section class="post-comments" data-comments="General" data-category-id="DIC_kwDOR4BwAM4DNN1-" aria-labelledby="comments-title">
-      <div class="ds-head"><h2 id="comments-title">评论</h2><span class="mono">GitHub Discussions</span></div>
-      <div class="comment-skeleton" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="comment-status" data-comment-status><span class="comment-failed">评论暂时没加载出来。</span><span class="comment-idle">评论用 GitHub 账号登录。</span> <a href="https://github.com/Axtrivc/Axtrivc.github.io/discussions/categories/general">去 GitHub 讨论 →</a></p>
-    </section>
   </article>
   <% if (article.series) { %><aside class="lesson-tools"><p>点任意例词可以听发音。</p><button type="button" class="category-pill" data-speech-rate aria-label="切换发音语速">语速 · 常</button></aside><% } %>
   <a class="back-to-top" href="#main" data-back-to-top aria-label="回到顶部" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></a>
