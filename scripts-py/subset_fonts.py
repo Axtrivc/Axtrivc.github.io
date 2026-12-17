@@ -1,6 +1,7 @@
 """从站点现用字符生成同源 WOFF2。pip install -r scripts-py/requirements-fonts.txt。"""
 
 import argparse
+import ast
 from pathlib import Path
 from tempfile import gettempdir
 from urllib.request import urlopen
@@ -33,9 +34,23 @@ def chars(file):
     return set(ord(character) for character in file.read_text(encoding="utf-8") if character.isprintable())
 
 
+def literal_chars(file):
+    """Python 源码里会输出到页面的字符串字面量, 不含注释与文档字符串。"""
+    tree = ast.parse(file.read_text(encoding="utf-8"))
+    docs = {id(node.body[0].value) for node in ast.walk(tree)
+            if isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef)) and node.body
+            and isinstance(node.body[0], ast.Expr) and isinstance(node.body[0].value, ast.Constant)}
+    text = "".join(node.value for node in ast.walk(tree)
+                   if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in docs)
+    return set(ord(character) for character in text if character.isprintable())
+
+
 def subsets(cache):
     featured = set(range(32, 127)) | {0x2192, 0x2022, 0x2212}
-    all_used = set(featured)
+    # 球员与队名的拉丁字母变音 (João、Mönchengladbach) 和足球日报生成器里的固定栏目字,
+    # 日报正文不进子集, 这两类仍用宋体显示, 不能落到系统字体
+    all_used = set(featured) | set(range(0xA0, 0x180))
+    all_used |= literal_chars(ROOT / "scripts-py" / "football_daily_v2.py")
     posts = ROOT / "source" / "_posts"
     daily = ("football-", "github-daily-", "freebie-daily-")
     daily_posts = sorted((f for f in posts.glob("*.md") if f.name.startswith(daily)),
