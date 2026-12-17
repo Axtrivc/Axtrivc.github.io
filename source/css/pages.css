@@ -1,4 +1,4 @@
-/* 独立页面：工具、音乐、留言、关于。
+/* 独立页面：工具、音乐、关于。
    工作流 D 维护。只用 tokens.css 的语义令牌，不写十六进制色值。
    版式以足球日报 v8 为蓝本：纸面、2px 墨线分栏、等宽数字、一种强调色。
    动效只改 translate / opacity / scale / 颜色，减少动态效果时令牌归零。 */
@@ -353,32 +353,6 @@ textarea.pg-input { height: auto; min-height: 140px; padding: 10px 12px; resize:
 .music-item [aria-pressed="true"] .music-play { opacity: 0; }
 .music-source { margin-top: var(--sp-6); color: var(--fg-3); font-size: var(--fs-xs); }
 
-/* ============================================================
-   留言 /guestbook/
-   ============================================================ */
-.gb-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--sp-7); align-items: start; }
-.gb-notes { position: sticky; top: calc(var(--header-h) + var(--sp-4)); margin: 0; padding: 0; list-style: none; border-top: var(--line-w-strong) solid var(--line-strong); counter-reset: gb; }
-.gb-notes li { display: grid; grid-template-columns: 28px minmax(0, 1fr); padding: var(--sp-3) 0; border-bottom: var(--line-w) solid var(--line); color: var(--fg-2); font-size: var(--fs-sm); line-height: var(--lh-ui); counter-increment: gb; }
-.gb-notes li::before { content: counter(gb, decimal-leading-zero); color: var(--accent-fg); font: 400 var(--fs-xs)/1.9 var(--mono); }
-.gb-notes a { color: var(--accent-fg); text-underline-offset: 3px; }
-.gb-notes a:hover { text-decoration: underline; }
-.gb-board { min-width: 0; }
-.gb-board .pg-sec-head { margin-bottom: var(--sp-5); }
-.gb-frame { min-height: 260px; }
-.gb-frame .giscus, .gb-frame .giscus-frame { width: 100%; }
-.gb-frame .giscus-frame { color-scheme: normal; border: 0; }
-.gb-state { display: none; }
-.gb-frame[data-state="loading"] .gb-state--loading,
-.gb-frame[data-state="error"] .gb-state--error { display: block; }
-.gb-frame:not([data-state]) .gb-state--nojs { display: block; }
-.gb-frame[data-state="error"] .giscus { display: none; }
-.gb-state--loading .pg-skeleton { gap: var(--sp-4); }
-.gb-state--error, .gb-state--nojs { padding: var(--sp-5) 0; border-top: var(--line-w) solid var(--line); color: var(--fg-2); }
-.gb-state--error strong { display: block; margin-bottom: var(--sp-2); color: var(--fg); font: 600 var(--fs-xl)/1.4 var(--sans); }
-.gb-state .pg-actions { margin-top: var(--sp-4); }
-
-/* 文章评论区共用的状态（post.ejs 由工作流 A 维护，这里只给 site-comments.js 写入的状态） */
-.post-comments[data-state="loading"]::after { content: ""; display: block; height: 96px; margin-top: var(--sp-4); border-radius: var(--r-sm); background: var(--bg-sunk); animation: pg-pulse 1.4s var(--ease-in-out) infinite; }
 
 /* ============================================================
    关于 /about/
@@ -405,8 +379,6 @@ textarea.pg-input { height: auto; min-height: 140px; padding: 10px 12px; resize:
   .tools-layout { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
   .tools-index { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-4); }
   .tools-index .pg-arrow { display: none; }
-  .gb-layout { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
-  .gb-notes { position: static; }
   .music-stage { grid-template-columns: 280px minmax(0, 1fr); align-items: start; }
   .music-stage-cover { width: 280px; }
 }
