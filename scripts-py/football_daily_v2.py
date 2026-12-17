@@ -1238,6 +1238,89 @@ def _score_digits(v):
     return f'<span class="fd-num"{attr}>{esc(text)}</span>'
 
 
+# ==================== 首页与栏目首页用的 front matter（PLAN 4.3 契约） ====================
+_ZH_NAMES = None
+
+
+def zh_team_names():
+    """source/_data/team_names.yml：ESPN id → 中文简称（与球队页、栏目首页同一份表）。"""
+    global _ZH_NAMES
+    if _ZH_NAMES is None:
+        _ZH_NAMES = {}
+        try:
+            text = (BLOG_ROOT / 'source' / '_data' / 'team_names.yml').read_text(encoding='utf-8')
+        except OSError:
+            text = ''
+        for line in text.splitlines():
+            match = re.match(r'^\s*"?(\d+)"?\s*:\s*(.+?)\s*$', line)
+            if match and not line.lstrip().startswith('#'):
+                _ZH_NAMES[match[1]] = match[2].strip('"\'')
+    return _ZH_NAMES
+
+
+def zh_team(team):
+    """关注队用日报自己的名字，其余查中文表，没收录的保留 ESPN 英文名。"""
+    tid = str((team or {}).get('id') or '')
+    if tid in FOLLOWED_TEAMS:
+        return FOLLOWED_TEAMS[tid]['name']
+    return zh_team_names().get(tid) or (team or {}).get('short_name') or (team or {}).get('name') or ''
+
+
+def kickoff_iso(m):
+    dt = parse_dt((m or {}).get('start_time'))
+    return dt.isoformat(timespec='seconds') if dt else ''
+
+
+def digest_lead(m):
+    """头版比赛的缩略：首页今日卡与 /football/「最新一期」直接用，不必解析正文。"""
+    if not m or len(m.get('competitors', [])) < 2:
+        return None
+    ht, at, _, _ = _team_names(m)
+    hs, as_ = _score_pair(m)
+    status = 'ft' if is_closed(m) else 'live' if is_live(m) else 'up'
+    cn, _ = comp_display(m)
+    summary = _SUMMARY_CACHE.get(str(m.get('id') or '')) if status != 'up' else None
+    competition = ' · '.join(x for x in (cn, (summary or {}).get('round')) if x)
+    lead = {
+        'home': zh_team(ht), 'away': zh_team(at),
+        'home_id': str(ht.get('id') or ''), 'away_id': str(at.get('id') or ''),
+        'score': f'{hs}-{as_}' if status != 'up' and hs is not None and as_ is not None else '',
+        'status': status, 'kickoff': kickoff_iso(m), 'competition': competition,
+        'followed': involves_followed(m),
+    }
+    return lead if lead['home'] and lead['away'] else None
+
+
+def digest_next(team_events):
+    """每支关注队最近一场未赛，按开球时间排序。"""
+    rows = []
+    for tid, events in team_events.items():
+        future = sorted((m for m in events or [] if is_future(m)), key=lambda x: x.get('start_time', ''))
+        for m in future:
+            comps = m.get('competitors', [])
+            if len(comps) < 2:
+                continue
+            ids = [str(safe(c, 'team', 'id', default='')) for c in comps[:2]]
+            if tid not in ids:
+                continue
+            home = ids[0] == tid
+            opponent = (comps[1] if home else comps[0]).get('team') or {}
+            cn, _ = comp_display(m)
+            rows.append({'team': FOLLOWED_TEAMS[tid]['name'], 'slug': FOLLOWED_TEAMS[tid]['slug'],
+                         'opponent': zh_team(opponent), 'home': home,
+                         'kickoff': kickoff_iso(m), 'competition': cn})
+            break
+    return sorted((r for r in rows if r['kickoff']), key=lambda r: r['kickoff'])
+
+
+def chinese_title(original, translated):
+    """头条译成中文时返回译题，否则空串（旧期由 football_titles_zh.py 补）。"""
+    value = (translated or '').strip()
+    if value and value != (original or '').strip() and re.search(r'[\u3400-\u9fff]', value):
+        return value
+    return ''
+
+
 def fd_lead_match(m, report_date=None):
     reference_date = bj_date_str(target_date=report_date)
     if not m or len(m.get('competitors', [])) < 2:
@@ -1836,6 +1919,7 @@ def generate_report(edition, target_date=None, lead_event=None):
                     break
 
     title_key = norm_title(hero_item.get('title')) if hero_item else ''
+    hero_original = hero_item.get('title', '') if hero_item else ''
     news = ([hero_item] if hero_item else []) + mine + headline_rows + transfers + feed
     translate_news(news)
     if not os.environ.get('DISABLE_NEWS_IMAGES'):
@@ -1891,6 +1975,18 @@ def generate_report(edition, target_date=None, lead_event=None):
             break
     digest_title = hero_item.get('title', '') if hero_item else ''
     yamlf = lambda value: json.dumps(value, ensure_ascii=False)
+    # 第 4.3 节契约的三个新字段；旧期没有，首页与栏目首页自行降级
+    extra_fm = []
+    title_zh = chinese_title(hero_original, digest_title)
+    if title_zh:
+        extra_fm.append(f'digest_title_zh: {yamlf(title_zh)}')
+    lead_fm = digest_lead(lead_match)
+    if lead_fm:
+        extra_fm.append(f'digest_lead: {yamlf(lead_fm)}')
+    next_fm = digest_next(team_events)
+    if next_fm:
+        extra_fm.append(f'digest_next: {yamlf(next_fm)}')
+    extra_fm = ''.join(line + '\n' for line in extra_fm)
 
     # ---- 4. 组装 ----
     html_parts = []
@@ -1905,7 +2001,7 @@ digest_title_english: {yamlf(bool(hero_item and hero_item.get("english")))}
 digest_match_count: {n_matches}
 digest_news_count: {n_news}
 digest_scores: {yamlf(scores)}
-cover_color: '#f5f0e7'
+{extra_fm}cover_color: '#f5f0e7'
 tags:
   - 足球
   - {edition_cn}
