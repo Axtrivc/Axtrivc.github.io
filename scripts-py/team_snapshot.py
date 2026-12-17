@@ -314,9 +314,11 @@ def parse_roster(data):
 
 
 def top_scorers(players, limit=5):
-    ranked = sorted((p for p in players if p['goals'] or p['assists']),
-                    key=lambda p: (-p['goals'], -p['assists'], p['apps']))
-    return [{'name': p['name'], 'goals': p['goals'], 'assists': p['assists'], 'apps': p['apps']}
+    # 沿用旧快照时字段可能不全，缺省按 0 计
+    g = lambda p, k: p.get(k) or 0  # noqa: E731
+    ranked = sorted((p for p in players if g(p, 'goals') or g(p, 'assists')),
+                    key=lambda p: (-g(p, 'goals'), -g(p, 'assists'), g(p, 'apps')))
+    return [{'name': p.get('name', '?'), 'goals': g(p, 'goals'), 'assists': g(p, 'assists'), 'apps': g(p, 'apps')}
             for p in ranked[:limit]]
 
 
