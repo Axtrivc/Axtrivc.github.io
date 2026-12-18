@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-19T00:20:42+08:00",
+ "updated": "2026-12-19T02:23:01+08:00",
  "slug": "miami",
  "id": "20232",
  "name": "迈阿密国际",
@@ -1235,12 +1235,22 @@
  ],
  "news": [
   {
+   "title": "特维斯透露梅西告诉他他将在告别赛中出场是多么“特别”",
+   "title_en": "Tevez reveals how 'special' Messi told him he would play at farewell match",
+   "summary": "卡洛斯·特维斯感谢莱昂内尔·梅西同意在布宜诺斯艾利斯的球迷面前参加他的最后一场比赛。",
+   "link": "https://www.espn.com/video/clip/_/id/50817354/tevez-reveals-how-special-messi-told-play-farewell-match",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1218/dm_261218_COM_SOC_Interview_Tevez_reveals_how_special_Messi_told_him_he_would_play_at_farewell_match_2026/dm_261218_COM_SOC_Interview_Tevez_reveals_how_special_Messi_told_him_he_would_play_at_farewell_match_2026.jpg",
+   "published": "2026-12-18T11:42:49Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "卡洛斯·特维斯：“特别”莱昂内尔·梅西告诉我“我会在那里”参加告别赛",
    "title_en": "Carlos Tevez: 'Special' Lionel Messi told me 'I'll be there' for farewell match",
    "summary": "卡洛斯·特维斯对梅西想要参加他的告别赛深感感动。",
    "link": "https://www.espn.com/soccer/story/_/id/50817002/carlos-tevez-lionel-messi-farewell",
    "image": "https://a.espncdn.com/photo/2025/0416/r1479483_1296x729_16-9.jpg",
-   "published": "2026-12-18T10:19:29Z",
+   "published": "2026-12-18T11:44:03Z",
    "source": "ESPN",
    "english": false
   },
@@ -1271,16 +1281,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50388883/every-eliminated-mls-team-worked-didnt-2026-needs-improving-2027",
    "image": "https://a.espncdn.com/photo/2026/1207/r1756895_2_1296x729_16-9.jpg",
    "published": "2026-12-13T12:39:44Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "迈阿密国际仍在与路易斯·苏亚雷斯就 2027 年新合同进行谈判",
-   "title_en": "Inter Miami still in negotiations with Luis Suárez over new deal for 2027",
-   "summary": "路易斯·苏亚雷斯目前的合同在 2026 年美国职业足球大联盟季后赛结束后到期，国际迈阿密俱乐部仍在与路易斯·苏亚雷斯就续约问题进行谈判。",
-   "link": "https://www.espn.com/soccer/story/_/id/50746442/inter-miami-negotiations-luis-suarez-new-contract",
-   "image": "https://a.espncdn.com/photo/2025/0624/r1510550_1296x729_16-9.jpg",
-   "published": "2026-12-11T01:03:50Z",
    "source": "ESPN",
    "english": false
   }
