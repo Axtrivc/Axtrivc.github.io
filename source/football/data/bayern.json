@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-18T02:38:35+08:00",
+ "updated": "2026-12-18T09:34:53+08:00",
  "slug": "bayern",
  "id": "132",
  "name": "拜仁慕尼黑",
@@ -1292,6 +1292,26 @@
  ],
  "news": [
   {
+   "title": "Police rush to Bayern Munich's training ground after masked man climbs floodlight",
+   "title_en": "Police rush to Bayern Munich's training ground after masked man climbs floodlight",
+   "summary": "Emergency services rushed to Bayern Munich's training ground on Thursday after a masked man climbed a floodlight and apparently demanded to speak to Joshua Kimmich.",
+   "link": "https://www.espn.com/soccer/story/_/id/50810299/bayern-munich-police-training-masked-man",
+   "image": "https://a.espncdn.com/photo/2018/1019/r449201_1296x729_16-9.jpg",
+   "published": "2026-12-17T21:29:01Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
+   "title": "Chicago Fire's Robert Lewandowski wishes he could help Bayern Munich amid injury crisis",
+   "title_en": "Chicago Fire's Robert Lewandowski wishes he could help Bayern Munich amid injury crisis",
+   "summary": "Chicago Fire striker Robert Lewandowski has said he would gladly return to Bayern Munich to help solve their injury crisis.",
+   "link": "https://www.espn.com/soccer/story/_/id/50810204/chicago-fire-robert-lewandowski-bayern-munich",
+   "image": "https://a.espncdn.com/photo/2026/1129/r1752869_1296x729_16-9.jpg",
+   "published": "2026-12-17T16:55:23Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
    "title": "ESPN球探中心：拜仁慕尼黑可以签下谁来替代受伤的哈里·凯恩？",
    "title_en": "ESPN ScoutCenter: Who could Bayern Munich sign to replace the injured Harry Kane?",
    "summary": "拜仁慕尼黑在没有明星前锋哈里·凯恩的情况下陷入困境，但谁能在短期和长期内取代他呢？",
@@ -1318,26 +1338,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50779589/harry-kane-champions-league-nations-league-glory",
    "image": "https://a.espncdn.com/photo/2026/1213/r1759461_1296x729_16-9.jpg",
    "published": "2026-12-14T13:41:43Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "文森特·孔帕尼谈拜仁慕尼黑令人震惊的低迷：“没有借口”",
-   "title_en": "Vincent Kompany on Bayern Munich's shocking slump: 'No excuse'",
-   "summary": "拜仁慕尼黑正处于危机之中，看起来与上赛季打进欧冠半决赛的同时赢得德甲和德国杯双冠王的球队相去甚远。",
-   "link": "https://www.espn.com/soccer/story/_/id/50778976/vincent-kompany-bayern-munich-shocking-slump-no-excuse",
-   "image": "https://a.espncdn.com/photo/2026/1210/r1758413_1296x729_16-9.jpg",
-   "published": "2026-12-14T12:15:18Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "哈里·凯恩 (Harry Kane) 在历史性的 12 个月后荣获 2026 年 BBC 年度体育人物",
-   "title_en": "Harry Kane wins 2026 BBC Sports Personality of the Year after historic 12 months",
-   "summary": "哈里·凯恩 (Harry Kane) 在经历了令人惊叹的 12 个月后，被评为 2026 年 BBC 年度体育人物。",
-   "link": "https://www.espn.com/soccer/story/_/id/50770391/harry-kane-bbc-spoty-2026",
-   "image": "https://a.espncdn.com/photo/2026/1213/r1759510_1296x729_16-9.jpg",
-   "published": "2026-12-13T19:54:40Z",
    "source": "ESPN",
    "english": false
   }

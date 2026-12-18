@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-18T02:38:35+08:00",
+ "updated": "2026-12-18T09:34:53+08:00",
  "slug": "mancity",
  "id": "382",
  "name": "曼城",
@@ -233,6 +233,23 @@
    "link": "https://www.espn.com/soccer/match/_/gameId/401938981/manchester-city-exeter-city"
   },
   {
+   "id": "401945365",
+   "date": "2027-01-12T20:00Z",
+   "comp": "eng.league_cup",
+   "comp_zh": "联赛杯",
+   "round": "半决赛",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "368",
+    "name": "埃弗顿",
+    "name_en": "Everton",
+    "abbr": "EVE"
+   },
+   "venue": "Hill Dickinson Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401945365/manchester-city-everton"
+  },
+  {
    "id": "401878722",
    "date": "2027-01-16T15:00Z",
    "comp": "eng.1",
@@ -316,6 +333,23 @@
    },
    "venue": "Etihad Stadium",
    "link": "https://www.espn.com/soccer/match/_/gameId/401879154/arsenal-manchester-city"
+  },
+  {
+   "id": "401945377",
+   "date": "2027-02-02T20:00Z",
+   "comp": "eng.league_cup",
+   "comp_zh": "联赛杯",
+   "round": "半决赛",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "368",
+    "name": "埃弗顿",
+    "name_en": "Everton",
+    "abbr": "EVE"
+   },
+   "venue": "Etihad Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401945377/everton-manchester-city"
   },
   {
    "id": "401879150",
@@ -435,40 +469,6 @@
    },
    "venue": "Etihad Stadium",
    "link": "https://www.espn.com/soccer/match/_/gameId/401879108/manchester-united-manchester-city"
-  },
-  {
-   "id": "401879106",
-   "date": "2027-04-10T14:00Z",
-   "comp": "eng.1",
-   "comp_zh": "英超",
-   "round": "",
-   "state": "pre",
-   "home": false,
-   "opp": {
-    "id": "349",
-    "name": "伯恩茅斯",
-    "name_en": "Bournemouth",
-    "abbr": "BOU"
-   },
-   "venue": "Vitality Stadium",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401879106/manchester-city-afc-bournemouth"
-  },
-  {
-   "id": "401879095",
-   "date": "2027-04-17T14:00Z",
-   "comp": "eng.1",
-   "comp_zh": "英超",
-   "round": "",
-   "state": "pre",
-   "home": true,
-   "opp": {
-    "id": "384",
-    "name": "水晶宫",
-    "name_en": "C Palace",
-    "abbr": "CRY"
-   },
-   "venue": "Etihad Stadium",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401879095/crystal-palace-manchester-city"
   }
  ],
  "recent": [
@@ -1283,6 +1283,26 @@
  ],
  "news": [
   {
+   "title": "Is Maresca wrong to criticise Cherki's work ethic?",
+   "title_en": "Is Maresca wrong to criticise Cherki's work ethic?",
+   "summary": "The FC TV crew react to Manchester City manager Enzo Maresca's public criticism of Rayan Cherki.",
+   "link": "https://www.espn.com/video/clip/_/id/50813097/is-maresca-wrong-criticise-cherki-work-ethic",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1217/dm_261217_COM_SOC_Analysis_Is_Maresca_wrong_to_criticise_CherkiE28099s_work_ethic3F__GLOBAL_2026-12-17/dm_261217_COM_SOC_Analysis_Is_Maresca_wrong_to_criticise_CherkiE28099s_work_ethic3F__GLOBAL_2026-12-17.jpg",
+   "published": "2026-12-17T23:21:49Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
+   "title": "Carabao Cup semifinal draw: Liverpool to face Palace, holders Man City get Everton",
+   "title_en": "Carabao Cup semifinal draw: Liverpool to face Palace, holders Man City get Everton",
+   "summary": "Record 10-time winners Liverpool will take on Crystal Palace in the semifinals of the Carabao Cup, while holders Man City will face Everton.",
+   "link": "https://www.espn.com/soccer/story/_/id/50812205/carabao-cup-semifinal-draw-2026-2027-liverpool-man-city-everton",
+   "image": "https://a.espncdn.com/photo/2026/0810/r1700000_1296x729_16-9.jpg",
+   "published": "2026-12-17T22:59:25Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
    "title": "埃尔林·哈兰德打扮成圣诞老人，挖苦曼联的困境",
    "title_en": "Erling Haaland takes dig at Man United struggles -- while dressed as Santa Claus",
    "summary": "曼城前锋埃尔林·哈兰德装扮成圣诞老人，融入了节日气氛，并忍不住对曼联进行了厚颜无耻的挖苦。",
@@ -1309,26 +1329,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50797142/2026-27-carabao-cup-semifinal-draw-schedule",
    "image": "https://a.espncdn.com/photo/2026/1216/r1760614_1296x729_16-9.jpg",
    "published": "2026-12-17T07:51:49Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "曼城财务违规时间表：俱乐部何时被指控、指控、有罪？",
-   "title_en": "Man City financial breaches timeline: When were club accused, charged, guilty?",
-   "summary": "ESPN 详细分析了整个时间线，以及曼城是如何被判有罪的。",
-   "link": "https://www.espn.com/soccer/story/_/id/50713707/man-city-premier-league-line",
-   "image": "https://a.espncdn.com/photo/2026/0930/r1723813_1296x729_16-9.jpg",
-   "published": "2026-12-17T07:32:33Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "恩佐·马雷斯卡：拉扬·艾特·努里可能寻求一月退出，但尚未要求离开",
-   "title_en": "Enzo Maresca: Rayan Aït-Nouri may seek January exit but hasn't asked to leave yet",
-   "summary": "恩佐·马雷斯卡为拉扬·艾特·努里在一月份离开曼城敞开了大门，但他表示这名边后卫尚未要求离开。",
-   "link": "https://www.espn.com/soccer/story/_/id/50796799/rayan-ait-nouri-man-city-exit",
-   "image": "https://a.espncdn.com/photo/2026/1105/r1741753_1296x729_16-9.jpg",
-   "published": "2026-12-16T09:22:41Z",
    "source": "ESPN",
    "english": false
   }

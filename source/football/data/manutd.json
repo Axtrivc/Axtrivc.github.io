@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-18T02:38:35+08:00",
+ "updated": "2026-12-18T09:34:53+08:00",
  "slug": "manutd",
  "id": "360",
  "name": "曼联",
@@ -1374,6 +1374,36 @@
  ],
  "news": [
   {
+   "title": "Are Man United right to target Simakan in January?",
+   "title_en": "Are Man United right to target Simakan in January?",
+   "summary": "The FC TV crew react to reports linking Mohamed Simakan with a January move to Manchester United.",
+   "link": "https://www.espn.com/video/clip/_/id/50813090/are-man-united-right-target-simakan-january",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1217/dm_261217_COM_SOC_Analysis_Are_Man_United_right_to_target_Simakan_in_January3F__GLOBAL_2026-12-17/dm_261217_COM_SOC_Analysis_Are_Man_United_right_to_target_Simakan_in_January3F__GLOBAL_2026-12-17.jpg",
+   "published": "2026-12-17T23:20:58Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
+   "title": "Transfer rumors, news: Man United looking to Saudi Arabia for new center back",
+   "title_en": "Transfer rumors, news: Man United looking to Saudi Arabia for new center back",
+   "summary": "Manchester United are exploring a loan deal for center back Mohamed Simakan. Transfer Talk has the latest.",
+   "link": "https://www.espn.com/soccer/story/_/id/50807551/transfer-rumors-news-man-united-schlotterbeck-dortmund",
+   "image": "https://a.espncdn.com/photo/2026/1217/r1761335_1296x729_16-9.jpg",
+   "published": "2026-12-17T21:23:42Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
+   "title": "Ex-England captain Paul Ince charged over assaulting police officer, motoring offences",
+   "title_en": "Ex-England captain Paul Ince charged over assaulting police officer, motoring offences",
+   "summary": "Former footballer Paul Ince has been charged with assaulting a police officer and motoring offences.",
+   "link": "https://www.espn.com/soccer/story/_/id/50811182/paul-ince-england-manchester-united-liverpool",
+   "image": "https://a.espncdn.com/photo/2026/1217/r1761278_1296x729_16-9.jpg",
+   "published": "2026-12-17T19:25:08Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
    "title": "保罗·斯科尔斯支持韦恩·鲁尼抨击表现不佳的曼联球员",
    "title_en": "Paul Scholes backs Wayne Rooney on blasting underperforming Man United players",
    "summary": "保罗·斯科尔斯表示，曼联的几名球员“已经远远超过了自己的最佳状态”，但他相信毛里西奥·波切蒂诺的压力之下的球队将有足够的能力避免英超联赛降级。",
@@ -1390,36 +1420,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50808567/jermain-defoe-man-united-west-ham-tottenham-england",
    "image": "https://a.espncdn.com/photo/2026/1217/r1761097_4_1296x729_16-9.jpg",
    "published": "2026-12-17T13:01:22Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "转会传闻、新闻：曼联关注多特蒙德后卫尼科·施洛特贝克",
-   "title_en": "Transfer rumors, news: Man United eye Dortmund defender Nico Schlotterbeck",
-   "summary": "多特蒙德队中后卫尼科·施洛特贝克受到了曼联的关注。 Transfer Talk 有最新的。",
-   "link": "https://www.espn.com/soccer/story/_/id/50807551/transfer-rumors-news-man-united-schlotterbeck-dortmund",
-   "image": "https://a.espncdn.com/photo/2026/0613/r1672541_1296x729_16-9.jpg",
-   "published": "2026-12-17T11:06:18Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "马修斯·库尼亚：曼联“完全有能力”在酋长球场击败阿森纳",
-   "title_en": "Matheus Cunha: Man United 'completely capable' of beating Arsenal at Emirates",
-   "summary": "曼联前锋马修斯·库尼亚坚称毛里西奥·波切蒂诺的球队可以周日在酋长球场击败卫冕冠军和英超领头羊阿森纳。",
-   "link": "https://www.espn.com/soccer/story/_/id/50807815/man-united-arsenal-matheus-cunha-premier-league",
-   "image": "https://a.espncdn.com/photo/2026/1217/r1761080_1296x729_16-9.jpg",
-   "published": "2026-12-17T12:09:13Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "评选足球界最丑的圣诞毛衣：阿森纳、利物浦、曼联等",
-   "title_en": "Rating soccer's ugliest Christmas sweaters: Arsenal, Liverpool, Man United, more",
-   "summary": "这是一年中最美好的时光！我们仔细研究了足球俱乐部为球迷在假期穿着的最时尚、最花哨的毛衣。",
-   "link": "https://www.espn.com/soccer/story/_/id/50622089/rating-ugly-christmas-sweaters-knitwear-2026",
-   "image": "https://a.espncdn.com/photo/2026/1201/r1753922_1296x729_16-9.jpg",
-   "published": "2026-12-17T13:19:44Z",
    "source": "ESPN",
    "english": false
   }
