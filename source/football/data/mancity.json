@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-18T18:47:52+08:00",
+ "updated": "2026-12-19T00:20:42+08:00",
  "slug": "mancity",
  "id": "382",
  "name": "曼城",
@@ -1283,6 +1283,26 @@
  ],
  "news": [
   {
+   "title": "恩佐·马雷斯卡：曼城的不确定性不会影响一月份的转会",
+   "title_en": "Enzo Maresca: Man City uncertainty won't impact January transfers",
+   "summary": "恩佐·马雷斯卡相信，尽管俱乐部的状况存在不确定性，球员们仍然希望在一月份加盟曼城。",
+   "link": "https://www.espn.com/soccer/story/_/id/50817425/enzo-maresca-man-city-january-transfers",
+   "image": "https://a.espncdn.com/photo/2026/1202/r1754783_1296x729_16-9.jpg",
+   "published": "2026-12-18T11:58:44Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "马雷斯卡相信曼城的上诉不会影响一月份的引援",
+   "title_en": "Maresca confident Man City's appeal won't affect January signings",
+   "summary": "恩佐·马雷斯卡谈到了曼城的上诉可能对一月转会窗口产生的影响。",
+   "link": "https://www.espn.com/video/clip/_/id/50817219/maresca-confident-man-city-appeal-affect-january-signings",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1218/dm_261218_COM_SOC_Presser_Maresca_confident_Man_Citys_appeal_wont_affect_January_signings_20261218_GLOBA/dm_261218_COM_SOC_Presser_Maresca_confident_Man_Citys_appeal_wont_affect_January_signings_20261218_GLOBA.jpg",
+   "published": "2026-12-18T11:07:23Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "曼城财务违规时间表：俱乐部何时被指控、指控、有罪？",
    "title_en": "Man City financial breaches timeline: When were club accused, charged, guilty?",
    "summary": "ESPN 详细分析了整个时间线，以及曼城是如何被判有罪的。",
@@ -1309,26 +1329,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50812205/carabao-cup-semifinal-draw-2026-2027-liverpool-man-city-everton",
    "image": "https://a.espncdn.com/photo/2026/0810/r1700000_1296x729_16-9.jpg",
    "published": "2026-12-17T22:59:25Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "埃尔林·哈兰德打扮成圣诞老人，挖苦曼联的困境",
-   "title_en": "Erling Haaland takes dig at Man United struggles -- while dressed as Santa Claus",
-   "summary": "曼城前锋埃尔林·哈兰德装扮成圣诞老人，融入了节日气氛，并忍不住对曼联进行了厚颜无耻的挖苦。",
-   "link": "https://www.espn.com/soccer/story/_/id/50807896/erling-haaland-man-united-santa-claus-man-city",
-   "image": "https://a.espncdn.com/photo/2026/1217/r1761083_1296x729_16-9.jpg",
-   "published": "2026-12-17T10:25:34Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "评选足球界最丑的圣诞毛衣：阿森纳、利物浦、曼联等",
-   "title_en": "Rating soccer's ugliest Christmas sweaters: Arsenal, Liverpool, Man United, more",
-   "summary": "这是一年中最美好的时光！我们仔细研究了足球俱乐部为球迷在假期穿着的最时尚、最花哨的毛衣。",
-   "link": "https://www.espn.com/soccer/story/_/id/50622089/rating-ugly-christmas-sweaters-knitwear-2026",
-   "image": "https://a.espncdn.com/photo/2026/1201/r1753922_1296x729_16-9.jpg",
-   "published": "2026-12-17T13:19:44Z",
    "source": "ESPN",
    "english": false
   }
