@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-18T09:44:47+08:00",
+ "updated": "2026-12-18T18:47:52+08:00",
  "slug": "arsenal",
  "id": "359",
  "name": "阿森纳",
@@ -1348,14 +1348,24 @@
  ],
  "news": [
   {
-   "title": "RB Leipzig rule out January transfer for Arsenal-linked Antonio Nusa",
+   "title": "转会传闻、新闻：安东尼奥·努萨打击后，阿森纳关注五人边锋候选名单",
+   "title_en": "Transfer rumors, news: Arsenal eye five-man winger shortlist after Antonio Nusa blow",
+   "summary": "由于莱比锡红牛不愿意在一月份让边锋安东尼奥·努萨离开，阿森纳已经转向了其他目标。 Transfer Talk 有最新的。",
+   "link": "https://www.espn.com/soccer/story/_/id/50816453/transfer-rumors-news-arsenal-winger-shortlist-nusa",
+   "image": "https://a.espncdn.com/photo/2026/1210/r1758087_1296x729_16-9.jpg",
+   "published": "2026-12-18T09:28:45Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "莱比锡红牛排除了与阿森纳有联系的安东尼奥·努萨一月份转会的可能性",
    "title_en": "RB Leipzig rule out January transfer for Arsenal-linked Antonio Nusa",
-   "summary": "Arsenal have been dealt a blow ahead of any potential pursuit of Antonio Nusa in January after RB Leipzig made it clear they want to keep the winger for the rest of the season",
+   "summary": "在莱比锡红牛明确表示他们希望在本赛季余下的时间里保留这位边锋后，阿森纳在一月份对安东尼奥·努萨进行任何潜在的追求之前就受到了打击。",
    "link": "https://www.espn.com/soccer/story/_/id/50813013/rb-leipzig-arsenal-antonio-nusa-transfer",
    "image": "https://a.espncdn.com/photo/2026/1217/r1761390_1296x729_16-9.jpg",
    "published": "2026-12-17T23:22:12Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
    "title": "Viktor Gyökeres 被评为瑞典 2026 年最佳球员并荣获金球奖",
@@ -1384,16 +1394,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50622089/rating-ugly-christmas-sweaters-knitwear-2026",
    "image": "https://a.espncdn.com/photo/2026/1201/r1753922_1296x729_16-9.jpg",
    "published": "2026-12-17T13:19:44Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "Jurriën Timber 与阿森纳续约至 2031 年",
-   "title_en": "Jurriën Timber signs new Arsenal contract through to 2031",
-   "summary": "阿森纳后卫尤里恩·廷伯与英超冠军球队签订了一份为期五年的新合同。",
-   "link": "https://www.espn.com/soccer/story/_/id/50797212/jurrien-timber-arsenal-new-contract-arteta",
-   "image": "https://a.espncdn.com/photo/2026/1216/r1760619_1296x729_16-9.jpg",
-   "published": "2026-12-16T10:40:58Z",
    "source": "ESPN",
    "english": false
   }
