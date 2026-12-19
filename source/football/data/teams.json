@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-19T02:23:01+08:00",
+ "updated": "2026-12-19T09:26:24+08:00",
  "teams": [
   {
    "slug": "arsenal",
@@ -43,15 +43,15 @@
    "id": "132",
    "name": "拜仁慕尼黑",
    "league": "德甲",
-   "rank": 4,
-   "points": 26,
-   "played": 13,
-   "form": "DWWLL",
+   "rank": 2,
+   "points": 29,
+   "played": 14,
+   "form": "WWLLW",
    "next": {
-    "opponent": "不来梅",
-    "opponent_id": "137",
-    "home": true,
-    "kickoff": "2026-12-19T03:30:00+08:00",
+    "opponent": "门兴",
+    "opponent_id": "268",
+    "home": false,
+    "kickoff": "2027-01-10T01:30:00+08:00",
     "competition": "德甲",
     "live": false
    }
@@ -138,7 +138,7 @@
    "played": 14,
    "form": "WWDWW",
    "next": {
-    "opponent": "St-Pierre",
+    "opponent": "SP Milizac",
     "opponent_id": "134087",
     "home": false,
     "kickoff": "2026-12-20T04:00:00+08:00",

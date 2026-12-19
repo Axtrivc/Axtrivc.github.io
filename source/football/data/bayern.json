@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-19T02:23:01+08:00",
+ "updated": "2026-12-19T09:26:24+08:00",
  "slug": "bayern",
  "id": "132",
  "name": "拜仁慕尼黑",
@@ -12,54 +12,37 @@
   "title": "2026-27 German Bundesliga"
  },
  "summary": {
-  "rank": 4,
-  "points": 26,
-  "played": 13,
-  "won": 7,
+  "rank": 2,
+  "points": 29,
+  "played": 14,
+  "won": 8,
   "drawn": 5,
   "lost": 1,
-  "gf": 32,
+  "gf": 34,
   "ga": 13,
-  "gd": 19,
+  "gd": 21,
   "of": 18
  },
- "form": "DWWLL",
+ "form": "WWLLW",
  "live": null,
  "next": {
-  "id": "401884700",
-  "date": "2026-12-18T19:30Z",
+  "id": "401884687",
+  "date": "2027-01-09T17:30Z",
   "comp": "ger.1",
   "comp_zh": "德甲",
   "round": "",
   "state": "pre",
-  "home": true,
+  "home": false,
   "opp": {
-   "id": "137",
-   "name": "不来梅",
-   "name_en": "Bremen",
-   "abbr": "SVW"
+   "id": "268",
+   "name": "门兴",
+   "name_en": "Gladbach",
+   "abbr": "BMG"
   },
-  "venue": "Allianz Arena",
-  "link": "https://www.espn.com/soccer/match/_/gameId/401884700/werder-bremen-bayern-munich"
+  "venue": "BORUSSIA-PARK",
+  "link": "https://www.espn.com/soccer/match/_/gameId/401884687/bayern-munich-borussia-monchengladbach"
  },
  "upcoming": [
-  {
-   "id": "401884700",
-   "date": "2026-12-18T19:30Z",
-   "comp": "ger.1",
-   "comp_zh": "德甲",
-   "round": "",
-   "state": "pre",
-   "home": true,
-   "opp": {
-    "id": "137",
-    "name": "不来梅",
-    "name_en": "Bremen",
-    "abbr": "SVW"
-   },
-   "venue": "Allianz Arena",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401884700/werder-bremen-bayern-munich"
-  },
   {
    "id": "401884687",
    "date": "2027-01-09T17:30Z",
@@ -127,26 +110,26 @@
    },
    "venue": "Old Trafford",
    "link": "https://www.espn.com/soccer/match/_/gameId/401915357/bayern-munich-manchester-united"
-  }
- ],
- "calendar": [
+  },
   {
-   "id": "401884700",
-   "date": "2026-12-18T19:30Z",
+   "id": "401884664",
+   "date": "2027-01-23T14:30Z",
    "comp": "ger.1",
    "comp_zh": "德甲",
    "round": "",
    "state": "pre",
-   "home": true,
+   "home": false,
    "opp": {
-    "id": "137",
-    "name": "不来梅",
-    "name_en": "Bremen",
-    "abbr": "SVW"
+    "id": "134",
+    "name": "斯图加特",
+    "name_en": "Stuttgart",
+    "abbr": "VFB"
    },
-   "venue": "Allianz Arena",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401884700/werder-bremen-bayern-munich"
-  },
+   "venue": "MHPArena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884664/bayern-munich-vfb-stuttgart"
+  }
+ ],
+ "calendar": [
   {
    "id": "401884687",
    "date": "2027-01-09T17:30Z",
@@ -469,9 +452,46 @@
    },
    "venue": "Allianz Arena",
    "link": "https://www.espn.com/soccer/match/_/gameId/401884556/tsg-hoffenheim-bayern-munich"
+  },
+  {
+   "id": "401884540",
+   "date": "2027-04-24T18:00Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "137",
+    "name": "不来梅",
+    "name_en": "Bremen",
+    "abbr": "SVW"
+   },
+   "venue": "Weserstadion",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884540/bayern-munich-werder-bremen"
   }
  ],
  "recent": [
+  {
+   "id": "401884700",
+   "date": "2026-12-18T19:30Z",
+   "comp": "ger.1",
+   "comp_zh": "德甲",
+   "round": "",
+   "state": "post",
+   "home": true,
+   "opp": {
+    "id": "137",
+    "name": "不来梅",
+    "name_en": "Bremen",
+    "abbr": "SVW"
+   },
+   "venue": "Allianz Arena",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401884700/werder-bremen-bayern-munich",
+   "gf": 2,
+   "ga": 0,
+   "result": "W"
+  },
   {
    "id": "401884707",
    "date": "2026-12-13T16:30Z",
@@ -551,26 +571,6 @@
    "gf": 6,
    "ga": 1,
    "result": "W"
-  },
-  {
-   "id": "401884722",
-   "date": "2026-11-28T14:30Z",
-   "comp": "ger.1",
-   "comp_zh": "德甲",
-   "round": "",
-   "state": "post",
-   "home": false,
-   "opp": {
-    "id": "127",
-    "name": "汉堡",
-    "name_en": "Hamburg",
-    "abbr": "HSV"
-   },
-   "venue": "Volksparkstadion",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401884722/bayern-munich-hamburg-sv",
-   "gf": 0,
-   "ga": 0,
-   "result": "D"
   }
  ],
  "table": {
@@ -595,6 +595,21 @@
    },
    {
     "rank": 2,
+    "id": "132",
+    "name": "拜仁",
+    "name_en": "Bayern",
+    "played": 14,
+    "won": 8,
+    "drawn": 5,
+    "lost": 1,
+    "gf": 34,
+    "ga": 13,
+    "gd": 21,
+    "points": 29,
+    "me": true
+   },
+   {
+    "rank": 3,
     "id": "131",
     "name": "勒沃库森",
     "name_en": "Leverkusen",
@@ -609,7 +624,7 @@
     "me": false
    },
    {
-    "rank": 3,
+    "rank": 4,
     "id": "126",
     "name": "弗赖堡",
     "name_en": "Freiburg",
@@ -622,21 +637,6 @@
     "gd": 14,
     "points": 27,
     "me": false
-   },
-   {
-    "rank": 4,
-    "id": "132",
-    "name": "拜仁",
-    "name_en": "Bayern",
-    "played": 13,
-    "won": 7,
-    "drawn": 5,
-    "lost": 1,
-    "gf": 32,
-    "ga": 13,
-    "gd": 19,
-    "points": 26,
-    "me": true
    },
    {
     "rank": 5,
@@ -673,13 +673,13 @@
     "id": "137",
     "name": "不来梅",
     "name_en": "Bremen",
-    "played": 13,
+    "played": 14,
     "won": 5,
     "drawn": 4,
-    "lost": 4,
+    "lost": 5,
     "gf": 25,
-    "ga": 23,
-    "gd": 2,
+    "ga": 25,
+    "gd": 0,
     "points": 19,
     "me": false
    },

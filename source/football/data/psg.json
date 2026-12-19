@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-19T02:23:01+08:00",
+ "updated": "2026-12-19T09:26:24+08:00",
  "slug": "psg",
  "id": "160",
  "name": "巴黎圣日耳曼",
@@ -35,8 +35,8 @@
   "home": false,
   "opp": {
    "id": "134087",
-   "name": "St-Pierre",
-   "name_en": "St-Pierre",
+   "name": "SP Milizac",
+   "name_en": "SP Milizac",
    "abbr": "MIL"
   },
   "venue": "Stade Francis-Le Blé",
@@ -53,8 +53,8 @@
    "home": false,
    "opp": {
     "id": "134087",
-    "name": "St-Pierre",
-    "name_en": "St-Pierre",
+    "name": "SP Milizac",
+    "name_en": "SP Milizac",
     "abbr": "MIL"
    },
    "venue": "Stade Francis-Le Blé",
@@ -140,8 +140,8 @@
    "home": false,
    "opp": {
     "id": "134087",
-    "name": "St-Pierre",
-    "name_en": "St-Pierre",
+    "name": "SP Milizac",
+    "name_en": "SP Milizac",
     "abbr": "MIL"
    },
    "venue": "Stade Francis-Le Blé",

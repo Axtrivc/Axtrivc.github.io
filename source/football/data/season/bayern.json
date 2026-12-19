@@ -1,7 +1,7 @@
 {
  "v": 1,
  "slug": "bayern",
- "updated": "2026-12-19T02:23:01+08:00",
+ "updated": "2026-12-19T09:26:24+08:00",
  "current": "2026-27",
  "seasons": {
   "2026-27": {
@@ -422,6 +422,24 @@
      "ga": 3,
      "result": "L",
      "link": "https://www.espn.com/soccer/match/_/gameId/401884707/bayern-munich-tsg-hoffenheim"
+    },
+    {
+     "id": "401884700",
+     "date": "2026-12-18T19:30Z",
+     "comp": "ger.1",
+     "comp_zh": "德甲",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "137",
+      "name": "不来梅",
+      "name_en": "Bremen",
+      "abbr": "SVW"
+     },
+     "gf": 2,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401884700/werder-bremen-bayern-munich"
     }
    ]
   }

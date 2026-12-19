@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-19T02:23:01+08:00",
+ "updated": "2026-12-19T09:26:24+08:00",
  "slug": "barcelona",
  "id": "83",
  "name": "巴塞罗那",
@@ -1384,6 +1384,16 @@
    "english": false
   },
   {
+   "title": "国王杯 16 强赛，皇马战平豪门杀手欧罗巴",
+   "title_en": "Real Madrid drawn against giant killers Europa in Copa del Rey round of 16",
+   "summary": "皇家马德里队将在国王杯 16 强赛中迎战巨人杀手欧罗巴队，而巴塞罗那队则将前往希洪竞技队。",
+   "link": "https://www.espn.com/soccer/story/_/id/50817837/real-madrid-europa-barcelona",
+   "image": "https://a.espncdn.com/photo/2026/1218/r1761545_1296x729_16-9.jpg",
+   "published": "2026-12-19T00:05:12Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "皇家马德里和巴塞罗那的啤酒？西甲主席希望结束禁令",
    "title_en": "Beer at Real Madrid and Barcelona? LaLiga chief wants ban ended",
    "summary": "西甲主席哈维尔·特巴斯希望将啤酒列入西班牙足球场的菜单上。",
@@ -1410,16 +1420,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50798237/barcelona-alejandro-balde-transfer-rumours-news",
    "image": "https://a.espncdn.com/photo/2026/1216/r1760669_1296x729_16-9.jpg",
    "published": "2026-12-16T13:47:32Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "加布里埃尔·热苏斯最大的问题是拉菲尼亚——巴塞罗那主教练弗利克",
-   "title_en": "Gabriel Jesus' biggest problem is Raphinha - Barcelona boss Flick",
-   "summary": "汉西·弗里克表示，加布里埃尔·热苏斯最大的问题是拉芬哈，这位前阿森纳前锋在周二巴塞罗那3-0战胜第三梯队皇家萨拉戈萨的比赛中梅开二度，将本赛季的进球数增加到了9个。",
-   "link": "https://www.espn.com/soccer/story/_/id/50797849/gabriel-jesus-barcelona-raphinha-hansi-flick",
-   "image": "https://a.espncdn.com/photo/2026/1216/r1760630_1296x729_16-9.jpg",
-   "published": "2026-12-16T12:28:17Z",
    "source": "ESPN",
    "english": false
   }
