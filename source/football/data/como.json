@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-19T23:30:36+08:00",
+ "updated": "2026-12-20T01:53:28+08:00",
  "slug": "como",
  "id": "2572",
  "name": "科莫",
@@ -24,14 +24,13 @@
   "of": 20
  },
  "form": "WWLLW",
- "live": null,
- "next": {
+ "live": {
   "id": "401875044",
   "date": "2026-12-19T17:00Z",
   "comp": "ita.1",
   "comp_zh": "意甲",
   "round": "",
-  "state": "pre",
+  "state": "in",
   "home": false,
   "opp": {
    "id": "103",
@@ -40,26 +39,29 @@
    "abbr": "MIL"
   },
   "venue": "San Siro",
-  "link": "https://www.espn.com/soccer/match/_/gameId/401875044/como-ac-milan"
+  "link": "https://www.espn.com/soccer/match/_/gameId/401875044",
+  "gf": 0,
+  "ga": 1,
+  "clock": "45'+4'"
+ },
+ "next": {
+  "id": "401874830",
+  "date": "2027-01-03T14:00Z",
+  "comp": "ita.1",
+  "comp_zh": "意甲",
+  "round": "",
+  "state": "pre",
+  "home": true,
+  "opp": {
+   "id": "113",
+   "name": "莱切",
+   "name_en": "Lecce",
+   "abbr": "LEC"
+  },
+  "venue": "Giuseppe Sinigaglia",
+  "link": "https://www.espn.com/soccer/match/_/gameId/401874830/lecce-como"
  },
  "upcoming": [
-  {
-   "id": "401875044",
-   "date": "2026-12-19T17:00Z",
-   "comp": "ita.1",
-   "comp_zh": "意甲",
-   "round": "",
-   "state": "pre",
-   "home": false,
-   "opp": {
-    "id": "103",
-    "name": "AC米兰",
-    "name_en": "Milan",
-    "abbr": "MIL"
-   },
-   "venue": "San Siro",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401875044/como-ac-milan"
-  },
   {
    "id": "401874830",
    "date": "2027-01-03T14:00Z",
@@ -127,26 +129,26 @@
    },
    "venue": "Unipol Domus",
    "link": "https://www.espn.com/soccer/match/_/gameId/401874846/como-cagliari"
-  }
- ],
- "calendar": [
+  },
   {
-   "id": "401875044",
-   "date": "2026-12-19T17:00Z",
+   "id": "401874804",
+   "date": "2027-01-24T14:00Z",
    "comp": "ita.1",
    "comp_zh": "意甲",
    "round": "",
    "state": "pre",
-   "home": false,
+   "home": true,
    "opp": {
-    "id": "103",
-    "name": "AC米兰",
-    "name_en": "Milan",
-    "abbr": "MIL"
+    "id": "114",
+    "name": "那不勒斯",
+    "name_en": "Napoli",
+    "abbr": "NAP"
    },
-   "venue": "San Siro",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401875044/como-ac-milan"
-  },
+   "venue": "Giuseppe Sinigaglia",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401874804/napoli-como"
+  }
+ ],
+ "calendar": [
   {
    "id": "401874830",
    "date": "2027-01-03T14:00Z",
@@ -469,6 +471,23 @@
    },
    "venue": "Stadio Pier Luigi Penzo",
    "link": "https://www.espn.com/soccer/match/_/gameId/401875138/como-venezia"
+  },
+  {
+   "id": "401875130",
+   "date": "2027-05-16T18:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "105",
+    "name": "亚特兰大",
+    "name_en": "Atalanta",
+    "abbr": "ATA"
+   },
+   "venue": "Giuseppe Sinigaglia",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401875130/atalanta-como"
   }
  ],
  "recent": [
@@ -790,6 +809,21 @@
    },
    {
     "rank": 15,
+    "id": "3997",
+    "name": "萨索洛",
+    "name_en": "Sassuolo",
+    "played": 16,
+    "won": 4,
+    "drawn": 3,
+    "lost": 9,
+    "gf": 22,
+    "ga": 34,
+    "gd": -12,
+    "points": 15,
+    "me": false
+   },
+   {
+    "rank": 16,
     "id": "113",
     "name": "莱切",
     "name_en": "Lecce",
@@ -804,7 +838,7 @@
     "me": false
    },
    {
-    "rank": 16,
+    "rank": 17,
     "id": "109",
     "name": "佛罗伦萨",
     "name_en": "Fiorentina",
@@ -819,37 +853,7 @@
     "me": false
    },
    {
-    "rank": 17,
-    "id": "3997",
-    "name": "萨索洛",
-    "name_en": "Sassuolo",
-    "played": 15,
-    "won": 3,
-    "drawn": 3,
-    "lost": 9,
-    "gf": 18,
-    "ga": 33,
-    "gd": -15,
-    "points": 12,
-    "me": false
-   },
-   {
     "rank": 18,
-    "id": "115",
-    "name": "帕尔马",
-    "name_en": "Parma",
-    "played": 15,
-    "won": 3,
-    "drawn": 2,
-    "lost": 10,
-    "gf": 11,
-    "ga": 26,
-    "gd": -15,
-    "points": 11,
-    "me": false
-   },
-   {
-    "rank": 19,
     "id": "17530",
     "name": "威尼斯",
     "name_en": "Venezia",
@@ -860,6 +864,21 @@
     "gf": 10,
     "ga": 26,
     "gd": -16,
+    "points": 11,
+    "me": false
+   },
+   {
+    "rank": 19,
+    "id": "115",
+    "name": "帕尔马",
+    "name_en": "Parma",
+    "played": 16,
+    "won": 3,
+    "drawn": 2,
+    "lost": 11,
+    "gf": 12,
+    "ga": 30,
+    "gd": -18,
     "points": 11,
     "me": false
    },

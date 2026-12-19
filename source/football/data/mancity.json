@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-19T23:30:36+08:00",
+ "updated": "2026-12-20T01:53:28+08:00",
  "slug": "mancity",
  "id": "382",
  "name": "曼城",
@@ -13,37 +13,18 @@
  },
  "summary": {
   "rank": 2,
-  "points": 28,
-  "played": 15,
-  "won": 8,
+  "points": 31,
+  "played": 16,
+  "won": 9,
   "drawn": 4,
   "lost": 3,
-  "gf": 30,
-  "ga": 20,
-  "gd": 10,
+  "gf": 32,
+  "ga": 21,
+  "gd": 11,
   "of": 20
  },
- "form": "WDLDW",
- "live": {
-  "id": "401879199",
-  "date": "2026-12-19T15:00Z",
-  "comp": "eng.1",
-  "comp_zh": "英超",
-  "round": "",
-  "state": "in",
-  "home": true,
-  "opp": {
-   "id": "306",
-   "name": "赫尔城",
-   "name_en": "Hull",
-   "abbr": "HUL"
-  },
-  "venue": "Etihad Stadium",
-  "link": "https://www.espn.com/soccer/match/_/gameId/401879199",
-  "gf": 0,
-  "ga": 0,
-  "clock": "29'"
- },
+ "form": "DLDWW",
+ "live": null,
  "next": {
   "id": "401878732",
   "date": "2026-12-26T20:00Z",
@@ -492,6 +473,26 @@
  ],
  "recent": [
   {
+   "id": "401879199",
+   "date": "2026-12-19T15:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "post",
+   "home": true,
+   "opp": {
+    "id": "306",
+    "name": "赫尔城",
+    "name_en": "Hull",
+    "abbr": "HUL"
+   },
+   "venue": "Etihad Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879199/hull-city-manchester-city",
+   "gf": 2,
+   "ga": 1,
+   "result": "W"
+  },
+  {
    "id": "401932185",
    "date": "2026-12-15T20:00Z",
    "comp": "eng.league_cup",
@@ -570,26 +571,6 @@
    "gf": 1,
    "ga": 1,
    "result": "D"
-  },
-  {
-   "id": "401879218",
-   "date": "2026-12-02T19:30Z",
-   "comp": "eng.1",
-   "comp_zh": "英超",
-   "round": "",
-   "state": "post",
-   "home": true,
-   "opp": {
-    "id": "357",
-    "name": "利兹联",
-    "name_en": "Leeds",
-    "abbr": "LEE"
-   },
-   "venue": "Etihad Stadium",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401879218/leeds-united-manchester-city",
-   "gf": 2,
-   "ga": 0,
-   "result": "W"
   }
  ],
  "table": {
@@ -617,14 +598,14 @@
     "id": "382",
     "name": "曼城",
     "name_en": "Man City",
-    "played": 15,
-    "won": 8,
+    "played": 16,
+    "won": 9,
     "drawn": 4,
     "lost": 3,
-    "gf": 30,
-    "ga": 20,
-    "gd": 10,
-    "points": 28,
+    "gf": 32,
+    "ga": 21,
+    "gd": 11,
+    "points": 31,
     "me": true
    },
    {
@@ -644,6 +625,21 @@
    },
    {
     "rank": 4,
+    "id": "357",
+    "name": "利兹联",
+    "name_en": "Leeds",
+    "played": 16,
+    "won": 7,
+    "drawn": 6,
+    "lost": 3,
+    "gf": 22,
+    "ga": 12,
+    "gd": 10,
+    "points": 27,
+    "me": false
+   },
+   {
+    "rank": 5,
     "id": "364",
     "name": "利物浦",
     "name_en": "Liverpool",
@@ -658,7 +654,7 @@
     "me": false
    },
    {
-    "rank": 5,
+    "rank": 6,
     "id": "337",
     "name": "布伦特福德",
     "name_en": "Brentford",
@@ -673,7 +669,7 @@
     "me": false
    },
    {
-    "rank": 6,
+    "rank": 7,
     "id": "361",
     "name": "纽卡斯尔",
     "name_en": "Newcastle",
@@ -688,32 +684,17 @@
     "me": false
    },
    {
-    "rank": 7,
+    "rank": 8,
     "id": "306",
     "name": "赫尔城",
     "name_en": "Hull",
-    "played": 15,
+    "played": 16,
     "won": 6,
     "drawn": 6,
-    "lost": 3,
-    "gf": 21,
-    "ga": 14,
-    "gd": 7,
-    "points": 24,
-    "me": false
-   },
-   {
-    "rank": 8,
-    "id": "357",
-    "name": "利兹联",
-    "name_en": "Leeds",
-    "played": 15,
-    "won": 6,
-    "drawn": 6,
-    "lost": 3,
-    "gf": 19,
-    "ga": 12,
-    "gd": 7,
+    "lost": 4,
+    "gf": 22,
+    "ga": 16,
+    "gd": 6,
     "points": 24,
     "me": false
    },
@@ -734,6 +715,21 @@
    },
    {
     "rank": 10,
+    "id": "349",
+    "name": "伯恩茅斯",
+    "name_en": "Bournemouth",
+    "played": 16,
+    "won": 6,
+    "drawn": 5,
+    "lost": 5,
+    "gf": 22,
+    "ga": 22,
+    "gd": 0,
+    "points": 23,
+    "me": false
+   },
+   {
+    "rank": 11,
     "id": "362",
     "name": "阿斯顿维拉",
     "name_en": "Aston Villa",
@@ -744,21 +740,6 @@
     "gf": 27,
     "ga": 23,
     "gd": 4,
-    "points": 22,
-    "me": false
-   },
-   {
-    "rank": 11,
-    "id": "349",
-    "name": "伯恩茅斯",
-    "name_en": "Bournemouth",
-    "played": 15,
-    "won": 6,
-    "drawn": 4,
-    "lost": 5,
-    "gf": 21,
-    "ga": 21,
-    "gd": 0,
     "points": 22,
     "me": false
    },
@@ -794,6 +775,21 @@
    },
    {
     "rank": 14,
+    "id": "388",
+    "name": "考文垂",
+    "name_en": "Coventry",
+    "played": 16,
+    "won": 5,
+    "drawn": 1,
+    "lost": 10,
+    "gf": 17,
+    "ga": 34,
+    "gd": -17,
+    "points": 16,
+    "me": false
+   },
+   {
+    "rank": 15,
     "id": "393",
     "name": "诺丁汉森林",
     "name_en": "Nottm Forest",
@@ -808,32 +804,17 @@
     "me": false
    },
    {
-    "rank": 15,
-    "id": "388",
-    "name": "考文垂",
-    "name_en": "Coventry",
-    "played": 15,
-    "won": 5,
-    "drawn": 0,
-    "lost": 10,
-    "gf": 16,
-    "ga": 33,
-    "gd": -17,
-    "points": 15,
-    "me": false
-   },
-   {
     "rank": 16,
     "id": "370",
     "name": "富勒姆",
     "name_en": "Fulham",
-    "played": 15,
+    "played": 16,
     "won": 2,
     "drawn": 7,
-    "lost": 6,
+    "lost": 7,
     "gf": 15,
-    "ga": 20,
-    "gd": -5,
+    "ga": 23,
+    "gd": -8,
     "points": 13,
     "me": false
    },
@@ -1302,24 +1283,24 @@
  ],
  "news": [
   {
-   "title": "Premier League live updates: Man City host high-flying Hull; Liverpool vs. Spurs",
+   "title": "英超联赛实时更新：曼城主场迎战雄心勃勃的赫尔城；利物浦 vs 热刺",
    "title_en": "Premier League live updates: Man City host high-flying Hull; Liverpool vs. Spurs",
-   "summary": "Manchester City's Rayan Cherki makes his first Premier League start in six weeks after his goal and hat trick of assists in the Carabao Cup in midweek.",
+   "summary": "曼城队的拉扬·切尔基在周中的联赛杯中进球并上演帽子戏法，这是他六周以来首次在英超联赛中首发。",
    "link": "https://www.espn.com/soccer/story/_/id/50799948/premier-league-live-update-liverpool-tottenham-man-city",
-   "image": "https://a.espncdn.com/photo/2026/1219/r1761919_1296x729_16-9.jpg",
-   "published": "2026-12-19T14:45:30Z",
+   "image": "https://a.espncdn.com/photo/2026/1219/r1761948_1296x729_16-9.jpg",
+   "published": "2026-12-19T15:51:26Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
-   "title": "Carlos Tevez farewell match: Who's playing with Messi, how to watch, kickoff time",
+   "title": "卡洛斯·特维斯告别赛：谁和梅西一起踢球、如何观看、开球时间",
    "title_en": "Carlos Tevez farewell match: Who's playing with Messi, how to watch, kickoff time",
-   "summary": "Lionel Messi and a host of Manchester United legends will be in action as Carlos Tevez bids farewell to football. Here's who's playing and how to watch.",
+   "summary": "在卡洛斯·特维斯告别足球之际，莱昂内尔·梅西和众多曼联传奇人物也将上场。以下是谁在玩以及如何观看。",
    "link": "https://www.espn.com/soccer/story/_/id/50780601/carlos-tevez-farewell-match-lionel-messi-disney",
    "image": "https://a.espncdn.com/photo/2026/1218/r1761643_1296x729_16-9.jpg",
    "published": "2026-12-19T12:46:09Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
    "title": "恩佐·马雷斯卡：曼城的不确定性不会影响一月份的转会",

@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-19T23:30:36+08:00",
+ "updated": "2026-12-20T01:53:28+08:00",
  "teams": [
   {
    "slug": "arsenal",
@@ -43,7 +43,7 @@
    "id": "132",
    "name": "拜仁慕尼黑",
    "league": "德甲",
-   "rank": 2,
+   "rank": 3,
    "points": 29,
    "played": 14,
    "form": "WWLLW",
@@ -71,7 +71,7 @@
     "home": false,
     "kickoff": "2026-12-20T01:00:00+08:00",
     "competition": "意甲",
-    "live": false
+    "live": true
    }
   },
   {
@@ -80,16 +80,16 @@
    "name": "曼城",
    "league": "英超",
    "rank": 2,
-   "points": 28,
-   "played": 15,
-   "form": "WDLDW",
+   "points": 31,
+   "played": 16,
+   "form": "DLDWW",
    "next": {
-    "opponent": "赫尔城",
-    "opponent_id": "306",
-    "home": true,
-    "kickoff": "2026-12-19T23:00:00+08:00",
+    "opponent": "纽卡斯尔",
+    "opponent_id": "361",
+    "home": false,
+    "kickoff": "2026-12-27T04:00:00+08:00",
     "competition": "英超",
-    "live": true
+    "live": false
    }
   },
   {

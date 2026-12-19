@@ -1,7 +1,7 @@
 {
  "v": 1,
  "slug": "mancity",
- "updated": "2026-12-19T23:30:36+08:00",
+ "updated": "2026-12-20T01:53:28+08:00",
  "current": "2026-27",
  "seasons": {
   "2026-27": {
@@ -440,6 +440,24 @@
      "ga": 0,
      "result": "W",
      "link": "https://www.espn.com/soccer/match/_/gameId/401932185/bradford-city-manchester-city"
+    },
+    {
+     "id": "401879199",
+     "date": "2026-12-19T15:00Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "306",
+      "name": "赫尔城",
+      "name_en": "Hull",
+      "abbr": "HUL"
+     },
+     "gf": 2,
+     "ga": 1,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879199/hull-city-manchester-city"
     }
    ]
   }

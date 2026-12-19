@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-19T23:30:36+08:00",
+ "updated": "2026-12-20T01:53:28+08:00",
  "slug": "barcelona",
  "id": "83",
  "name": "巴塞罗那",
@@ -700,6 +700,21 @@
    },
    {
     "rank": 9,
+    "id": "88",
+    "name": "西班牙人",
+    "name_en": "Espanyol",
+    "played": 17,
+    "won": 5,
+    "drawn": 6,
+    "lost": 6,
+    "gf": 19,
+    "ga": 17,
+    "gd": 2,
+    "points": 21,
+    "me": false
+   },
+   {
+    "rank": 10,
     "id": "96",
     "name": "阿拉维斯",
     "name_en": "Alavés",
@@ -714,7 +729,7 @@
     "me": false
    },
    {
-    "rank": 10,
+    "rank": 11,
     "id": "87",
     "name": "桑坦德竞技",
     "name_en": "Racing",
@@ -729,7 +744,7 @@
     "me": false
    },
    {
-    "rank": 11,
+    "rank": 12,
     "id": "90",
     "name": "拉科鲁尼亚",
     "name_en": "Deportivo",
@@ -744,7 +759,7 @@
     "me": false
    },
    {
-    "rank": 12,
+    "rank": 13,
     "id": "97",
     "name": "奥萨苏纳",
     "name_en": "Osasuna",
@@ -756,21 +771,6 @@
     "ga": 29,
     "gd": -13,
     "points": 19,
-    "me": false
-   },
-   {
-    "rank": 13,
-    "id": "88",
-    "name": "西班牙人",
-    "name_en": "Espanyol",
-    "played": 16,
-    "won": 4,
-    "drawn": 6,
-    "lost": 6,
-    "gf": 17,
-    "ga": 17,
-    "gd": 0,
-    "points": 18,
     "me": false
    },
    {
@@ -793,13 +793,13 @@
     "id": "94",
     "name": "瓦伦西亚",
     "name_en": "Valencia",
-    "played": 16,
+    "played": 17,
     "won": 4,
     "drawn": 5,
-    "lost": 7,
+    "lost": 8,
     "gf": 15,
-    "ga": 23,
-    "gd": -8,
+    "ga": 25,
+    "gd": -10,
     "points": 17,
     "me": false
    },
