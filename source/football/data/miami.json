@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-19T21:34:08+08:00",
+ "updated": "2026-12-19T23:30:36+08:00",
  "slug": "miami",
  "id": "20232",
  "name": "迈阿密国际",
@@ -902,6 +902,19 @@
    "injured": false
   },
   {
+   "id": "199032",
+   "name": "Santiago Morales",
+   "short": "S. Morales",
+   "jersey": "20",
+   "pos": "D",
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "yellow": 1,
+   "red": 1,
+   "injured": false
+  },
+  {
    "id": "401415",
    "name": "Daniel Sumalla",
    "short": "D. Sumalla",
@@ -1042,19 +1055,6 @@
    "assists": 0,
    "yellow": 0,
    "red": 0,
-   "injured": false
-  },
-  {
-   "id": "199032",
-   "name": "Santiago Morales",
-   "short": "S. Morales",
-   "jersey": "20",
-   "pos": "M",
-   "apps": 3,
-   "goals": 0,
-   "assists": 0,
-   "yellow": 1,
-   "red": 1,
    "injured": false
   },
   {

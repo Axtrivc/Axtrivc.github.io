@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-19T21:34:08+08:00",
+ "updated": "2026-12-19T23:30:36+08:00",
  "teams": [
   {
    "slug": "arsenal",
@@ -89,7 +89,7 @@
     "home": true,
     "kickoff": "2026-12-19T23:00:00+08:00",
     "competition": "英超",
-    "live": false
+    "live": true
    }
   },
   {

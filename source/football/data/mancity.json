@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-19T21:34:08+08:00",
+ "updated": "2026-12-19T23:30:36+08:00",
  "slug": "mancity",
  "id": "382",
  "name": "曼城",
@@ -24,14 +24,13 @@
   "of": 20
  },
  "form": "WDLDW",
- "live": null,
- "next": {
+ "live": {
   "id": "401879199",
   "date": "2026-12-19T15:00Z",
   "comp": "eng.1",
   "comp_zh": "英超",
   "round": "",
-  "state": "pre",
+  "state": "in",
   "home": true,
   "opp": {
    "id": "306",
@@ -40,26 +39,29 @@
    "abbr": "HUL"
   },
   "venue": "Etihad Stadium",
-  "link": "https://www.espn.com/soccer/match/_/gameId/401879199/hull-city-manchester-city"
+  "link": "https://www.espn.com/soccer/match/_/gameId/401879199",
+  "gf": 0,
+  "ga": 0,
+  "clock": "29'"
+ },
+ "next": {
+  "id": "401878732",
+  "date": "2026-12-26T20:00Z",
+  "comp": "eng.1",
+  "comp_zh": "英超",
+  "round": "",
+  "state": "pre",
+  "home": false,
+  "opp": {
+   "id": "361",
+   "name": "纽卡斯尔",
+   "name_en": "Newcastle",
+   "abbr": "NEW"
+  },
+  "venue": "St. James' Park",
+  "link": "https://www.espn.com/soccer/match/_/gameId/401878732/manchester-city-newcastle-united"
  },
  "upcoming": [
-  {
-   "id": "401879199",
-   "date": "2026-12-19T15:00Z",
-   "comp": "eng.1",
-   "comp_zh": "英超",
-   "round": "",
-   "state": "pre",
-   "home": true,
-   "opp": {
-    "id": "306",
-    "name": "赫尔城",
-    "name_en": "Hull",
-    "abbr": "HUL"
-   },
-   "venue": "Etihad Stadium",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401879199/hull-city-manchester-city"
-  },
   {
    "id": "401878732",
    "date": "2026-12-26T20:00Z",
@@ -127,26 +129,26 @@
    },
    "venue": "Elland Road",
    "link": "https://www.espn.com/soccer/match/_/gameId/401879171/manchester-city-leeds-united"
+  },
+  {
+   "id": "401938981",
+   "date": "2027-01-09T20:00Z",
+   "comp": "eng.fa",
+   "comp_zh": "足总杯",
+   "round": "第三轮",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "324",
+    "name": "Exeter",
+    "name_en": "Exeter",
+    "abbr": "EXE"
+   },
+   "venue": "St James Park",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401938981/manchester-city-exeter-city"
   }
  ],
  "calendar": [
-  {
-   "id": "401879199",
-   "date": "2026-12-19T15:00Z",
-   "comp": "eng.1",
-   "comp_zh": "英超",
-   "round": "",
-   "state": "pre",
-   "home": true,
-   "opp": {
-    "id": "306",
-    "name": "赫尔城",
-    "name_en": "Hull",
-    "abbr": "HUL"
-   },
-   "venue": "Etihad Stadium",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401879199/hull-city-manchester-city"
-  },
   {
    "id": "401878732",
    "date": "2026-12-26T20:00Z",
@@ -469,6 +471,23 @@
    },
    "venue": "Etihad Stadium",
    "link": "https://www.espn.com/soccer/match/_/gameId/401879108/manchester-united-manchester-city"
+  },
+  {
+   "id": "401879106",
+   "date": "2027-04-10T14:00Z",
+   "comp": "eng.1",
+   "comp_zh": "英超",
+   "round": "",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "349",
+    "name": "伯恩茅斯",
+    "name_en": "Bournemouth",
+    "abbr": "BOU"
+   },
+   "venue": "Vitality Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401879106/manchester-city-afc-bournemouth"
   }
  ],
  "recent": [
@@ -643,18 +662,33 @@
     "id": "337",
     "name": "布伦特福德",
     "name_en": "Brentford",
-    "played": 15,
+    "played": 16,
     "won": 6,
     "drawn": 7,
-    "lost": 2,
-    "gf": 28,
-    "ga": 13,
-    "gd": 15,
+    "lost": 3,
+    "gf": 29,
+    "ga": 17,
+    "gd": 12,
     "points": 25,
     "me": false
    },
    {
     "rank": 6,
+    "id": "361",
+    "name": "纽卡斯尔",
+    "name_en": "Newcastle",
+    "played": 16,
+    "won": 7,
+    "drawn": 4,
+    "lost": 5,
+    "gf": 25,
+    "ga": 21,
+    "gd": 4,
+    "points": 25,
+    "me": false
+   },
+   {
+    "rank": 7,
     "id": "306",
     "name": "赫尔城",
     "name_en": "Hull",
@@ -669,7 +703,7 @@
     "me": false
    },
    {
-    "rank": 7,
+    "rank": 8,
     "id": "357",
     "name": "利兹联",
     "name_en": "Leeds",
@@ -684,7 +718,7 @@
     "me": false
    },
    {
-    "rank": 8,
+    "rank": 9,
     "id": "363",
     "name": "切尔西",
     "name_en": "Chelsea",
@@ -699,7 +733,7 @@
     "me": false
    },
    {
-    "rank": 9,
+    "rank": 10,
     "id": "362",
     "name": "阿斯顿维拉",
     "name_en": "Aston Villa",
@@ -710,21 +744,6 @@
     "gf": 27,
     "ga": 23,
     "gd": 4,
-    "points": 22,
-    "me": false
-   },
-   {
-    "rank": 10,
-    "id": "361",
-    "name": "纽卡斯尔",
-    "name_en": "Newcastle",
-    "played": 15,
-    "won": 6,
-    "drawn": 4,
-    "lost": 5,
-    "gf": 21,
-    "ga": 20,
-    "gd": 1,
     "points": 22,
     "me": false
    },
@@ -1283,6 +1302,16 @@
  ],
  "news": [
   {
+   "title": "Premier League live updates: Man City host high-flying Hull; Liverpool vs. Spurs",
+   "title_en": "Premier League live updates: Man City host high-flying Hull; Liverpool vs. Spurs",
+   "summary": "Manchester City's Rayan Cherki makes his first Premier League start in six weeks after his goal and hat trick of assists in the Carabao Cup in midweek.",
+   "link": "https://www.espn.com/soccer/story/_/id/50799948/premier-league-live-update-liverpool-tottenham-man-city",
+   "image": "https://a.espncdn.com/photo/2026/1219/r1761919_1296x729_16-9.jpg",
+   "published": "2026-12-19T14:45:30Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
    "title": "Carlos Tevez farewell match: Who's playing with Messi, how to watch, kickoff time",
    "title_en": "Carlos Tevez farewell match: Who's playing with Messi, how to watch, kickoff time",
    "summary": "Lionel Messi and a host of Manchester United legends will be in action as Carlos Tevez bids farewell to football. Here's who's playing and how to watch.",
@@ -1319,16 +1348,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50713707/man-city-premier-league-line",
    "image": "https://a.espncdn.com/photo/2026/0930/r1723813_1296x729_16-9.jpg",
    "published": "2026-12-18T07:50:19Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "马雷斯卡批评切尔基的职业道德是错误的吗？",
-   "title_en": "Is Maresca wrong to criticise Cherki's work ethic?",
-   "summary": "FC电视台工作人员对曼城主帅恩佐·马雷斯卡对拉扬·切尔基的公开批评做出了反应。",
-   "link": "https://www.espn.com/video/clip/_/id/50813097/is-maresca-wrong-criticise-cherki-work-ethic",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1217/dm_261217_COM_SOC_Analysis_Is_Maresca_wrong_to_criticise_CherkiE28099s_work_ethic3F__GLOBAL_2026-12-17/dm_261217_COM_SOC_Analysis_Is_Maresca_wrong_to_criticise_CherkiE28099s_work_ethic3F__GLOBAL_2026-12-17.jpg",
-   "published": "2026-12-17T23:21:49Z",
    "source": "ESPN",
    "english": false
   }

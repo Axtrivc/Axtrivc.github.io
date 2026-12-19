@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-19T21:34:08+08:00",
+ "updated": "2026-12-19T23:30:36+08:00",
  "slug": "manutd",
  "id": "360",
  "name": "曼联",
@@ -643,18 +643,33 @@
     "id": "337",
     "name": "布伦特福德",
     "name_en": "Brentford",
-    "played": 15,
+    "played": 16,
     "won": 6,
     "drawn": 7,
-    "lost": 2,
-    "gf": 28,
-    "ga": 13,
-    "gd": 15,
+    "lost": 3,
+    "gf": 29,
+    "ga": 17,
+    "gd": 12,
     "points": 25,
     "me": false
    },
    {
     "rank": 6,
+    "id": "361",
+    "name": "纽卡斯尔",
+    "name_en": "Newcastle",
+    "played": 16,
+    "won": 7,
+    "drawn": 4,
+    "lost": 5,
+    "gf": 25,
+    "ga": 21,
+    "gd": 4,
+    "points": 25,
+    "me": false
+   },
+   {
+    "rank": 7,
     "id": "306",
     "name": "赫尔城",
     "name_en": "Hull",
@@ -669,7 +684,7 @@
     "me": false
    },
    {
-    "rank": 7,
+    "rank": 8,
     "id": "357",
     "name": "利兹联",
     "name_en": "Leeds",
@@ -684,7 +699,7 @@
     "me": false
    },
    {
-    "rank": 8,
+    "rank": 9,
     "id": "363",
     "name": "切尔西",
     "name_en": "Chelsea",
@@ -699,7 +714,7 @@
     "me": false
    },
    {
-    "rank": 9,
+    "rank": 10,
     "id": "362",
     "name": "阿斯顿维拉",
     "name_en": "Aston Villa",
@@ -710,21 +725,6 @@
     "gf": 27,
     "ga": 23,
     "gd": 4,
-    "points": 22,
-    "me": false
-   },
-   {
-    "rank": 10,
-    "id": "361",
-    "name": "纽卡斯尔",
-    "name_en": "Newcastle",
-    "played": 15,
-    "won": 6,
-    "drawn": 4,
-    "lost": 5,
-    "gf": 21,
-    "ga": 20,
-    "gd": 1,
     "points": 22,
     "me": false
    },
