@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-19T14:58:44+08:00",
+ "updated": "2026-12-19T21:34:08+08:00",
  "slug": "mancity",
  "id": "382",
  "name": "曼城",
@@ -1283,6 +1283,16 @@
  ],
  "news": [
   {
+   "title": "Carlos Tevez farewell match: Who's playing with Messi, how to watch, kickoff time",
+   "title_en": "Carlos Tevez farewell match: Who's playing with Messi, how to watch, kickoff time",
+   "summary": "Lionel Messi and a host of Manchester United legends will be in action as Carlos Tevez bids farewell to football. Here's who's playing and how to watch.",
+   "link": "https://www.espn.com/soccer/story/_/id/50780601/carlos-tevez-farewell-match-lionel-messi-disney",
+   "image": "https://a.espncdn.com/photo/2026/1218/r1761643_1296x729_16-9.jpg",
+   "published": "2026-12-19T12:46:09Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
    "title": "恩佐·马雷斯卡：曼城的不确定性不会影响一月份的转会",
    "title_en": "Enzo Maresca: Man City uncertainty won't impact January transfers",
    "summary": "恩佐·马雷斯卡相信，尽管俱乐部的状况存在不确定性，球员们仍然希望在一月份加盟曼城。",
@@ -1319,16 +1329,6 @@
    "link": "https://www.espn.com/video/clip/_/id/50813097/is-maresca-wrong-criticise-cherki-work-ethic",
    "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1217/dm_261217_COM_SOC_Analysis_Is_Maresca_wrong_to_criticise_CherkiE28099s_work_ethic3F__GLOBAL_2026-12-17/dm_261217_COM_SOC_Analysis_Is_Maresca_wrong_to_criticise_CherkiE28099s_work_ethic3F__GLOBAL_2026-12-17.jpg",
    "published": "2026-12-17T23:21:49Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "卡拉宝杯半决赛抽签：利物浦对阵水晶宫，卫冕冠军曼城对阵埃弗顿",
-   "title_en": "Carabao Cup semifinal draw: Liverpool to face Palace, holders Man City get Everton",
-   "summary": "创纪录的十冠王利物浦将在联赛杯半决赛中对阵水晶宫，而卫冕冠军曼城将对阵埃弗顿。",
-   "link": "https://www.espn.com/soccer/story/_/id/50812205/carabao-cup-semifinal-draw-2026-2027-liverpool-man-city-everton",
-   "image": "https://a.espncdn.com/photo/2026/0810/r1700000_1296x729_16-9.jpg",
-   "published": "2026-12-17T22:59:25Z",
    "source": "ESPN",
    "english": false
   }

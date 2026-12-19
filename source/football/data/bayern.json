@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-19T14:58:44+08:00",
+ "updated": "2026-12-19T21:34:08+08:00",
  "slug": "bayern",
  "id": "132",
  "name": "拜仁慕尼黑",
@@ -860,7 +860,7 @@
    "short": "J. Urbig",
    "jersey": "40",
    "pos": "G",
-   "apps": 7,
+   "apps": 8,
    "goals": 0,
    "assists": 0,
    "yellow": 0,
@@ -925,7 +925,7 @@
    "short": "N. Brown",
    "jersey": "11",
    "pos": "D",
-   "apps": 13,
+   "apps": 14,
    "goals": 3,
    "assists": 2,
    "yellow": 0,
@@ -938,7 +938,7 @@
    "short": "J. Stanisic",
    "jersey": "44",
    "pos": "D",
-   "apps": 12,
+   "apps": 13,
    "goals": 0,
    "assists": 0,
    "yellow": 2,
@@ -951,10 +951,23 @@
    "short": "D. Upamecano",
    "jersey": "2",
    "pos": "D",
-   "apps": 11,
-   "goals": 3,
+   "apps": 12,
+   "goals": 4,
    "assists": 0,
    "yellow": 3,
+   "red": 0,
+   "injured": false
+  },
+  {
+   "id": "236721",
+   "name": "Alphonso Davies",
+   "short": "A. Davies",
+   "jersey": "19",
+   "pos": "D",
+   "apps": 10,
+   "goals": 0,
+   "assists": 3,
+   "yellow": 0,
    "red": 0,
    "injured": false
   },
@@ -972,25 +985,12 @@
    "injured": false
   },
   {
-   "id": "236721",
-   "name": "Alphonso Davies",
-   "short": "A. Davies",
-   "jersey": "19",
-   "pos": "D",
-   "apps": 9,
-   "goals": 0,
-   "assists": 2,
-   "yellow": 0,
-   "red": 0,
-   "injured": false
-  },
-  {
    "id": "157688",
    "name": "Kim Min-Jae",
    "short": "K. Min-Jae",
    "jersey": "3",
    "pos": "D",
-   "apps": 8,
+   "apps": 9,
    "goals": 0,
    "assists": 0,
    "yellow": 1,
@@ -1016,7 +1016,7 @@
    "short": "H. Ito",
    "jersey": "21",
    "pos": "D",
-   "apps": 4,
+   "apps": 5,
    "goals": 0,
    "assists": 0,
    "yellow": 0,
@@ -1037,6 +1037,32 @@
    "injured": false
   },
   {
+   "id": "402841",
+   "name": "Lennart Karl",
+   "short": "L. Karl",
+   "jersey": "42",
+   "pos": "M",
+   "apps": 13,
+   "goals": 2,
+   "assists": 2,
+   "yellow": 0,
+   "red": 0,
+   "injured": false
+  },
+  {
+   "id": "324660",
+   "name": "Tom Bischof",
+   "short": "T. Bischof",
+   "jersey": "8",
+   "pos": "M",
+   "apps": 13,
+   "goals": 0,
+   "assists": 4,
+   "yellow": 0,
+   "red": 0,
+   "injured": false
+  },
+  {
    "id": "359370",
    "name": "Aleksandar Pavlovic",
    "short": "A. Pavlovic",
@@ -1050,38 +1076,12 @@
    "injured": false
   },
   {
-   "id": "402841",
-   "name": "Lennart Karl",
-   "short": "L. Karl",
-   "jersey": "42",
-   "pos": "M",
-   "apps": 12,
-   "goals": 2,
-   "assists": 2,
-   "yellow": 0,
-   "red": 0,
-   "injured": false
-  },
-  {
-   "id": "324660",
-   "name": "Tom Bischof",
-   "short": "T. Bischof",
-   "jersey": "8",
-   "pos": "M",
-   "apps": 12,
-   "goals": 0,
-   "assists": 3,
-   "yellow": 0,
-   "red": 0,
-   "injured": false
-  },
-  {
    "id": "286831",
    "name": "Michael Olise",
    "short": "M. Olise",
    "jersey": "17",
    "pos": "M",
-   "apps": 11,
+   "apps": 12,
    "goals": 7,
    "assists": 3,
    "yellow": 1,
@@ -1146,7 +1146,7 @@
    "short": "B. Ndiaye",
    "jersey": "39",
    "pos": "M",
-   "apps": 2,
+   "apps": 3,
    "goals": 0,
    "assists": 0,
    "yellow": 0,
@@ -1198,8 +1198,8 @@
    "short": "L. Díaz",
    "jersey": "14",
    "pos": "F",
-   "apps": 9,
-   "goals": 4,
+   "apps": 10,
+   "goals": 5,
    "assists": 1,
    "yellow": 0,
    "red": 0,
@@ -1211,7 +1211,7 @@
    "short": "S. Gnabry",
    "jersey": "7",
    "pos": "F",
-   "apps": 6,
+   "apps": 7,
    "goals": 1,
    "assists": 0,
    "yellow": 0,
@@ -1224,7 +1224,7 @@
    "short": "N. Codjo-Evora",
    "jersey": "36",
    "pos": "F",
-   "apps": 4,
+   "apps": 5,
    "goals": 0,
    "assists": 0,
    "yellow": 0,
@@ -1263,7 +1263,13 @@
    "name": "Michael Olise",
    "goals": 7,
    "assists": 3,
-   "apps": 11
+   "apps": 12
+  },
+  {
+   "name": "Luis Díaz",
+   "goals": 5,
+   "assists": 1,
+   "apps": 10
   },
   {
    "name": "Harry Kane",
@@ -1272,22 +1278,16 @@
    "apps": 10
   },
   {
-   "name": "Luis Díaz",
+   "name": "Dayot Upamecano",
    "goals": 4,
-   "assists": 1,
-   "apps": 9
+   "assists": 0,
+   "apps": 12
   },
   {
    "name": "Nathaniel Brown",
    "goals": 3,
    "assists": 2,
-   "apps": 13
-  },
-  {
-   "name": "Dayot Upamecano",
-   "goals": 3,
-   "assists": 0,
-   "apps": 11
+   "apps": 14
   }
  ],
  "news": [
