@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-19T09:40:25+08:00",
+ "updated": "2026-12-19T14:58:44+08:00",
  "slug": "miami",
  "id": "20232",
  "name": "迈阿密国际",
@@ -1235,6 +1235,26 @@
  ],
  "news": [
   {
+   "title": "MLS 杯：历史获奖者名单、MVP 和更多值得了解的统计数据",
+   "title_en": "MLS Cup: All-time winners list, MVP and more stats to know",
+   "summary": "MLS杯是联盟的冠军赛。查看历史获奖者名单、MVP 等。",
+   "link": "https://www.espn.com/soccer/story/_/id/42777641/mls-cup-all-winners-list-mvp-more-stats-know",
+   "image": "https://a.espncdn.com/photo/2023/1208/r1263820_608x342_16-9.jpg",
+   "published": "2026-12-19T05:46:45Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "每支被淘汰的 MLS 球队：2026 年哪些有效，哪些无效，2027 年哪些需要改进？",
+   "title_en": "Every eliminated MLS team: What worked and what didn't in 2026, what needs improving in 2027?",
+   "summary": "在 MLS 的每支球队被淘汰出季后赛后，ESPN 详细介绍了他们赛季中最好和最差的表现，以及他们 2027 年的优先事项。",
+   "link": "https://www.espn.com/soccer/story/_/id/50388883/every-eliminated-mls-team-worked-didnt-2026-needs-improving-2027",
+   "image": "https://a.espncdn.com/photo/2026/1219/r1761862_1296x729_16-9.jpg",
+   "published": "2026-12-19T05:04:19Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "特维斯透露梅西告诉他他将在告别赛中出场是多么“特别”",
    "title_en": "Tevez reveals how 'special' Messi told him he would play at farewell match",
    "summary": "卡洛斯·特维斯感谢莱昂内尔·梅西同意在布宜诺斯艾利斯的球迷面前参加他的最后一场比赛。",
@@ -1261,26 +1281,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50789675/lionel-messi-mls-mvp",
    "image": "https://a.espncdn.com/photo/2026/1215/r1760331_1296x729_16-9.jpg",
    "published": "2026-12-15T16:29:21Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "梅西连续第三次获得 MVP 奖后送上“大大的拥抱和感谢”",
-   "title_en": "Messi sends 'big hug and thank you' after winning record 3rd straight MVP award",
-   "summary": "周二，迈阿密国际队球星莱昂内尔·梅西被评为 2026 年美国职业足球大联盟 MVP，成为联盟历史上第一位连续三个赛季获得该奖项的球员。",
-   "link": "https://www.espn.com/soccer/story/_/id/50783420/inter-miami-lionel-messi-mls-mvp",
-   "image": "https://a.espncdn.com/photo/2026/1019/r1733003_1296x729_16-9.jpg",
-   "published": "2026-12-15T16:53:18Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "每支被淘汰的 MLS 球队：2026 年哪些有效，哪些无效，2027 年哪些需要改进？",
-   "title_en": "Every eliminated MLS team: What worked and what didn't in 2026, what needs improving in 2027?",
-   "summary": "在 MLS 的每支球队被淘汰出季后赛后，ESPN 详细介绍了他们赛季中最好和最差的表现，以及他们 2027 年的优先事项。",
-   "link": "https://www.espn.com/soccer/story/_/id/50388883/every-eliminated-mls-team-worked-didnt-2026-needs-improving-2027",
-   "image": "https://a.espncdn.com/photo/2026/1207/r1756895_2_1296x729_16-9.jpg",
-   "published": "2026-12-13T12:39:44Z",
    "source": "ESPN",
    "english": false
   }
