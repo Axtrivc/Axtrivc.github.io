@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-20T21:45:42+08:00",
+ "updated": "2026-12-20T23:43:41+08:00",
  "slug": "mancity",
  "id": "382",
  "name": "曼城",
@@ -1283,6 +1283,16 @@
  ],
  "news": [
   {
+   "title": "卡洛斯·特维斯告别赛：谁和梅西一起踢球、如何观看、开球时间",
+   "title_en": "Carlos Tevez farewell match: Who's playing with Messi, how to watch, kickoff time",
+   "summary": "在卡洛斯·特维斯告别足球之际，莱昂内尔·梅西和众多曼联传奇人物也将上场。以下是谁在玩以及如何观看。",
+   "link": "https://www.espn.com/soccer/story/_/id/50780601/carlos-tevez-farewell-match-lionel-messi-disney",
+   "image": "https://a.espncdn.com/photo/2026/1218/r1761643_1296x729_16-9.jpg",
+   "published": "2026-12-20T13:01:40Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "勒伯夫：多纳鲁马的错误应归咎于马雷斯卡",
    "title_en": "Leboeuf: Maresca is to blame for Donnarumma's mistakes",
    "summary": "ESPN FC 工作人员对曼城在英超联赛中 2-1 战胜赫尔城的比赛做出了反应。",
@@ -1319,16 +1329,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50828609/enzo-maresca-gianluigi-donnarumma-error-man-city-hull",
    "image": "https://a.espncdn.com/photo/2026/1219/r1762008_1296x729_16-9.jpg",
    "published": "2026-12-19T21:01:04Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "哈兰德梅开二度击败赫尔城，曼城向领头羊阿森纳施压",
-   "title_en": "Erling Haaland scores twice to beat Hull, Man City put pressure on leaders Arsenal",
-   "summary": "哈兰德在周六梅开二度，帮助曼城2-1战胜赫尔城。",
-   "link": "https://www.espn.com/soccer/story/_/id/50827833/erling-haaland-man-city-hull-arsenal",
-   "image": "https://a.espncdn.com/photo/2026/1219/r1761965_1296x729_16-9.jpg",
-   "published": "2026-12-19T18:54:00Z",
    "source": "ESPN",
    "english": false
   }
