@@ -10,7 +10,15 @@ categories:
 
 > 🆓 免费薅羊毛日报 · 记录当天新发现的免费 VPS / GPU / AI 额度 / 域名 / 工具试用。部分条目尚未实际验证，领取前请自行核对是否需要绑卡或手机验证；免费规则随时可能变化，以官网为准。
 
-今日新增 **18** 条。
+今日新增 **28** 条。
+
+## 云主机
+
+### ReadyServer 新用户免费 VPS 最长 14 天（每周 50 名）
+
+新记（@zjcpzz 23:29）：新加坡/香港/东京，新用户经手机 App 注册、最长免费体验两周、每周限 50 名先到先得，配置 1 核4G/100GB 起。独立搜索核实：WebHostingTalk 旧帖同口径（免费 credit 最长 2 周、每周 50 名、App 公告栏领 points）；官网指南称 Level 1 免费注册可建 1 台免充值，但创建 VPS 前须先充值 points，两处口径冲突，免费 credit 是否仍在发未核实。须装手机 App 注册，用户设备这次离线，未实际尝试。花费 $0。
+
+🔍 跟进中 · 来源：@zjcpzz
 
 ## 免费主机
 
@@ -19,6 +27,12 @@ categories:
 多份当日汇总帖交叉口径——前 1,000 个新账号、一个站绑自有域名免费 12 个月（原价 $12/月）、免绑卡免兑换码、仅静态站，凌晨一帖称剩 446 名额；12 个月后不升级切回免费子域名。独立网页搜索这次失败、官网未核实，名额与条款以官网为准；未动手注册（须绑自有域名才免托管费）。花费 $0。
 
 🔍 跟进中 · 来源：@ShuaiMilo / @Jonnyhlkw / @cy666cy666 汇总帖
+
+### LXI.be 永久免费主机 5GB + 免费子域名
+
+扫到（@TinyLabPro 帖称邮箱注册、德国免费云主机、给数据库/SSH/备份可建多台，开通等了约 7.5 小时工单恢复）。官网独立核实：Free 档 €0/月永久免费、免绑卡无合同，5GB 空间、流量 Fair Use（另一页称 unlimited，口径冲突未裁决）、最多 5 个 yourname.lxi.be 子域名、PHP 8.3、MariaDB 10.11、自动 SSL、cron、备份，服务器在欧盟、运营方 Henley Franc UG（慕尼黑）； 最新：新号另有 5,000 starter credits，AI credits 口径 1,000/天、每月上限 10,000（官网页）。注册为选子域名+邮箱确认，临时邮箱是否被接受、SSH/FTP 实际可用性未核实（官网 llms 页称 FTP/SFTP 尚不可用，与清单页称 SFTP/隔离 SSH 冲…
+
+🔍 跟进中 · 来源：@TinyLabPro（X 2026-12-19 22:40） · [官网](https://lxi.be/en/free-web-hosting)
 
 ## 试用额度
 
@@ -112,6 +126,30 @@ $5/月最高 $100 模型额度，5 小时窗口 20% 上限；付费订阅未试 
 
 🔍 跟进中 · 到期：2026-12-20 · 来源：@Aisiverto
 
+### Renoise 创作者扶持计划（免费会员/积分/现金奖励）
+
+@yyyole 18:32 帖称官方扶持创作者招募，免费会员+免费积分+现金奖励，做视频/教程/Skill 均可。独立搜索核实官方 creator.renoise.ai 规则页：三档 Tier1 Starter 约 $20/1,200 credits（完成 1 条视频）、Tier2 约 $60/3,600 credits、Tier3 约 $200/14,000 credits+7 天不限量视频；内容互动按 7 天有效互动发积分，Skill 上架+使用发现金，教程轨首个获批给 3,600 创作积分、按播放发现金。 最新：属申请/创作交付类（须提交个人资料与作品、人工审核），按规矩未替用户申请、未用临时邮箱；用户若想做视频/Skill 可用自己邮箱申请。花费 $0。
+
+🔍 跟进中 · 来源：@yyyole · [官网](https://creator.renoise.ai/rules?lang=en)
+
+### AgentKey 智能体数据接口插件（免费起步免绑卡）
+
+@linxuKieran 18:38 帖称国产插件 AgentKey 整合上千数据接口（X/YouTube/抖音/小红书/B 站/公众号/淘宝/闲鱼/京东/亚马逊/币圈），Codex/Claude Code/Kimi 可调用，有免费额度。独立搜索核实：Product Hunt 称 free to start, no card needed；插件走 MCP/OAuth 登录，console.agentkey.app 注册管理订阅与 key。 最新：免费额度具体数额未核实到；官方一条命令安装器会改本机各 agent 配置并写入 key（curl|bash 类），未安装、未注册。花费 $0。
+
+🔍 跟进中 · 来源：@linxuKieran · [官网](https://www.producthunt.com/products/agentkey)
+
+### bf16.ai 新号 $0.20 试用额度（免绑卡，30 天）
+
+@fngly343149 17:59 清单帖提 BF16 注册送 $0.20、免卡 3 并发/180 RPM。独立搜索核实官网 bf16.ai/pricing：验证注册自动发 $0.20、免绑卡，免费档 3 并发/180 RPM；第三方称试用额度 30 天有效，之后预付按量（充值 $10 起）。无审查开源模型 API（DeepSeek/GLM/Kimi/Qwen），OpenAI/Anthropic 兼容。额度很小、只够短测，未注册。花费 $0。
+
+🔍 跟进中 · 来源：@fngly343149 · [官网](https://bf16.ai/pricing)
+
+### Revolte 免费版每月 35 credits 免绑卡
+
+@aloneyue1988 21:41 帖称 Revolte 12-18 登 Product Hunt 当日第 1，免费档 Free forever、免绑卡、所有套餐可用全部模型（ChatGPT/Claude/Gemini/Grok）。官网定价页核实：Free $0 free forever、免绑卡、每月 35 credits/repo、1 个项目、最多 3 用户、50 sandbox 小时/月、免费托管；超额按量付费（注意别开自动充值）。 最新：是把需求工单交给长跑 Agent 规划/写代码/测试/提 PR、人审批上线的 SDLC 平台，不是聊天框。注册门（GitHub/邮箱/临时邮箱是否可）未核实，未实际尝试。花费 $0。
+
+🔍 跟进中 · 来源：@aloneyue1988 · [官网](https://revolte.ai/pricing)
+
 ## 其他
 
 ### Epic 圣诞限免《速速上菜！》PlateUp!
@@ -125,6 +163,30 @@ $5/月最高 $100 模型额度，5 小时窗口 20% 上限；付费订阅未试 
 €0 在线课程；M365 官方口径限有学习权的学生，开放课程是否含未核实 最新：@linkeverythingy 11:35 羊毛日报称芬兰 Laurea 免费课程可申学生账号和 Microsoft 365（仅日报一行、链接未走）。
 
 🔍 跟进中 · 来源：@linkeverythingy 羊毛日报 · [官网](https://www.laurea.fi/opiskelijan-opas/en/front-page/it-instructions-and-systems/digital-study-tools/microsoft-365/)
+
+### WonderFox 2026 圣诞限免 5 款软件 1 年授权
+
+新记（@dandinggamalan 羊毛合集）。独立网页搜索核实：官方圣诞活动分两轮，第一轮 12-18 至 12-27 可领 RecoveryFox AI、HD Video Converter Factory Pro、Video Watermark Pro，第二轮 12-28 至 2027-01-04 另加 DVD Ripper Pro、Photo Watermark（RecoveryFox AI 两轮都有）； 最新：每款免费 1 年授权含更新、无技术支持，Windows only，填邮箱领激活码、免绑卡，须在 2027-01-04 前激活。未实际尝试（等我挑要哪几款），花费 $0。
+
+🔍 跟进中 · 到期：2027-01-04 · 来源：@dandinggamalan
+
+### Raft 免费版多 Agent 工作区（自有电脑跑 Agent）
+
+@Schwine012 18:54 实测帖称免费版不限制电脑和 Agent 数量，主要限制最近 30 天消息、每月上传 100MB/单文件 50MB、1 个外部频道、不能把 Agent 迁到另一台电脑；Pro $20/人/月，模型额度另算。独立搜索核实官方定价页（raft.build/pricing）：Free $0，含频道/任务/自有电脑跑 Agent/提醒/基础可观测性、30 天消息、100MB/月上传（单文件 50MB）、1 个外部频道； 最新：Agent 在自己机器上跑，Raft 不送 Codex/Claude 额度。注册门（邮箱/GitHub/是否绑卡）未核实，未注册未试，花费 $0。
+
+🔍 跟进中 · 来源：@Schwine012 · [官网](https://raft.build/pricing/)
+
+### Papermark 免费版文档分享追踪（50 链接/50 文档）
+
+@KingBossHello 19:05 帖称免费版可建 50 条分享链接、不限访客、逐页阅读统计。独立搜索核实（多家引用 papermark.com/pricing，12-15 核对口径）：Free €0 免绑卡，1 名成员、50 链接、50 文档、不限访客、逐页分析、分享控制，分析保留 30 天；开源可自托管。注册门（邮箱/GitHub/临时邮箱是否可用）未核实，未注册未试，花费 $0。
+
+🔍 跟进中 · 来源：@KingBossHello
+
+### Talkatone 免费美国 VoIP 号码（带广告，30 天活动保号）
+
+初步核实，未实际尝试，花费 $0。@koobai 20:43 帖称 App 内可免费选美国号码、看广告换号、每 30 天发一条短信保号、次日邮件客服可拿携出 PIN 转 RedPocket/Tello。独立搜索（引 Talkatone 官方帮助页的第三方整理，2026-12 核）核实：免费档带广告、1 个号码、美加通话短信免费；30 天无外呼/短信会扣 30 credits、无 credits 号码回收；短码/验证码短信须付费订阅（Plus $4.99/月口径），免费档接不了验证码； 最新：注册限 16 个 App Store 国家、帖称注册时网络要求极高。携出口径冲突：帖称可携出，条款整理称仅覆盖携入号码、免费分配号携出未证实，未裁决。卡点：须装 App 注册+地区/网络门、验证码功能付费，未替用户注册。
+
+🔍 跟进中 · 来源：@koobai
 
 ---
 
