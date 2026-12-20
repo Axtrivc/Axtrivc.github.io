@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-20T23:43:41+08:00",
+ "updated": "2026-12-21T04:17:21+08:00",
  "slug": "bayern",
  "id": "132",
  "name": "拜仁慕尼黑",
@@ -12,7 +12,7 @@
   "title": "2026-27 German Bundesliga"
  },
  "summary": {
-  "rank": 3,
+  "rank": 4,
   "points": 29,
   "played": 14,
   "won": 8,
@@ -595,6 +595,21 @@
    },
    {
     "rank": 2,
+    "id": "126",
+    "name": "弗赖堡",
+    "name_en": "Freiburg",
+    "played": 14,
+    "won": 9,
+    "drawn": 3,
+    "lost": 2,
+    "gf": 30,
+    "ga": 15,
+    "gd": 15,
+    "points": 30,
+    "me": false
+   },
+   {
+    "rank": 3,
     "id": "124",
     "name": "多特蒙德",
     "name_en": "Dortmund",
@@ -609,7 +624,7 @@
     "me": false
    },
    {
-    "rank": 3,
+    "rank": 4,
     "id": "132",
     "name": "拜仁",
     "name_en": "Bayern",
@@ -622,21 +637,6 @@
     "gd": 21,
     "points": 29,
     "me": true
-   },
-   {
-    "rank": 4,
-    "id": "126",
-    "name": "弗赖堡",
-    "name_en": "Freiburg",
-    "played": 13,
-    "won": 8,
-    "drawn": 3,
-    "lost": 2,
-    "gf": 28,
-    "ga": 14,
-    "gd": 14,
-    "points": 27,
-    "me": false
    },
    {
     "rank": 5,
@@ -700,6 +700,21 @@
    },
    {
     "rank": 9,
+    "id": "7911",
+    "name": "霍芬海姆",
+    "name_en": "Hoffenheim",
+    "played": 14,
+    "won": 6,
+    "drawn": 1,
+    "lost": 7,
+    "gf": 25,
+    "ga": 25,
+    "gd": 0,
+    "points": 19,
+    "me": false
+   },
+   {
+    "rank": 10,
     "id": "137",
     "name": "不来梅",
     "name_en": "Bremen",
@@ -714,7 +729,7 @@
     "me": false
    },
    {
-    "rank": 10,
+    "rank": 11,
     "id": "122",
     "name": "科隆",
     "name_en": "Cologne",
@@ -725,21 +740,6 @@
     "gf": 22,
     "ga": 20,
     "gd": 2,
-    "points": 17,
-    "me": false
-   },
-   {
-    "rank": 11,
-    "id": "134",
-    "name": "斯图加特",
-    "name_en": "Stuttgart",
-    "played": 13,
-    "won": 5,
-    "drawn": 2,
-    "lost": 6,
-    "gf": 21,
-    "ga": 23,
-    "gd": -2,
     "points": 17,
     "me": false
    },
@@ -760,6 +760,21 @@
    },
    {
     "rank": 13,
+    "id": "134",
+    "name": "斯图加特",
+    "name_en": "Stuttgart",
+    "played": 14,
+    "won": 5,
+    "drawn": 2,
+    "lost": 7,
+    "gf": 22,
+    "ga": 25,
+    "gd": -3,
+    "points": 17,
+    "me": false
+   },
+   {
+    "rank": 14,
     "id": "127",
     "name": "汉堡",
     "name_en": "Hamburg",
@@ -771,21 +786,6 @@
     "ga": 29,
     "gd": -15,
     "points": 17,
-    "me": false
-   },
-   {
-    "rank": 14,
-    "id": "7911",
-    "name": "霍芬海姆",
-    "name_en": "Hoffenheim",
-    "played": 13,
-    "won": 5,
-    "drawn": 1,
-    "lost": 7,
-    "gf": 20,
-    "ga": 24,
-    "gd": -4,
-    "points": 16,
     "me": false
    },
    {
@@ -823,13 +823,13 @@
     "id": "598",
     "name": "柏林联合",
     "name_en": "Union Berlin",
-    "played": 13,
+    "played": 14,
     "won": 1,
     "drawn": 4,
-    "lost": 8,
-    "gf": 11,
-    "ga": 32,
-    "gd": -21,
+    "lost": 9,
+    "gf": 12,
+    "ga": 37,
+    "gd": -25,
     "points": 7,
     "me": false
    },

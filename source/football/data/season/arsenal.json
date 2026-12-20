@@ -1,7 +1,7 @@
 {
  "v": 1,
  "slug": "arsenal",
- "updated": "2026-12-20T23:43:41+08:00",
+ "updated": "2026-12-21T04:17:21+08:00",
  "current": "2026-27",
  "seasons": {
   "2026-27": {
@@ -422,6 +422,24 @@
      "ga": 1,
      "result": "W",
      "link": "https://www.espn.com/soccer/match/_/gameId/401878746/afc-bournemouth-arsenal"
+    },
+    {
+     "id": "401879204",
+     "date": "2026-12-20T16:30Z",
+     "comp": "eng.1",
+     "comp_zh": "英超",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "360",
+      "name": "曼联",
+      "name_en": "Man Utd",
+      "abbr": "MAN"
+     },
+     "gf": 3,
+     "ga": 2,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401879204/manchester-united-arsenal"
     }
    ]
   }
