@@ -1,7 +1,7 @@
 {
  "v": 1,
  "slug": "barcelona",
- "updated": "2026-12-20T01:53:28+08:00",
+ "updated": "2026-12-20T09:08:32+08:00",
  "current": "2026-27",
  "seasons": {
   "2026-27": {
@@ -440,6 +440,24 @@
      "ga": 0,
      "result": "W",
      "link": "https://www.espn.com/soccer/match/_/gameId/401938080/barcelona-real-zaragoza"
+    },
+    {
+     "id": "401882762",
+     "date": "2026-12-19T20:00Z",
+     "comp": "esp.1",
+     "comp_zh": "西甲",
+     "round": "",
+     "home": true,
+     "opp": {
+      "id": "89",
+      "name": "皇家社会",
+      "name_en": "Real Sociedad",
+      "abbr": "RSO"
+     },
+     "gf": 3,
+     "ga": 0,
+     "result": "W",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401882762/real-sociedad-barcelona"
     }
    ]
   }

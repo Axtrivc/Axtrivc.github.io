@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-20T01:53:28+08:00",
+ "updated": "2026-12-20T09:08:32+08:00",
  "slug": "como",
  "id": "2572",
  "name": "科莫",
@@ -13,37 +13,18 @@
  },
  "summary": {
   "rank": 5,
-  "points": 32,
-  "played": 15,
+  "points": 33,
+  "played": 16,
   "won": 10,
-  "drawn": 2,
+  "drawn": 3,
   "lost": 3,
-  "gf": 25,
-  "ga": 13,
+  "gf": 26,
+  "ga": 14,
   "gd": 12,
   "of": 20
  },
- "form": "WWLLW",
- "live": {
-  "id": "401875044",
-  "date": "2026-12-19T17:00Z",
-  "comp": "ita.1",
-  "comp_zh": "意甲",
-  "round": "",
-  "state": "in",
-  "home": false,
-  "opp": {
-   "id": "103",
-   "name": "AC米兰",
-   "name_en": "Milan",
-   "abbr": "MIL"
-  },
-  "venue": "San Siro",
-  "link": "https://www.espn.com/soccer/match/_/gameId/401875044",
-  "gf": 0,
-  "ga": 1,
-  "clock": "45'+4'"
- },
+ "form": "WLLWD",
+ "live": null,
  "next": {
   "id": "401874830",
   "date": "2027-01-03T14:00Z",
@@ -492,6 +473,26 @@
  ],
  "recent": [
   {
+   "id": "401875044",
+   "date": "2026-12-19T17:00Z",
+   "comp": "ita.1",
+   "comp_zh": "意甲",
+   "round": "",
+   "state": "post",
+   "home": false,
+   "opp": {
+    "id": "103",
+    "name": "AC米兰",
+    "name_en": "Milan",
+    "abbr": "MIL"
+   },
+   "venue": "San Siro",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401875044/como-ac-milan",
+   "gf": 1,
+   "ga": 1,
+   "result": "D"
+  },
+  {
    "id": "401874821",
    "date": "2026-12-12T19:45Z",
    "comp": "ita.1",
@@ -570,26 +571,6 @@
    "gf": 3,
    "ga": 0,
    "result": "W"
-  },
-  {
-   "id": "401875056",
-   "date": "2026-11-21T14:00Z",
-   "comp": "ita.1",
-   "comp_zh": "意甲",
-   "round": "",
-   "state": "post",
-   "home": true,
-   "opp": {
-    "id": "2925",
-    "name": "卡利亚里",
-    "name_en": "Cagliari",
-    "abbr": "CAG"
-   },
-   "venue": "Giuseppe Sinigaglia",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401875056/cagliari-como",
-   "gf": 2,
-   "ga": 0,
-   "result": "W"
   }
  ],
  "table": {
@@ -632,14 +613,14 @@
     "id": "103",
     "name": "AC米兰",
     "name_en": "Milan",
-    "played": 15,
+    "played": 16,
     "won": 10,
-    "drawn": 4,
+    "drawn": 5,
     "lost": 1,
-    "gf": 31,
-    "ga": 15,
+    "gf": 32,
+    "ga": 16,
     "gd": 16,
-    "points": 34,
+    "points": 35,
     "me": false
    },
    {
@@ -647,13 +628,13 @@
     "id": "104",
     "name": "罗马",
     "name_en": "AS Roma",
-    "played": 15,
+    "played": 16,
     "won": 10,
     "drawn": 3,
-    "lost": 2,
+    "lost": 3,
     "gf": 41,
-    "ga": 14,
-    "gd": 27,
+    "ga": 17,
+    "gd": 24,
     "points": 33,
     "me": false
    },
@@ -662,18 +643,33 @@
     "id": "2572",
     "name": "科莫",
     "name_en": "Como",
-    "played": 15,
+    "played": 16,
     "won": 10,
-    "drawn": 2,
+    "drawn": 3,
     "lost": 3,
-    "gf": 25,
-    "ga": 13,
+    "gf": 26,
+    "ga": 14,
     "gd": 12,
-    "points": 32,
+    "points": 33,
     "me": true
    },
    {
     "rank": 6,
+    "id": "111",
+    "name": "尤文图斯",
+    "name_en": "Juventus",
+    "played": 16,
+    "won": 8,
+    "drawn": 3,
+    "lost": 5,
+    "gf": 27,
+    "ga": 17,
+    "gd": 10,
+    "points": 27,
+    "me": false
+   },
+   {
+    "rank": 7,
     "id": "4057",
     "name": "弗罗西诺内",
     "name_en": "Frosinone",
@@ -685,21 +681,6 @@
     "ga": 32,
     "gd": 5,
     "points": 27,
-    "me": false
-   },
-   {
-    "rank": 7,
-    "id": "111",
-    "name": "尤文图斯",
-    "name_en": "Juventus",
-    "played": 15,
-    "won": 7,
-    "drawn": 3,
-    "lost": 5,
-    "gf": 24,
-    "ga": 17,
-    "gd": 7,
-    "points": 24,
     "me": false
    },
    {
@@ -1393,6 +1374,16 @@
  ],
  "news": [
   {
+   "title": "USMNT球星克里斯蒂安·普利西奇在AC米兰战平科莫的比赛中攻入第50个进球",
+   "title_en": "USMNT star Christian Pulisic scores 50th AC Milan goal in draw with Como",
+   "summary": "周六，克里斯蒂安·普利西奇在AC米兰主场1-1战平科莫的比赛中攻入了他在AC米兰的第50个进球。",
+   "link": "https://www.espn.com/soccer/story/_/id/50828608/christian-pulisic-milan-usmnt-como",
+   "image": "https://a.espncdn.com/photo/2026/1219/r1762009_1296x729_16-9.jpg",
+   "published": "2026-12-19T21:02:34Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "科莫主席：尼科·帕斯的未来取决于皇马",
    "title_en": "Como president: Nico Paz's future depends on Real Madrid",
    "summary": "科莫主席米尔万·苏瓦索谈到了尼科·帕斯的未来，他表示这位组织核心的下一步行动最终将取决于皇家马德里。",
@@ -1429,16 +1420,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50720518/transfer-rumors-news-vinicius-junior-real-madrid-arsenal",
    "image": "https://a.espncdn.com/photo/2026/1208/r1757474_1296x729_16-9.jpg",
    "published": "2026-12-09T02:11:32Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "法布雷加斯称赞阿森纳“坚持”米克尔·阿尔特塔",
-   "title_en": "Cesc Fàbregas credits Arsenal for 'sticking with' Mikel Arteta",
-   "summary": "前阿森纳中场球员塞斯克·法布雷加斯称赞俱乐部在米克尔·阿尔特塔带领球队夺得英超冠军之前“坚持”了他。",
-   "link": "https://www.espn.com/soccer/story/_/id/50720976/cesc-fabregas-arteta-arsenal-spain-premier-league",
-   "image": "https://a.espncdn.com/photo/2026/1208/r1757176_1296x729_16-9.jpg",
-   "published": "2026-12-08T18:11:42Z",
    "source": "ESPN",
    "english": false
   }

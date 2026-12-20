@@ -1,7 +1,7 @@
 {
  "v": 1,
  "slug": "como",
- "updated": "2026-12-20T01:53:28+08:00",
+ "updated": "2026-12-20T09:08:32+08:00",
  "current": "2026-27",
  "seasons": {
   "2026-27": {
@@ -296,6 +296,24 @@
      "ga": 1,
      "result": "W",
      "link": "https://www.espn.com/soccer/match/_/gameId/401874821/bologna-como"
+    },
+    {
+     "id": "401875044",
+     "date": "2026-12-19T17:00Z",
+     "comp": "ita.1",
+     "comp_zh": "意甲",
+     "round": "",
+     "home": false,
+     "opp": {
+      "id": "103",
+      "name": "AC米兰",
+      "name_en": "Milan",
+      "abbr": "MIL"
+     },
+     "gf": 1,
+     "ga": 1,
+     "result": "D",
+     "link": "https://www.espn.com/soccer/match/_/gameId/401875044/como-ac-milan"
     }
    ]
   }

@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-20T01:53:28+08:00",
+ "updated": "2026-12-20T09:08:32+08:00",
  "teams": [
   {
    "slug": "arsenal",
@@ -26,14 +26,14 @@
    "name": "巴塞罗那",
    "league": "西甲",
    "rank": 1,
-   "points": 48,
-   "played": 17,
+   "points": 51,
+   "played": 18,
    "form": "WWWWW",
    "next": {
-    "opponent": "皇家社会",
-    "opponent_id": "89",
-    "home": true,
-    "kickoff": "2026-12-20T04:00:00+08:00",
+    "opponent": "西班牙人",
+    "opponent_id": "88",
+    "home": false,
+    "kickoff": "2027-01-03T04:00:00+08:00",
     "competition": "西甲",
     "live": false
    }
@@ -62,16 +62,16 @@
    "name": "科莫",
    "league": "意甲",
    "rank": 5,
-   "points": 32,
-   "played": 15,
-   "form": "WWLLW",
+   "points": 33,
+   "played": 16,
+   "form": "WLLWD",
    "next": {
-    "opponent": "AC米兰",
-    "opponent_id": "103",
-    "home": false,
-    "kickoff": "2026-12-20T01:00:00+08:00",
+    "opponent": "莱切",
+    "opponent_id": "113",
+    "home": true,
+    "kickoff": "2027-01-03T22:00:00+08:00",
     "competition": "意甲",
-    "live": true
+    "live": false
    }
   },
   {
@@ -136,13 +136,13 @@
    "rank": 1,
    "points": 35,
    "played": 14,
-   "form": "WWDWW",
+   "form": "WDWWW",
    "next": {
-    "opponent": "SP Milizac",
-    "opponent_id": "134087",
+    "opponent": "朗斯",
+    "opponent_id": "175",
     "home": false,
-    "kickoff": "2026-12-20T04:00:00+08:00",
-    "competition": "法国杯",
+    "kickoff": "2027-01-04T03:45:00+08:00",
+    "competition": "法甲",
     "live": false
    }
   },

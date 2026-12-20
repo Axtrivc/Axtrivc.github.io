@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-20T01:53:28+08:00",
+ "updated": "2026-12-20T09:08:32+08:00",
  "slug": "psg",
  "id": "160",
  "name": "巴黎圣日耳曼",
@@ -23,43 +23,26 @@
   "gd": 19,
   "of": 18
  },
- "form": "WWDWW",
+ "form": "WDWWW",
  "live": null,
  "next": {
-  "id": "401937577",
-  "date": "2026-12-19T20:00Z",
-  "comp": "fra.coupe_de_france",
-  "comp_zh": "法国杯",
-  "round": "64 强",
+  "id": "401876359",
+  "date": "2027-01-03T19:45Z",
+  "comp": "fra.1",
+  "comp_zh": "法甲",
+  "round": "",
   "state": "pre",
   "home": false,
   "opp": {
-   "id": "134087",
-   "name": "SP Milizac",
-   "name_en": "SP Milizac",
-   "abbr": "MIL"
+   "id": "175",
+   "name": "朗斯",
+   "name_en": "Lens",
+   "abbr": "RCL"
   },
-  "venue": "Stade Francis-Le Blé",
-  "link": "https://www.espn.com/soccer/match/_/gameId/401937577/paris-saint-germain-saint-pierre-milizac"
+  "venue": "Stade Bollaert-Delelis",
+  "link": "https://www.espn.com/soccer/match/_/gameId/401876359/paris-saint-germain-lens"
  },
  "upcoming": [
-  {
-   "id": "401937577",
-   "date": "2026-12-19T20:00Z",
-   "comp": "fra.coupe_de_france",
-   "comp_zh": "法国杯",
-   "round": "64 强",
-   "state": "pre",
-   "home": false,
-   "opp": {
-    "id": "134087",
-    "name": "SP Milizac",
-    "name_en": "SP Milizac",
-    "abbr": "MIL"
-   },
-   "venue": "Stade Francis-Le Blé",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401937577/paris-saint-germain-saint-pierre-milizac"
-  },
   {
    "id": "401876359",
    "date": "2027-01-03T19:45Z",
@@ -127,26 +110,26 @@
    },
    "venue": "Parc des Princes",
    "link": "https://www.espn.com/soccer/match/_/gameId/401876344/aj-auxerre-paris-saint-germain"
+  },
+  {
+   "id": "401915267",
+   "date": "2027-01-27T20:00Z",
+   "comp": "uefa.champions",
+   "comp_zh": "欧冠",
+   "round": "联赛阶段",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "432",
+    "name": "加拉塔萨雷",
+    "name_en": "Galatasaray",
+    "abbr": "GAL"
+   },
+   "venue": "Parc des Princes",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401915267/galatasaray-paris-saint-germain"
   }
  ],
  "calendar": [
-  {
-   "id": "401937577",
-   "date": "2026-12-19T20:00Z",
-   "comp": "fra.coupe_de_france",
-   "comp_zh": "法国杯",
-   "round": "64 强",
-   "state": "pre",
-   "home": false,
-   "opp": {
-    "id": "134087",
-    "name": "SP Milizac",
-    "name_en": "SP Milizac",
-    "abbr": "MIL"
-   },
-   "venue": "Stade Francis-Le Blé",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401937577/paris-saint-germain-saint-pierre-milizac"
-  },
   {
    "id": "401876359",
    "date": "2027-01-03T19:45Z",
@@ -469,9 +452,46 @@
    },
    "venue": "Groupama Stadium",
    "link": "https://www.espn.com/soccer/match/_/gameId/401876215/paris-saint-germain-lyon"
+  },
+  {
+   "id": "401876208",
+   "date": "2027-05-16T18:00Z",
+   "comp": "fra.1",
+   "comp_zh": "法甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "2502",
+    "name": "尼斯",
+    "name_en": "Nice",
+    "abbr": "NICE"
+   },
+   "venue": "Parc des Princes",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401876208/nice-paris-saint-germain"
   }
  ],
  "recent": [
+  {
+   "id": "401937577",
+   "date": "2026-12-19T20:00Z",
+   "comp": "fra.coupe_de_france",
+   "comp_zh": "法国杯",
+   "round": "64 强",
+   "state": "post",
+   "home": false,
+   "opp": {
+    "id": "134087",
+    "name": "SP Milizac",
+    "name_en": "SP Milizac",
+    "abbr": "MIL"
+   },
+   "venue": "Stade Francis-Le Blé",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401937577/paris-saint-germain-saint-pierre-milizac",
+   "gf": 6,
+   "ga": 0,
+   "result": "W"
+  },
   {
    "id": "401931554",
    "date": "2026-12-16T16:00Z",
@@ -548,26 +568,6 @@
    },
    "venue": "Stadium Municipal de Toulouse",
    "link": "https://www.espn.com/soccer/match/_/gameId/401876378/paris-saint-germain-toulouse",
-   "gf": 2,
-   "ga": 0,
-   "result": "W"
-  },
-  {
-   "id": "401876387",
-   "date": "2026-11-28T19:45Z",
-   "comp": "fra.1",
-   "comp_zh": "法甲",
-   "round": "",
-   "state": "post",
-   "home": true,
-   "opp": {
-    "id": "273",
-    "name": "洛里昂",
-    "name_en": "Lorient",
-    "abbr": "LOR"
-   },
-   "venue": "Parc des Princes",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401876387/lorient-paris-saint-germain",
    "gf": 2,
    "ga": 0,
    "result": "W"

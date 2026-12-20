@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-20T01:53:28+08:00",
+ "updated": "2026-12-20T09:08:32+08:00",
  "slug": "barcelona",
  "id": "83",
  "name": "巴塞罗那",
@@ -13,53 +13,36 @@
  },
  "summary": {
   "rank": 1,
-  "points": 48,
-  "played": 17,
-  "won": 16,
+  "points": 51,
+  "played": 18,
+  "won": 17,
   "drawn": 0,
   "lost": 1,
-  "gf": 68,
+  "gf": 71,
   "ga": 18,
-  "gd": 50,
+  "gd": 53,
   "of": 20
  },
  "form": "WWWWW",
  "live": null,
  "next": {
-  "id": "401882762",
-  "date": "2026-12-19T20:00Z",
+  "id": "401882754",
+  "date": "2027-01-02T20:00Z",
   "comp": "esp.1",
   "comp_zh": "西甲",
   "round": "",
   "state": "pre",
-  "home": true,
+  "home": false,
   "opp": {
-   "id": "89",
-   "name": "皇家社会",
-   "name_en": "Real Sociedad",
-   "abbr": "RSO"
+   "id": "88",
+   "name": "西班牙人",
+   "name_en": "Espanyol",
+   "abbr": "ESP"
   },
-  "venue": "Spotify Camp Nou",
-  "link": "https://www.espn.com/soccer/match/_/gameId/401882762/real-sociedad-barcelona"
+  "venue": "RCDE Stadium",
+  "link": "https://www.espn.com/soccer/match/_/gameId/401882754/barcelona-espanyol"
  },
  "upcoming": [
-  {
-   "id": "401882762",
-   "date": "2026-12-19T20:00Z",
-   "comp": "esp.1",
-   "comp_zh": "西甲",
-   "round": "",
-   "state": "pre",
-   "home": true,
-   "opp": {
-    "id": "89",
-    "name": "皇家社会",
-    "name_en": "Real Sociedad",
-    "abbr": "RSO"
-   },
-   "venue": "Spotify Camp Nou",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401882762/real-sociedad-barcelona"
-  },
   {
    "id": "401882754",
    "date": "2027-01-02T20:00Z",
@@ -127,26 +110,26 @@
    },
    "venue": "Spotify Camp Nou",
    "link": "https://www.espn.com/soccer/match/_/gameId/401882733/elche-barcelona"
+  },
+  {
+   "id": "401915356",
+   "date": "2027-01-20T20:00Z",
+   "comp": "uefa.champions",
+   "comp_zh": "欧冠",
+   "round": "联赛阶段",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "2250",
+    "name": "葡萄牙体育",
+    "name_en": "Sporting",
+    "abbr": "SCP"
+   },
+   "venue": "Estádio José Alvalade",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401915356/barcelona-sporting-cp"
   }
  ],
  "calendar": [
-  {
-   "id": "401882762",
-   "date": "2026-12-19T20:00Z",
-   "comp": "esp.1",
-   "comp_zh": "西甲",
-   "round": "",
-   "state": "pre",
-   "home": true,
-   "opp": {
-    "id": "89",
-    "name": "皇家社会",
-    "name_en": "Real Sociedad",
-    "abbr": "RSO"
-   },
-   "venue": "Spotify Camp Nou",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401882762/real-sociedad-barcelona"
-  },
   {
    "id": "401882754",
    "date": "2027-01-02T20:00Z",
@@ -469,9 +452,46 @@
    },
    "venue": "Balaidos",
    "link": "https://www.espn.com/soccer/match/_/gameId/401882605/barcelona-celta-vigo"
+  },
+  {
+   "id": "401882591",
+   "date": "2027-05-02T18:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "97",
+    "name": "奥萨苏纳",
+    "name_en": "Osasuna",
+    "abbr": "OSA"
+   },
+   "venue": "Spotify Camp Nou",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882591/osasuna-barcelona"
   }
  ],
  "recent": [
+  {
+   "id": "401882762",
+   "date": "2026-12-19T20:00Z",
+   "comp": "esp.1",
+   "comp_zh": "西甲",
+   "round": "",
+   "state": "post",
+   "home": true,
+   "opp": {
+    "id": "89",
+    "name": "皇家社会",
+    "name_en": "Real Sociedad",
+    "abbr": "RSO"
+   },
+   "venue": "Spotify Camp Nou",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401882762/real-sociedad-barcelona",
+   "gf": 3,
+   "ga": 0,
+   "result": "W"
+  },
   {
    "id": "401938080",
    "date": "2026-12-15T20:00Z",
@@ -551,26 +571,6 @@
    "gf": 4,
    "ga": 1,
    "result": "W"
-  },
-  {
-   "id": "401882700",
-   "date": "2026-12-02T20:30Z",
-   "comp": "esp.1",
-   "comp_zh": "西甲",
-   "round": "",
-   "state": "post",
-   "home": true,
-   "opp": {
-    "id": "1068",
-    "name": "马德里竞技",
-    "name_en": "Atlético",
-    "abbr": "ATM"
-   },
-   "venue": "Spotify Camp Nou",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401882700/atletico-madrid-barcelona",
-   "gf": 2,
-   "ga": 1,
-   "result": "W"
   }
  ],
  "table": {
@@ -583,14 +583,14 @@
     "id": "83",
     "name": "巴塞罗那",
     "name_en": "Barcelona",
-    "played": 17,
-    "won": 16,
+    "played": 18,
+    "won": 17,
     "drawn": 0,
     "lost": 1,
-    "gf": 68,
+    "gf": 71,
     "ga": 18,
-    "gd": 50,
-    "points": 48,
+    "gd": 53,
+    "points": 51,
     "me": true
    },
    {
@@ -655,21 +655,36 @@
    },
    {
     "rank": 6,
-    "id": "89",
-    "name": "皇家社会",
-    "name_en": "Real Sociedad",
+    "id": "102",
+    "name": "比利亚雷亚尔",
+    "name_en": "Villarreal",
     "played": 17,
     "won": 8,
-    "drawn": 1,
-    "lost": 8,
-    "gf": 28,
-    "ga": 34,
-    "gd": -6,
-    "points": 25,
+    "drawn": 3,
+    "lost": 6,
+    "gf": 29,
+    "ga": 21,
+    "gd": 8,
+    "points": 27,
     "me": false
    },
    {
     "rank": 7,
+    "id": "89",
+    "name": "皇家社会",
+    "name_en": "Real Sociedad",
+    "played": 18,
+    "won": 8,
+    "drawn": 1,
+    "lost": 9,
+    "gf": 28,
+    "ga": 37,
+    "gd": -9,
+    "points": 25,
+    "me": false
+   },
+   {
+    "rank": 8,
     "id": "93",
     "name": "毕尔巴鄂竞技",
     "name_en": "Athletic",
@@ -680,21 +695,6 @@
     "gf": 26,
     "ga": 17,
     "gd": 9,
-    "points": 24,
-    "me": false
-   },
-   {
-    "rank": 8,
-    "id": "102",
-    "name": "比利亚雷亚尔",
-    "name_en": "Villarreal",
-    "played": 16,
-    "won": 7,
-    "drawn": 3,
-    "lost": 6,
-    "gf": 26,
-    "ga": 20,
-    "gd": 6,
     "points": 24,
     "me": false
    },
@@ -763,13 +763,13 @@
     "id": "97",
     "name": "奥萨苏纳",
     "name_en": "Osasuna",
-    "played": 16,
+    "played": 17,
     "won": 5,
     "drawn": 4,
-    "lost": 7,
-    "gf": 16,
-    "ga": 29,
-    "gd": -13,
+    "lost": 8,
+    "gf": 17,
+    "ga": 32,
+    "gd": -15,
     "points": 19,
     "me": false
    },
@@ -1374,52 +1374,52 @@
  ],
  "news": [
   {
-   "title": "弗里克：巴塞罗那希望拉明·亚马尔能在一月份伤愈复出",
-   "title_en": "Flick: Barcelona hopeful Lamine Yamal can make January return from injury",
-   "summary": "拉明·亚马尔应该会在一月初回归参加巴塞罗那德比对阵西班牙人队的比赛，但他必须在圣诞假期期间努力训练。",
-   "link": "https://www.espn.com/soccer/story/_/id/50817947/barcelona-hopeful-lamine-yamal-january-return-hansi-flick",
-   "image": "https://a.espncdn.com/photo/2026/1204/r1755461_1296x729_16-9.jpg",
-   "published": "2026-12-18T14:06:51Z",
+   "title": "巴萨如何在主场对阵皇家社会",
+   "title_en": "How Barca cruised at home vs. Real Sociedad",
+   "summary": "萨姆·马斯登 (Sam Marsden) 打破了巴塞罗那 3-0 战胜皇家社会的比赛。",
+   "link": "https://www.espn.com/video/clip/_/id/50831679/how-barca-cruised-home-vs-real-sociedad",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/dm_261219_Barca_beats_Sociedad_IA/dm_261219_Barca_beats_Sociedad_IA.jpg",
+   "published": "2026-12-19T23:21:50Z",
    "source": "ESPN",
    "english": false
   },
   {
-   "title": "国王杯 16 强赛，皇马战平豪门杀手欧罗巴",
-   "title_en": "Real Madrid drawn against giant killers Europa in Copa del Rey round of 16",
-   "summary": "皇家马德里队将在国王杯 16 强赛中迎战巨人杀手欧罗巴队，而巴塞罗那队则将前往希洪竞技队。",
-   "link": "https://www.espn.com/soccer/story/_/id/50817837/real-madrid-europa-barcelona",
-   "image": "https://a.espncdn.com/photo/2026/1218/r1761545_1296x729_16-9.jpg",
-   "published": "2026-12-19T00:05:12Z",
+   "title": "巴塞罗那门将琼·加西亚在与库巴西相撞后鼻子骨折",
+   "title_en": "Barcelona keeper Joan García suffers broken nose after collision with Cubarsí",
+   "summary": "巴塞罗那队主教练汉斯·弗利克证实，周六在诺坎普球场 3-0 西甲联赛战胜皇家社会队的比赛中，门将琼·加西亚摔断了鼻子。",
+   "link": "https://www.espn.com/soccer/story/_/id/50831566/barcelona-goalkeeper-joan-garcia-broken-nose-cubarsi",
+   "image": "https://a.espncdn.com/photo/2026/1219/r1762142_1296x729_16-9.jpg",
+   "published": "2026-12-19T23:28:22Z",
    "source": "ESPN",
    "english": false
   },
   {
-   "title": "皇家马德里和巴塞罗那的啤酒？西甲主席希望结束禁令",
-   "title_en": "Beer at Real Madrid and Barcelona? LaLiga chief wants ban ended",
-   "summary": "西甲主席哈维尔·特巴斯希望将啤酒列入西班牙足球场的菜单上。",
-   "link": "https://www.espn.com/soccer/story/_/id/50817093/beer-barcelona-real-madrid-laliga",
-   "image": "https://a.espncdn.com/photo/2026/1218/r1761512_1296x729_16-9.jpg",
-   "published": "2026-12-18T10:44:00Z",
+   "title": "拉菲尼亚快速梅开二度帮助巴萨10人获胜",
+   "title_en": "Raphinha scores quick-fire double as 10-man Barcelona win",
+   "summary": "拉芬哈的梅开二度和若奥·坎塞洛的绝妙进球帮助十人巴萨战胜了皇家社会。",
+   "link": "https://www.espn.com/video/clip/_/id/50831316/raphinha-scores-quick-fire-double-10-man-barcelona-win",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/dm_261219_Raphinha_scores_quick-fire_double_as_10-man_Barcelona_beat_Real_Sociedad/dm_261219_Raphinha_scores_quick-fire_double_as_10-man_Barcelona_beat_Real_Sociedad.jpg",
+   "published": "2026-12-19T22:52:16Z",
    "source": "ESPN",
    "english": false
   },
   {
-   "title": "评选足球界最丑的圣诞毛衣：阿森纳、利物浦、曼联等",
-   "title_en": "Rating soccer's ugliest Christmas sweaters: Arsenal, Liverpool, Man United, more",
-   "summary": "这是一年中最美好的时光！我们仔细研究了足球俱乐部为球迷在假期穿着的最时尚、最花哨的毛衣。",
-   "link": "https://www.espn.com/soccer/story/_/id/50622089/rating-ugly-christmas-sweaters-knitwear-2026",
-   "image": "https://a.espncdn.com/photo/2026/1201/r1753922_1296x729_16-9.jpg",
-   "published": "2026-12-17T13:19:44Z",
+   "title": "路易斯·加西亚无法看到巴塞罗那在西甲冠军争夺战中步履蹒跚",
+   "title_en": "Luis Garcia can't see Barcelona faltering in LaLiga title race",
+   "summary": "路易斯·加西亚表示，在10人轻松战胜皇家社会之后，没有理由认为巴塞罗那在西甲冠军争夺战中会放慢脚步。",
+   "link": "https://www.espn.com/video/clip/_/id/50831198/luis-garcia-see-barcelona-faltering-laliga-title-race",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/dm_261219_Luis_Garcia_cant_see_Barcelona_faltering_in_LaLiga_title_race/dm_261219_Luis_Garcia_cant_see_Barcelona_faltering_in_LaLiga_title_race.jpg",
+   "published": "2026-12-19T22:41:25Z",
    "source": "ESPN",
    "english": false
   },
   {
-   "title": "巴塞罗那的巴尔德谈到转会英超：“无论发生什么，都会发生”",
-   "title_en": "Barcelona's Balde on links to a Premier League move: 'Whatever happens, happens'",
-   "summary": "巴塞罗那后卫亚历杭德罗·巴尔德表示，“无论发生什么，都会发生”，一月份转会至英超联赛。",
-   "link": "https://www.espn.com/soccer/story/_/id/50798237/barcelona-alejandro-balde-transfer-rumours-news",
-   "image": "https://a.espncdn.com/photo/2026/1216/r1760669_1296x729_16-9.jpg",
-   "published": "2026-12-16T13:47:32Z",
+   "title": "巴塞罗那3-0皇家社会",
+   "title_en": "Barcelona cruises 3-0 over Real Sociedad",
+   "summary": "巴塞罗那3-0皇家社会",
+   "link": "https://www.espn.com/video/clip/_/id/50830863/barcelona-cruises-3-0-real-sociedad",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/43d01fbd17594923b9bc4747ebd39e641031/43d01fbd17594923b9bc4747ebd39e641031.jpg",
+   "published": "2026-12-19T22:11:26Z",
    "source": "ESPN",
    "english": false
   }
