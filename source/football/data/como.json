@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-20T09:25:35+08:00",
+ "updated": "2026-12-20T15:04:10+08:00",
  "slug": "como",
  "id": "2572",
  "name": "科莫",
@@ -1227,6 +1227,19 @@
    "name": "Cristian Mazzara",
    "short": "C. Mazzara",
    "jersey": "57",
+   "pos": "M",
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "yellow": 0,
+   "red": 0,
+   "injured": false
+  },
+  {
+   "id": "422244",
+   "name": "Riccardo Cassano",
+   "short": "R. Cassano",
+   "jersey": "49",
    "pos": "M",
    "apps": 0,
    "goals": 0,

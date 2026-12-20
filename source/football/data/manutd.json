@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-20T09:25:35+08:00",
+ "updated": "2026-12-20T15:04:10+08:00",
  "slug": "manutd",
  "id": "360",
  "name": "曼联",
@@ -1002,19 +1002,6 @@
    "injured": false
   },
   {
-   "id": "167127",
-   "name": "Luke Shaw",
-   "short": "L. Shaw",
-   "jersey": "23",
-   "pos": "D",
-   "apps": 9,
-   "goals": 1,
-   "assists": 1,
-   "yellow": 2,
-   "red": 0,
-   "injured": false
-  },
-  {
    "id": "356044",
    "name": "Ayden Heaven",
    "short": "A. Heaven",
@@ -1154,6 +1141,19 @@
    "goals": 0,
    "assists": 0,
    "yellow": 3,
+   "red": 0,
+   "injured": false
+  },
+  {
+   "id": "167127",
+   "name": "Luke Shaw",
+   "short": "L. Shaw",
+   "jersey": "23",
+   "pos": "M",
+   "apps": 9,
+   "goals": 1,
+   "assists": 1,
+   "yellow": 2,
    "red": 0,
    "injured": false
   },
