@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-21T15:51:54+08:00",
+ "updated": "2026-12-22T03:51:58+08:00",
  "slug": "manutd",
  "id": "360",
  "name": "曼联",
@@ -890,7 +890,7 @@
    "short": "S. Lammens",
    "jersey": "1",
    "pos": "G",
-   "apps": 15,
+   "apps": 16,
    "goals": 0,
    "assists": 0,
    "yellow": 0,
@@ -942,7 +942,7 @@
    "short": "D. Dalot",
    "jersey": "2",
    "pos": "D",
-   "apps": 15,
+   "apps": 16,
    "goals": 0,
    "assists": 1,
    "yellow": 2,
@@ -955,10 +955,23 @@
    "short": "H. Maguire",
    "jersey": "5",
    "pos": "D",
-   "apps": 14,
+   "apps": 15,
    "goals": 0,
    "assists": 0,
    "yellow": 5,
+   "red": 0,
+   "injured": false
+  },
+  {
+   "id": "366781",
+   "name": "Patrick Dorgu",
+   "short": "P. Dorgu",
+   "jersey": "13",
+   "pos": "D",
+   "apps": 12,
+   "goals": 1,
+   "assists": 2,
+   "yellow": 2,
    "red": 0,
    "injured": false
   },
@@ -989,25 +1002,12 @@
    "injured": false
   },
   {
-   "id": "366781",
-   "name": "Patrick Dorgu",
-   "short": "P. Dorgu",
-   "jersey": "13",
-   "pos": "D",
-   "apps": 11,
-   "goals": 1,
-   "assists": 2,
-   "yellow": 2,
-   "red": 0,
-   "injured": false
-  },
-  {
    "id": "167127",
    "name": "Luke Shaw",
    "short": "L. Shaw",
    "jersey": "23",
    "pos": "D",
-   "apps": 9,
+   "apps": 10,
    "goals": 1,
    "assists": 1,
    "yellow": 2,
@@ -1033,10 +1033,10 @@
    "short": "N. Mazraoui",
    "jersey": "3",
    "pos": "D",
-   "apps": 7,
+   "apps": 8,
    "goals": 0,
    "assists": 1,
-   "yellow": 0,
+   "yellow": 1,
    "red": 0,
    "injured": false
   },
@@ -1111,8 +1111,8 @@
    "short": "B. Fernandes",
    "jersey": "8",
    "pos": "M",
-   "apps": 14,
-   "goals": 5,
+   "apps": 15,
+   "goals": 7,
    "assists": 4,
    "yellow": 3,
    "red": 0,
@@ -1124,7 +1124,7 @@
    "short": "Y. Tielemans",
    "jersey": "18",
    "pos": "M",
-   "apps": 14,
+   "apps": 15,
    "goals": 1,
    "assists": 1,
    "yellow": 1,
@@ -1137,7 +1137,7 @@
    "short": "K. Mainoo",
    "jersey": "37",
    "pos": "M",
-   "apps": 12,
+   "apps": 13,
    "goals": 0,
    "assists": 1,
    "yellow": 1,
@@ -1150,10 +1150,10 @@
    "short": "A. Santos",
    "jersey": "17",
    "pos": "M",
-   "apps": 10,
+   "apps": 11,
    "goals": 0,
    "assists": 0,
-   "yellow": 3,
+   "yellow": 4,
    "red": 0,
    "injured": false
   },
@@ -1163,10 +1163,10 @@
    "short": "M. Mount",
    "jersey": "7",
    "pos": "M",
-   "apps": 9,
+   "apps": 10,
    "goals": 0,
    "assists": 0,
-   "yellow": 0,
+   "yellow": 1,
    "red": 0,
    "injured": false
   },
@@ -1241,7 +1241,7 @@
    "short": "B. Mbeumo",
    "jersey": "19",
    "pos": "F",
-   "apps": 15,
+   "apps": 16,
    "goals": 5,
    "assists": 1,
    "yellow": 3,
@@ -1254,7 +1254,7 @@
    "short": "M. Cunha",
    "jersey": "10",
    "pos": "F",
-   "apps": 14,
+   "apps": 15,
    "goals": 3,
    "assists": 2,
    "yellow": 0,
@@ -1267,7 +1267,7 @@
    "short": "J. Zirkzee",
    "jersey": "11",
    "pos": "F",
-   "apps": 11,
+   "apps": 12,
    "goals": 1,
    "assists": 0,
    "yellow": 1,
@@ -1293,10 +1293,10 @@
    "short": "M. Rashford",
    "jersey": "9",
    "pos": "F",
-   "apps": 7,
+   "apps": 8,
    "goals": 0,
-   "assists": 1,
-   "yellow": 0,
+   "assists": 2,
+   "yellow": 1,
    "red": 0,
    "injured": false
   },
@@ -1306,7 +1306,7 @@
    "short": "S. Lacey",
    "jersey": "31",
    "pos": "F",
-   "apps": 5,
+   "apps": 6,
    "goals": 0,
    "assists": 0,
    "yellow": 0,
@@ -1343,85 +1343,85 @@
  "scorers": [
   {
    "name": "Bruno Fernandes",
-   "goals": 5,
+   "goals": 7,
    "assists": 4,
-   "apps": 14
+   "apps": 15
   },
   {
    "name": "Bryan Mbeumo",
    "goals": 5,
    "assists": 1,
-   "apps": 15
+   "apps": 16
   },
   {
    "name": "Matheus Cunha",
    "goals": 3,
    "assists": 2,
-   "apps": 14
+   "apps": 15
   },
   {
    "name": "Patrick Dorgu",
    "goals": 1,
    "assists": 2,
-   "apps": 11
+   "apps": 12
   },
   {
    "name": "Luke Shaw",
    "goals": 1,
    "assists": 1,
-   "apps": 9
+   "apps": 10
   }
  ],
  "news": [
   {
-   "title": "圣诞节期间，阿森纳让曼联垫底",
-   "title_en": "Arsenal keep Man United bottom of the table at Christmas",
-   "summary": "曼联2-3不敌阿森纳，波切蒂诺的球队在英超积分榜上垫底。",
-   "link": "https://www.espn.com/video/clip/_/id/50841428/arsenal-keep-man-united-bottom-table-christmas",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1220/dm_261220_EPL_Highlight_Arsenal_keep_Man_United_bottom_of_the_table_at_Christmas_20261221_AUS_ONLY/dm_261220_EPL_Highlight_Arsenal_keep_Man_United_bottom_of_the_table_at_Christmas_20261221_AUS_ONLY.jpg",
-   "published": "2026-12-20T22:08:46Z",
+   "title": "Man United's Arsenal loss leaves them bottom, but they can get out of this mess",
+   "title_en": "Man United's Arsenal loss leaves them bottom, but they can get out of this mess",
+   "summary": "Being bottom at Christmas doesn't mean Man United are finished; they can take more positives from the Arsenal defeat than the Gunners can. Plus: Juventus dent Roma's top-four hopes in Italy as Gab Marcotti recaps the weekend.",
+   "link": "https://www.espn.com/soccer/story/_/id/50847289/man-united-relegation-premier-league-arsenal",
+   "image": "https://a.espncdn.com/photo/2026/1221/r1762776_1296x729_16-9.jpg",
+   "published": "2026-12-21T15:28:20Z",
    "source": "ESPN",
-   "english": false
+   "english": true
   },
   {
-   "title": "波切蒂诺：圣诞节垫底对曼联来说是一场“灾难”",
-   "title_en": "Pochettino: Bottom at Christmas a 'disaster' for Man United",
-   "summary": "毛里西奥·波切蒂诺坚称，在输给阿森纳后，曼联将摆脱降级区，确认他的球队将在圣诞节期间在英超联赛中排名垫底。",
-   "link": "https://www.espn.com/video/clip/_/id/50840730/bottom-christmas-disaster-man-united",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1220/dm_261220_COM_SOC_Presser_Pochettino_Bottom_at_Christmas_a_disaster_for_Man_United_20261220_GLOBAL/dm_261220_COM_SOC_Presser_Pochettino_Bottom_at_Christmas_a_disaster_for_Man_United_20261220_GLOBAL.jpg",
-   "published": "2026-12-20T21:22:24Z",
+   "title": "Transfer rumors, news: Bayern eye Man United's Joshua Zirkzee to replace Harry Kane",
+   "title_en": "Transfer rumors, news: Bayern eye Man United's Joshua Zirkzee to replace Harry Kane",
+   "summary": "Manchester United forward Joshua Zirkzee is an option to replace injured Bayern Munich striker Harry Kane. Transfer Talk has the latest.",
+   "link": "https://www.espn.com/soccer/story/_/id/50846543/transfer-rumors-news-bayern-man-united-zirkzee-kane",
+   "image": "https://a.espncdn.com/photo/2026/0819/r1704047_1296x729_16-9.jpg",
+   "published": "2026-12-21T14:22:25Z",
    "source": "ESPN",
-   "english": false
+   "english": true
   },
   {
-   "title": "米克尔·阿尔特塔：阿森纳获胜时哈利·马奎尔“从未受到点球”",
-   "title_en": "Mikel Arteta: 'Never a penalty' on Harry Maguire in Arsenal win",
-   "summary": "米克尔·阿尔特塔表示，周日阿森纳在酋长球场3-2战胜曼联的比赛中，对哈里·马奎尔的犯规“绝不是点球”。",
-   "link": "https://www.espn.com/soccer/story/_/id/50839608/arteta-gabriel-foul-maguire-never-penalty",
-   "image": "https://a.espncdn.com/photo/2026/1220/r1762431_2_594x334_16-9.jpg",
-   "published": "2026-12-20T20:10:55Z",
+   "title": "Which Premier League players are banned for Boxing Day?",
+   "title_en": "Which Premier League players are banned for Boxing Day?",
+   "summary": "This Christmas, there are a few Premier League players that will be getting an extra chunk of time off -- although they would probably prefer to be on the pitch.",
+   "link": "https://www.espn.com/soccer/story/_/id/50847007/premier-league-players-banned-boxing-day",
+   "image": "https://a.espncdn.com/photo/2025/1227/r1593934_1296x729_16-9.jpg",
+   "published": "2026-12-21T11:06:56Z",
    "source": "ESPN",
-   "english": false
+   "english": true
   },
   {
-   "title": "毛里西奥·波切蒂诺：倒数三名是“灾难”，但曼联将生存",
-   "title_en": "Mauricio Pochettino: Bottom three a 'disaster' but Man United will survive",
-   "summary": "毛里西奥·波切蒂诺表示，曼联处于英超降级区是一场“灾难”。",
-   "link": "https://www.espn.com/soccer/story/_/id/50839496/mauricio-pochettino-man-united-relegation",
-   "image": "https://a.espncdn.com/photo/2026/1220/r1762442_1296x729_16-9.jpg",
-   "published": "2026-12-20T22:02:48Z",
+   "title": "Man United will struggle to attract new players in January - Wayne Rooney",
+   "title_en": "Man United will struggle to attract new players in January - Wayne Rooney",
+   "summary": "Wayne Rooney and Alan Shearer said that Manchester United will struggle to attract players who can help them stave off relegation in the January transfer window",
+   "link": "https://www.espn.com/soccer/story/_/id/50847429/manchester-united-transfers-wayne-rooney-alan-shearer",
+   "image": "https://a.espncdn.com/photo/2026/1221/r1762761_1296x729_16-9.jpg",
+   "published": "2026-12-21T15:15:57Z",
    "source": "ESPN",
-   "english": false
+   "english": true
   },
   {
-   "title": "曼联垫底，但输给阿森纳是扭转局面的开始吗？",
-   "title_en": "Man United are bottom, but was loss at Arsenal the beginning of a turnaround?",
-   "summary": "曼联将自 1936 年以来首次在圣诞节期间排名垫底，但周日输给阿森纳的比赛表明降级并不确定。",
-   "link": "https://www.espn.com/soccer/story/_/id/50839437/manchester-united-lose-arsenal-bottom-table",
-   "image": "https://a.espncdn.com/photo/2026/1220/r1762433_1296x729_16-9.jpg",
-   "published": "2026-12-20T20:01:58Z",
+   "title": "Recap Carlos Tevez's farewell as Lionel Messi leads star-studded tribute at La Bombonera",
+   "title_en": "Recap Carlos Tevez's farewell as Lionel Messi leads star-studded tribute at La Bombonera",
+   "summary": "Carlos Tevez brought the curtain down on his long and incredibly successful professional career with a star-studded farewell game staged in Buenos Aires on Sunday evening.",
+   "link": "https://www.espn.com/soccer/story/_/id/50847186/carlos-tevez-farewell-leo-messi-boca-juniors-bombonera",
+   "image": "https://a.espncdn.com/photo/2026/1221/r1762757_1296x729_16-9.jpg",
+   "published": "2026-12-21T10:42:09Z",
    "source": "ESPN",
-   "english": false
+   "english": true
   }
  ],
  "sources": {

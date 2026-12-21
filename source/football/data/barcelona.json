@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-21T15:51:54+08:00",
+ "updated": "2026-12-22T03:51:58+08:00",
  "slug": "barcelona",
  "id": "83",
  "name": "巴塞罗那",
@@ -1374,6 +1374,26 @@
  ],
  "news": [
   {
+   "title": "Barcelona to temporarily move out of Camp Nou again in 2027",
+   "title_en": "Barcelona to temporarily move out of Camp Nou again in 2027",
+   "summary": "Barcelona plan to resume work on the Spotify Camp Nou at the end of this season and will play at the Estadi Olímpic with its home ground expected to be ready in early 2028.",
+   "link": "https://www.espn.com/soccer/story/_/id/50849048/barcelona-temporarily-move-camp-nou-2027",
+   "image": "https://a.espncdn.com/photo/2026/1221/r1762846_1296x729_16-9.jpg",
+   "published": "2026-12-21T16:30:30Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
+   "title": "LaLiga 2026-27 midseason awards: José Mourinho, Lamine Yamal among winners",
+   "title_en": "LaLiga 2026-27 midseason awards: José Mourinho, Lamine Yamal among winners",
+   "summary": "As we enter LaLiga's winter break Barcelona are top, Real Madrid are second and Atlético Madrid are third. So far, so normal, right? Wrong.",
+   "link": "https://www.espn.com/soccer/story/_/id/50820474/laliga-awards-mourinho-yamal-real-madrid-barcelona",
+   "image": "https://a.espncdn.com/photo/2026/1026/r1736644_1296x729_16-9.jpg",
+   "published": "2026-12-21T08:42:53Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
    "title": "巴萨如何在主场对阵皇家社会",
    "title_en": "How Barca cruised at home vs. Real Sociedad",
    "summary": "萨姆·马斯登 (Sam Marsden) 打破了巴塞罗那 3-0 战胜皇家社会的比赛。",
@@ -1400,26 +1420,6 @@
    "link": "https://www.espn.com/video/clip/_/id/50831316/raphinha-scores-quick-fire-double-10-man-barcelona-win",
    "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/dm_261219_Raphinha_scores_quick-fire_double_as_10-man_Barcelona_beat_Real_Sociedad/dm_261219_Raphinha_scores_quick-fire_double_as_10-man_Barcelona_beat_Real_Sociedad.jpg",
    "published": "2026-12-19T22:52:16Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "路易斯·加西亚无法看到巴塞罗那在西甲冠军争夺战中步履蹒跚",
-   "title_en": "Luis Garcia can't see Barcelona faltering in LaLiga title race",
-   "summary": "路易斯·加西亚表示，在10人轻松战胜皇家社会之后，没有理由认为巴塞罗那在西甲冠军争夺战中会放慢脚步。",
-   "link": "https://www.espn.com/video/clip/_/id/50831198/luis-garcia-see-barcelona-faltering-laliga-title-race",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/dm_261219_Luis_Garcia_cant_see_Barcelona_faltering_in_LaLiga_title_race/dm_261219_Luis_Garcia_cant_see_Barcelona_faltering_in_LaLiga_title_race.jpg",
-   "published": "2026-12-19T22:41:25Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "巴塞罗那3-0皇家社会",
-   "title_en": "Barcelona cruises 3-0 over Real Sociedad",
-   "summary": "巴塞罗那3-0皇家社会",
-   "link": "https://www.espn.com/video/clip/_/id/50830863/barcelona-cruises-3-0-real-sociedad",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/43d01fbd17594923b9bc4747ebd39e641031/43d01fbd17594923b9bc4747ebd39e641031.jpg",
-   "published": "2026-12-19T22:11:26Z",
    "source": "ESPN",
    "english": false
   }
