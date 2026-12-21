@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-21T04:17:21+08:00",
+ "updated": "2026-12-21T09:22:59+08:00",
  "slug": "psg",
  "id": "160",
  "name": "巴黎圣日耳曼",
@@ -61,6 +61,23 @@
    "link": "https://www.espn.com/soccer/match/_/gameId/401876359/paris-saint-germain-lens"
   },
   {
+   "id": "401947452",
+   "date": "2027-01-09T20:00Z",
+   "comp": "fra.coupe_de_france",
+   "comp_zh": "法国杯",
+   "round": "32 强",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "7718",
+    "name": "Concarneau",
+    "name_en": "Concarneau",
+    "abbr": "CON"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401947452/paris-saint-germain-concarneau"
+  },
+  {
    "id": "401876358",
    "date": "2027-01-16T16:15Z",
    "comp": "fra.1",
@@ -110,23 +127,6 @@
    },
    "venue": "Parc des Princes",
    "link": "https://www.espn.com/soccer/match/_/gameId/401876344/aj-auxerre-paris-saint-germain"
-  },
-  {
-   "id": "401915267",
-   "date": "2027-01-27T20:00Z",
-   "comp": "uefa.champions",
-   "comp_zh": "欧冠",
-   "round": "联赛阶段",
-   "state": "pre",
-   "home": true,
-   "opp": {
-    "id": "432",
-    "name": "加拉塔萨雷",
-    "name_en": "Galatasaray",
-    "abbr": "GAL"
-   },
-   "venue": "Parc des Princes",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401915267/galatasaray-paris-saint-germain"
   }
  ],
  "calendar": [
@@ -146,6 +146,23 @@
    },
    "venue": "Stade Bollaert-Delelis",
    "link": "https://www.espn.com/soccer/match/_/gameId/401876359/paris-saint-germain-lens"
+  },
+  {
+   "id": "401947452",
+   "date": "2027-01-09T20:00Z",
+   "comp": "fra.coupe_de_france",
+   "comp_zh": "法国杯",
+   "round": "32 强",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "7718",
+    "name": "Concarneau",
+    "name_en": "Concarneau",
+    "abbr": "CON"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401947452/paris-saint-germain-concarneau"
   },
   {
    "id": "401876358",
@@ -452,23 +469,6 @@
    },
    "venue": "Groupama Stadium",
    "link": "https://www.espn.com/soccer/match/_/gameId/401876215/paris-saint-germain-lyon"
-  },
-  {
-   "id": "401876208",
-   "date": "2027-05-16T18:00Z",
-   "comp": "fra.1",
-   "comp_zh": "法甲",
-   "round": "",
-   "state": "pre",
-   "home": true,
-   "opp": {
-    "id": "2502",
-    "name": "尼斯",
-    "name_en": "Nice",
-    "abbr": "NICE"
-   },
-   "venue": "Parc des Princes",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401876208/nice-paris-saint-germain"
   }
  ],
  "recent": [

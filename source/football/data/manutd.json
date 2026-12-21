@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-21T04:17:21+08:00",
+ "updated": "2026-12-21T09:22:59+08:00",
  "slug": "manutd",
  "id": "360",
  "name": "曼联",
@@ -1374,14 +1374,44 @@
  ],
  "news": [
   {
-   "title": "毛里西奥·波切蒂诺：20日是一场“灾难”，但曼联将生存",
-   "title_en": "Mauricio Pochettino: 20th a 'disaster' but Man United will survive",
-   "summary": "毛里西奥·波切蒂诺表示，曼联处于英超降级区是一场“灾难”。",
+   "title": "Arsenal keep Man United bottom of the table at Christmas",
+   "title_en": "Arsenal keep Man United bottom of the table at Christmas",
+   "summary": "Manchester United fall short in a 3-2 loss at Arsenal to leave Mauricio Pochettino's side rooted to the bottom of the Premier League table.",
+   "link": "https://www.espn.com/video/clip/_/id/50841428/arsenal-keep-man-united-bottom-table-christmas",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1220/dm_261220_EPL_Highlight_Arsenal_keep_Man_United_bottom_of_the_table_at_Christmas_20261221_AUS_ONLY/dm_261220_EPL_Highlight_Arsenal_keep_Man_United_bottom_of_the_table_at_Christmas_20261221_AUS_ONLY.jpg",
+   "published": "2026-12-20T22:08:46Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
+   "title": "Pochettino: Bottom at Christmas a 'disaster' for Man United",
+   "title_en": "Pochettino: Bottom at Christmas a 'disaster' for Man United",
+   "summary": "Mauricio Pochettino insists Manchester United will escape the relegation zone after defeat to Arsenal confirmed his side will be bottom of the Premier League table at Christmas.",
+   "link": "https://www.espn.com/video/clip/_/id/50840730/bottom-christmas-disaster-man-united",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1220/dm_261220_COM_SOC_Presser_Pochettino_Bottom_at_Christmas_a_disaster_for_Man_United_20261220_GLOBAL/dm_261220_COM_SOC_Presser_Pochettino_Bottom_at_Christmas_a_disaster_for_Man_United_20261220_GLOBAL.jpg",
+   "published": "2026-12-20T21:22:24Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
+   "title": "Mikel Arteta: 'Never a penalty' on Harry Maguire in Arsenal win",
+   "title_en": "Mikel Arteta: 'Never a penalty' on Harry Maguire in Arsenal win",
+   "summary": "Mikel Arteta has said the foul on Harry Maguire was \"never a penalty\" in Arsenal's 3-2 win against Manchester United at the Emirates on Sunday.",
+   "link": "https://www.espn.com/soccer/story/_/id/50839608/arteta-gabriel-foul-maguire-never-penalty",
+   "image": "https://a.espncdn.com/photo/2026/1220/r1762431_2_594x334_16-9.jpg",
+   "published": "2026-12-20T20:10:55Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
+   "title": "Mauricio Pochettino: Bottom three a 'disaster' but Man United will survive",
+   "title_en": "Mauricio Pochettino: Bottom three a 'disaster' but Man United will survive",
+   "summary": "Mauricio Pochettino said it is a \"disaster\" for Manchester United to be in the Premier League relegation zone.",
    "link": "https://www.espn.com/soccer/story/_/id/50839496/mauricio-pochettino-man-united-relegation",
    "image": "https://a.espncdn.com/photo/2026/1220/r1762442_1296x729_16-9.jpg",
-   "published": "2026-12-20T20:01:21Z",
+   "published": "2026-12-20T22:02:48Z",
    "source": "ESPN",
-   "english": false
+   "english": true
   },
   {
    "title": "曼联垫底，但输给阿森纳是扭转局面的开始吗？",
@@ -1390,36 +1420,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50839437/manchester-united-lose-arsenal-bottom-table",
    "image": "https://a.espncdn.com/photo/2026/1220/r1762433_1296x729_16-9.jpg",
    "published": "2026-12-20T20:01:58Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "布鲁诺·费尔南德斯：曼联“不会降级”",
-   "title_en": "Bruno Fernandes: Relegation 'won't happen' to Man United",
-   "summary": "布鲁诺·费尔南德斯表示，尽管20届英格兰冠军球队在英超联赛中跌至垫底，但降级“不会发生在曼联身上”。",
-   "link": "https://www.espn.com/soccer/story/_/id/50839275/bruno-fernandes-man-united-relegation",
-   "image": "https://a.espncdn.com/photo/2026/1220/r1762429_1296x729_16-9.jpg",
-   "published": "2026-12-20T20:06:56Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "希斯洛普：曼联在阿森纳失利后会感到“很难受”",
-   "title_en": "Hislop: Man United will feel 'hard done by' in Arsenal defeat",
-   "summary": "沙卡·希斯洛普 (Shaka Hislop) 对曼联以 3-2 输给英超领头羊阿森纳后的逆转努力做出了反应。",
-   "link": "https://www.espn.com/video/clip/_/id/50839234/man-united-feel-hard-done-arsenal-defeat",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1220/dm_261220_COM_SOC_Analysis_Hislop_Man_United_will_feel_hard_done_by_in_Arsenal_defeat_20261220_GLOBAL/dm_261220_COM_SOC_Analysis_Hislop_Man_United_will_feel_hard_done_by_in_Arsenal_defeat_20261220_GLOBAL.jpg",
-   "published": "2026-12-20T19:17:26Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "卡洛斯·特维斯告别赛：谁和梅西一起踢球、如何观看、开球时间",
-   "title_en": "Carlos Tevez farewell match: Who's playing with Messi, how to watch, kickoff time",
-   "summary": "在卡洛斯·特维斯告别足球之际，莱昂内尔·梅西和众多曼联传奇人物也将上场。以下是谁在玩以及如何观看。",
-   "link": "https://www.espn.com/soccer/story/_/id/50780601/carlos-tevez-farewell-match-lionel-messi-disney",
-   "image": "https://a.espncdn.com/photo/2026/1218/r1761643_1296x729_16-9.jpg",
-   "published": "2026-12-20T18:38:24Z",
    "source": "ESPN",
    "english": false
   }
