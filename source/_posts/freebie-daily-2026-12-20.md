@@ -10,7 +10,7 @@ categories:
 
 > 🆓 免费薅羊毛日报 · 记录当天新发现的免费 VPS / GPU / AI 额度 / 域名 / 工具试用。部分条目尚未实际验证，领取前请自行核对是否需要绑卡或手机验证；免费规则随时可能变化，以官网为准。
 
-今日新增 **20** 条。
+今日新增 **31** 条。
 
 ## 免费GPU
 
@@ -34,6 +34,12 @@ categories:
 
 🔍 跟进中 · 到期：2027-01-01 · 来源：@cy666cy666 · [官网](https://tothost.vn/totnews-khuyen-mai/flappy-santa)
 
+### Freestyle Free 每月 200 vCPU-hours VM
+
+Free $0/月，200 vCPU-hours+400 GiB-hours 内存+50GB 流量，硬上限不超额扣费 最新：@tutuMochi 41 家云平台清单帖提及，独立搜索核实官网定价页：Free 每月含 200 vCPU-hours、400 GiB-hours 内存、60000 GiB-hours 存储、50GB 流量，月重置，Free 为硬上限、超额停机不扣费，最多 10 并发 VM、单机最大 4vCPU/8…
+
+🔍 跟进中 · 来源：@tutuMochi 2026-12-20 帖 · [官网](https://www.freestyle.sh/pricing)
+
 ## 免费主机
 
 ### SnapDeploy 免费版 4 个容器免绑卡
@@ -41,6 +47,26 @@ categories:
 @bhjygv 免费服务器清单帖提及，独立搜索引官网文档核实——免费档每账号最多 4 个容器（512MB RAM/0.25 vCPU，AWS Fargate），每月 100 container-hours（只计醒着时间、每月刷新），5 次部署/12 小时（每天最多 10 次，失败也计），闲置 15 分钟自动休眠、访问约 60–90 秒唤醒，免费 SSL；邮箱或 GitHub 注册、免绑卡、无试用倒计时。自定义域名/WebSocket 须 Always-On（$12/月/容器起）。 最新：注册门（临时邮箱接受度）未核实，未实际尝试，花费 $0。
 
 🔍 跟进中 · 来源：@bhjygv · [官网](https://snapdeploy.dev/docs/free-tier)
+
+### Reverhost 免费档 5 容器 + Postgres + S3
+
+新记（@vago2027 17:23 帖）：常驻 $0/月免费档，官网定价页核实免绑卡、无到期日：5 个 app 容器（各 256MB RAM/0.5 CPU）+ 5 个 Postgres（各 128MB）+ 5 个 S3 桶（各 256MB）+ 每月 150 分钟构建（超额 $1/100 分钟，勿超）；1 小时无流量休眠、单区。注册门（邮箱/GitHub/是否手机验证）未核实，未实际尝试。花费 $0。
+
+🔍 跟进中 · 来源：@vago2027 · [官网](https://reverhost.com/pricing)
+
+### Aiven 免费档 PostgreSQL/OpenSearch/Valkey 免绑卡
+
+@NkaNkOMG 帖；官网 free-tier 页核实：无试用期、免绑卡、不会自动扣费，每种服务每账号 1 个免费实例。PostgreSQL 1GB 存储/1GB RAM，OpenSearch 20GB 存储/4GB RAM/最多 20 shards，Valkey 1GB RAM；Kafka 免费档 2027-01-16 退役，MySQL 免费档已退役。闲置会被关机（可再开），不能选云/区域，单节点无高可用。注册门（临时邮箱/GitHub/Google）未核实，未实际尝试。花费 $0。
+
+🔍 跟进中 · 来源：@NkaNkOMG 2026-12-20 帖 · [官网](https://aiven.io/free-tier)
+
+## 免费域名
+
+### GitHub Student Pack Namecheap .me 免费域名 1 年 + SSL
+
+帖称学生包里 Namecheap .me 免费 1 年+1 年 SSL 仍在，DigitalOcean $200 已下架。独立搜索多家 2026-09 至 12 月核查印证：.me+SSL 免费 1 年、DigitalOcean 2026-07-31 截止兑换/08-01 额度过期。门槛：须 GitHub Student Developer Pack 学生验证（13+ 在读，含高中口径为第三方转述官方文档），属身份验证/申请类，未替申请、未领。 最新：警告：免费年后自动续费（第三方口径约 $15/年 bundle），领了要关自动续费/设提醒，重要站别绑死。花费 $0。
+
+🔍 跟进中 · 来源：@NkaNkOMG 2026-12-20 帖
 
 ## 试用额度
 
@@ -116,6 +142,18 @@ Developer 永久免费档每月 300 万 RU、25 RPS、1 节点 最新：新帖�
 
 🔍 跟进中 · 来源：@ShuaiMilo · [官网](https://onlinecompiler.io/pricing)
 
+### @gaoyy9 Ultra 20x 额度实验招募 3 人（免费独立 API Key）
+
+@gaoyy9 19:48 帖称招 3 人在 24 小时内挑战用完 Ultra 20x 额度，额度由他出、项目自定，免费提供独立 API Key，实时围观消耗与进度、观众可投票；第一期仅 3 人、按项目选人，报名后须在评论区回复验证码。属选拔/申请类，未替报名；帖内仅 t.co 短链，未走短链，报名站与 Ultra 指哪家、Key 限额/有效期均未核实。花费 $0。 最新：@gaoyy9 连发称人员已满、网站刚搭建、今天算测试，下次再来。本期招募已满，改 ended。
+
+🔍 跟进中
+
+### 一加/vivo/iQOO 海外机型 Google AI Pro 免费 3 个月
+
+帖称一加 13s/Nord 5/15/15R、vivo X300 FE/X300 Ultra/X500 系列/X Fold6、iQOO 16/16R 等海外版机型可领 Google AI Pro 3 个月。独立搜索核实：iQOO 马来站活动页写 AI Pro 3 个月免费、2027-10-02 前购买激活并兑换；一加口径须指定海外型号代码、国行机型不含，且须 Google Payments 合格付款方式、到期自动续费。用户 iQOO Neo 11 至尊版不在名单内，未试、未登录 Google。花费 $0。
+
+🔍 跟进中 · 来源：@Ot44157 2026-12-20 帖
+
 ## 其他
 
 ### GOG 限免《Circle Empires》领了永久入库
@@ -141,6 +179,36 @@ Developer 永久免费档每月 300 万 RU、25 RPS、1 节点 最新：新帖�
 初步核实，未实际尝试，花费 $0。@nmyx888 12:08 帖称无需手机号、填备用邮箱+算术验证码+激活链接，已有过 Gemini Team 注册验证案例（帖子口径，未独立复现；Gemini Team 本身须绑卡，见 id 865，不跟）。独立搜索核实：匈牙利老牌免费邮箱 @freemail.hu，10GB 空间，支持 IMAP/POP3/SMTP，90 天不登录删信。注册门（备用邮箱是否接受临时邮箱、地区限制）未核实；匈牙利语界面。价值在老域名邮箱可过部分域名邮箱验证，动手前先确认注册门。
 
 🔍 跟进中 · 来源：@nmyx888 2026-12-20 12:08 帖
+
+### Rast Sound Mad Filter 2 圣诞限免完整版（原价 €79）
+
+完整版限免约三周，VST3/AAX，Win10+/macOS12+，结账总价须为 0 最新：@Lengyunoi 帖提及，独立搜索多家报道核实：Rast Sound 圣诞送完整版（非试用，原价 €79），活动约三周（12-19 起，约至 2027-01-09，确切截止未核官网）。
+
+🔍 跟进中 · 到期：2027-01-09 · 来源：@Lengyunoi 2026-12-20 帖
+
+### Namecheap Private Email 企业邮箱 30 天免费试用免绑卡
+
+@xuzhenai 帖；官网核实：Launch 1 个邮箱 5GB、10 个别名，30 天免费试用、不用信用卡，试用转年付续费 $14.88/年，试用算首次购买、转付费后不能用首年优惠码；每 Namecheap 账号 Launch 试用限 5 次，.tk/.ml/.ga/.cf/.gq/.za.com 域名不参加。须自有域名配 MX；试用期每小时发信上限等细节为第三方口径。注册门未核实，未实际尝试，不要的记得试用结束前取消。花费 $0。
+
+🔍 跟进中 · 来源：@xuzhenai 2026-12-20 帖 · [官网](https://www.namecheap.com/hosting/email/)
+
+### SwifDoo PDF Pro 圣诞限免 6 个月 + 21 款软件
+
+@dandinggamalan 合集帖；独立搜索核实 SwifDoo 官方圣诞页（swifdoo.com/campaign/2026-christmas）PDF Pro 6 个月免费、21 款合作 Windows 软件按日解锁，全部礼盒 2026-12-28 前可领。领法：装 Windows 版、免费账号登录后激活（帖子口径兑换码在官方页公开，未走帖内短链、未用码激活）；6 个月后回落免费版。注册门（临时邮箱能否注册）未核实，未实际尝试。花费 $0。
+
+🔍 跟进中 · 到期：2026-12-28 · 来源：@dandinggamalan · [官网](https://www.swifdoo.com/campaign/2026-christmas)
+
+### Steam《Vampire Party》限免永久入库
+
+@NkaNkOMG 合集帖；独立搜索多家报道核实 poncle 新作 12-18 上架、Steam 限免永久入库，截止 2026-12-20 16:00 UTC（北京时间 12-21 00:00），原价 $1.99，仅 Windows，限免副本不掉交易卡、不可赠送。须本人 Steam 账号领取，未替领（发现时距截止约 1 小时）。花费 $0。
+
+🔍 跟进中 · 到期：2026-12-21 · 来源：@NkaNkOMG
+
+### Epic 圣诞限免《Graveyard Keeper》守墓人
+
+日报帖称 Epic 假日每日限免接力，北京时间 2026-12-21 00:00–12-22 00:00 免费领《Graveyard Keeper》，领后永久入库；独立搜索报道印证为圣诞活动第五款、接替《1000xRESIST》（今晚 24:00 截止）。未动手领（须本人 Epic 账号登录）。花费 $0。
+
+🔍 跟进中 · 到期：2026-12-22 · 来源：@yuanxiao9428 2026-12-20 日报帖
 
 ---
 
