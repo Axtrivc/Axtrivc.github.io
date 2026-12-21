@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-21T09:32:46+08:00",
+ "updated": "2026-12-21T15:51:54+08:00",
  "slug": "manutd",
  "id": "360",
  "name": "曼联",
@@ -1002,6 +1002,19 @@
    "injured": false
   },
   {
+   "id": "167127",
+   "name": "Luke Shaw",
+   "short": "L. Shaw",
+   "jersey": "23",
+   "pos": "D",
+   "apps": 9,
+   "goals": 1,
+   "assists": 1,
+   "yellow": 2,
+   "red": 0,
+   "injured": false
+  },
+  {
    "id": "356044",
    "name": "Ayden Heaven",
    "short": "A. Heaven",
@@ -1141,19 +1154,6 @@
    "goals": 0,
    "assists": 0,
    "yellow": 3,
-   "red": 0,
-   "injured": false
-  },
-  {
-   "id": "167127",
-   "name": "Luke Shaw",
-   "short": "L. Shaw",
-   "jersey": "23",
-   "pos": "M",
-   "apps": 9,
-   "goals": 1,
-   "assists": 1,
-   "yellow": 2,
    "red": 0,
    "injured": false
   },
@@ -1374,44 +1374,44 @@
  ],
  "news": [
   {
-   "title": "Arsenal keep Man United bottom of the table at Christmas",
+   "title": "圣诞节期间，阿森纳让曼联垫底",
    "title_en": "Arsenal keep Man United bottom of the table at Christmas",
-   "summary": "Manchester United fall short in a 3-2 loss at Arsenal to leave Mauricio Pochettino's side rooted to the bottom of the Premier League table.",
+   "summary": "曼联2-3不敌阿森纳，波切蒂诺的球队在英超积分榜上垫底。",
    "link": "https://www.espn.com/video/clip/_/id/50841428/arsenal-keep-man-united-bottom-table-christmas",
    "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1220/dm_261220_EPL_Highlight_Arsenal_keep_Man_United_bottom_of_the_table_at_Christmas_20261221_AUS_ONLY/dm_261220_EPL_Highlight_Arsenal_keep_Man_United_bottom_of_the_table_at_Christmas_20261221_AUS_ONLY.jpg",
    "published": "2026-12-20T22:08:46Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
-   "title": "Pochettino: Bottom at Christmas a 'disaster' for Man United",
+   "title": "波切蒂诺：圣诞节垫底对曼联来说是一场“灾难”",
    "title_en": "Pochettino: Bottom at Christmas a 'disaster' for Man United",
-   "summary": "Mauricio Pochettino insists Manchester United will escape the relegation zone after defeat to Arsenal confirmed his side will be bottom of the Premier League table at Christmas.",
+   "summary": "毛里西奥·波切蒂诺坚称，在输给阿森纳后，曼联将摆脱降级区，确认他的球队将在圣诞节期间在英超联赛中排名垫底。",
    "link": "https://www.espn.com/video/clip/_/id/50840730/bottom-christmas-disaster-man-united",
    "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1220/dm_261220_COM_SOC_Presser_Pochettino_Bottom_at_Christmas_a_disaster_for_Man_United_20261220_GLOBAL/dm_261220_COM_SOC_Presser_Pochettino_Bottom_at_Christmas_a_disaster_for_Man_United_20261220_GLOBAL.jpg",
    "published": "2026-12-20T21:22:24Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
-   "title": "Mikel Arteta: 'Never a penalty' on Harry Maguire in Arsenal win",
+   "title": "米克尔·阿尔特塔：阿森纳获胜时哈利·马奎尔“从未受到点球”",
    "title_en": "Mikel Arteta: 'Never a penalty' on Harry Maguire in Arsenal win",
-   "summary": "Mikel Arteta has said the foul on Harry Maguire was \"never a penalty\" in Arsenal's 3-2 win against Manchester United at the Emirates on Sunday.",
+   "summary": "米克尔·阿尔特塔表示，周日阿森纳在酋长球场3-2战胜曼联的比赛中，对哈里·马奎尔的犯规“绝不是点球”。",
    "link": "https://www.espn.com/soccer/story/_/id/50839608/arteta-gabriel-foul-maguire-never-penalty",
    "image": "https://a.espncdn.com/photo/2026/1220/r1762431_2_594x334_16-9.jpg",
    "published": "2026-12-20T20:10:55Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
-   "title": "Mauricio Pochettino: Bottom three a 'disaster' but Man United will survive",
+   "title": "毛里西奥·波切蒂诺：倒数三名是“灾难”，但曼联将生存",
    "title_en": "Mauricio Pochettino: Bottom three a 'disaster' but Man United will survive",
-   "summary": "Mauricio Pochettino said it is a \"disaster\" for Manchester United to be in the Premier League relegation zone.",
+   "summary": "毛里西奥·波切蒂诺表示，曼联处于英超降级区是一场“灾难”。",
    "link": "https://www.espn.com/soccer/story/_/id/50839496/mauricio-pochettino-man-united-relegation",
    "image": "https://a.espncdn.com/photo/2026/1220/r1762442_1296x729_16-9.jpg",
    "published": "2026-12-20T22:02:48Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
    "title": "曼联垫底，但输给阿森纳是扭转局面的开始吗？",

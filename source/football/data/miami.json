@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-21T09:32:46+08:00",
+ "updated": "2026-12-21T15:51:54+08:00",
  "slug": "miami",
  "id": "20232",
  "name": "迈阿密国际",
@@ -1235,14 +1235,24 @@
  ],
  "news": [
   {
-   "title": "Lionel Messi assists his Inter Miami manager in Tevez farewell",
+   "title": "卡洛斯·特维斯和莱昂内尔·梅西在告别赛中上演帽子戏法",
+   "title_en": "Carlos Tevez & Lionel Messi score hat tricks in farewell match",
+   "summary": "特维斯告别足球之际，卡洛斯·特维斯和莱昂内尔·梅西在糖果盒球场大放异彩。",
+   "link": "https://www.espn.com/video/clip/_/id/50844118/carlos-tevez-lionel-messi-score-hat-tricks-farewell-match",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1220/dm_261220_COM_SOC_Highlight_Carlos_Tevez_Lionel_Messi_score_hat_tricks_in_farewell_match__20261220_GLOBA/dm_261220_COM_SOC_Highlight_Carlos_Tevez_Lionel_Messi_score_hat_tricks_in_farewell_match__20261220_GLOBA.jpg",
+   "published": "2026-12-21T01:45:21Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "莱昂内尔·梅西协助迈阿密国际主帅告别特维斯",
    "title_en": "Lionel Messi assists his Inter Miami manager in Tevez farewell",
-   "summary": "Lionel Messi gets an assist for Kily González in Carlos Tevez's farewell match at La Bombonera in Argentina.",
+   "summary": "在阿根廷糖果盒球场的卡洛斯·特维斯告别赛中，莱昂内尔·梅西为基利·冈萨雷斯送出助攻。",
    "link": "https://www.espn.com/video/clip/_/id/50843217/lionel-messi-assists-inter-miami-manager-tevez-farewell",
    "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1220/dm_261220_COM_SOC_Highlight_Lionel_Messi_assists_his_Inter_Miami_manager_in_Tevez_farewell_20261220_GLOBAL/dm_261220_COM_SOC_Highlight_Lionel_Messi_assists_his_Inter_Miami_manager_in_Tevez_farewell_20261220_GLOBAL.jpg",
    "published": "2026-12-21T00:25:21Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
    "title": "MLS 杯：历史获奖者名单、MVP 和更多值得了解的统计数据",
@@ -1271,16 +1281,6 @@
    "link": "https://www.espn.com/video/clip/_/id/50817354/tevez-reveals-how-special-messi-told-play-farewell-match",
    "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1218/dm_261218_COM_SOC_Interview_Tevez_reveals_how_special_Messi_told_him_he_would_play_at_farewell_match_2026/dm_261218_COM_SOC_Interview_Tevez_reveals_how_special_Messi_told_him_he_would_play_at_farewell_match_2026.jpg",
    "published": "2026-12-18T11:42:49Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "卡洛斯·特维斯：“特别”莱昂内尔·梅西告诉我“我会在那里”参加告别赛",
-   "title_en": "Carlos Tevez: 'Special' Lionel Messi told me 'I'll be there' for farewell match",
-   "summary": "卡洛斯·特维斯对梅西想要参加他的告别赛深感感动。",
-   "link": "https://www.espn.com/soccer/story/_/id/50817002/carlos-tevez-lionel-messi-farewell",
-   "image": "https://a.espncdn.com/photo/2025/0416/r1479483_1296x729_16-9.jpg",
-   "published": "2026-12-18T11:44:03Z",
    "source": "ESPN",
    "english": false
   }
