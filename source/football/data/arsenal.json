@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-22T03:56:41+08:00",
+ "updated": "2026-12-22T11:23:56+08:00",
  "slug": "arsenal",
  "id": "359",
  "name": "阿森纳",
@@ -670,6 +670,21 @@
    },
    {
     "rank": 7,
+    "id": "362",
+    "name": "阿斯顿维拉",
+    "name_en": "Aston Villa",
+    "played": 16,
+    "won": 6,
+    "drawn": 7,
+    "lost": 3,
+    "gf": 29,
+    "ga": 23,
+    "gd": 6,
+    "points": 25,
+    "me": false
+   },
+   {
+    "rank": 8,
     "id": "361",
     "name": "纽卡斯尔",
     "name_en": "Newcastle",
@@ -684,7 +699,7 @@
     "me": false
    },
    {
-    "rank": 8,
+    "rank": 9,
     "id": "306",
     "name": "赫尔城",
     "name_en": "Hull",
@@ -699,22 +714,22 @@
     "me": false
    },
    {
-    "rank": 9,
+    "rank": 10,
     "id": "363",
     "name": "切尔西",
     "name_en": "Chelsea",
-    "played": 15,
+    "played": 16,
     "won": 7,
     "drawn": 2,
-    "lost": 6,
+    "lost": 7,
     "gf": 30,
-    "ga": 27,
-    "gd": 3,
+    "ga": 29,
+    "gd": 1,
     "points": 23,
     "me": false
    },
    {
-    "rank": 10,
+    "rank": 11,
     "id": "349",
     "name": "伯恩茅斯",
     "name_en": "Bournemouth",
@@ -726,21 +741,6 @@
     "ga": 22,
     "gd": 0,
     "points": 23,
-    "me": false
-   },
-   {
-    "rank": 11,
-    "id": "362",
-    "name": "阿斯顿维拉",
-    "name_en": "Aston Villa",
-    "played": 15,
-    "won": 5,
-    "drawn": 7,
-    "lost": 3,
-    "gf": 27,
-    "ga": 23,
-    "gd": 4,
-    "points": 22,
     "me": false
    },
    {
@@ -1348,6 +1348,26 @@
  ],
  "news": [
   {
+   "title": "Will Man United comfortably avoid relegation?",
+   "title_en": "Will Man United comfortably avoid relegation?",
+   "summary": "Nedum Onuoha believes Manchester United will comfortably avoid relegation despite sitting bottom of the table at Christmas.",
+   "link": "https://www.espn.com/video/clip/_/id/50852699/will-man-united-comfortably-avoid-relegation",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1221/dm_261221_COM_SOC_ANALYSIS_Will_Man_United_comfortably_avoid_relegation_2026_12_22/dm_261221_COM_SOC_ANALYSIS_Will_Man_United_comfortably_avoid_relegation_2026_12_22.jpg",
+   "published": "2026-12-22T00:19:01Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
+   "title": "Transfer rumors, news: Arsenal prepared to sign Antonio Nusa in club-record deal",
+   "title_en": "Transfer rumors, news: Arsenal prepared to sign Antonio Nusa in club-record deal",
+   "summary": "Arsenal could need to spend €100m in transfer fees to get Antonio Nusa from RB Leipzig, a figure they're prepared to pay. Transfer Talk has the latest.",
+   "link": "https://www.espn.com/soccer/story/_/id/50846543/transfer-rumors-news-bayern-man-united-zirkzee-kane",
+   "image": "https://a.espncdn.com/photo/2026/1221/r1762950_2_1296x729_16-9.jpg",
+   "published": "2026-12-21T20:21:06Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
    "title": "Man United's Arsenal loss leaves them bottom, but they can get out of this mess",
    "title_en": "Man United's Arsenal loss leaves them bottom, but they can get out of this mess",
    "summary": "Being bottom at Christmas doesn't mean Man United are finished; they can take more positives from the Arsenal defeat than the Gunners can. Plus: Juventus dent Roma's top-four hopes in Italy as Gab Marcotti recaps the weekend.",
@@ -1374,26 +1394,6 @@
    "link": "https://www.espn.com/video/clip/_/id/50841428/arsenal-keep-man-united-bottom-table-christmas",
    "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1220/dm_261220_EPL_Highlight_Arsenal_keep_Man_United_bottom_of_the_table_at_Christmas_20261221_AUS_ONLY/dm_261220_EPL_Highlight_Arsenal_keep_Man_United_bottom_of_the_table_at_Christmas_20261221_AUS_ONLY.jpg",
    "published": "2026-12-20T22:08:46Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "波切蒂诺：圣诞节垫底对曼联来说是一场“灾难”",
-   "title_en": "Pochettino: Bottom at Christmas a 'disaster' for Man United",
-   "summary": "毛里西奥·波切蒂诺坚称，在输给阿森纳后，曼联将摆脱降级区，确认他的球队将在圣诞节期间在英超联赛中排名垫底。",
-   "link": "https://www.espn.com/video/clip/_/id/50840730/bottom-christmas-disaster-man-united",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1220/dm_261220_COM_SOC_Presser_Pochettino_Bottom_at_Christmas_a_disaster_for_Man_United_20261220_GLOBAL/dm_261220_COM_SOC_Presser_Pochettino_Bottom_at_Christmas_a_disaster_for_Man_United_20261220_GLOBAL.jpg",
-   "published": "2026-12-20T21:22:24Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "米克尔·阿尔特塔：阿森纳获胜时哈利·马奎尔“从未受到点球”",
-   "title_en": "Mikel Arteta: 'Never a penalty' on Harry Maguire in Arsenal win",
-   "summary": "米克尔·阿尔特塔表示，周日阿森纳在酋长球场3-2战胜曼联的比赛中，对哈里·马奎尔的犯规“绝不是点球”。",
-   "link": "https://www.espn.com/soccer/story/_/id/50839608/arteta-gabriel-foul-maguire-never-penalty",
-   "image": "https://a.espncdn.com/photo/2026/1220/r1762431_2_594x334_16-9.jpg",
-   "published": "2026-12-20T20:10:55Z",
    "source": "ESPN",
    "english": false
   }

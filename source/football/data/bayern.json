@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-22T03:56:41+08:00",
+ "updated": "2026-12-22T11:23:56+08:00",
  "slug": "bayern",
  "id": "132",
  "name": "拜仁慕尼黑",
@@ -1292,16 +1292,6 @@
  ],
  "news": [
   {
-   "title": "Transfer rumors, news: Bayern eye Man United's Joshua Zirkzee to replace Harry Kane",
-   "title_en": "Transfer rumors, news: Bayern eye Man United's Joshua Zirkzee to replace Harry Kane",
-   "summary": "Manchester United forward Joshua Zirkzee is an option to replace injured Bayern Munich striker Harry Kane. Transfer Talk has the latest.",
-   "link": "https://www.espn.com/soccer/story/_/id/50846543/transfer-rumors-news-bayern-man-united-zirkzee-kane",
-   "image": "https://a.espncdn.com/photo/2026/0819/r1704047_1296x729_16-9.jpg",
-   "published": "2026-12-21T14:22:25Z",
-   "source": "ESPN",
-   "english": true
-  },
-  {
    "title": "转会传闻、新闻：皇马关注利物浦的索博斯莱",
    "title_en": "Transfer rumors, news: Real Madrid eye Liverpool's Szoboszlai",
    "summary": "利物浦中场多米尼克·索博斯莱是拜仁慕尼黑和皇家马德里的目标。 Transfer Talk 有最新的。",
@@ -1340,6 +1330,16 @@
    "published": "2026-12-17T16:55:23Z",
    "source": "ESPN",
    "english": false
+  },
+  {
+   "title": "ESPN ScoutCenter: Who could Bayern Munich sign to replace the injured Harry Kane?",
+   "title_en": "ESPN ScoutCenter: Who could Bayern Munich sign to replace the injured Harry Kane?",
+   "summary": "Bayern Munich have struggled without star striker Harry Kane up front, but who could come in to replace him in the short- and long-term?",
+   "link": "https://www.espn.com/soccer/story/_/id/50796781/scoutcenter-bayern-striker-transfer-options-harry-kane",
+   "image": "https://a.espncdn.com/photo/2026/1216/r1760654_1296x729_16-9.jpg",
+   "published": "2026-12-17T11:04:35Z",
+   "source": "ESPN",
+   "english": true
   }
  ],
  "sources": {

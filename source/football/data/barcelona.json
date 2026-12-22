@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-22T03:56:41+08:00",
+ "updated": "2026-12-22T11:23:56+08:00",
  "slug": "barcelona",
  "id": "83",
  "name": "巴塞罗那",
@@ -62,7 +62,7 @@
   },
   {
    "id": "401945504",
-   "date": "2027-01-06T20:00Z",
+   "date": "2027-01-07T20:00Z",
    "comp": "esp.copa_del_rey",
    "comp_zh": "国王杯",
    "round": "16 强",
@@ -149,7 +149,7 @@
   },
   {
    "id": "401945504",
-   "date": "2027-01-06T20:00Z",
+   "date": "2027-01-07T20:00Z",
    "comp": "esp.copa_del_rey",
    "comp_zh": "国王杯",
    "round": "16 强",
@@ -628,13 +628,13 @@
     "id": "244",
     "name": "皇家贝蒂斯",
     "name_en": "Betis",
-    "played": 16,
+    "played": 17,
     "won": 9,
     "drawn": 4,
-    "lost": 3,
-    "gf": 28,
-    "ga": 23,
-    "gd": 5,
+    "lost": 4,
+    "gf": 29,
+    "ga": 25,
+    "gd": 4,
     "points": 31,
     "me": false
    },
@@ -655,6 +655,21 @@
    },
    {
     "rank": 6,
+    "id": "93",
+    "name": "毕尔巴鄂竞技",
+    "name_en": "Athletic",
+    "played": 17,
+    "won": 7,
+    "drawn": 6,
+    "lost": 4,
+    "gf": 28,
+    "ga": 18,
+    "gd": 10,
+    "points": 27,
+    "me": false
+   },
+   {
+    "rank": 7,
     "id": "102",
     "name": "比利亚雷亚尔",
     "name_en": "Villarreal",
@@ -669,7 +684,7 @@
     "me": false
    },
    {
-    "rank": 7,
+    "rank": 8,
     "id": "89",
     "name": "皇家社会",
     "name_en": "Real Sociedad",
@@ -681,21 +696,6 @@
     "ga": 37,
     "gd": -9,
     "points": 25,
-    "me": false
-   },
-   {
-    "rank": 8,
-    "id": "93",
-    "name": "毕尔巴鄂竞技",
-    "name_en": "Athletic",
-    "played": 16,
-    "won": 6,
-    "drawn": 6,
-    "lost": 4,
-    "gf": 26,
-    "ga": 17,
-    "gd": 9,
-    "points": 24,
     "me": false
    },
    {
