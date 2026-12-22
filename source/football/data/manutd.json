@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-23T01:36:41+08:00",
+ "updated": "2026-12-23T04:00:40+08:00",
  "slug": "manutd",
  "id": "360",
  "name": "曼联",
@@ -1374,6 +1374,16 @@
  ],
  "news": [
   {
+   "title": "Man United fans plan another protest before Forest match",
+   "title_en": "Man United fans plan another protest before Forest match",
+   "summary": "A new protest from Manchester United fans is being planned around Sunday's clash against Nottingham Forest.",
+   "link": "https://www.espn.com/soccer/story/_/id/50859804/manchester-united-fans-plan-protest-nottingham-forest",
+   "image": "https://a.espncdn.com/photo/2026/1205/r1755891_1296x729_16-9.jpg",
+   "published": "2026-12-22T18:35:13Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
    "title": "西班牙人队主席罗伯托·费尔南德斯不会离开曼联",
    "title_en": "Man United-linked Roberto Fernández won't leave - Espanyol chief",
    "summary": "西班牙人队没有计划让据报道的曼联目标罗伯托·费尔南德斯在一月份离开俱乐部。",
@@ -1410,16 +1420,6 @@
    "link": "https://www.espn.com/espn/story/_/id/50855812/manchester-united-mbeumo-diallo-premier-league-relegation",
    "image": "https://a.espncdn.com/photo/2026/1013/r1730274_1296x729_16-9.jpg",
    "published": "2026-12-22T07:48:36Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "曼联在圣诞节触底：以下是12%没有跌倒的逃亡者",
-   "title_en": "Man United bottom at Christmas: Here are the 12% escapees who didn't go down",
-   "summary": "曼联将在圣诞节期间排名垫底，这导致了迄今为止 34 个英超赛季中的 30 个赛季降级。",
-   "link": "https://www.espn.com/soccer/story/_/id/50841051/man-united-premier-league-relegation-survival-mauricio-pochettino",
-   "image": "https://a.espncdn.com/photo/2026/1220/r1762507_1296x729_16-9.jpg",
-   "published": "2026-12-22T07:27:50Z",
    "source": "ESPN",
    "english": false
   }
