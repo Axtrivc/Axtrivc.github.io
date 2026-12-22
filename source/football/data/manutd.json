@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-22T11:31:13+08:00",
+ "updated": "2026-12-22T20:03:49+08:00",
  "slug": "manutd",
  "id": "360",
  "name": "曼联",
@@ -1002,19 +1002,6 @@
    "injured": false
   },
   {
-   "id": "167127",
-   "name": "Luke Shaw",
-   "short": "L. Shaw",
-   "jersey": "23",
-   "pos": "D",
-   "apps": 10,
-   "goals": 1,
-   "assists": 1,
-   "yellow": 2,
-   "red": 0,
-   "injured": false
-  },
-  {
    "id": "356044",
    "name": "Ayden Heaven",
    "short": "A. Heaven",
@@ -1154,6 +1141,19 @@
    "goals": 0,
    "assists": 0,
    "yellow": 4,
+   "red": 0,
+   "injured": false
+  },
+  {
+   "id": "167127",
+   "name": "Luke Shaw",
+   "short": "L. Shaw",
+   "jersey": "23",
+   "pos": "M",
+   "apps": 10,
+   "goals": 1,
+   "assists": 1,
+   "yellow": 2,
    "red": 0,
    "injured": false
   },
@@ -1374,54 +1374,54 @@
  ],
  "news": [
   {
-   "title": "Will Man United comfortably avoid relegation?",
-   "title_en": "Will Man United comfortably avoid relegation?",
-   "summary": "Nedum Onuoha believes Manchester United will comfortably avoid relegation despite sitting bottom of the table at Christmas.",
-   "link": "https://www.espn.com/video/clip/_/id/50852699/will-man-united-comfortably-avoid-relegation",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1221/dm_261221_COM_SOC_ANALYSIS_Will_Man_United_comfortably_avoid_relegation_2026_12_22/dm_261221_COM_SOC_ANALYSIS_Will_Man_United_comfortably_avoid_relegation_2026_12_22.jpg",
-   "published": "2026-12-22T00:19:01Z",
+   "title": "西班牙人队主席罗伯托·费尔南德斯不会离开曼联",
+   "title_en": "Man United-linked Roberto Fernández won't leave - Espanyol chief",
+   "summary": "西班牙人队没有计划让据报道的曼联目标罗伯托·费尔南德斯在一月份离开俱乐部。",
+   "link": "https://www.espn.com/soccer/story/_/id/50856595/roberto-fernandez-transfer-espanyol-manchester-united",
+   "image": "https://a.espncdn.com/photo/2026/1222/r1763158_1296x729_16-9.jpg",
+   "published": "2026-12-22T11:18:11Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
-   "title": "Man United's Arsenal loss leaves them bottom, but they can get out of this mess",
-   "title_en": "Man United's Arsenal loss leaves them bottom, but they can get out of this mess",
-   "summary": "Being bottom at Christmas doesn't mean Man United are finished; they can take more positives from the Arsenal defeat than the Gunners can. Plus: Juventus dent Roma's top-four hopes in Italy as Gab Marcotti recaps the weekend.",
-   "link": "https://www.espn.com/soccer/story/_/id/50847289/man-united-relegation-premier-league-arsenal",
-   "image": "https://a.espncdn.com/photo/2026/1221/r1762776_1296x729_16-9.jpg",
-   "published": "2026-12-21T15:28:20Z",
+   "title": "曼联向布鲁诺·费尔南德斯敞开大门？ “荒谬”——杰米·卡拉格",
+   "title_en": "Man United to show door to Bruno Fernandes? 'Ridiculous' - Jamie Carragher",
+   "summary": "杰米·卡拉格抨击了曼联应该抛弃布鲁诺·费尔南德斯的建议。",
+   "link": "https://www.espn.com/soccer/story/_/id/50856318/man-united-bruno-fernandes-jamie-carragher",
+   "image": "https://a.espncdn.com/photo/2026/1204/r1755504_1296x729_16-9.jpg",
+   "published": "2026-12-22T09:59:23Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
-   "title": "Which Premier League players are banned for Boxing Day?",
-   "title_en": "Which Premier League players are banned for Boxing Day?",
-   "summary": "This Christmas, there are a few Premier League players that will be getting an extra chunk of time off -- although they would probably prefer to be on the pitch.",
-   "link": "https://www.espn.com/soccer/story/_/id/50847007/premier-league-players-banned-boxing-day",
-   "image": "https://a.espncdn.com/photo/2025/1227/r1593934_1296x729_16-9.jpg",
-   "published": "2026-12-21T11:06:56Z",
+   "title": "所有 20 支英超球队一月份的转会需求",
+   "title_en": "January transfer needs for all 20 Premier League teams",
+   "summary": "英超联赛赛季已接近中点，但您的球队在一月转会窗口之前应该关注什么？",
+   "link": "https://www.espn.com/soccer/story/_/id/50816749/january-transfer-needs-premier-league-teams",
+   "image": "https://a.espncdn.com/photo/2026/1218/r1761624_1296x729_16-9.jpg",
+   "published": "2026-12-22T08:04:04Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
-   "title": "Man United will struggle to attract new players in January - Wayne Rooney",
-   "title_en": "Man United will struggle to attract new players in January - Wayne Rooney",
-   "summary": "Wayne Rooney and Alan Shearer said that Manchester United will struggle to attract players who can help them stave off relegation in the January transfer window",
-   "link": "https://www.espn.com/soccer/story/_/id/50847429/manchester-united-transfers-wayne-rooney-alan-shearer",
-   "image": "https://a.espncdn.com/photo/2026/1221/r1762761_1296x729_16-9.jpg",
-   "published": "2026-12-21T15:15:57Z",
+   "title": "曼联的非洲球星能否拯救俱乐部免于降级？",
+   "title_en": "Can Manchester United's African stars save the club from relegation?",
+   "summary": "目前，四名非洲顶级球员在老特拉福德的处境十分悲惨，他们在各自曼联职业生涯开始时的乐观情绪早已消散。",
+   "link": "https://www.espn.com/espn/story/_/id/50855812/manchester-united-mbeumo-diallo-premier-league-relegation",
+   "image": "https://a.espncdn.com/photo/2026/1013/r1730274_1296x729_16-9.jpg",
+   "published": "2026-12-22T07:48:36Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
-   "title": "Recap Carlos Tevez's farewell as Lionel Messi leads star-studded tribute at La Bombonera",
-   "title_en": "Recap Carlos Tevez's farewell as Lionel Messi leads star-studded tribute at La Bombonera",
-   "summary": "Carlos Tevez brought the curtain down on his long and incredibly successful professional career with a star-studded farewell game staged in Buenos Aires on Sunday evening.",
-   "link": "https://www.espn.com/soccer/story/_/id/50847186/carlos-tevez-farewell-leo-messi-boca-juniors-bombonera",
-   "image": "https://a.espncdn.com/photo/2026/1221/r1762757_1296x729_16-9.jpg",
-   "published": "2026-12-21T10:42:09Z",
+   "title": "曼联在圣诞节触底：以下是12%没有跌倒的逃亡者",
+   "title_en": "Man United bottom at Christmas: Here are the 12% escapees who didn't go down",
+   "summary": "曼联将在圣诞节期间排名垫底，这导致了迄今为止 34 个英超赛季中的 30 个赛季降级。",
+   "link": "https://www.espn.com/soccer/story/_/id/50841051/man-united-premier-league-relegation-survival-mauricio-pochettino",
+   "image": "https://a.espncdn.com/photo/2026/1220/r1762507_1296x729_16-9.jpg",
+   "published": "2026-12-22T07:27:50Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   }
  ],
  "sources": {

@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-22T11:31:13+08:00",
+ "updated": "2026-12-22T20:03:49+08:00",
  "slug": "miami",
  "id": "20232",
  "name": "迈阿密国际",
@@ -1235,24 +1235,24 @@
  ],
  "news": [
   {
-   "title": "Inter Miami to face Costa Rica's Cartaginés in 2027 CCC debut",
+   "title": "迈阿密国际队将在 2027 年 CCC 首秀中迎战哥斯达黎加卡塔基内斯队",
    "title_en": "Inter Miami to face Costa Rica's Cartaginés in 2027 CCC debut",
-   "summary": "Inter Miami will debut against Costa Rican side CS Cartaginés in the 2027 Concacaf Champions Cup, with a potential Round of 16 meeting against Liga MX champion Cruz Azul.",
+   "summary": "迈阿密国际队将在 2027 年中北美及加勒比地区冠军杯比赛中首次对阵哥斯达黎加球队 CS Cartaginés，并有可能在 16 强赛中迎战墨西哥足球甲级联赛冠军 Cruz Azul。",
    "link": "https://www.espn.com/soccer/story/_/id/50853586/inter-miami-face-cartagines-2027-concacaf-champions-cup",
    "image": "https://a.espncdn.com/photo/2026/1222/r1763083_2_1296x729_16-9.jpg",
    "published": "2026-12-22T02:37:10Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
-   "title": "Messi: I'll miss being part of Argentina team but made right decision",
+   "title": "梅西：我会怀念成为阿根廷队一员的日子，但我做出了正确的决定",
    "title_en": "Messi: I'll miss being part of Argentina team but made right decision",
-   "summary": "Lionel Messi said he will miss being a part of the Argentina team after retiring from international duty, but remains convinced he made the right decision.",
+   "summary": "莱昂内尔·梅西表示，从国家队退役后，他将怀念作为阿根廷队一员的时光，但他仍然相信自己做出了正确的决定。",
    "link": "https://www.espn.com/soccer/story/_/id/50849180/lionel-messi-miss-argentina-made-right-decision",
    "image": "https://a.espncdn.com/photo/2026/1221/r1762669_1296x729_16-9.jpg",
    "published": "2026-12-21T16:54:00Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
    "title": "卡洛斯·特维斯和莱昂内尔·梅西在告别赛中上演帽子戏法",

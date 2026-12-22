@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-22T11:31:13+08:00",
+ "updated": "2026-12-22T20:03:49+08:00",
  "slug": "psg",
  "id": "160",
  "name": "巴黎圣日耳曼",
@@ -74,7 +74,7 @@
     "name_en": "Concarneau",
     "abbr": "CON"
    },
-   "venue": "",
+   "venue": "Stade Guy Piriou",
    "link": "https://www.espn.com/soccer/match/_/gameId/401947452/paris-saint-germain-concarneau"
   },
   {
@@ -161,7 +161,7 @@
     "name_en": "Concarneau",
     "abbr": "CON"
    },
-   "venue": "",
+   "venue": "Stade Guy Piriou",
    "link": "https://www.espn.com/soccer/match/_/gameId/401947452/paris-saint-germain-concarneau"
   },
   {
