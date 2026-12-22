@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-22T20:03:49+08:00",
+ "updated": "2026-12-23T01:36:41+08:00",
  "slug": "barcelona",
  "id": "83",
  "name": "巴塞罗那",
@@ -1374,6 +1374,16 @@
  ],
  "news": [
   {
+   "title": "巴塞罗那的拉明·亚马尔在迪拜康复期间穿着博卡青年队球衣",
+   "title_en": "Barcelona's Lamine Yamal sports Boca Juniors shirt while recovering in Dubai",
+   "summary": "拉明·亚马尔正在迪拜继续从腿筋伤势中恢复，他在那里换下了巴塞罗那的球衣，穿上了博卡青年队的球衣。",
+   "link": "https://www.espn.com/soccer/story/_/id/50857006/barcelona-lamine-yamal-sports-boca-juniors-dubai",
+   "image": "https://a.espncdn.com/photo/2026/1128/r1752386_1296x729_16-9.jpg",
+   "published": "2026-12-22T12:21:41Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "巴塞罗那将于2027年再次暂时搬出诺坎普",
    "title_en": "Barcelona to temporarily move out of Camp Nou again in 2027",
    "summary": "巴塞罗那计划在本赛季末恢复 Spotify 诺坎普球场的施工，并将在奥林匹克体育场进行比赛，其主场预计将于 2028 年初竣工。",
@@ -1410,16 +1420,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50831566/barcelona-goalkeeper-joan-garcia-broken-nose-cubarsi",
    "image": "https://a.espncdn.com/photo/2026/1219/r1762142_1296x729_16-9.jpg",
    "published": "2026-12-19T23:28:22Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "拉菲尼亚快速梅开二度帮助巴萨10人获胜",
-   "title_en": "Raphinha scores quick-fire double as 10-man Barcelona win",
-   "summary": "拉芬哈的梅开二度和若奥·坎塞洛的绝妙进球帮助十人巴萨战胜了皇家社会。",
-   "link": "https://www.espn.com/video/clip/_/id/50831316/raphinha-scores-quick-fire-double-10-man-barcelona-win",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/dm_261219_Raphinha_scores_quick-fire_double_as_10-man_Barcelona_beat_Real_Sociedad/dm_261219_Raphinha_scores_quick-fire_double_as_10-man_Barcelona_beat_Real_Sociedad.jpg",
-   "published": "2026-12-19T22:52:16Z",
    "source": "ESPN",
    "english": false
   }
