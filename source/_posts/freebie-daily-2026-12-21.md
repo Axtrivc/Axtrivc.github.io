@@ -10,13 +10,13 @@ categories:
 
 > 🆓 免费薅羊毛日报 · 记录当天新发现的免费 VPS / GPU / AI 额度 / 域名 / 工具试用。部分条目尚未实际验证，领取前请自行核对是否需要绑卡或手机验证；免费规则随时可能变化，以官网为准。
 
-今日新增 **29** 条。
+今日新增 **40** 条。
 
 ## 免费GPU
 
 ### Antigravity Remote Agents 向免费版开放
 
-多帖称：北京时间 12-21 00:24 左右 Antigravity 负责人 Varun Mohan 宣布云端远程 Agent 从付费 Pro/Ultra 独占下放到免费版、Plus 和 Pro 试用账号，Helium 多智能体在 Google 云端跑、合盖继续。独立搜索核实：两家媒体引 Varun Mohan 12-20 X 宣布原文，开放属实；但官方文档页仍写 Pro/Ultra 独占、免费版不可用，文档未跟上，免费额度上限未公布，入口可能渐进推送。须 Google 账号登录，按铁律未登录未试，等我决定。 最新：@AI_Parliament、@Isaacf9bt 多帖称 v2.42.0 向 Free/AI Plus/Pro 试用开放 Remote Agents 与 /swarm 多 Agent 并行，单项目上限 100 MiB，免费周刷新额度、无定时自动化；
+多帖称：北京时间 12-21 00:24 左右 Antigravity 负责人 Varun Mohan 宣布云端远程 Agent 从付费 Pro/Ultra 独占下放到免费版、Plus 和 Pro 试用账号，Helium 多智能体在 Google 云端跑、合盖继续。独立搜索核实：两家媒体引 Varun Mohan 12-20 X 宣布原文，开放属实；但官方文档页仍写 Pro/Ultra 独占、免费版不可用，文档未跟上，免费额度上限未公布，入口可能渐进推送。须 Google 账号登录，按铁律未登录未试，等我决定。 最新：多帖补充：手机版已上架 App Store/Google Play（@gaoyy9、@NodeOwlX 等，iOS 26+/Android 14+ 帖子口径），免费个人账号可管云端 Agent、扫码连本地桌面；
 
 🔍 跟进中 · 来源：@vansinhu 等 2026-12-21 多帖
 
@@ -36,9 +36,9 @@ categories:
 
 ### 华为云 Flexus L 免费试用 1 个月（2核2G，须实名抢名额）
 
-@xianqing06 帖推。华为云免费体验中心官方规则核实：Flexus L 2 核2G 免费 1 个月，云服务器四选一只能领一种；门槛为个人实名认证+V0 新用户（无付费记录）+手机号注册，每日 9:30 限量抢、领完即止，免绑卡；到期不续费不释放可能按标准价计费。实名+手机门，按铁律未注册未试，花费 $0。
+@xianqing06 帖推。华为云免费体验中心官方规则核实：Flexus L 2 核2G 免费 1 个月，云服务器四选一只能领一种；门槛为个人实名认证+V0 新用户（无付费记录）+手机号注册，每日 9:30 限量抢、领完即止，免绑卡；到期不续费不释放可能按标准价计费。实名+手机门，按铁律未注册未试，花费 $0。 最新：@netwillow 称 Flexus 1 个月免费、个人实名、每天 0 点抢名额——与 官方规则核实的每日 9:30 抢口径冲突，未裁决。
 
-🔍 跟进中 · 来源：@xianqing06 2026-12-21 帖 · [官网](https://activity.huaweicloud.com/free_test/index.html)
+🔍 跟进中
 
 ## 免费主机
 
@@ -78,7 +78,7 @@ categories:
 
 ### 蚂蚁数科 MaaS 新客免费版 1000 Credits
 
-@wflbb9myy 帖称新客免费版 1000 Credit、约 2000 次对话，一个 API 调 100+ 模型（DeepSeek/GLM/Kimi 等），注册选免费版建 API Key；新客限 1 次、用完按量付费、须先设预算上限。与板上 id 1046 蚂蚁百灵券不是同一条。 最新：多份日报补充：1000 积分 30 天有效、实名一号一份（网上 3000 说法不可信）；注册后 24 小时内填推荐码双方各得 2000、邀请额度 30 天，活动到 12-31 23:59（帖子口径，未走推荐码）。实名门在，未实际尝试。花费 $0。
+@wflbb9myy 帖称新客免费版 1000 Credit、约 2000 次对话，一个 API 调 100+ 模型（DeepSeek/GLM/Kimi 等），注册选免费版建 API Key；新客限 1 次、用完按量付费、须先设预算上限。与板上 id 1046 蚂蚁百灵券不是同一条。 最新：@cy666cy666 羊毛日报称今天注册合计 5000 积分（邀请 2000+0 元包 2000+支付宝 AI 福利社 1000，约 2 亿 token、不限时）。
 
 🔍 跟进中 · 到期：2026-12-31 · 来源：@wflbb9myy
 
@@ -120,7 +120,7 @@ categories:
 
 ### HubSpot 圣诞 AI 创业包（ElevenLabs Scale 免费 1 年 + AWS $5,000）
 
-@hodu382759、@linlin454136 两帖；HubSpot 官方 offers 页核实：Christmas AI GTM Stack，2026-12-31 前领取，含 ChatGPT Business 年付买一送一（须付费年付席位）、ElevenLabs Scale 免费 12 个月（3300 万字符/600+ 小时）、AWS $5,000 credits、HubSpot 最高 90% off。 最新：变体警告：@gaoyy9 16:00 帖称另一条 HubSpot×OpenAI 路线——先付 HubSpot Starter 按月 $10 首月，再领 ChatGPT Business 标准席位推广码每月抵 $25、12 个月 $0，但结账须绑卡（帖主称绑卡被拒后走 Apple Pay），且 Hub…
+@hodu382759、@linlin454136 两帖；HubSpot 官方 offers 页核实：Christmas AI GTM Stack，2026-12-31 前领取，含 ChatGPT Business 年付买一送一（须付费年付席位）、ElevenLabs Scale 免费 12 个月（3300 万字符/600+ 小时）、AWS $5,000 credits、HubSpot 最高 90% off。 最新：@MasoNKai720 称 $8 买一年 ChatGPT Business 兑换邮件不发、活动已拉闸；@aloneyue1988 核官方页称 AI Growth Bundle 官方条款实为 ChatGPT Business 年付买一送一（赠席位 12 个月）+HubSpot Starter 年付 …
 
 🔍 跟进中
 
@@ -144,15 +144,75 @@ categories:
 
 ### Hey Momo 内测免费 Token（额度口径冲突）
 
-@taiyanghere 16:26 帖：Hey Momo 个人 AI Agent 内测，称登录送 5000 万 Token、邀请双方各 5000 万、每周 10.5 亿周一刷新、底层据称 Opus 5.5。核实：官网 hey-momo.com 首页未见额度/内测数字；第三方同日指南称每周 5000 万、周一重置，短消息可耗 5 万+ Token，模型未确认，与帖子 10.5 亿/周口径冲突未裁决。 最新：邮箱 join beta 属申请/waitlist 类，第三方称临时邮箱常被拒；按规矩未用临时邮箱申请，等我决定是否用自己邮箱。未注册、未绑卡，花费 $0。
+@taiyanghere 16:26 帖：Hey Momo 个人 AI Agent 内测，称登录送 5000 万 Token、邀请双方各 5000 万、每周 10.5 亿周一刷新、底层据称 Opus 5.5。核实：官网 hey-momo.com 首页未见额度/内测数字；第三方同日指南称每周 5000 万、周一重置，短消息可耗 5 万+ Token，模型未确认，与帖子 10.5 亿/周口径冲突未裁决。 最新：@ShuaiMilo 00:14 称翻官方条款核对：无内购、无广告、每周给 Token 额度（官方可调），模型供应商写 Anthropic 和 Microsoft，iPhone/iPad/Mac/网页可用；邀请送 5000 万、跑 Opus 5.5 官网公开页未写、未核实。
 
-🔍 跟进中 · 来源：@taiyanghere · [官网](https://hey-momo.com)
+🔍 跟进中
 
 ### TrueProxies 住宅代理免费试用 1 小时（免绑卡）
 
 @Linwzot 16:45 合集帖。官网 free-trial 页核实：Unlimited Pro 1 小时、10 Mbps、流量不限、免绑卡、不自动扣费，邮箱验证后开通，每客户 1 次，首次请求起计时，未用试用注册后 7 天关闭。临时邮箱能否过验证未核实；1 小时窗口短，现在注册不用会浪费，未实际尝试，等真要用时再开。花费 $0。
 
 🔍 跟进中 · 来源：@Linwzot · [官网](https://trueproxies.com/free-trial/)
+
+### Ardor 免费档（GPT 模型限时开放 + 注册 $5 帖子口径）
+
+@0xjackkk 17:55 帖称注册就有 $5 额度、邮箱注册、免费席位有 5 小时和每周限制、超了扣余额。官网定价页 ardor.cloud/pricing 核实：Free $0/月，限额每 5 小时和每周重置，限时 promo 把 GPT-6.3 Astra/GPT-6.2 Sol/GPT-6.1 Terra/Sol 开放给所有套餐含 Free（输入 token 90% off，promo 结束 Free 回到 Kimi K3/GLM 5.3/DeepSeek V4.1 Flash）； 最新：服务器/数据库/存储是按量另付费。$5 注册余额官网定价页未见、未核实；注册门（临时邮箱/绑卡/手机）未核实，未实际尝试。花费 $0。
+
+🔍 跟进中 · 来源：@0xjackkk 2026-12-21 帖 · [官网](https://ardor.cloud/pricing)
+
+### Sparcero 欧股数据 API 免费档（每天 5 万次帖子口径）
+
+@toysv_com 18:46 帖称每天 50,000 次、邮箱注册免绑卡、免费档永不过期，另送美股 IEX 每天 1,000 次和汇率每天 500 次，延迟约 15 分钟、展示须标注 Data by Sparcero、数据不能收费转卖。官网 sparcero.com/apis/eu-uk-exchanges/ 核实：25 国 38 个欧英交易所、MiFID II 延迟 15 分钟后免费公开、可商用和免费再分发但不得对数据本身收费、调用须带 API key；每天 5 万次上限官网该页未见、未核实。 最新：注册门（临时邮箱）未核实，未实际尝试。花费 $0。
+
+🔍 跟进中 · 来源：@toysv_com 2026-12-21 帖 · [官网](https://sparcero.com/apis/eu-uk-exchanges/)
+
+### A6API 注册送 1000 万 Token（留言再送 1000 万）
+
+@cy666cy666 羊毛日报；独立搜索核实站长本人在 LINUX DO 的推广帖（2026-12-21）：A6API 是第三方 API 市场（多商家比价，非官方），注册送 1000 万 token、在帖下留言用户编号再送 1000 万，同账号/同人只送一次。帖下反馈口径不一：有人注册只看到 $2、有人称没看到 token、是否限免费模型未核实。注册链接带 aff 参数，未走帖子 aff 链接、未注册、未留言，注册门（临时邮箱/绑卡/手机）未核实。第三方中转市场，额度真实可用性未实测。花费 $0。
+
+🔍 跟进中 · 来源：@cy666cy666 羊毛日报 2026-12-21
+
+### MegaSeek 每天 1 亿 Token 免费（DeepSeek V4.1 Flash）
+
+@jhl880617 羊毛日报帖推。官方文档 megaseek.dev/docs 核实：每账号每天 100M tokens、UTC 0 点重置，模型 deepseek-v4.1-flash，OpenAI 兼容接口，免费档 10 RPM/3 并发，邮箱+密码+人机验证注册、免绑卡。第三方中转、与 DeepSeek 官方无关，运营方主体不明（多家独立核查均未找到公司/团队信息），敏感代码别喂、别当唯一依赖。临时邮箱能否注册未核实，未注册未试，花费 $0。
+
+🔍 跟进中 · 来源：@jhl880617 2026-12-21 羊毛日报 · [官网](https://megaseek.dev/docs)
+
+### Nace Drex 新号 $5 + 每月 $5 免费额度
+
+@jhl880617 羊毛日报帖推。官方定价文档 console.nace.ai 核实：新号注册送 $5 余额（3 个月有效）+ 每月 $5 额度，Drex Max v2 按输入 $0.04/百万 Token 计费、输出不计费，$5 约可调 1.25 亿输入 Token。领额度须真人证明三选一：Google 登录、注册满 30 天的 GitHub 登录、或绑卡验证（不扣费）；不支持临时邮箱。须本人 GitHub OAuth 授权，未注册未试，花费 $0。
+
+🔍 跟进中 · 来源：@jhl880617 2026-12-21 羊毛日报 · [官网](https://console.nace.ai/docs/drex/reference/pricing)
+
+### FreeLLMPool 免费 LLM 聚合池（开源，免 Key 路由）
+
+@superlirongfeng 帖；GitHub 0xzr/freellmpool README 核实：MIT 开源，编目 24 家免费/免 Key/试用服务商、118 条启用路由、470 个模型，聚成单个 OpenAI 兼容接口，支持 CLI/本地代理/Python 库/MCP；OVHcloud、Kilo Gateway、LLM7 等免 Key 路由可用时可零注册直接跑（uvx freellmpool ask），其余路由仍须各家自己的 key。各家限额与可用性未逐一实测，这次未安装未试。花费 $0。
+
+🔍 跟进中 · 来源：@superlirongfeng · [官网](https://github.com/0xzr/freellmpool)
+
+### Farlook 搜索/抓取 API 免费档每月 1,000 credits
+
+@Baofu37 五家免费 API 对比帖提及；官网 farlook.dev 介绍页核实：免费 Start 工作区每月 1,000 credits，搜索 2 credits/次（最多 10 条结果）、标准 Extract 1 credit/页，另有 crawl/map/research/monitor 共用余额；付费 Development $19/月 20,000 credits。帖称限速每分钟 60 次未在官网页核实。注册方式（邮箱/GitHub/是否绑卡）未核实，未注册未试。花费 $0。
+
+🔍 跟进中 · 来源：@Baofu37 · [官网](https://farlook.dev/blog/introducing-farlook)
+
+### Sidrune AI 中转站评论 $3 + 注册 $3（抽奖至 2027-01-01）
+
+@ccc1488577 今晚羊毛总结帖提及。独立搜索核实 LINUX DO 官方推广帖（12-21 08:41）：第三方 AI API 中转站，评论留站内 UID 送 $3 站内额度、新用户进群发 UID 再领 $3 测试余额，盖楼抽 $10 现金（BSC U 形式）或 $100 站内余额，2027-01-01 11:00 开奖，保底 5 位、每多 50 楼多 1 位。 最新：领额度须注册 Sidrune 账号并在论坛/群里留 UID，注册方式（临时邮箱是否接受、是否绑卡/手机验证）未核实；第三方中转，模型真伪与稳定性未实测。未注册未试，花费 $0。
+
+🔍 跟进中 · 到期：2027-01-01 · 来源：@ccc1488577 2026-12-21 今晚羊毛总结 · [官网](https://linux.do/t/topic/3401327/1)
+
+### Xoras AI 聚合站注册回帖送 $5 试用额度
+
+@ccc1488577 今晚羊毛总结帖提及，称已有人确认到账。独立搜索核实 LINUX DO 官方推广帖（12-21 06:14 新帖、12-09 回归帖）：第三方 AI API 聚合站 aixoras.com，注册后回帖留站内 ID 领 $5 试用额度，每位注册用户限领一次，帖内多位用户反馈已到账。注册为邮箱+密码（第三方指南口径），临时邮箱是否接受、是否绑卡/手机验证未核实；试用外须充值按量付费。未注册未试，花费 $0。
+
+🔍 跟进中 · 来源：@ccc1488577 2026-12-21 今晚羊毛总结 · [官网](https://linux.do/t/topic/3400091)
+
+### Cheapest Imagen 新号免费 3 张图（帖称 500 张不实，临时邮箱不给）
+
+@ccc1488577 今晚羊毛总结帖称「留邮箱送 500 张生图」。官网 FAQ 核实口径完全不同：新账号邮箱注册并确认后只送 3 张免费图（15 trial credits，7 天有效，网页/API 通用，限 1K 单图），且明确一次性/临时邮箱、同浏览器或同 IP 已领过、人机检查不过的都不给试用。第三方生图 API 中转，最低充值 $10。按临时邮箱规则这条领不到，未注册未试，花费 $0。
+
+🔍 跟进中 · 来源：@ccc1488577 2026-12-21 今晚羊毛总结 · [官网](https://cheapestimagen.com/help)
 
 ## 其他
 
@@ -197,6 +257,12 @@ categories:
 @ZhuYiheng36033 16:47 帖称网页+浏览器插件免费。核实纠正：免费 Basic 现仅网页编辑器、每段 2000 字符、每天 3 次 AI 改写，浏览器扩展已转 Premium（多家引官方 2026 年口径），帖子插件免费说法已过时。免绑卡可用网页版，未注册试，花费 $0。
 
 🔍 跟进中 · 来源：@ZhuYiheng36033 · [官网](https://languagetool.org)
+
+### Goodnotes 极速版永久特别会员免费领（资格口径冲突）
+
+@gaoyy9 羊毛汇总帖提及，多人已领、库存有限。独立搜索核实：这是 Goodnotes 极速版（中国大陆本地化独立产品，账号/数据与现版 Goodnotes 独立），官网领取页 12-21 核对时正在发放「永久特别会员」——笔记本不限本数、PDF 导入不限大小、无限画布、书写工具全解锁、全平台 3 本同步，权益终身有效随账号保留，官网未公布截止日/名额。资格口径冲突：领取页只写「登录并领取」，官方支持文档称会员是给符合条件老用户的感谢礼，新注册账号能否领到未打包票。极速版云端数据部署在中国境内。 最新：须本人极速版账号登录领取，未注册未领，花费 $0。
+
+🔍 跟进中 · 来源：@gaoyy9 2026-12-21 羊毛汇总
 
 ---
 
