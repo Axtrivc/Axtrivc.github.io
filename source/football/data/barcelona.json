@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-23T04:00:40+08:00",
+ "updated": "2026-12-23T10:35:56+08:00",
  "slug": "barcelona",
  "id": "83",
  "name": "巴塞罗那",
@@ -1404,22 +1404,22 @@
    "english": false
   },
   {
-   "title": "巴萨如何在主场对阵皇家社会",
-   "title_en": "How Barca cruised at home vs. Real Sociedad",
-   "summary": "萨姆·马斯登 (Sam Marsden) 打破了巴塞罗那 3-0 战胜皇家社会的比赛。",
-   "link": "https://www.espn.com/video/clip/_/id/50831679/how-barca-cruised-home-vs-real-sociedad",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/dm_261219_Barca_beats_Sociedad_IA/dm_261219_Barca_beats_Sociedad_IA.jpg",
-   "published": "2026-12-19T23:21:50Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
    "title": "巴塞罗那门将琼·加西亚在与库巴西相撞后鼻子骨折",
    "title_en": "Barcelona keeper Joan García suffers broken nose after collision with Cubarsí",
    "summary": "巴塞罗那队主教练汉斯·弗利克证实，周六在诺坎普球场 3-0 西甲联赛战胜皇家社会队的比赛中，门将琼·加西亚摔断了鼻子。",
    "link": "https://www.espn.com/soccer/story/_/id/50831566/barcelona-goalkeeper-joan-garcia-broken-nose-cubarsi",
    "image": "https://a.espncdn.com/photo/2026/1219/r1762142_1296x729_16-9.jpg",
    "published": "2026-12-19T23:28:22Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "拉菲尼亚快速射门梅开二度帮助巴萨10人获胜",
+   "title_en": "Raphinha scores quick-fire double as 10-man Barcelona win",
+   "summary": "拉芬哈的梅开二度和若奥·坎塞洛的绝妙进球帮助十人巴萨战胜了皇家社会。",
+   "link": "https://www.espn.com/video/clip/_/id/50831316/raphinha-scores-quick-fire-double-10-man-barcelona-win",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/dm_261219_Raphinha_scores_quick-fire_double_as_10-man_Barcelona_beat_Real_Sociedad/dm_261219_Raphinha_scores_quick-fire_double_as_10-man_Barcelona_beat_Real_Sociedad.jpg",
+   "published": "2026-12-19T22:52:16Z",
    "source": "ESPN",
    "english": false
   }

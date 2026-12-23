@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-23T04:00:40+08:00",
+ "updated": "2026-12-23T10:35:56+08:00",
  "slug": "miami",
  "id": "20232",
  "name": "迈阿密国际",
@@ -26,23 +26,40 @@
  "form": "DWDLL",
  "live": null,
  "next": {
-  "id": "401932555",
-  "date": "2027-02-20T01:00Z",
-  "comp": "usa.1",
-  "comp_zh": "美职联",
-  "round": "",
+  "id": "401950270",
+  "date": "2027-02-17T02:00Z",
+  "comp": "concacaf.champions",
+  "comp_zh": "中北美冠军杯",
+  "round": "首轮",
   "state": "pre",
-  "home": true,
+  "home": false,
   "opp": {
-   "id": "18267",
-   "name": "辛辛那提",
-   "name_en": "Cincinnati",
-   "abbr": "CIN"
+   "id": "7239",
+   "name": "Cartaginés",
+   "name_en": "Cartaginés",
+   "abbr": "CAR"
   },
   "venue": "",
-  "link": "https://www.espn.com/soccer/match/_/gameId/401932555/fc-cincinnati-inter-miami-cf"
+  "link": "https://www.espn.com/soccer/match/_/gameId/401950270/inter-miami-cf-cartagines"
  },
  "upcoming": [
+  {
+   "id": "401950270",
+   "date": "2027-02-17T02:00Z",
+   "comp": "concacaf.champions",
+   "comp_zh": "中北美冠军杯",
+   "round": "首轮",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "7239",
+    "name": "Cartaginés",
+    "name_en": "Cartaginés",
+    "abbr": "CAR"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401950270/inter-miami-cf-cartagines"
+  },
   {
    "id": "401932555",
    "date": "2027-02-20T01:00Z",
@@ -59,6 +76,23 @@
    },
    "venue": "",
    "link": "https://www.espn.com/soccer/match/_/gameId/401932555/fc-cincinnati-inter-miami-cf"
+  },
+  {
+   "id": "401950288",
+   "date": "2027-02-24T00:00Z",
+   "comp": "concacaf.champions",
+   "comp_zh": "中北美冠军杯",
+   "round": "首轮",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "7239",
+    "name": "Cartaginés",
+    "name_en": "Cartaginés",
+    "abbr": "CAR"
+   },
+   "venue": "Nu Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401950288/cartagines-inter-miami-cf"
   },
   {
    "id": "401932532",
@@ -93,43 +127,26 @@
    },
    "venue": "",
    "link": "https://www.espn.com/soccer/match/_/gameId/401932525/inter-miami-cf-new-york-city-fc"
-  },
-  {
-   "id": "401932513",
-   "date": "2027-03-06T23:00Z",
-   "comp": "usa.1",
-   "comp_zh": "美职联",
-   "round": "",
-   "state": "pre",
-   "home": true,
-   "opp": {
-    "id": "18986",
-    "name": "纳什维尔",
-    "name_en": "Nashville",
-    "abbr": "NSH"
-   },
-   "venue": "",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401932513/nashville-sc-inter-miami-cf"
-  },
-  {
-   "id": "401932498",
-   "date": "2027-03-14T00:00Z",
-   "comp": "usa.1",
-   "comp_zh": "美职联",
-   "round": "",
-   "state": "pre",
-   "home": true,
-   "opp": {
-    "id": "190",
-    "name": "纽约红牛",
-    "name_en": "Red Bull NY",
-    "abbr": "RBNY"
-   },
-   "venue": "",
-   "link": "https://www.espn.com/soccer/match/_/gameId/401932498/red-bull-new-york-inter-miami-cf"
   }
  ],
  "calendar": [
+  {
+   "id": "401950270",
+   "date": "2027-02-17T02:00Z",
+   "comp": "concacaf.champions",
+   "comp_zh": "中北美冠军杯",
+   "round": "首轮",
+   "state": "pre",
+   "home": false,
+   "opp": {
+    "id": "7239",
+    "name": "Cartaginés",
+    "name_en": "Cartaginés",
+    "abbr": "CAR"
+   },
+   "venue": "",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401950270/inter-miami-cf-cartagines"
+  },
   {
    "id": "401932555",
    "date": "2027-02-20T01:00Z",
@@ -146,6 +163,23 @@
    },
    "venue": "",
    "link": "https://www.espn.com/soccer/match/_/gameId/401932555/fc-cincinnati-inter-miami-cf"
+  },
+  {
+   "id": "401950288",
+   "date": "2027-02-24T00:00Z",
+   "comp": "concacaf.champions",
+   "comp_zh": "中北美冠军杯",
+   "round": "首轮",
+   "state": "pre",
+   "home": true,
+   "opp": {
+    "id": "7239",
+    "name": "Cartaginés",
+    "name_en": "Cartaginés",
+    "abbr": "CAR"
+   },
+   "venue": "Nu Stadium",
+   "link": "https://www.espn.com/soccer/match/_/gameId/401950288/cartagines-inter-miami-cf"
   },
   {
    "id": "401932532",
@@ -902,19 +936,6 @@
    "injured": false
   },
   {
-   "id": "199032",
-   "name": "Santiago Morales",
-   "short": "S. Morales",
-   "jersey": "20",
-   "pos": "D",
-   "apps": 3,
-   "goals": 0,
-   "assists": 0,
-   "yellow": 1,
-   "red": 1,
-   "injured": false
-  },
-  {
    "id": "401415",
    "name": "Daniel Sumalla",
    "short": "D. Sumalla",
@@ -1055,6 +1076,19 @@
    "assists": 0,
    "yellow": 0,
    "red": 0,
+   "injured": false
+  },
+  {
+   "id": "199032",
+   "name": "Santiago Morales",
+   "short": "S. Morales",
+   "jersey": "20",
+   "pos": "M",
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "yellow": 1,
+   "red": 1,
    "injured": false
   },
   {

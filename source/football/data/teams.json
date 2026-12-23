@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-23T04:00:40+08:00",
+ "updated": "2026-12-23T10:35:56+08:00",
  "teams": [
   {
    "slug": "arsenal",
@@ -120,11 +120,11 @@
    "played": 34,
    "form": "DWDLL",
    "next": {
-    "opponent": "辛辛那提",
-    "opponent_id": "18267",
-    "home": true,
-    "kickoff": "2027-02-20T09:00:00+08:00",
-    "competition": "美职联",
+    "opponent": "Cartaginés",
+    "opponent_id": "7239",
+    "home": false,
+    "kickoff": "2027-02-17T10:00:00+08:00",
+    "competition": "中北美冠军杯",
     "live": false
    }
   },
