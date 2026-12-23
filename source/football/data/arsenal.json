@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-23T10:54:15+08:00",
+ "updated": "2026-12-23T19:49:11+08:00",
  "slug": "arsenal",
  "id": "359",
  "name": "阿森纳",
@@ -1348,14 +1348,34 @@
  ],
  "news": [
   {
-   "title": "阿森纳的进攻选择比上赛季更差吗？",
-   "title_en": "Are Arsenal's attacking options worst than last season?",
-   "summary": "ESPN 的史蒂夫·尼科尔、弗兰克·勒伯夫和西奥·沃尔科特·丹·托马斯讨论了米克尔·阿尔特塔领导下阿森纳的进攻选择。",
-   "link": "https://www.espn.com/video/clip/_/id/50862271/are-arsenal-attacking-options-worst-last-season",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1222/dm_261222_COM_SOC_Analysis_Are_ArsenalE28099s_attacking_options_worst_than_last_season3F__GLOBAL_2026-12-22/dm_261222_COM_SOC_Analysis_Are_ArsenalE28099s_attacking_options_worst_than_last_season3F__GLOBAL_2026-12-22.jpg",
-   "published": "2026-12-22T22:54:50Z",
+   "title": "Arsenal are 'worse off than last year' - Theo Walcott",
+   "title_en": "Arsenal are 'worse off than last year' - Theo Walcott",
+   "summary": "Former Arsenal winger Theo Walcott believes the Gunners are \"worse off than last year\" despite sitting top of the Premier League at Christmas.",
+   "link": "https://www.espn.com/soccer/story/_/id/50865730/arsenal-theo-walcott-premier-league",
+   "image": "https://a.espncdn.com/photo/2026/1220/r1762373_1296x729_16-9.jpg",
+   "published": "2026-12-23T10:04:38Z",
+   "source": "ESPN",
+   "english": true
+  },
+  {
+   "title": "哪些英超球员在节礼日被禁赛？",
+   "title_en": "Which Premier League players are banned for Boxing Day?",
+   "summary": "今年圣诞节，一些英超球员将获得额外的休息时间——尽管他们可能更喜欢在球场上。",
+   "link": "https://www.espn.com/soccer/story/_/id/50847007/premier-league-players-banned-boxing-day",
+   "image": "https://a.espncdn.com/photo/2025/1227/r1593934_1296x729_16-9.jpg",
+   "published": "2026-12-23T07:46:24Z",
    "source": "ESPN",
    "english": false
+  },
+  {
+   "title": "Walcott: Arsenal are worse off this season",
+   "title_en": "Walcott: Arsenal are worse off this season",
+   "summary": "Theo Walcott speaks about why Arsenal have been struggling for form this season.",
+   "link": "https://www.espn.com/video/clip/_/id/50862271/arsenal-worse-season",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1223/dm_261222_COM_SOC_Analysis_Are_ArsenalE28099s_atta287/dm_261222_COM_SOC_Analysis_Are_ArsenalE28099s_atta287.jpg",
+   "published": "2026-12-23T09:49:29Z",
+   "source": "ESPN",
+   "english": true
   },
   {
    "title": "英超联赛的裁判是否对某些球队存在偏见？数据说明",
@@ -1363,7 +1383,7 @@
    "summary": "英超联赛的裁判显然对某些球队有偏见，并试图帮助其他球队。呃，对吧？",
    "link": "https://www.espn.com/soccer/story/_/id/50851703/premier-league-refs-var-biased-win-arsenal-man-city",
    "image": "https://a.espncdn.com/photo/2026/1221/r1763007_1296x729_16-9.jpg",
-   "published": "2026-12-22T08:07:08Z",
+   "published": "2026-12-23T02:52:41Z",
    "source": "ESPN",
    "english": false
   },
@@ -1374,26 +1394,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50816749/january-transfer-needs-premier-league-teams",
    "image": "https://a.espncdn.com/photo/2026/1218/r1761624_1296x729_16-9.jpg",
    "published": "2026-12-22T08:04:04Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "哪些英超球员在节礼日被禁赛？",
-   "title_en": "Which Premier League players are banned for Boxing Day?",
-   "summary": "今年圣诞节，一些英超球员将获得额外的休息时间——尽管他们可能更喜欢在球场上。",
-   "link": "https://www.espn.com/soccer/story/_/id/50847007/premier-league-players-banned-boxing-day",
-   "image": "https://a.espncdn.com/photo/2025/1227/r1593934_1296x729_16-9.jpg",
-   "published": "2026-12-22T07:26:01Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "曼联能否轻松保级？",
-   "title_en": "Will Man United comfortably avoid relegation?",
-   "summary": "内杜姆·奥诺哈相信曼联将轻松避免降级，尽管他们在圣诞节期间排名垫底。",
-   "link": "https://www.espn.com/video/clip/_/id/50852699/will-man-united-comfortably-avoid-relegation",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1221/dm_261221_COM_SOC_ANALYSIS_Will_Man_United_comfortably_avoid_relegation_2026_12_22/dm_261221_COM_SOC_ANALYSIS_Will_Man_United_comfortably_avoid_relegation_2026_12_22.jpg",
-   "published": "2026-12-22T00:19:01Z",
    "source": "ESPN",
    "english": false
   }
