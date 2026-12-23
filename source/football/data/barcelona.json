@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-23T19:49:11+08:00",
+ "updated": "2026-12-24T01:25:18+08:00",
  "slug": "barcelona",
  "id": "83",
  "name": "巴塞罗那",
@@ -1374,6 +1374,16 @@
  ],
  "news": [
   {
+   "title": "马克·伯纳尔与巴塞罗那续约至2031年",
+   "title_en": "Marc Bernal extends contract with Barcelona through 2031",
+   "summary": "西班牙冠军球队周三宣布，中场球员马克·伯纳尔已同意与巴塞罗那续约至 2031 年。",
+   "link": "https://www.espn.com/soccer/story/_/id/50866112/marc-bernal-extends-contract-barcelona-2031",
+   "image": "https://a.espncdn.com/photo/2026/0326/r1634097_1296x729_16-9.jpg",
+   "published": "2026-12-23T14:11:47Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "巴塞罗那的拉明·亚马尔在迪拜康复期间穿着博卡青年队球衣",
    "title_en": "Barcelona's Lamine Yamal sports Boca Juniors shirt while recovering in Dubai",
    "summary": "拉明·亚马尔正在迪拜继续从腿筋伤势中恢复，他在那里换下了巴塞罗那的球衣，穿上了博卡青年队的球衣。",
@@ -1410,16 +1420,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50831566/barcelona-goalkeeper-joan-garcia-broken-nose-cubarsi",
    "image": "https://a.espncdn.com/photo/2026/1219/r1762142_1296x729_16-9.jpg",
    "published": "2026-12-19T23:28:22Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "拉菲尼亚快速射门梅开二度帮助巴萨10人获胜",
-   "title_en": "Raphinha scores quick-fire double as 10-man Barcelona win",
-   "summary": "拉芬哈的梅开二度和若奥·坎塞洛的绝妙进球帮助十人巴萨战胜了皇家社会。",
-   "link": "https://www.espn.com/video/clip/_/id/50831316/raphinha-scores-quick-fire-double-10-man-barcelona-win",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/dm_261219_Raphinha_scores_quick-fire_double_as_10-man_Barcelona_beat_Real_Sociedad/dm_261219_Raphinha_scores_quick-fire_double_as_10-man_Barcelona_beat_Real_Sociedad.jpg",
-   "published": "2026-12-19T22:52:16Z",
    "source": "ESPN",
    "english": false
   }

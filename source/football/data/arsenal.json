@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-23T19:49:11+08:00",
+ "updated": "2026-12-24T01:25:18+08:00",
  "slug": "arsenal",
  "id": "359",
  "name": "阿森纳",
@@ -1348,14 +1348,44 @@
  ],
  "news": [
   {
-   "title": "Arsenal are 'worse off than last year' - Theo Walcott",
+   "title": "阿尔特塔不会催促布卡约·萨卡重返阿森纳",
+   "title_en": "Arteta won't rush Bukayo Saka back into Arsenal action",
+   "summary": "米克尔·阿尔特塔更新了英格兰边锋布卡约·萨卡的伤病情况，这位英格兰边锋即将重返赛场。",
+   "link": "https://www.espn.com/video/clip/_/id/50867300/arteta-rush-bukayo-saka-back-arsenal-action",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1223/dm_261223_Arteta_wont_rush_Bukayo_Saka_back_into_Arsenal_action/dm_261223_Arteta_wont_rush_Bukayo_Saka_back_into_Arsenal_action.jpg",
+   "published": "2026-12-23T16:36:54Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "阿尔特塔：布卡约·萨卡提前康复但阿尔特塔持谨慎态度",
+   "title_en": "Arteta: Bukayo Saka recovery ahead of schedule but Arteta cautious",
+   "summary": "米克尔·阿尔特塔表示，阿森纳不会因为布卡约·萨卡最近的伤病而“急于恢复”，并坚称俱乐部对他的健康状况没有长期担忧。",
+   "link": "https://www.espn.com/soccer/story/_/id/50866988/mikel-arteta-bukayo-saka-injury",
+   "image": "https://a.espncdn.com/photo/2026/1223/r1763612_1296x729_16-9.jpg",
+   "published": "2026-12-23T16:37:49Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "皮耶罗·辛卡皮耶与阿森纳签订新的长期合同",
+   "title_en": "Piero Hincapié signs new long-term Arsenal contract",
+   "summary": "阿森纳俱乐部周三证实，皮耶罗·欣卡皮耶已与阿森纳签订了一份新的长期合同。",
+   "link": "https://www.espn.com/soccer/story/_/id/50865819/piero-hincapie-arsenal-contract",
+   "image": "https://a.espncdn.com/photo/2026/1223/r1763572_1296x729_16-9.jpg",
+   "published": "2026-12-23T15:42:39Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "西奥·沃尔科特：阿森纳“比去年更糟糕”",
    "title_en": "Arsenal are 'worse off than last year' - Theo Walcott",
-   "summary": "Former Arsenal winger Theo Walcott believes the Gunners are \"worse off than last year\" despite sitting top of the Premier League at Christmas.",
+   "summary": "前阿森纳边锋西奥·沃尔科特认为枪手“比去年更糟糕”，尽管他们在圣诞节期间位居英超榜首。",
    "link": "https://www.espn.com/soccer/story/_/id/50865730/arsenal-theo-walcott-premier-league",
    "image": "https://a.espncdn.com/photo/2026/1220/r1762373_1296x729_16-9.jpg",
    "published": "2026-12-23T10:04:38Z",
    "source": "ESPN",
-   "english": true
+   "english": false
   },
   {
    "title": "哪些英超球员在节礼日被禁赛？",
@@ -1364,36 +1394,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50847007/premier-league-players-banned-boxing-day",
    "image": "https://a.espncdn.com/photo/2025/1227/r1593934_1296x729_16-9.jpg",
    "published": "2026-12-23T07:46:24Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "Walcott: Arsenal are worse off this season",
-   "title_en": "Walcott: Arsenal are worse off this season",
-   "summary": "Theo Walcott speaks about why Arsenal have been struggling for form this season.",
-   "link": "https://www.espn.com/video/clip/_/id/50862271/arsenal-worse-season",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1223/dm_261222_COM_SOC_Analysis_Are_ArsenalE28099s_atta287/dm_261222_COM_SOC_Analysis_Are_ArsenalE28099s_atta287.jpg",
-   "published": "2026-12-23T09:49:29Z",
-   "source": "ESPN",
-   "english": true
-  },
-  {
-   "title": "英超联赛的裁判是否对某些球队存在偏见？数据说明",
-   "title_en": "Are Premier League referees biased against certain teams? Data explains",
-   "summary": "英超联赛的裁判显然对某些球队有偏见，并试图帮助其他球队。呃，对吧？",
-   "link": "https://www.espn.com/soccer/story/_/id/50851703/premier-league-refs-var-biased-win-arsenal-man-city",
-   "image": "https://a.espncdn.com/photo/2026/1221/r1763007_1296x729_16-9.jpg",
-   "published": "2026-12-23T02:52:41Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "所有 20 支英超球队一月份的转会需求",
-   "title_en": "January transfer needs for all 20 Premier League teams",
-   "summary": "英超联赛赛季已接近中点，但您的球队在一月转会窗口之前应该关注什么？",
-   "link": "https://www.espn.com/soccer/story/_/id/50816749/january-transfer-needs-premier-league-teams",
-   "image": "https://a.espncdn.com/photo/2026/1218/r1761624_1296x729_16-9.jpg",
-   "published": "2026-12-22T08:04:04Z",
    "source": "ESPN",
    "english": false
   }

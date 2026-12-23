@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-23T19:49:11+08:00",
+ "updated": "2026-12-24T01:25:18+08:00",
  "slug": "mancity",
  "id": "382",
  "name": "曼城",
@@ -1283,6 +1283,26 @@
  ],
  "news": [
   {
+   "title": "马雷斯卡承认曼城需要让哈兰德休息",
+   "title_en": "Maresca admits Man City need to rest Haaland",
+   "summary": "恩佐·马雷斯卡表示，埃尔林·哈兰德在节日期间为曼城踢完所有比赛是“不可能的”。",
+   "link": "https://www.espn.com/video/clip/_/id/50866163/maresca-admits-man-city-need-rest-haaland",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1223/dm_261223_COM_SOC_Presser_Maresca_admits_Man_City_need_to_rest_Haaland_20261223_GLOBAL/dm_261223_COM_SOC_Presser_Maresca_admits_Man_City_need_to_rest_Haaland_20261223_GLOBAL.jpg",
+   "published": "2026-12-23T12:10:10Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "尼科·奥莱利的交易证明了曼城的吸引力，尽管受到指控——恩佐·马雷斯卡",
+   "title_en": "Nico O'Reilly deal proves Man City attractive despite charges - Enzo Maresca",
+   "summary": "恩佐·马雷斯卡表示，尼科·奥莱利决定与曼城签订新合同证明该俱乐部仍然是一个有吸引力的提议。",
+   "link": "https://www.espn.com/soccer/story/_/id/50865809/nico-oreilly-enzo-maresca-man-city",
+   "image": "https://a.espncdn.com/photo/2026/0917/r1718300_1296x729_16-9.jpg",
+   "published": "2026-12-23T11:43:58Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "曼城财务违规时间表：俱乐部何时被指控、指控、有罪？",
    "title_en": "Man City financial breaches timeline: When were club accused, charged, guilty?",
    "summary": "ESPN 详细分析了整个时间线，以及曼城是如何被判有罪的。",
@@ -1309,26 +1329,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50860513/nico-oreilly-sign-new-manchester-city-deal-report",
    "image": "https://a.espncdn.com/photo/2026/0911/r1714794_1296x729_16-9.jpg",
    "published": "2026-12-22T19:16:52Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "曼城指控：上诉听证会结束，俱乐部等待裁决",
-   "title_en": "Man City charges: Appeal hearing ends, club awaits verdict",
-   "summary": "曼城对一项裁定其犯有严重财务不当行为的裁决提出的上诉已经结束。",
-   "link": "https://www.espn.com/soccer/story/_/id/50108021/man-city-charges-appeal-premier-league",
-   "image": "https://a.espncdn.com/photo/2026/1001/r1724393_1296x729_16-9.jpg",
-   "published": "2026-12-22T12:22:53Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "英超联赛的裁判是否对某些球队存在偏见？数据说明",
-   "title_en": "Are Premier League referees biased against certain teams? Data explains",
-   "summary": "英超联赛的裁判显然对某些球队有偏见，并试图帮助其他球队。呃，对吧？",
-   "link": "https://www.espn.com/soccer/story/_/id/50851703/premier-league-refs-var-biased-win-arsenal-man-city",
-   "image": "https://a.espncdn.com/photo/2026/1221/r1763007_1296x729_16-9.jpg",
-   "published": "2026-12-23T02:52:41Z",
    "source": "ESPN",
    "english": false
   }
