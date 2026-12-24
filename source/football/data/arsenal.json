@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-24T19:55:59+08:00",
+ "updated": "2026-12-25T01:20:06+08:00",
  "slug": "arsenal",
  "id": "359",
  "name": "阿森纳",
@@ -1348,6 +1348,16 @@
  ],
  "news": [
   {
+   "title": "2026 年底足球最热门球队：谁能阻止皇家马德里或巴塞罗那？",
+   "title_en": "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?",
+   "summary": "现在世界足坛还有比皇马更热门的球队吗？比尔·康纳利通过数据分析告诉我们圣诞节期间状态最好的欧洲球队。",
+   "link": "https://www.espn.com/soccer/story/_/id/50872830/europe-top-soccer-teams-real-madrid-barcelona",
+   "image": "https://a.espncdn.com/photo/2026/1224/r1763928_1296x729_16-9.jpg",
+   "published": "2026-12-24T16:38:59Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "评选足球界最丑的圣诞毛衣：阿森纳、利物浦、曼联等",
    "title_en": "Rating soccer's ugliest Christmas sweaters: Arsenal, Liverpool, Man United, more",
    "summary": "这是一年中最美好的时光！我们仔细研究了足球俱乐部为球迷在假期穿着的最时尚、最花哨的毛衣。",
@@ -1384,16 +1394,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50866988/mikel-arteta-bukayo-saka-injury",
    "image": "https://a.espncdn.com/photo/2026/1223/r1763612_1296x729_16-9.jpg",
    "published": "2026-12-23T16:37:49Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "皮耶罗·辛卡皮耶与阿森纳签订新的长期合同",
-   "title_en": "Piero Hincapié signs new long-term Arsenal contract",
-   "summary": "阿森纳俱乐部周三证实，皮耶罗·欣卡皮耶已与阿森纳签订了一份新的长期合同。",
-   "link": "https://www.espn.com/soccer/story/_/id/50865819/piero-hincapie-arsenal-contract",
-   "image": "https://a.espncdn.com/photo/2026/1223/r1763572_1296x729_16-9.jpg",
-   "published": "2026-12-23T15:42:39Z",
    "source": "ESPN",
    "english": false
   }

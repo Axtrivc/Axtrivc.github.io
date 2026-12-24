@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-24T19:55:59+08:00",
+ "updated": "2026-12-25T01:20:06+08:00",
  "slug": "mancity",
  "id": "382",
  "name": "曼城",
@@ -1283,6 +1283,26 @@
  ],
  "news": [
   {
+   "title": "2026 年底足球最热门球队：谁能阻止皇家马德里或巴塞罗那？",
+   "title_en": "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?",
+   "summary": "现在世界足坛还有比皇马更热门的球队吗？比尔·康纳利通过数据分析告诉我们圣诞节期间状态最好的欧洲球队。",
+   "link": "https://www.espn.com/soccer/story/_/id/50872830/europe-top-soccer-teams-real-madrid-barcelona",
+   "image": "https://a.espncdn.com/photo/2026/1224/r1763928_1296x729_16-9.jpg",
+   "published": "2026-12-24T16:02:19Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "奥格登：没有可靠的球员会加盟曼城",
+   "title_en": "Ogden: No credible player will join Man City",
+   "summary": "马克·奥格登认为，由于英超联赛的指控悬而未决，曼城将在一月份难以吸引顶级球员。",
+   "link": "https://www.espn.com/video/clip/_/id/50872472/no-credible-player-join-man-city",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1224/dm_261224_COM_SOC_ANALYSIS_Ogden_No_credible_player_will_join_Man_City_2026_12_24/dm_261224_COM_SOC_ANALYSIS_Ogden_No_credible_player_will_join_Man_City_2026_12_24.jpg",
+   "published": "2026-12-24T11:52:59Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "评选足球界最丑的圣诞毛衣：阿森纳、利物浦、曼联等",
    "title_en": "Rating soccer's ugliest Christmas sweaters: Arsenal, Liverpool, Man United, more",
    "summary": "这是一年中最美好的时光！我们仔细研究了足球俱乐部为球迷在假期穿着的最时尚、最花哨的毛衣。",
@@ -1309,26 +1329,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50713707/man-city-premier-league-line",
    "image": "https://a.espncdn.com/photo/2026/0930/r1723813_1296x729_16-9.jpg",
    "published": "2026-12-24T07:32:05Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "马雷斯卡承认曼城需要让哈兰德休息",
-   "title_en": "Maresca admits Man City need to rest Haaland",
-   "summary": "恩佐·马雷斯卡表示，埃尔林·哈兰德在节日期间为曼城踢完所有比赛是“不可能的”。",
-   "link": "https://www.espn.com/video/clip/_/id/50866163/maresca-admits-man-city-need-rest-haaland",
-   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1223/dm_261223_COM_SOC_Presser_Maresca_admits_Man_City_need_to_rest_Haaland_20261223_GLOBAL/dm_261223_COM_SOC_Presser_Maresca_admits_Man_City_need_to_rest_Haaland_20261223_GLOBAL.jpg",
-   "published": "2026-12-23T12:10:10Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "尼科·奥莱利的交易证明了曼城的吸引力，尽管受到指控——恩佐·马雷斯卡",
-   "title_en": "Nico O'Reilly deal proves Man City attractive despite charges - Enzo Maresca",
-   "summary": "恩佐·马雷斯卡表示，尼科·奥莱利决定与曼城签订新合同证明该俱乐部仍然是一个有吸引力的提议。",
-   "link": "https://www.espn.com/soccer/story/_/id/50865809/nico-oreilly-enzo-maresca-man-city",
-   "image": "https://a.espncdn.com/photo/2026/0917/r1718300_1296x729_16-9.jpg",
-   "published": "2026-12-23T11:43:58Z",
    "source": "ESPN",
    "english": false
   }

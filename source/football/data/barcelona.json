@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-24T19:55:59+08:00",
+ "updated": "2026-12-25T01:20:06+08:00",
  "slug": "barcelona",
  "id": "83",
  "name": "巴塞罗那",
@@ -1374,6 +1374,16 @@
  ],
  "news": [
   {
+   "title": "2026 年底足球最热门球队：谁能阻止皇家马德里或巴塞罗那？",
+   "title_en": "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?",
+   "summary": "现在世界足坛还有比皇马更热门的球队吗？比尔·康纳利通过数据分析告诉我们圣诞节期间状态最好的欧洲球队。",
+   "link": "https://www.espn.com/soccer/story/_/id/50872830/europe-top-soccer-teams-real-madrid-barcelona",
+   "image": "https://a.espncdn.com/photo/2026/1224/r1763928_1296x729_16-9.jpg",
+   "published": "2026-12-24T16:38:59Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "汉斯·弗利克是否在巴塞罗那创造了完美的胜利文化？",
    "title_en": "Has Hansi Flick created the perfect winning culture at Barcelona?",
    "summary": "ESPN 的史蒂夫·尼科尔和沙卡·希斯洛普与丹·托马斯一起讨论汉西·弗里克担任巴塞罗那主教练的时间。",
@@ -1410,16 +1420,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50857006/barcelona-lamine-yamal-sports-boca-juniors-dubai",
    "image": "https://a.espncdn.com/photo/2026/1128/r1752386_1296x729_16-9.jpg",
    "published": "2026-12-22T12:21:41Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "巴塞罗那将于2027年再次暂时搬出诺坎普",
-   "title_en": "Barcelona to temporarily move out of Camp Nou again in 2027",
-   "summary": "巴塞罗那计划在本赛季末恢复 Spotify 诺坎普球场的施工，并将在奥林匹克体育场进行比赛，其主场预计将于 2028 年初竣工。",
-   "link": "https://www.espn.com/soccer/story/_/id/50849048/barcelona-temporarily-move-camp-nou-2027",
-   "image": "https://a.espncdn.com/photo/2026/1221/r1762846_1296x729_16-9.jpg",
-   "published": "2026-12-21T16:30:30Z",
    "source": "ESPN",
    "english": false
   }

@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-24T19:55:59+08:00",
+ "updated": "2026-12-25T01:20:06+08:00",
  "slug": "como",
  "id": "2572",
  "name": "科莫",
@@ -1387,6 +1387,16 @@
  ],
  "news": [
   {
+   "title": "2026 年底足球最热门球队：谁能阻止皇家马德里或巴塞罗那？",
+   "title_en": "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?",
+   "summary": "现在世界足坛还有比皇马更热门的球队吗？比尔·康纳利通过数据分析告诉我们圣诞节期间状态最好的欧洲球队。",
+   "link": "https://www.espn.com/soccer/story/_/id/50872830/europe-top-soccer-teams-real-madrid-barcelona",
+   "image": "https://a.espncdn.com/photo/2026/1224/r1763928_1296x729_16-9.jpg",
+   "published": "2026-12-24T16:38:59Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "USMNT球星克里斯蒂安·普利西奇在AC米兰战平科莫的比赛中攻入第50个进球",
    "title_en": "USMNT star Christian Pulisic scores 50th AC Milan goal in draw with Como",
    "summary": "周六，克里斯蒂安·普利西奇在AC米兰主场1-1战平科莫的比赛中攻入了他在AC米兰的第50个进球。",
@@ -1423,16 +1433,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50722930/2026-27-champions-league-knockout-rounds-qualifying-teams",
    "image": "https://a.espncdn.com/photo/2026/1209/r1757918_1296x729_16-9.jpg",
    "published": "2026-12-10T01:26:35Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "转会传闻、新闻：曼联、切尔西热衷于科莫的马丁·巴图里纳",
-   "title_en": "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina",
-   "summary": "两家英超豪门希望通过签下科莫的马丁·巴图里纳来增强他们的中场实力。 Transfer Talk 有最新的。",
-   "link": "https://www.espn.com/soccer/story/_/id/50720518/transfer-rumors-news-vinicius-junior-real-madrid-arsenal",
-   "image": "https://a.espncdn.com/photo/2026/1208/r1757474_1296x729_16-9.jpg",
-   "published": "2026-12-09T02:11:32Z",
    "source": "ESPN",
    "english": false
   }
