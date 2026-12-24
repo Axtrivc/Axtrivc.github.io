@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-24T10:55:05+08:00",
+ "updated": "2026-12-24T19:55:59+08:00",
  "slug": "barcelona",
  "id": "83",
  "name": "巴塞罗那",
@@ -1374,6 +1374,26 @@
  ],
  "news": [
   {
+   "title": "汉斯·弗利克是否在巴塞罗那创造了完美的胜利文化？",
+   "title_en": "Has Hansi Flick created the perfect winning culture at Barcelona?",
+   "summary": "ESPN 的史蒂夫·尼科尔和沙卡·希斯洛普与丹·托马斯一起讨论汉西·弗里克担任巴塞罗那主教练的时间。",
+   "link": "https://www.espn.com/video/clip/_/id/50872274/has-hansi-flick-created-perfect-winning-culture-barcelona",
+   "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1224/dm_261224_COM_SOC_Analysis_Has_Hansi_Flick_created_the_perfect_winning_culture_at_Barcelona3F__GLOBAL_2026-12/dm_261224_COM_SOC_Analysis_Has_Hansi_Flick_created_the_perfect_winning_culture_at_Barcelona3F__GLOBAL_2026-12.jpg",
+   "published": "2026-12-24T10:45:08Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
+   "title": "评选足球界最丑的圣诞毛衣：阿森纳、利物浦、曼联等",
+   "title_en": "Rating soccer's ugliest Christmas sweaters: Arsenal, Liverpool, Man United, more",
+   "summary": "这是一年中最美好的时光！我们仔细研究了足球俱乐部为球迷在假期穿着的最时尚、最花哨的毛衣。",
+   "link": "https://www.espn.com/soccer/story/_/id/50622089/rating-ugly-christmas-sweaters-knitwear-2026",
+   "image": "https://a.espncdn.com/photo/2026/1201/r1753922_1296x729_16-9.jpg",
+   "published": "2026-12-24T08:57:04Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "马克·伯纳尔与巴塞罗那续约至2031年",
    "title_en": "Marc Bernal extends contract with Barcelona through 2031",
    "summary": "西班牙冠军球队周三宣布，中场球员马克·伯纳尔已同意与巴塞罗那续约至 2031 年。",
@@ -1400,26 +1420,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50849048/barcelona-temporarily-move-camp-nou-2027",
    "image": "https://a.espncdn.com/photo/2026/1221/r1762846_1296x729_16-9.jpg",
    "published": "2026-12-21T16:30:30Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "西甲 2026-27 年季中奖：何塞·穆里尼奥、拉明·亚马尔获奖者",
-   "title_en": "LaLiga 2026-27 midseason awards: José Mourinho, Lamine Yamal among winners",
-   "summary": "当我们进入西甲冬歇期时，巴塞罗那排名第一，皇家马德里排名第二，马德里竞技排名第三。到目前为止，很正常，对吧？错误的。",
-   "link": "https://www.espn.com/soccer/story/_/id/50820474/laliga-awards-mourinho-yamal-real-madrid-barcelona",
-   "image": "https://a.espncdn.com/photo/2026/1026/r1736644_1296x729_16-9.jpg",
-   "published": "2026-12-23T09:58:16Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "巴塞罗那门将琼·加西亚在与库巴西相撞后鼻子骨折",
-   "title_en": "Barcelona keeper Joan García suffers broken nose after collision with Cubarsí",
-   "summary": "巴塞罗那队主教练汉斯·弗利克证实，周六在诺坎普球场 3-0 西甲联赛战胜皇家社会队的比赛中，门将琼·加西亚摔断了鼻子。",
-   "link": "https://www.espn.com/soccer/story/_/id/50831566/barcelona-goalkeeper-joan-garcia-broken-nose-cubarsi",
-   "image": "https://a.espncdn.com/photo/2026/1219/r1762142_1296x729_16-9.jpg",
-   "published": "2026-12-19T23:28:22Z",
    "source": "ESPN",
    "english": false
   }
