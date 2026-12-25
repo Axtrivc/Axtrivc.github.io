@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-25T03:39:37+08:00",
+ "updated": "2026-12-25T10:40:23+08:00",
  "slug": "arsenal",
  "id": "359",
  "name": "阿森纳",
@@ -1348,6 +1348,16 @@
  ],
  "news": [
   {
+   "title": "转会传闻、新闻：阿森纳关注布伦特福德的凯文·谢德",
+   "title_en": "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
+   "summary": "据报道，阿森纳是希望签下布伦特福德边锋凯文·谢德的俱乐部之一。 Transfer Talk 有最新的。",
+   "link": "https://www.espn.com/soccer/story/_/id/50871858/transfer-rumors-news-manchester-united-nunez-pochettino",
+   "image": "https://a.espncdn.com/photo/2026/1224/r1764003_1296x729_16-9.jpg",
+   "published": "2026-12-24T21:25:47Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "2026 年底足球最热门球队：谁能阻止皇家马德里或巴塞罗那？",
    "title_en": "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?",
    "summary": "现在世界足坛还有比皇马更热门的球队吗？比尔·康纳利通过数据分析告诉我们圣诞节期间状态最好的欧洲球队。",
@@ -1384,16 +1394,6 @@
    "link": "https://www.espn.com/video/clip/_/id/50867300/arteta-rush-bukayo-saka-back-arsenal-action",
    "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1223/dm_261223_Arteta_wont_rush_Bukayo_Saka_back_into_Arsenal_action/dm_261223_Arteta_wont_rush_Bukayo_Saka_back_into_Arsenal_action.jpg",
    "published": "2026-12-23T16:36:54Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "阿尔特塔：布卡约·萨卡提前康复但阿尔特塔持谨慎态度",
-   "title_en": "Arteta: Bukayo Saka recovery ahead of schedule but Arteta cautious",
-   "summary": "米克尔·阿尔特塔表示，阿森纳不会因为布卡约·萨卡最近的伤病而“急于恢复”，并坚称俱乐部对他的健康状况没有长期担忧。",
-   "link": "https://www.espn.com/soccer/story/_/id/50866988/mikel-arteta-bukayo-saka-injury",
-   "image": "https://a.espncdn.com/photo/2026/1223/r1763612_1296x729_16-9.jpg",
-   "published": "2026-12-23T16:37:49Z",
    "source": "ESPN",
    "english": false
   }
