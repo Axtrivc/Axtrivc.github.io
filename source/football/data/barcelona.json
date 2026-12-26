@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-26T10:37:57+08:00",
+ "updated": "2026-12-26T19:15:38+08:00",
  "slug": "barcelona",
  "id": "83",
  "name": "巴塞罗那",
@@ -1374,6 +1374,16 @@
  ],
  "news": [
   {
+   "title": "转会传闻、新闻：利物浦引进巴塞罗那的亚历杭德罗·巴尔德",
+   "title_en": "Transfer rumors, news: Liverpool make move for Barcelona's Alejandro Balde",
+   "summary": "利物浦再次将目光投向巴塞罗那，以加强他们的后防线，左后卫亚历杭德罗·巴尔德是下一个目标。 Transfer Talk 有最新的。",
+   "link": "https://www.espn.com/soccer/story/_/id/50882927/transfer-rumors-news-liverpool-barcelona-alejandro-balde",
+   "image": "https://a.espncdn.com/photo/2026/0826/r1707044_1296x729_16-9.jpg",
+   "published": "2026-12-26T10:23:00Z",
+   "source": "ESPN",
+   "english": false
+  },
+  {
    "title": "2026 年底足球最热门球队：谁能阻止皇家马德里或巴塞罗那？",
    "title_en": "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?",
    "summary": "现在世界足坛还有比皇马更热门的球队吗？比尔·康纳利通过数据分析告诉我们圣诞节期间状态最好的欧洲球队。",
@@ -1410,16 +1420,6 @@
    "link": "https://www.espn.com/soccer/story/_/id/50866112/marc-bernal-extends-contract-barcelona-2031",
    "image": "https://a.espncdn.com/photo/2026/0326/r1634097_1296x729_16-9.jpg",
    "published": "2026-12-23T14:11:47Z",
-   "source": "ESPN",
-   "english": false
-  },
-  {
-   "title": "巴塞罗那的拉明·亚马尔在迪拜康复期间穿着博卡青年队球衣",
-   "title_en": "Barcelona's Lamine Yamal sports Boca Juniors shirt while recovering in Dubai",
-   "summary": "拉明·亚马尔正在迪拜继续从腿筋伤势中恢复，他在那里换下了巴塞罗那的球衣，穿上了博卡青年队的球衣。",
-   "link": "https://www.espn.com/soccer/story/_/id/50857006/barcelona-lamine-yamal-sports-boca-juniors-dubai",
-   "image": "https://a.espncdn.com/photo/2026/1128/r1752386_1296x729_16-9.jpg",
-   "published": "2026-12-22T12:21:41Z",
    "source": "ESPN",
    "english": false
   }
