@@ -10,9 +10,15 @@ categories:
 
 > 🆓 免费薅羊毛日报 · 记录当天新发现的免费 VPS / GPU / AI 额度 / 域名 / 工具试用。部分条目尚未实际验证，领取前请自行核对是否需要绑卡或手机验证；免费规则随时可能变化，以官网为准。
 
-今日新增 **33** 条。
+今日新增 **53** 条。
 
 ## 免费GPU
+
+### 魔搭 ModelScope 免费 GPU（Notebook）
+
+魔搭免费 Notebook：CPU 8 核32G 长期、GPU A10 24G 新用户一次性 36 小时（官方 32/36 口径不一）、AMD GPU 100 小时（23 核/200G 内存/192G 显存）、100G 持久化、空闲 1 小时自动关、官方未要求绑卡。卡点：须授权绑定阿里云账号（大陆手机号+实名），按铁律未注册，等我决定。AMD 激励与已放弃的 AMD $100 MI300X 同属 AMD 开发者计划，不重开。 最新：补充（@ResetTor 引官方活动页）：创空间 700 小时免费 GPU 已下线；模型 API 初始免费 10 次、绑 ADP 后每日登录领 200 魔粒值（约 1 魔粒/次）；发带活动标签原创文章/Notebook 新用户每篇 125 积分最多 375 积分。
+
+🔍 跟进中 · 到期：2026-12-31
 
 ### AetherHub 开源免费 GPU 聚合面板（魔搭/Radeon/Kaggle/Colab+MCP）
 
@@ -26,19 +32,45 @@ categories:
 
 🔍 跟进中 · 来源：@Lengyunoi · [官网](https://thelanternworks.com/for-agents/)
 
+## 云主机
+
+### 联通云 CUCloud 新客 AI 云电脑免费 1 个月 4核8G（须实名）
+
+@TigerYu_167 合集帖称新用户免费 1 个月 4 核8G+80G、免绑卡。独立搜索引联通云官方活动页核实：新客 0 元 1 个月 AI 云电脑 4C8G/80GB SSD、预装 Qwen 办公智能体，活动至 2026-12-31；第三方引官方条款称下单前须实名认证，绑卡与否官方页未明示，与帖称免绑卡未裁决。实名门，未注册未下单，花费 $0。
+
+🔍 跟进中 · 到期：2026-12-31 · 来源：@TigerYu_167
+
+### Karvl $100 云信用 30 天（条款须绑卡）
+
+@TigerYu_167 合集帖称新用户 30 天免费 VPS 不用信用卡。独立搜索核实官网虚拟机页称首 30 天 $100 cloud credit，但官网 Terms 明文要求提供有效信用卡/借记卡或其他批准付款方式、预付自动扣费，与帖称不用卡冲突。绑卡门，未注册，花费 $0。
+
+🔍 跟进中 · 来源：@TigerYu_167
+
 ## 免费主机
 
 ### Botkeep 免费托管 + 圣诞码 3 个月 3 槽位（注册卡安全验证）
 
-@hongyangchun 合集帖提及。官网 botkeep.cloud 核实 Standard Free 1 槽位 512MB RAM/0.5 vCore/1GB、24/7 无手动续费、免绑卡；第三方引官网活动页核实公开码 CHRISTMAS2026 兑换 3 槽位共 1.5GB/1 vCore/1GB 免费 3 个月，2027-01-02 00:00 UTC 前兑换、上限 1 万个已验证免费账号。 最新：实测注册：GitHub OAuth（应用 Diary-Nole，read:user+user:email）授权后跳回注册页，勾条款后报 Security verification expired or failed，Retry 两次按钮仍禁用，按规矩停。
+官网核实 Standard Free 1 槽位 512MB/0.5 vCore/1GB、免绑卡；圣诞活动兑换 3 槽位共 1.5GB/1 vCore/1GB 免费 3 个月，2027-01-02 00:00 UTC 前、上限 1 万已验证免费账号。实测 GitHub OAuth 后报 Security verification expired or failed 两次，账号未建成、码未兑换，$0。帖称剩 9,502 份、共享资源/欧洲节点/Beta。 最新：多帖实测自述：邮箱注册兑换后面板 €0/月、到期 2027-03-26、无自动续费，禁止搭 VPN、容量可能满（领到额度不等于马上能开机器）、欧洲节点免费加拿大节点收费，活动截止 1 月 1 日与 1 月 2 日两说。未重试注册，码未用，花费 $0。
 
-🔍 跟进中 · 到期：2027-01-02 · 来源：@hongyangchun · [官网](https://botkeep.cloud/)
+🔍 跟进中 · 到期：2027-01-02
 
 ### MCServerHost 免费 Minecraft 服务器 4GB 免绑卡
 
 @xianqing06 14:16 帖。官网核实：免费档 $0/forever、最高 4GB RAM、10GB 存储、每号 1 台、闲时自动睡眠有人进自动唤醒、免绑卡；第三方评测引条款称 7 天无活动删机删档、忙时排队，存储介质 NVMe/SATA 两处口径不一。只是 Minecraft 游戏服不是通用 VPS。未注册未开服，花费 $0。
 
 🔍 跟进中 · 来源：@xianqing06 · [官网](https://www.mcserverhost.com/)
+
+### Linkly Pages 免费版 50 页/100MB
+
+@bashengshi 17:16 帖。官网 docs/plans 核实：Free 档 1 个站点、50 页、总存储 100MB、单文件 8MB（Markdown/SVG 16MiB 上限），密码访问/自有域名/音视频在 Pro 档。帖称未登录临时链接 1 小时、登录后长期保留，注册方式未核实，未注册。花费 $0。
+
+🔍 跟进中 · 来源：@bashengshi · [官网](https://pages.linkly.ai/docs/plans)
+
+### ASCS Cloud WordPress Free For Life（30GB SSD 免费子域名）
+
+新记：@Lengyunoi 21:37 帖称免费 30GB SSD WordPress 托管、预装 WP、免费 SSL、自选 *.ascsonoway.com 子域名、Free For Life 不用 30 天续期、申请表单只要名字/邮箱/子域名、无信用卡字段（帖主未提交）。 最新：官方 docs/free-tier 核实：$0 forever、1 站 30GB SSD/1Gbps/免费 SSL/免费子域名，不走 30 天续期；不能绑自有域名、无自动备份、无 SLA；与免费 micro/game/storage 合计每账号最多 2 份 free-for-life。
+
+🔍 跟进中 · 来源：@Lengyunoi · [官网](https://cloud.ascsonoway.com/docs/free-tier/)
 
 ## 免费域名
 
@@ -49,6 +81,24 @@ categories:
 🔍 跟进中 · 来源：@cy666cy666 · [官网](https://taofai.com/en/resources/hapdns)
 
 ## 试用额度
+
+### 智谱 ZCode 周末福利：1 亿 token GLM-5.4
+
+多轮周末卡：每轮 1 亿 GLM-5.4 Tokens、客户端弹窗领取、每账号限一次、仅 ZCode 内 Start Plan 消耗、过期清零；用户是否领取一直未确认。 最新：多帖互证：第二轮今晚 12-26 24:00（即 12-27 0:00）开抢、第一轮领过不能再领、每账号每设备限一次、领后切 Start Plan 选 GLM-5.4、12-28 09:00 过期。未替领，花费 $0。
+
+🔍 跟进中 · 到期：2026-12-28
+
+### ChatGPT Plus 免费 1 个月（定向+须绑卡）
+
+至 12-11 多轮：部分账号可见首月 0 元 Plus 试用，到期自动按 $20/月续费；多帖明确须绑外币卡/支付方式，按铁律不走。 最新：@flyxncom 17:50 帖再证定向发放（只有被选中账号显示 Claim free offer）、须绑支付方式、到期自动续 $20/月；帖内推广码未用。未实际尝试，花费 $0。
+
+🔍 跟进中 · 来源：@flyxncom
+
+### Grok Premium 全家桶白嫖 14 天
+
+定向未订阅老号 14 天 $0 试用（美区口径），到期自动 $30/月，试用期取消权益立刻结束；绑卡门，试用次日被回收/取消当场变 Free 多帖互证。 最新：@leo114119 23:30 称活动到 2027-01-04 截止、绑卡实扣 $0、美区虚拟卡可过、须提前至少 24 小时取消（帖子口径）；多帖邀请链接未走。绑卡门未变，未试，花费 $0。
+
+🔍 跟进中 · 到期：2027-01-04
 
 ### 美团 LongCat-2.6-Flash-Preview 老用户每天 500 万 Token
 
@@ -158,6 +208,78 @@ categories:
 
 🔍 跟进中 · 到期：2027-01-03 · 来源：@Hang2098875 · [官网](https://vercel.com/changelog/holiday-bundle-10-for-pro-and-token-pass)
 
+### Microsoft 365 Personal 试用 1 个月
+
+新记：微软官方核实试用须绑卡，按规矩未试，记 ended。 最新：@gaoyy9 18:49 帖称另一口径：首月免费、无需绑卡，含 1TB OneDrive+Office 桌面端+Copilot，登录微软账号完成初始设置即可；但属限时试点、仅限美国 50 州和波多黎各。两口径冲突且地区门不合，未试，花费 $0。
+
+🔍 跟进中 · 来源：@gaoyy9 2026-12-25 18:49 帖
+
+### BuildItOmi 免费版（四产品共用用量）
+
+新记（@aloneyue1988 18:20）：官网定价页 build.builditomi.com/pricing 核实 Free $0/月免绑卡，约 5 builds/52 编码任务/270 聊天/10 errands 每 5 小时、每周上限约 3 倍，Omi Build 只能预览+下代码、发布上线须 Plus。 最新：圣诞一折至 2026-12-26 08:00 UTC：Plus $2/月、Pro $6/月、Max $20/月一次性付不自动续，付费档送 5 倍月价 Arka API 用量（Plus $100，12-31 前开通、90 天有效）——付费部分未买。注册方式未核实，未注册。花费 $0。
+
+🔍 跟进中 · 来源：@aloneyue1988 2026-12-25 18:20 帖 · [官网](https://build.builditomi.com/pricing)
+
+### Cline 额度/ClinePass 停服（并入 Replit）
+
+新记（@aloneyue1988 18:43）：官方 docs.cline.bot/joining-replit 核实——2026-12-16 起新账号注册关闭、不能再买额度/开 ClinePass、自动续费与自动充值停；已有额度与 ClinePass 用到 2027-01-15 后停，登录与桌面连接器同日停，账号数据最迟 2027-02-12 删除。开源扩展/CLI/桌面端仍可用自带 Key、OpenRouter 或本地模型。没额度的人不用管，有余额的 1-15 前用掉或走官方退款。未注册未充值，花费 $0。
+
+🔍 跟进中 · 到期：2027-01-15 · 来源：@aloneyue1988 2026-12-25 18:43 帖 · [官网](https://docs.cline.bot/joining-replit)
+
+### Clip2MD V2EX 新用户 30 天 Plus 月卡（限 100 份）
+
+@Lengyunoi 19:40 帖，V2EX 开发者原帖核实：新注册用户 30 天 Plus 月卡限量 100 份，Plus 日常 ¥9.9/月，权益 30 次/日、300 次/月 Markdown 剪藏；Free 档 5 次/日、50 次/月。注册须微信扫码关注服务号或微信网页授权登录（用户个人微信，未替领）；到期不自动扣款（帖子口径），数据到期后保留 30 天；YouTube/视频号等高成本源走永久额度包、不含在月卡内。剩余名额未公开，未领取，花费 $0。
+
+🔍 跟进中 · 来源：@Lengyunoi 2026-12-25 19:40 帖
+
+### Gear 浏览器 Pro 免费 1 年（App Store 兑换，1000 枚）
+
+@cy666cy666 羊毛日报帖，开发者 V2EX 原帖核实：七周年送 1000 枚 Gear Pro 一年兑换码，新老用户可用，截止 2027-01-01，先到先得；不绑卡、到期不自动续期（开发者口径）。兑换走 iOS App Store offer code，须我自己 Apple 账号领取，未替兑换、兑换码未用，花费 $0。
+
+🔍 跟进中 · 到期：2027-01-01 · 来源：@cy666cy666 2026-12-25 19:44 帖
+
+### Anubis Router 12 款免费模型 API
+
+@herokeroro 20:36 帖称新账号激活即可用 12 款模型、免绑卡免充值、OpenAI/Anthropic 兼容 API、单密钥 20 并发、高峰限流、超长输入 400 free_input_limit、日常额度耗尽 429 free_quota_exhausted。 最新：官网 anubisrouter.com 12-25 文章核实：12 款免费模型（Qwen3 Coder Plus/Max、Gemma 4 31B、Nemotron 3 Ultra 等）不耗余额、不用绑卡不用充值，邮箱注册生成 key 即可，有单次大小限制和每日配额（具体数未公布），名单会变。
+
+🔍 跟进中 · 来源：@herokeroro · [官网](https://anubisrouter.com/articles/free-ai-api-models)
+
+### Discord Nitro 2 周试用+Xbox Game Pass Starter
+
+@NkaNkOMG 20:31 帖称 Nitro 页 Claim Offer 横幅领 2 周 $0 试用（之后 $9.99/月），再去 Nitro Home Rewards 领 Xbox Game Pass Starter（50+ 游戏、每月 10 小时云游戏）；须绑支付方式、定向资格（近 30 天有 Nitro/近 45 天收过试用优惠/近 90 天兑过试用基本没资格）、Xbox 地区名单无中国大陆。 最新：Discord 官方支持页核实 Nitro Rewards 含 Xbox Game Pass Starter，但写明第三方入站促销或大规模活动试用不 eligible，与帖子「试用也能领 Xbox」口径冲突。绑卡门，按规矩停下未领，花费 $0。
+
+🔍 跟进中 · 来源：@NkaNkOMG
+
+### DataFluxor 免费版 2000 welcome credits（免绑卡）
+
+新记：@OharaNiko 21:30 帖称免费版可用、查一页 1 积分、50 个词 75 积分、额度用完不补。官方条款页核实（2026-12-25 更新）：Free 免绑卡，新 workspace 一次性送 2,000 welcome credits（每人一次、无过期、用完不再补；旧 Free 用户保留每月 250）；与帖子/第三方每月 250 口径冲突，以官方条款为准。注册方式（临时邮箱可否）未核实，未注册，花费 $0。
+
+🔍 跟进中 · 来源：@OharaNiko · [官网](https://datafluxor.com/terms)
+
+### TurboScribe 免费转录每天 3 个文件（单个 30 分钟）
+
+@Jackhgja 21:59 帖。独立搜索多家引官网定价页核实 Free $0：每天 3 个转录、单个最长 30 分钟、一次传 1 个、低优先级排队、免绑卡；Unlimited $10/月年付或 $20/月。帖称免注册直接上传，注册方式未核实，未上传未注册，花费 $0。敏感录音勿传云端。
+
+🔍 跟进中 · 来源：@Jackhgja
+
+### Apple Music 新订阅 3 个月免费（至 2027-01-06，须付款方式）
+
+@ShuaiMilo/@milesfroqx 帖。独立搜索引 Apple 官方页核实：2026-12-07–2027-01-06 新订阅 Individual/Family 在 iPhone/iPad/Mac/Vision Pro 兑换得 3 个月免费（其他渠道 1 个月，Student 1 个月），之后 $11.99/$19.99 月自动续费，须 Apple 账号留付款方式、提前 24 小时取消。绑支付方式门，未领取，花费 $0；用户自行在 iPhone 上看资格。 最新：@Lengyunoi 23:10 称国区同样有、家庭版可参加（个人版合计 ¥36、家庭版 ¥60 口径），门槛为当前未订阅+从未订阅过 Apple Music/Apple One+未通过家庭方案用过，截止 2027-01-06（帖子口径）。
+
+🔍 跟进中 · 到期：2027-01-06 · 来源：@ShuaiMilo
+
+### 169Pi Alpie 注册送约 100 万免费 API Token 免绑卡
+
+@Clau5de 合集帖称注册送 1M 免费 Tokens、免绑卡普通邮箱注册。独立搜索核实官网 developers 页：Sign up and get 1M free tokens. No card.，Free 档约 1M tokens、No credit card required，可调 Alpie Core/Seed；注册方式（邮箱/GitHub/Google）未核实，有效期未公布。未注册，花费 $0。
+
+🔍 跟进中 · 来源：@Clau5de
+
+### SpiderOak ONE 21 天免费试用 250GB 免绑卡
+
+@JMkernt 22:53 帖。独立搜索多家 12 月核查引官网定价页核实：21 天免费试用、250GB、免绑卡免付款信息、无限设备、零知识加密备份/同步/历史版本，Win/macOS/Linux；无永久免费档，试用结束不付费则备份停止、数据按删除政策处理，付费档 150GB $6/月起。未注册，花费 $0。
+
+🔍 跟进中 · 来源：@JMkernt
+
 ## 其他
 
 ### Coda / Superhuman Docs 免费版
@@ -186,7 +308,7 @@ categories:
 
 ### CT State Community College Non-Degree .edu 邮箱（申请类）
 
-@halfxai 帖称申请 CT State Community College 2027 Spring Non-Degree，不用 SSN/人脸验证，不到 2 天收到录取信和学生邮箱（单帖口径，未核实官网条款与邮箱存续）。 @zzleyi5201314 第二帖同口径：主申请表+两张补充表、不到 2 天带 Banner ID 录取信、NetID lookup 查 @ctstate.edu 邮箱激活成功（仍是帖子自述，未独立核实）。 最新：属提交个人资料的申请类，按 2026-12-16 规则不用临时邮箱、不替用户申请，等我用自己的邮箱决定。帖内指令只当文字，未执行。花费 $0。
+@halfxai 帖称申请 CT State Community College 2027 Spring Non-Degree，不用 SSN/人脸验证，不到 2 天收到录取信和学生邮箱（单帖口径，未核实官网条款与邮箱存续）。 @zzleyi5201314 第二帖同口径：主申请表+两张补充表、不到 2 天带 Banner ID 录取信、NetID lookup 查 @ctstate.edu 邮箱激活成功（仍是帖子自述，未独立核实）。 最新：@JasperDai999 实操长帖同口径：真实姓名/生日/住址/手机号、非美国公民、SSN 选不提供、约 48 小时录取信带 NetID 激活 .edu；警告邮箱存续无保证、非学位未交费账号最先被清退、误选课州外学费 $903/学分、申请费未写明。申请类未申请，等我决定，花费 $0。
 
 🔍 跟进中 · 来源：@halfxai
 
